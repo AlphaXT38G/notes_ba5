@@ -297,6 +297,18 @@
       "question": "To sanitize the caption of a photo, checking that it does not contain `<script>` is a good approach.",
       "answer": false,
       "explanation": "That is a blacklist: the set of bad inputs is large and undefined. The course: accept only a restricted set of characters, or escape everything outside it (**whitelist**, fail-safe defaults)."
+    },
+    {
+      "type": "scq",
+      "question": "Conflict sets {Pepsi, Coca-Cola} and {Microsoft Audit, Microsoft Investments}. Alice has accessed Pepsi, then Microsoft Investments. Which access is **denied**?",
+      "options": [
+        "Coca-Cola",
+        "Pepsi again",
+        "Microsoft Investments again",
+        "IBM, which is in no conflict set and that nobody else touches"
+      ],
+      "answer": 0,
+      "explanation": "Chinese Wall (Lecture 4): no access that allows a flow between two labels of one conflict set. She has seen Pepsi, so Coca-Cola is closed. Microsoft Audit would be closed too."
     }
   ]
 }
