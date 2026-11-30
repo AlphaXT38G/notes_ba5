@@ -225,6 +225,18 @@
       "answer": 63999,
       "unit": "bytes",
       "explanation": "The server copies the claimed length: 64 000 bytes, of which the first is the attacker's own byte. 64 000 − 1 = **63 999** bytes of private memory (keys, passwords...)."
+    },
+    {
+      "type": "scq",
+      "question": "Hiding a server on a random port (0–65535) instead of 80: how many bits of \"secret\" does it add for a scanner?",
+      "options": [
+        "16 bits: 65 536 ports, which an Internet-wide scan checks easily",
+        "65 536 bits",
+        "8 bits, one per byte of the port number",
+        "32 bits, like an IPv4 address"
+      ],
+      "answer": 0,
+      "explanation": "65 536 = 2¹⁶, so log₂ gives **16 bits**. The course: the whole IPv4 space (2³² ≈ 4 billion addresses) was scanned in about 3 minutes in 2013; picking a random port **is not hiding the service** (open design, no security through obscurity). Confusing the number of values with the number of bits is the classic slip."
     }
   ]
 }
