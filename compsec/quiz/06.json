@@ -238,6 +238,18 @@
       "answer": 0,
       "explanation": "Encryption is C_i = E_K(M_i ⊕ C_{i−1}); decryption undoes it in reverse order: decrypt, then XOR the previous **ciphertext** block. The traps XOR before decrypting, chain on the plaintext, or use E instead of D.",
       "img": "img/w06-cbc.svg"
+    },
+    {
+      "type": "scq",
+      "question": "In CBC, Bob uses a **wrong IV** to decrypt a 10-block message. What does he get?",
+      "options": [
+        "Only the first block is wrong; blocks 2 to 10 decrypt correctly",
+        "Every block is wrong, since the error propagates down the chain",
+        "Only the last block is wrong",
+        "Nothing changes: the IV is public"
+      ],
+      "answer": 0,
+      "explanation": "M₁ = D_K(C₁) ⊕ IV uses the IV, but M_i for i ≥ 2 only uses C_i and C_{i−1} (Lecture 6). The IV being public does not make it irrelevant."
     }
   ]
 }
