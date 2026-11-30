@@ -210,6 +210,23 @@
       "answer": 0,
       "explanation": "Lecture 3: ACL systems check the rights of the process (ambient authority), i.e. the compiler's, which may write `bill`. Fixes: re-implement access control in the deputy, let it check the caller's rights, or **capabilities** (Alice cannot hand over a capability to write `bill`).",
       "img": "img/w03-compiler.svg"
+    },
+    {
+      "type": "mcq",
+      "question": "Which fixes against confused deputies does the course give?",
+      "options": [
+        "Re-implement access control inside the privileged program",
+        "Let the privileged program check that the caller has the permissions too",
+        "Use capabilities: the caller must hand over a capability for the object",
+        "Give the privileged program more privileges",
+        "Hide the names of the sensitive files"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 3: (1) expensive and error-prone, (2) ambient authority stays but is checked, (3) removes the ambient authority. Hiding names is obscurity (open design, Lecture 2)."
     }
   ]
 }
