@@ -327,6 +327,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: always check everything. Comparing H(guess) to H(password) removes the link between correct letters and time. (Random delays average out; reversing the order still leaks.)"
+    },
+    {
+      "type": "scq",
+      "question": "A **bank** and a **gym** both use fingerprints. How should each set its threshold?",
+      "options": [
+        "The bank wants few false positives (users may retry); the gym wants few false negatives (some non-members may get in)",
+        "Both want zero false positives and zero false negatives",
+        "The bank wants few false negatives, the gym few false positives",
+        "The threshold only affects speed, not errors"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: decreasing false negatives increases false positives. Keep the assets safe (bank) or keep the users happy (gym)."
     }
   ]
 }
