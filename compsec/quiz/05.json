@@ -145,6 +145,16 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: the substitution cipher is completely broken by one chosen plaintext."
+    },
+    {
+      "type": "order",
+      "question": "Order the adversary models from the **weakest** to the **strongest**.",
+      "items": [
+        "Passive eavesdropper (ciphertext only)",
+        "Known Plaintext Attack",
+        "Chosen Plaintext Attack"
+      ],
+      "explanation": "Lecture 5: passive < KPA < CPA. In KPA Eve does not choose the pairs, in CPA she does. A scheme secure against the stronger adversary is secure against the weaker ones."
     }
   ]
 }
