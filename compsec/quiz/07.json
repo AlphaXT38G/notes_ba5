@@ -54,6 +54,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: false positive = impostor accepted; false negative = legitimate user rejected. Lowering one raises the other (a threshold decides)."
+    },
+    {
+      "type": "scq",
+      "question": "What is **2FA**?",
+      "options": [
+        "Combining two of the three different factors (know, have, are), e.g. a bank card and its PIN",
+        "Asking for two passwords",
+        "Logging in from two devices",
+        "Checking the password twice to avoid typos"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: the attacker must steal two **different kinds** of things. Two passwords are the same factor (and Lecture 1's defence in depth needs independent mechanisms)."
     }
   ]
 }
