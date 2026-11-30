@@ -315,6 +315,18 @@
       "answer": 0,
       "explanation": "The time to reject tells how many letters are right, so the attacker finds one letter at a time: at most 94 tries per position, 10 positions ⇒ **940** instead of 94¹⁰ ≈ 5 × 10¹⁹ (Lecture 7, a side channel as in Lecture 5).",
       "code": "def check(guess, real):\n    for i in range(len(real)):\n        if guess[i] != real[i]:\n            return False   # rejects early\n    return True"
+    },
+    {
+      "type": "scq",
+      "question": "How does the course fix the letter-by-letter timing leak?",
+      "options": [
+        "Do the same operations for accept and reject; comparing hashes does it, since more correct letters do not give a hash with more correct letters",
+        "Add a random delay before answering",
+        "Compare the letters from the end",
+        "Limit the password to 4 characters"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: always check everything. Comparing H(guess) to H(password) removes the link between correct letters and time. (Random delays average out; reversing the order still leaks.)"
     }
   ]
 }
