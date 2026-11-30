@@ -333,6 +333,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9: the TCB under the control of the adversary; once in the TCB, any property can be violated. Encryption gives no integrity (Lecture 5); a **signature** does (Lecture 6)."
+    },
+    {
+      "type": "scq",
+      "question": "A news site includes JavaScript from an advertiser's server. Which CWE does it risk?",
+      "options": [
+        "CWE-829: inclusion of functionality from an untrusted control sphere",
+        "CWE-78: OS command injection",
+        "CWE-22: path traversal",
+        "CWE-759: hash without salt"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: the advertiser's script runs with the page's authority. Frames isolate (imperfectly) parts of a page."
     }
   ]
 }
