@@ -108,6 +108,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 1. Mechanisms can be software, hardware, maths, architecture, people or procedures: they **can be engineered**. The first trap is the **TCB** (Lecture 2), the second the **policy**; detection is only one kind of mechanism (compromise recording)."
+    },
+    {
+      "type": "scq",
+      "question": "What makes the course's adversary **strategic**?",
+      "options": [
+        "It always picks the optimal way to use its resources to violate a security property",
+        "It attacks at random and hopes to get lucky",
+        "It has unlimited resources and capabilities",
+        "It only uses attacks already published as CVEs"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: the adversary is a malicious entity aiming to breach the policy, and it is **strategic**: the best attack within its resources. It is not all-powerful: a useful threat model must **constrain** it, otherwise no security argument is possible."
     }
   ]
 }
