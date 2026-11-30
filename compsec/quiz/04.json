@@ -291,6 +291,12 @@
         2
       ],
       "explanation": "Lecture 4: several principals per operation, limited time in a role, tamper-evident logs consistent across entities."
+    },
+    {
+      "type": "tf",
+      "question": "To sanitize the caption of a photo, checking that it does not contain `<script>` is a good approach.",
+      "answer": false,
+      "explanation": "That is a blacklist: the set of bad inputs is large and undefined. The course: accept only a restricted set of characters, or escape everything outside it (**whitelist**, fail-safe defaults)."
     }
   ]
 }
