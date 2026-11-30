@@ -36,6 +36,18 @@
       ],
       "answer": 0,
       "explanation": "Principle 3, implemented by a **reference monitor** that mediates all actions of subjects on objects and writes an audit log."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"No single accident, deception, or breach of trust is sufficient to compromise the protected information\"?",
+      "options": [
+        "Separation of privilege",
+        "Least privilege",
+        "Least common mechanism",
+        "Complete mediation"
+      ],
+      "answer": 0,
+      "explanation": "Principle 5: require **several conditions** (two keys for a safe, two factors to log in). Least privilege limits the rights of each principal; it does not require several of them."
     }
   ]
 }
