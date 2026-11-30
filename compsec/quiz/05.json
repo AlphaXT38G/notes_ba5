@@ -235,6 +235,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: 01 ⊕ 01 = 00 (two letters), 00 ⊕ 00 = 00 (two spaces), 01 ⊕ 00 = **01**: one space, one letter. Word boundaries leak, feeding frequency analysis."
+    },
+    {
+      "type": "scq",
+      "question": "Bob receives an OTP-encrypted \"PAY 0100 CHF\". Eve wants the first digit `0` (0x30) to become `9` (0x39) without knowing K. Which mask must she XOR into that ciphertext byte?",
+      "options": [
+        "0x09",
+        "0x39",
+        "0x30",
+        "She cannot: she needs the key"
+      ],
+      "answer": 0,
+      "explanation": "C' = C ⊕ Δ decrypts to M ⊕ Δ (malleability). 0x30 ⊕ 0x09 = 0x39. XORing 0x39 would give 0x30 ⊕ 0x39 = 0x09, not '9'. Confidentiality ≠ integrity (Lecture 5)."
     }
   ]
 }
