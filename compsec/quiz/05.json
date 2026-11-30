@@ -85,6 +85,18 @@
       "answer": 0,
       "explanation": "Lecture 5: a pseudo-OTP (ChaCha20). Secure only if S is indistinguishable from random. The other options are ECB, the OTP itself, and the substitution cipher.",
       "img": "img/w05-stream.svg"
+    },
+    {
+      "type": "scq",
+      "question": "What is a **trapdoor function**, as used for public-key crypto in the course?",
+      "options": [
+        "A function easy to compute in one direction but hard to compute in the other",
+        "A function with a secret backdoor left by its designers",
+        "A function that is equally hard in both directions",
+        "A function that maps any input to a fixed-size output"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: e.g. modular exponentiation (easy) vs. discrete logarithm (hard) for Diffie-Hellman, or multiplying vs. factoring for RSA. The last option is a hash function (Lecture 6)."
     }
   ]
 }
