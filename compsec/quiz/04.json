@@ -15,7 +15,7 @@
     },
     {
       "type": "scq",
-      "question": "What is a **security model**, in the course?",
+      "question": "What is a **security model**?",
       "options": [
         "A design pattern for a specific security property or set of properties",
         "A complete security policy, ready to deploy",
@@ -198,7 +198,7 @@
     },
     {
       "type": "order",
-      "question": "Put the steps of the covert channel of the course in order (level(s₁) = TS, level(s₂) = C).",
+      "question": "Put the steps of this covert channel in order (level(s₁) = TS, level(s₂) = C).",
       "items": [
         "s₂ creates o₂, so level(o₂) = C",
         "s₁, at current level C, reads o₂",
@@ -265,7 +265,7 @@
     },
     {
       "type": "scq",
-      "question": "With the **low-water-mark policy for objects**, a low process writes into a high database. Why does the course call it dangerous?",
+      "question": "With the **low-water-mark policy for objects**, a low process writes into a high database. Why is this policy dangerous?",
       "options": [
         "The database is relabelled low: the violation is only detected, the tampering already happened",
         "The write is refused, so the process crashes",
@@ -277,7 +277,7 @@
     },
     {
       "type": "mcq",
-      "question": "Which are the three principles that support **integrity** in the course?",
+      "question": "Which three principles support **integrity**?",
       "options": [
         "Separation of duties",
         "Rotation of duties",
@@ -409,20 +409,20 @@
     },
     {
       "type": "mcq",
-      "question": "Which statements cross Lecture 4 with the other chapters correctly?",
+      "question": "Which statements about BLP, BIBA and covert channels are true?",
       "options": [
-        "Covert channels are the price of breaking least common mechanism (Lecture 2)",
-        "BLP's ds-property is a DAC access control matrix (Lecture 3)",
-        "PKI gives confidentiality only if public keys have high integrity (Lectures 5–6)",
-        "BIBA guarantees availability",
-        "Declassification is a form of sanitization that can be made safe with a blacklist"
+        "Covert channels exist because subjects of different levels share resources",
+        "BLP's ds-property is an access control matrix inside the levels: need-to-know",
+        "A public key infrastructure gives confidentiality only if the public keys have high integrity",
+        "BIBA by itself guarantees availability",
+        "Declassification can be made safe with a blacklist of secret words"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explanation": "Course recap of Lecture 4. BIBA can *bootstrap* availability (integrity of replicated logs) but gives no availability by itself; declassification cannot be made safe."
+      "explanation": "Covert channels come from shared resources (least common mechanism, Lectures 2 and 4); the ds-property is a DAC matrix: MAC needs DAC (Lectures 3–4); BIBA bootstraps confidentiality through the integrity of public keys (Lectures 4–6). BIBA gives no availability by itself (it can only help through replicated logs), and declassification cannot be made safe: hidden data stays (Word history, black boxes in PDFs)."
     }
   ]
 }
