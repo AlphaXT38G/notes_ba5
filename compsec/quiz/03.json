@@ -297,6 +297,90 @@
       ],
       "answer": 0,
       "explanation": "Every directory **on the path** needs x (Lecture 3). Knowing the path is not having access. The fix asks manager_A (owner of `/project_beta`): add intern_C to `core_devs` rather than `chmod o+x`, which opens it to everybody (least privilege)."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the UNIX check of a process asking for an access to a file.",
+      "nodes": {
+        "start": {
+          "text": "Process (UID, GID) asks for an access",
+          "shape": "round"
+        },
+        "own": {
+          "text": "UID = file's owner?",
+          "shape": "diamond"
+        },
+        "grp": {
+          "text": "GID = file's group?",
+          "shape": "diamond"
+        },
+        "ob": {
+          "blank": [
+            "owner bits",
+            "owner",
+            "check owner bits",
+            "user bits"
+          ]
+        },
+        "gb": {
+          "blank": [
+            "group bits",
+            "group",
+            "check group bits"
+          ]
+        },
+        "xb": {
+          "blank": [
+            "other bits",
+            "other",
+            "others",
+            "check other bits"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "start"
+        ],
+        [
+          "own"
+        ],
+        [
+          "ob",
+          "grp"
+        ],
+        [
+          "gb",
+          "xb"
+        ]
+      ],
+      "edges": [
+        [
+          "start",
+          "own"
+        ],
+        [
+          "own",
+          "ob",
+          "yes"
+        ],
+        [
+          "own",
+          "grp",
+          "no"
+        ],
+        [
+          "grp",
+          "gb",
+          "yes"
+        ],
+        [
+          "grp",
+          "xb",
+          "no"
+        ]
+      ],
+      "explanation": "Lecture 3: owner, else group, else other, and **only that class** is checked. root (UID 0) skips all of it: never denied."
     }
   ]
 }
