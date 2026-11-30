@@ -164,6 +164,11 @@ Any question can also show a **picture** of the quiz folder under its text (`"im
 a schema, a diagram; draw SVGs with their own white background so they stay readable on the dark
 screens) and an **extract of code** kept line by line (`"code": "for i in range(3):\n    print(i)"`),
 for "find the flaw" questions.
+
+### How to write a course's quizzes (the method to follow)
+
+This is the method for every course's quizzes, by a human or an agent. The quizzes are there to
+make the reader **understand** the course, not recite it, and to train for the exam.
 ### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
