@@ -12,6 +12,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9: neither browser nor server keeps state by HTTP itself; sessions are rebuilt on top with cookies, which every application re-implements (one reason why CSRF defences are hard)."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **cookie**, and what makes it **ambient authority**?",
+      "options": [
+        "A small piece of data stored by the browser; every request to its site automatically carries it, whoever caused the request",
+        "A file the server stores about each user; it holds the user's password",
+        "A script run by the browser; it can read any site's data",
+        "A token the user types at each login; it proves who they are"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: cookies create sessions (and track users). Whoever makes your browser send a request to bank.com uses your session: the subject is implicit, as in `open(\"file\")` (Lecture 3)."
     }
   ]
 }
