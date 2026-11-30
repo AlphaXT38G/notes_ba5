@@ -120,6 +120,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 2: trust is always about a **specific behaviour**: who trusts whom to do what. \"Trusted\" alone hides the assumption."
+    },
+    {
+      "type": "scq",
+      "question": "What does **open design** keep secret?",
+      "options": [
+        "Only the key elements: the key in crypto, the password in authentication, the noise in obfuscation",
+        "Nothing at all: keys are published too",
+        "The algorithm, so that the attacker has to reverse engineer it first",
+        "The implementation, but not the specification"
+      ],
+      "answer": 0,
+      "explanation": "Principle 4 / Kerckhoffs: the algorithm is public, only keys are secret. Every extra secret is a failure point (GSM's A5/1 and DVD's CSS were reverse engineered)."
     }
   ]
 }
