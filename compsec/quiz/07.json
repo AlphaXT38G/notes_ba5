@@ -147,6 +147,20 @@
       "tolerance": 0.2,
       "unit": "bits",
       "explanation": "Entropy = length × log₂(alphabet) = 8 × log₂ 26 = 8 × 4.70 ≈ **37.6** bits. With log₁₀ you would get 11.3, with ln 26.1: the base must be 2 to count bits."
+    },
+    {
+      "type": "plot",
+      "question": "Draw the entropy (in bits) of a uniformly random password over 94 characters, as a function of its length x (0 to 12 characters).",
+      "fn": "6.55x",
+      "x": [
+        0,
+        12
+      ],
+      "y": [
+        0,
+        80
+      ],
+      "explanation": "Entropy = x × log₂ 94 ≈ 6.55 x: a straight line (8 characters ≈ 52 bits, 12 ≈ 79). Entropy grows **linearly** with the length, so the number of passwords to try, 2^entropy = 94ˣ, grows **exponentially**: each character multiplies the attacker's work by 94."
     }
   ]
 }
