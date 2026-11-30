@@ -108,6 +108,21 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: necessary (the officer must one day tell the soldier \"Attack!\"), but cannot be made inherently safe: Word history keeps deleted text, black boxes in a PDF can be lifted."
+    },
+    {
+      "type": "mcq",
+      "question": "Labels Admin < Nurse < Surgeon < Doctor; categories DEMOGRAPHICS, ANALYSIS, RESULTS. Which statements are **true**?",
+      "options": [
+        "(D, {}) dominates (S, {})",
+        "(S, {DEMOGRAPHICS, RESULTS}) dominates (N, {DEMOGRAPHICS})",
+        "(S, {}) dominates (N, {RESULTS})",
+        "(D, {ANALYSIS, RESULTS}) dominates (S, {DEMOGRAPHICS})"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 4's exercise. (S,{}) vs (N,{RESULTS}): higher label but {RESULTS} ⊄ {}. (D,{ANA,RES}) vs (S,{DEM}): higher label but DEMOGRAPHICS is missing, so they are **incomparable**."
     }
   ]
 }
