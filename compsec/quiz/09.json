@@ -303,6 +303,18 @@
         4
       ],
       "explanation": "Lecture 9. SOP is already on and does not help; an encrypted cookie is still sent automatically. SameSite is the most effective (browser default) but not complete (e.g. a GET that changes state)."
+    },
+    {
+      "type": "scq",
+      "question": "Why does an **anti-CSRF token** work?",
+      "options": [
+        "The genuine form carries a fresh unguessable value; the forged form cannot contain it, as an old answer cannot contain a fresh challenge",
+        "It encrypts the form fields",
+        "It hides the form from the attacker's page",
+        "It makes the cookie expire faster"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9 links it to Lecture 7's challenge-response: freshness the attacker cannot predict. It is also a capability: proof of authority handed over explicitly, not ambient."
     }
   ]
 }
