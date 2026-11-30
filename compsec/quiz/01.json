@@ -211,6 +211,18 @@
         1
       ],
       "explanation": "Lecture 1: **capabilities** = what the adversary can do to the system: observe, influence, corrupt entities. **Resources** = computing power, time, storage. A week of computation is a resource."
+    },
+    {
+      "type": "scq",
+      "question": "A company's policy: \"the log of transactions must not be tampered with by a single employee\". Which mechanism does the course give for it?",
+      "options": [
+        "Keep a copy of the log on several computers, so that no single employee has access to all of them",
+        "Encrypt the log with a key known to all employees",
+        "Let employees sign their own entries",
+        "Keep the log on a single, well-hidden server"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1's example: replication over machines that no single principal controls. Encryption hides content but does not stop tampering by someone who has the key; a hidden server is obscurity (Lecture 2) and one employee could still control it."
     }
   ]
 }
