@@ -156,6 +156,18 @@
         2
       ],
       "explanation": "Lecture 3. Listing a subject's rights is *easy* with capabilities (it is the row), and capabilities carry their authority explicitly: **no ambient authority**, which is why they stop confused deputies."
+    },
+    {
+      "type": "scq",
+      "question": "Alice is in group1, which gives file1, file2 and file3, but the policy forbids her file1. What does the course recommend?",
+      "options": [
+        "Add a negative permission \"Alice: no read/write on file1\", checked before the group permissions",
+        "Create a new group with only file2 and file3 for Alice",
+        "Add the negative permission, checked after the group permissions",
+        "Accept the extra right: groups cannot express exceptions"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3. A new group per exception leads to explosion. Negative permissions must be checked **first** (deny overrides allow, fail-safe): checked after the group's allow, they would never apply."
     }
   ]
 }
