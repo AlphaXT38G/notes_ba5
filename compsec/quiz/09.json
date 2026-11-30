@@ -24,6 +24,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9: cookies create sessions (and track users). Whoever makes your browser send a request to bank.com uses your session: the subject is implicit, as in `open(\"file\")` (Lecture 3)."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **CWE** (Common Weakness Enumeration)?",
+      "options": [
+        "MITRE's database of software errors that lead to vulnerabilities: \"what not to do\"",
+        "A list of published vulnerabilities in specific products (CVE)",
+        "A threat modelling method enumerating six types of threats",
+        "A standard for encrypting web traffic"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9. STRIDE (Lecture 8) reasons about what the adversary can do; the CWE lists known errors not to repeat. CVEs (Lecture 0) are concrete vulnerabilities, e.g. Log4Shell."
     }
   ]
 }
