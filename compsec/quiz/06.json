@@ -48,6 +48,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: integrity + authentication between the two key holders, but **no non-repudiation**. A plain hash is computable by anyone (Eve can replace both), and a MAC address is a network thing."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **nonce**?",
+      "options": [
+        "A number used only once",
+        "A secret key shared by Alice and Bob",
+        "A number that must stay secret",
+        "The last block of a CBC encryption"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6 (CTR mode): an increasing nonce adds randomness without dependencies between blocks. Reused with the same key, it gives the same key stream."
     }
   ]
 }
