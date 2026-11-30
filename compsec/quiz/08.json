@@ -311,6 +311,19 @@
       "question": "A student may scan and test the EPFL network to train, as long as no data is damaged.",
       "answer": false,
       "explanation": "Lecture 8: you **cannot freely hack around**. Attacking without authorization is illegal; pentesting is done under contract, within an agreed scope."
+    },
+    {
+      "type": "scq",
+      "question": "In this attack tree for \"Log in as Rick\", which leaf does a **challenge-response** login close?",
+      "options": [
+        "Replay an old login message",
+        "Phishing",
+        "Keylogger",
+        "Leaked database"
+      ],
+      "answer": 0,
+      "explanation": "A fresh challenge R makes old answers worthless (Lecture 7). Phishing and keyloggers steal the password itself; a leaked database is a storage problem (salted slow hashes). Each leaf needs its own fix.",
+      "img": "img/w08-tree.svg"
     }
   ]
 }
