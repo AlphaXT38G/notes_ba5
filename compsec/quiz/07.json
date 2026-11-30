@@ -302,6 +302,19 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: coping with legacy. Each layer is a defence: salt, a remote keyed hash (second server), a slow function (scrypt)."
+    },
+    {
+      "type": "scq",
+      "question": "A checker compares the guess with `Wubbalubba` letter by letter and **stops at the first mismatch**. With 94 characters and 10 letters, about how many guesses does a timing attacker need?",
+      "options": [
+        "About 94 × 10 = 940",
+        "About 94¹⁰",
+        "About 10⁹⁴",
+        "About 94 + 10 = 104"
+      ],
+      "answer": 0,
+      "explanation": "The time to reject tells how many letters are right, so the attacker finds one letter at a time: at most 94 tries per position, 10 positions ⇒ **940** instead of 94¹⁰ ≈ 5 × 10¹⁹ (Lecture 7, a side channel as in Lecture 5).",
+      "code": "def check(guess, real):\n    for i in range(len(real)):\n        if guess[i] != real[i]:\n            return False   # rejects early\n    return True"
     }
   ]
 }
