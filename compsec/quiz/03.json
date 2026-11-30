@@ -12,6 +12,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 3. The answer is authorized or denied. The first trap is **authentication**, which comes *before* (it binds the actor to a principal); authorization is access control."
+    },
+    {
+      "type": "scq",
+      "question": "In **DAC** (discretionary access control), who decides the permissions on an object?",
+      "options": [
+        "Its owner",
+        "A central security policy that nobody can override",
+        "The system administrator only",
+        "The reference monitor"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: in DAC the **owner** assigns permissions (chmod, Windows, social networks). In MAC a **central policy** decides and even the creator cannot override it. The reference monitor *enforces* decisions, it does not set them."
     }
   ]
 }
