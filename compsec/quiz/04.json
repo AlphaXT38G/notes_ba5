@@ -96,6 +96,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4 (BIBA). Removing a label is **declassification** (BLP), lowering a subject is the **low-water-mark**. Sanitization must positively verify the object (whitelist)."
+    },
+    {
+      "type": "scq",
+      "question": "What is **declassification**?",
+      "options": [
+        "Removing the classification label of an object, under the control of the security policy",
+        "Lifting low-integrity data to high integrity",
+        "Giving a subject a higher clearance",
+        "Deleting objects that are no longer needed"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: necessary (the officer must one day tell the soldier \"Attack!\"), but cannot be made inherently safe: Word history keeps deleted text, black boxes in a PDF can be lifted."
     }
   ]
 }
