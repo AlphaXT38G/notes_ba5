@@ -12,6 +12,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: **correctness** (with the key, invert easily) and **security** (without it, hard) pull in opposite directions. The algorithms are public (open design): only the key is secret."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **key space**, and what is the ideal situation for Eve?",
+      "options": [
+        "The set of all possible keys; ideally her only viable attack is to try every key (brute force)",
+        "The memory where keys are stored; ideally she cannot reach it",
+        "The length of the ciphertext; ideally it is longer than the message",
+        "The set of messages; ideally she must try every message"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: a secure scheme forces the attacker into brute force over the key space. But a big key space is not enough (substitution cipher)."
     }
   ]
 }
