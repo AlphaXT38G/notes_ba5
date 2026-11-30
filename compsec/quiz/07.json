@@ -191,6 +191,25 @@
       "question": "A salt makes a targeted dictionary attack on **one** password harder.",
       "answer": false,
       "explanation": "The salt is stored in clear: for one user, the attacker hashes each word with that salt, exactly as costly as before. Salts kill reuse across users and files (and rainbow tables). Slow hashes (bcrypt, scrypt, argon2) are what slows a targeted attack."
+    },
+    {
+      "type": "mcq",
+      "question": "Which **complementary defences** of password storage does the course list?",
+      "options": [
+        "Slow hash functions (bcrypt, scrypt, argon2), repeated",
+        "A second server doing a keyed computation, which kills offline attacks",
+        "Access control on the file (`/etc/shadow`, readable by root only)",
+        "Rules that raise the passwords' entropy",
+        "Encrypting the hashes with ECB",
+        "Keeping the hash function secret"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 7. ECB leaks equal passwords (Adobe), and a secret hash function is obscurity (open design, Lecture 2)."
     }
   ]
 }
