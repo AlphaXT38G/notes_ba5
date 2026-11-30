@@ -387,6 +387,18 @@
       "question": "Storing and processing a biometric template **locally** (on the phone) is more privacy-preserving, but harder to secure and to update, than doing it remotely.",
       "answer": true,
       "explanation": "Lecture 7: local = the server never sees the biometric; remote = easier to secure and update, less privacy-friendly."
+    },
+    {
+      "type": "scq",
+      "question": "A login protocol must resist a **man in the middle** and **replay**. What does the course prescribe?",
+      "options": [
+        "Signatures against the MITM, challenges / nonces against replay, and a standard protocol (TLS 1.3, ISO 9798-3) rather than your own",
+        "A longer password against both",
+        "Encrypting the password against both",
+        "Hashing the password twice"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: building authentication protocols is hard, **don't design your own**."
     }
   ]
 }
