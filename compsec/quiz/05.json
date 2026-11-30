@@ -247,6 +247,18 @@
       ],
       "answer": 0,
       "explanation": "C' = C ⊕ Δ decrypts to M ⊕ Δ (malleability). 0x30 ⊕ 0x09 = 0x39. XORing 0x39 would give 0x30 ⊕ 0x39 = 0x09, not '9'. Confidentiality ≠ integrity (Lecture 5)."
+    },
+    {
+      "type": "scq",
+      "question": "LFSR with initial state a₀..a₃ = 1, 0, 0, 0 and aₙ = aₙ₋₃ ⊕ aₙ₋₄. What are a₄ to a₇?",
+      "options": [
+        "1, 0, 0, 1",
+        "1, 1, 0, 0",
+        "0, 0, 0, 1",
+        "1, 0, 1, 0"
+      ],
+      "answer": 0,
+      "explanation": "a₄ = a₁⊕a₀ = 0⊕1 = 1; a₅ = a₂⊕a₁ = 0; a₆ = a₃⊕a₂ = 0; a₇ = a₄⊕a₃ = 1⊕0 = **1** (the course's example: 1,0,0,0,1,0,0,1,1...). Using aₙ₋₁ and aₙ₋₂ instead gives other sequences."
     }
   ]
 }
