@@ -171,7 +171,7 @@
     },
     {
       "type": "scq",
-      "question": "Admins opened S3 buckets to \"Any Authenticated AWS User\" thinking it meant users of *their* account; it meant anyone with any AWS account. Which principle does the course illustrate with this?",
+      "question": "Admins opened S3 buckets to \"Any Authenticated AWS User\" thinking it meant users of *their* account; it meant anyone with any AWS account. Which principle was broken?",
       "options": [
         "Psychological acceptability",
         "Open design",
@@ -252,7 +252,7 @@
     },
     {
       "type": "mcq",
-      "question": "Which are difficulties of **complete mediation** listed in the course?",
+      "question": "What are the difficulties of **complete mediation**?",
       "options": [
         "Performance: checking everything is slow",
         "Time of check vs. time of use: the permission may change in between",
@@ -269,7 +269,7 @@
     },
     {
       "type": "mcq",
-      "question": "What are the problems of **separation of privilege** given in the course?",
+      "question": "What are the problems of **separation of privilege**?",
       "options": [
         "Availability: all conditions are needed, e.g. no phone, no bank login",
         "Responsibility: with several people, nobody in particular is accountable",
@@ -393,7 +393,7 @@
     },
     {
       "type": "scq",
-      "question": "Lecture 3 puts access checks in one central reference monitor instead of a \"checks soup\". Which principles does this choice serve, and which one does it strain?",
+      "question": "Putting every access check in one central reference monitor instead of a \"checks soup\": which principles does this choice serve, and which one does it strain?",
       "options": [
         "It serves economy of mechanism and complete mediation, at the cost of least common mechanism",
         "It serves least common mechanism, at the cost of complete mediation",

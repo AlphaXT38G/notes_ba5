@@ -3,7 +3,7 @@
   "questions": [
     {
       "type": "scq",
-      "question": "What is **computer security**, as defined in the course?",
+      "question": "What is **computer security**?",
       "options": [
         "Properties of a computer system must hold in the presence of a resourced, strategic adversary",
         "A system gives the expected output for every given input",
@@ -63,7 +63,7 @@
     },
     {
       "type": "scq",
-      "question": "In the course's vocabulary, a password shown in plaintext on the screen is...",
+      "question": "A password shown in plaintext on the screen is...",
       "options": [
         "a vulnerability",
         "a threat",
@@ -75,7 +75,7 @@
     },
     {
       "type": "scq",
-      "question": "\"A hacker wants to steal money by breaking into the bank's system.\" In the course's vocabulary, this is...",
+      "question": "\"A hacker wants to steal money by breaking into the bank's system.\" This is...",
       "options": [
         "a threat",
         "a vulnerability",
@@ -111,7 +111,7 @@
     },
     {
       "type": "scq",
-      "question": "What makes the course's adversary **strategic**?",
+      "question": "What makes an adversary **strategic**?",
       "options": [
         "It always picks the optimal way to use its resources to violate a security property",
         "It attacks at random and hopes to get lucky",
@@ -156,7 +156,7 @@
     },
     {
       "type": "mcq",
-      "question": "Which are among the lessons the course draws from **Log4Shell**?",
+      "question": "Which are lessons to draw from **Log4Shell**?",
       "options": [
         "Sanitize user inputs",
         "Know which components are in your software (SBOM)",
@@ -214,7 +214,7 @@
     },
     {
       "type": "scq",
-      "question": "A company's policy: \"the log of transactions must not be tampered with by a single employee\". Which mechanism does the course give for it?",
+      "question": "A company's policy: \"the log of transactions must not be tampered with by a single employee\". Which mechanism enforces it?",
       "options": [
         "Keep a copy of the log on several computers, so that no single employee has access to all of them",
         "Encrypt the log with a key known to all employees",
@@ -248,7 +248,7 @@
     },
     {
       "type": "flow",
-      "question": "Complete the chain of the course's vocabulary.",
+      "question": "Complete the chain from a weakness to what actually happens.",
       "nodes": {
         "v": {
           "blank": [
@@ -330,7 +330,7 @@
     },
     {
       "type": "scq",
-      "question": "A hospital's policy protects patient records; its threat model says \"the adversary is an outsider on the Internet\". A nurse sells records to a journalist. What does the course say?",
+      "question": "A hospital's policy protects patient records; its threat model says \"the adversary is an outsider on the Internet\". A nurse sells records to a journalist. What can be said?",
       "options": [
         "The system may well be secure under its threat model: the insider was outside it, so the policy gave no guarantee against her",
         "The system was insecure because security must hold against every adversary",
@@ -342,7 +342,7 @@
     },
     {
       "type": "mcq",
-      "question": "A CEO says: \"We added a firewall, an antivirus and encryption: three mechanisms, so we are three times more secure.\" Which answers of the course apply?",
+      "question": "A CEO says: \"We added a firewall, an antivirus and encryption: three mechanisms, so we are three times more secure.\" Which answers apply?",
       "options": [
         "Security does not increase linearly with the number of mechanisms",
         "Without a threat model and a security argument, \"more secure\" means nothing",
