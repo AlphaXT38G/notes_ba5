@@ -127,6 +127,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: anyone can hash, users pick common passwords, the 8-character space is explorable, GPUs run it in parallel, and the dictionary (or a rainbow table) is reused for every file. LinkedIn 2012: unsalted SHA-1, 90 % recovered."
+    },
+    {
+      "type": "scq",
+      "question": "With 52 letters, 10 digits and 32 symbols (94 characters), how many bits of entropy does a **uniformly random** 8-character password have?",
+      "options": [
+        "About 52 bits",
+        "8 bits",
+        "About 16 bits",
+        "About 752 bits (94 × 8)"
+      ],
+      "answer": 0,
+      "explanation": "94⁸ ≈ 6.1 × 10¹⁵ ≈ 2^52.4: 8 × log₂ 94 = 8 × 6.55 ≈ **52** bits (Lecture 7: 94⁸ ≈ 2⁵²). Counting one bit per character, taking log₁₀ instead of log₂ (8 × 1.97 ≈ 16), or multiplying 94 × 8 are the classic slips. And real passwords are not uniform: much less in practice."
     }
   ]
 }
