@@ -155,6 +155,12 @@
         "Chosen Plaintext Attack"
       ],
       "explanation": "Lecture 5: passive < KPA < CPA. In KPA Eve does not choose the pairs, in CPA she does. A scheme secure against the stronger adversary is secure against the weaker ones."
+    },
+    {
+      "type": "tf",
+      "question": "A cipher proven secure against CPA can still leak its key through a timing attack.",
+      "answer": true,
+      "explanation": "Side channels (timing, power analysis) attack the **implementation**, not the maths (Lecture 5): code that takes longer when a key bit is 1 leaks it. Realistic when you own a device holding someone else's key (smart card, DRM)."
     }
   ]
 }
