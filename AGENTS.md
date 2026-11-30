@@ -153,6 +153,63 @@ the drawing may stray, as a share of the y range, 0.06 by default):
 {"type": "plot", "question": "Draw the curve of **y = x²**", "fn": "x^2", "x": [-3, 3], "y": [-1, 9]}
 ```
 
+A number to type (`num`): the answer, an optional `tolerance` (same unit) and `unit`. The reader may
+type `1 000`, `1'000`, `4,6` or `2.5e6`:
+
+```json
+{"type": "num", "question": "Bits of entropy of 8 random lowercase letters?", "answer": 37.6, "tolerance": 0.2, "unit": "bits"}
+```
+
+Any question can also show a **picture** of the quiz folder under its text (`"img": "img/lattice.svg"`:
+a schema, a diagram; draw SVGs with their own white background so they stay readable on the dark
+screens) and an **extract of code** kept line by line (`"code": "for i in range(3):\n    print(i)"`),
+for "find the flaw" questions.
+
+### How to write a course's quizzes (the method to follow)
+
+This is the method for every course's quizzes, by a human or an agent. The quizzes are there to
+make the reader **understand** the course, not recite it, and to train for the exam.
+
+1. **Read the whole course before writing a single question**: the course notes, the explained
+   version if there is one, the cheat sheet, the weekly notes and any other document of the subject.
+   Questions come from **this course**: its notations, its examples, its definitions, its numbers;
+   not from general knowledge of the field. Something the course does not cover (an exercise the
+   student asked for anyway) says so in its question, e.g. "(Not computed in the course...)".
+2. **First list the notions of each week or chapter** and show the list (to the user, or in the PR)
+   before writing the quizzes. Every important notion of the week must be tested.
+3. **One file per week / chapter**, named like the chapter (`01.json` for `week/01.tex`), about
+   **15 to 25 questions** (more when the chapter has many definitions), with a **progressive
+   difficulty**: a few warm-up questions, then application, then **2 or 3 hard questions that cross
+   several chapters**. (The quiz shuffles the questions it draws, but keep that order in the file.)
+4. **What to ask**:
+   - **every definition** of the course, as "which is the definition of X?" (or the reverse), the
+     wrong options being the definitions of neighbouring notions;
+   - then: **apply** a notion to a new scenario, **spot the flaw** in a piece of code or a protocol
+     (`code`), **choose the right mechanism / method** for a situation, **predict what happens** if a
+     protection / hypothesis is removed;
+   - **exam-like exercises and calculations** (sizes, probabilities, orders of magnitude, small
+     worked examples of the course's algorithms...): as `num`, or as `scq` whose wrong options are
+     the **classic mistakes** (a forgotten factor, the wrong logarithm base, bits vs. bytes, adding
+     instead of multiplying, a wrong modulus...). The explanation shows the computation **step by
+     step** and says which slip gives which wrong option.
+5. **Vary the types in every file**, not only `scq`: `mcq` for "which of these properties / attacks
+   / defences...", `tf` for misconceptions and traps of the course, `order` for the steps of a
+   protocol, an algorithm or an attack, `flow` for schemas (protocols to complete, trees,
+   decision flows, models; keep blanks short: a word or a formula, with the accepted variants),
+   `plot` when a curve means something (exponential vs. linear growth, a probability...), `num` for
+   numbers, and pictures (`img`, SVGs drawn in `quiz/img/`) when a schema makes the question clearer.
+6. **Wrong options are plausible**: mistakes a student who misunderstood would really make, never
+   absurd answers. In the generator or by hand, writing the right option first is fine: options
+   are shuffled.
+7. **Every question has an `explanation`** that says why the right answer is right **and why each
+   trap is wrong**, and points to the notion of the course (lecture, section, example).
+8. **A missing question type is not worked around**: if a notion needs a type the engine does not
+   have, say so and propose to add it to quiz-engine (its `AGENTS.md`, "Adding a question type").
+9. **Check**: `python -m quiz_engine check <subject>/quiz`, fix every error; then build and open the
+   quiz in the page (below) and play it, especially the `flow`, `order`, `plot` and `num` questions.
+   Finally **reread every answer and every computation a second time** (a listing of each question
+   with the answer marked right helps): a wrong answer marked right is worse than no question.
+
 ### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build

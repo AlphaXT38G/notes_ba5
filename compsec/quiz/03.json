@@ -1,0 +1,450 @@
+{
+  "title": "Access control basics and DAC",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is **access control**?",
+      "options": [
+        "The security mechanism that ensures all accesses and actions on objects by principals are within the security policy",
+        "The process of verifying a claimed identity",
+        "The list of all the subjects of a system and their passwords",
+        "The encryption of objects so that only authorized principals can read them"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3. The answer is authorized or denied. The first trap is **authentication**, which comes *before* (it binds the actor to a principal); authorization is access control."
+    },
+    {
+      "type": "scq",
+      "question": "In **DAC** (discretionary access control), who decides the permissions on an object?",
+      "options": [
+        "Its owner",
+        "A central security policy that nobody can override",
+        "The system administrator only",
+        "The reference monitor"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: in DAC the **owner** assigns permissions (chmod, Windows, social networks). In MAC a **central policy** decides and even the creator cannot override it. The reference monitor *enforces* decisions, it does not set them."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **access control matrix**?",
+      "options": [
+        "An abstract representation of all permitted (subject, object, access right) triplets",
+        "The table that every operating system stores in memory to check accesses",
+        "The list of the objects owned by each user",
+        "A list of the forbidden accesses"
+      ],
+      "answer": 0,
+      "explanation": "Lampson's matrix is **abstract**, never stored as such: O(f·u) entries, very sparse, slow, not extensible. It is cut into columns (ACLs) or rows (capabilities). It lists what is *permitted* (a whitelist)."
+    },
+    {
+      "type": "scq",
+      "question": "An **ACL** is...",
+      "options": [
+        "a column of the matrix, stored with the object: its list of (subject, rights)",
+        "a row of the matrix, stored with the subject: its list of (object, rights)",
+        "the whole matrix, stored by the reference monitor",
+        "a list of the roles a subject may activate"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: ACL = column, with the object (`file3: {(Alice, read), (Bob, read/write)}`); a **capability** list is the row, carried by the subject. Blanks are not stored."
+    },
+    {
+      "type": "scq",
+      "question": "What is **ambient authority**?",
+      "options": [
+        "An action succeeds by naming only the operation and the objects; the subject with the authority is implicit",
+        "Authority given to every user of the system by default",
+        "A capability that can be passed freely from one subject to another",
+        "The authority of the administrator over every object"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: in `open(\"file1\", \"rw\")` the subject is missing, it is understood to be the process owner. Convenient, but the program cannot say *for whom* it acts: the root of the **confused deputy**."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **confused deputy** problem?",
+      "options": [
+        "A privileged program is tricked by a less privileged principal into misusing its own authority",
+        "A program runs with fewer privileges than it needs and fails",
+        "Two administrators give contradictory permissions on the same object",
+        "A user forgets which role is active and acts with the wrong one"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3, a problem of **ambient authority**: the pay-per-use compiler writes its error messages into `bill` with its own rights, because Alice named `bill` as output."
+    },
+    {
+      "type": "scq",
+      "question": "What do the **setuid / setgid** bits do?",
+      "options": [
+        "The program runs with the privileges of the file's owner (user / group), not of whoever launches it",
+        "Only the file's owner may run the program",
+        "Only the owner may delete or rename the file",
+        "The program runs as the user nobody"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: e.g. `-rwsr-xr-x root ... /bin/passwd` lets anyone change their password in a root-owned file. The second option is the **sticky bit**; nobody (UID −2) is a way to sandbox."
+    },
+    {
+      "type": "scq",
+      "question": "What does the **sticky bit** do on a directory such as `/tmp`?",
+      "options": [
+        "Only a file's owner (or root) can delete or rename it in that directory",
+        "Files in it are kept in memory for faster access",
+        "Programs in it run with the owner's privileges",
+        "Nobody can list the directory's content"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: \"restricted deletion bit\" (`chmod +t`). On files Linux ignores it (historically: keep a program in swap). Running with the owner's privileges is setuid."
+    },
+    {
+      "type": "scq",
+      "question": "Matrix: Alice {file1: read, write; file3: read}, Bob {file2: read, write; file3: read, write}. Which request is **allowed**?",
+      "options": [
+        "Bob writes file3",
+        "Alice writes file3",
+        "Bob reads file1",
+        "Alice reads file2"
+      ],
+      "answer": 0,
+      "explanation": "Read the cell (subject, object): Bob has read, write on file3. Alice only reads file3, Bob has nothing on file1, Alice nothing on file2. A blank cell means **no permission** (fail-safe).",
+      "img": "img/w03-matrix.svg"
+    },
+    {
+      "type": "scq",
+      "question": "A system has **10 000 users** and **1 000 000 files**. How many cells does its access control matrix have?",
+      "options": [
+        "10¹⁰ (ten billion)",
+        "10⁶ + 10⁴ ≈ 1 010 000",
+        "10²⁴",
+        "10⁶"
+      ],
+      "answer": 0,
+      "explanation": "O(f · u) = 10⁶ × 10⁴ = **10¹⁰**, almost all empty: that is why the matrix is never stored and is cut into ACLs or capabilities. Adding instead of multiplying gives the second option; 10²⁴ multiplies the exponents."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **advantages of ACLs** over capabilities?",
+      "options": [
+        "Easy to know who can access a given object",
+        "Easy to revoke the rights on a given object",
+        "Stored close to the resource",
+        "Easy to list everything a given user may access",
+        "Easy delegation",
+        "Portable credentials in a distributed system"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 3 table. The three wrong options are advantages of **capabilities** (stored with the subject: audit of a subject, delegation, portability)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **problems of capabilities**?",
+      "options": [
+        "Revoking one permission on an object is hard",
+        "Transferability: once given, how to prevent sharing?",
+        "Authenticity: how to check a capability is not forged?",
+        "Listing all the rights of a subject is hard",
+        "They need ambient authority"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 3. Listing a subject's rights is *easy* with capabilities (it is the row), and capabilities carry their authority explicitly: **no ambient authority**, which is why they stop confused deputies."
+    },
+    {
+      "type": "scq",
+      "question": "Alice is in group1, which gives file1, file2 and file3, but the policy forbids her file1. What does the course recommend?",
+      "options": [
+        "Add a negative permission \"Alice: no read/write on file1\", checked before the group permissions",
+        "Create a new group with only file2 and file3 for Alice",
+        "Add the negative permission, checked after the group permissions",
+        "Accept the extra right: groups cannot express exceptions"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3. A new group per exception leads to explosion. Negative permissions must be checked **first** (deny overrides allow, fail-safe): checked after the group's allow, they would never apply."
+    },
+    {
+      "type": "scq",
+      "question": "Alice is both Doctor and Nurse. Acting as **Nurse**, can she write a patient's treatment?",
+      "options": [
+        "No: she has only the permissions of her active role, and Nurse can read but not write the treatment",
+        "Yes: she has the union of the permissions of all her roles",
+        "Yes, because roles are checked from the highest to the lowest",
+        "No, because a subject can only hold one role"
+      ],
+      "answer": 0,
+      "explanation": "RBAC (Lecture 3): permissions → roles → subjects, and the subject acts in **one active role** (least privilege). The union of everything is the rule of **groups**, not roles."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are the **problems of RBAC** listed in the course?",
+      "options": [
+        "Role explosion: fine-grained roles everywhere",
+        "Limited expressiveness: \"Alice's doctor\" vs. \"any doctor\"",
+        "Separation of duty: two doctors must be distinct, but two Doctor roles look the same",
+        "Roles cannot be revoked",
+        "Each subject can only have one role"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 3. A subject may have several roles (Alice is Doctor and Nurse), only one is active at a time; revoking a role is simple."
+    },
+    {
+      "type": "scq",
+      "question": "The pay-per-use compiler takes `(input, output)`, writes usage into `bill` and errors into `output`. Alice can only read `bill`. She calls the compiler with `(input, bill)`. What happens and why?",
+      "options": [
+        "`bill` is overwritten with error messages: the compiler writes it with its own authority (confused deputy)",
+        "The call fails: Alice cannot write `bill`, so the compiler cannot either",
+        "The compiler detects that `output = bill` because ACLs record who called it",
+        "Nothing: the compiler writes errors only when the input is wrong"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: ACL systems check the rights of the process (ambient authority), i.e. the compiler's, which may write `bill`. Fixes: re-implement access control in the deputy, let it check the caller's rights, or **capabilities** (Alice cannot hand over a capability to write `bill`).",
+      "img": "img/w03-compiler.svg"
+    },
+    {
+      "type": "mcq",
+      "question": "Which fixes against confused deputies does the course give?",
+      "options": [
+        "Re-implement access control inside the privileged program",
+        "Let the privileged program check that the caller has the permissions too",
+        "Use capabilities: the caller must hand over a capability for the object",
+        "Give the privileged program more privileges",
+        "Hide the names of the sensitive files"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 3: (1) expensive and error-prone, (2) ambient authority stays but is checked, (3) removes the ambient authority. Hiding names is obscurity (open design, Lecture 2)."
+    },
+    {
+      "type": "scq",
+      "question": "`-rwxr-x--- 1 alice devs ... run.sh`. Bob is **not** alice and is in group `devs`. What may Bob do?",
+      "options": [
+        "Read and execute, not write",
+        "Everything: owner bits apply to group members too",
+        "Nothing: `---` applies to him",
+        "Read only: execute needs to be the owner"
+      ],
+      "answer": 0,
+      "explanation": "Order matters (Lecture 3): owner? no. In the file's group? yes → **group bits** `r-x`. Only that class is checked.",
+      "code": "-rwxr-x--- 1 alice devs 512 Sep 24 11:35 run.sh"
+    },
+    {
+      "type": "scq",
+      "question": "`----rwx--- 1 carol staff ... notes.txt`. carol, the owner, is also in group `staff`. Can she read the file?",
+      "options": [
+        "No: she is the owner, so only the owner bits `---` are checked",
+        "Yes: she is in the group, which has `rwx`",
+        "Yes: the owner can always read her files",
+        "Yes: the most permissive class wins"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3's warning: **only one class is checked**, owner first. Being in the group does not help the owner. (She can still `chmod` it back, since she owns it.)",
+      "code": "----rwx--- 1 carol staff 128 Sep 24 12:00 notes.txt"
+    },
+    {
+      "type": "scq",
+      "question": "Which permissions does `chmod 754 file` give?",
+      "options": [
+        "`rwxr-xr--`",
+        "`rwxr-xr-x`",
+        "`rw-r-xr--`",
+        "`r-xrw-r--`"
+      ],
+      "answer": 0,
+      "explanation": "Each digit is r=4, w=2, x=1 for owner, group, other: 7 = 4+2+1 = rwx, 5 = 4+1 = r-x, 4 = r--. The traps read 4 as r-x, 6 instead of 7, or swap owner and group."
+    },
+    {
+      "type": "scq",
+      "question": "A file shows `-rwsr-xr-x root root`. What is the octal mode and what does it mean?",
+      "options": [
+        "4755: setuid; anyone may run it, and it runs as root",
+        "1755: sticky bit; only root may delete it",
+        "2755: setgid; it runs with the launcher's group",
+        "0755: the `s` is just a typo for `x`"
+      ],
+      "answer": 0,
+      "explanation": "The `s` in the owner's x place is **setuid** (`chmod +s` or 4xxx, Lecture 3), as on `/bin/passwd`; 1xxx is sticky (a `t` in the other x place), 2xxx setgid (an `s` in the group x place).",
+      "code": "-rwsr-xr-x 1 root root 68208 /bin/passwd"
+    },
+    {
+      "type": "num",
+      "question": "`drwxr-x--- manager_A core_devs /project_beta`. manager_A is the owner, developer_B is in `core_devs`, intern_C is not. Each of the three runs `cd /project_beta`, `ls /project_beta` and `touch /project_beta/new.txt`. How many of these **9 commands** succeed?",
+      "answer": 5,
+      "explanation": "On a directory: x = `cd`, r = `ls`, w = create (`touch` of a new file). manager_A, owner `rwx`: 3 succeed. developer_B, group `r-x`: `cd` and `ls`, not `touch` → 2. intern_C, other `---`: 0. Total **5**. (Lecture 3's exercise; being sudo is not needed for manager_A.)",
+      "code": "drwxr-x--- 2 manager_A core_devs 4096 Sep 24 11:35 /project_beta"
+    },
+    {
+      "type": "scq",
+      "question": "Same `/project_beta` (`drwxr-x---`, other `---`). Inside it, `Foo` is `drwxr-xr-x` and `Foo/intern_project.txt` is `-rw-r--r--`. intern_C runs `cat /project_beta/Foo/intern_project.txt`. Result?",
+      "options": [
+        "Permission denied: intern_C cannot traverse `/project_beta` (no x for other)",
+        "It works: the file is readable by others (`r--`)",
+        "It works: `Foo` is `r-x` for others",
+        "It works if intern_C first runs `cd /project_beta/Foo`"
+      ],
+      "answer": 0,
+      "explanation": "Every directory **on the path** needs x (Lecture 3). Knowing the path is not having access. The fix asks manager_A (owner of `/project_beta`): add intern_C to `core_devs` rather than `chmod o+x`, which opens it to everybody (least privilege)."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the UNIX check of a process asking for an access to a file.",
+      "nodes": {
+        "start": {
+          "text": "Process (UID, GID) asks for an access",
+          "shape": "round"
+        },
+        "own": {
+          "text": "UID = file's owner?",
+          "shape": "diamond"
+        },
+        "grp": {
+          "text": "GID = file's group?",
+          "shape": "diamond"
+        },
+        "ob": {
+          "blank": [
+            "owner bits",
+            "owner",
+            "check owner bits",
+            "user bits"
+          ]
+        },
+        "gb": {
+          "blank": [
+            "group bits",
+            "group",
+            "check group bits"
+          ]
+        },
+        "xb": {
+          "blank": [
+            "other bits",
+            "other",
+            "others",
+            "check other bits"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "start"
+        ],
+        [
+          "own"
+        ],
+        [
+          "ob",
+          "grp"
+        ],
+        [
+          "gb",
+          "xb"
+        ]
+      ],
+      "edges": [
+        [
+          "start",
+          "own"
+        ],
+        [
+          "own",
+          "ob",
+          "yes"
+        ],
+        [
+          "own",
+          "grp",
+          "no"
+        ],
+        [
+          "grp",
+          "gb",
+          "yes"
+        ],
+        [
+          "grp",
+          "xb",
+          "no"
+        ]
+      ],
+      "explanation": "Lecture 3: owner, else group, else other, and **only that class** is checked. root (UID 0) skips all of it: never denied."
+    },
+    {
+      "type": "order",
+      "question": "Windows: put the steps of an access in order.",
+      "items": [
+        "The user logs in: the process gets an access token (user, groups recursively, privileges)",
+        "The process asks to open the object",
+        "The token is compared with the object's DACL, deny ACEs first",
+        "A handle is given (or not); later uses go through the handle"
+      ],
+      "explanation": "Lecture 3: the DACL is compared with the access token **when the handle is created**; without permission, no handle. Negative ACEs come first so an earlier allow cannot bypass a denial."
+    },
+    {
+      "type": "scq",
+      "question": "A DACL: ACE1 *deny* Andrew read/write/execute; ACE2 *allow* Group A write; ACE3 *allow* Everyone read/execute. Andrew is in groups A, B, C. What does Andrew's thread get?",
+      "options": [
+        "Nothing: ACE1 denies him, and deny entries come first",
+        "Write, from ACE2",
+        "Read and execute, from ACE3",
+        "Write, read and execute: allows add up"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3's example. Jane, in group A only, gets write (ACE2) and read/execute (ACE3). Andrew is stopped by the negative entry, evaluated first (fail-safe)."
+    },
+    {
+      "type": "tf",
+      "question": "Big systems use MAC and small ones DAC.",
+      "answer": false,
+      "explanation": "Not a question of scale (Lecture 3): it is about **who decides**. Test: can Alice decide alone who reads the file she created? Yes → DAC (a huge social network), no → MAC."
+    },
+    {
+      "type": "tf",
+      "question": "`sudo` runs one command as root, whereas `su` (by default) switches to root for everything that follows.",
+      "answer": true,
+      "explanation": "Lecture 3: never log in as root; `su` is dangerous since nothing afterwards is checked. root is in the TCB."
+    },
+    {
+      "type": "scq",
+      "question": "A system administrator makes `/usr/bin/python3` setuid root \"so that students can run the lab scripts that need root\". What is the problem?",
+      "options": [
+        "Anyone gets a root shell with `python3 -c 'import os; os.setuid(0); os.system(\"/bin/sh\")'`: a general-purpose program in the TCB, against least privilege",
+        "None, as long as the lab scripts are audited",
+        "Python ignores the setuid bit, so the scripts still fail",
+        "Only the owner of python3 can now run it"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: a setuid-root program runs as root whoever launches it, and the launcher controls its input. Never make an interpreter or editor setuid; prefer small audited programs, dropping privileges, or `sudo` limited to one command."
+    },
+    {
+      "type": "mcq",
+      "question": "CSRF (Lecture 9) and the pay-per-use compiler are the same problem. Which statements hold?",
+      "options": [
+        "Both rely on ambient authority: the deputy acts with its own (or the victim's) rights for whoever asks",
+        "The browser carrying the victim's cookie plays the compiler's role",
+        "Capabilities (an unguessable token handed over with the request) are the cure in both",
+        "Both are solved by making the deputy setuid",
+        "Both are prevented by the Same Origin Policy"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Confused deputy (Lecture 3) in a browser (Lecture 9): cookies are ambient authority. An anti-CSRF token is like a capability: the attacker cannot hand it over. SOP does not stop CSRF (it only stops reading across origins)."
+    }
+  ]
+}

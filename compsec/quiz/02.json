@@ -1,0 +1,424 @@
+{
+  "title": "Principles of computer security",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Which principle says: \"Keep the design of the security mechanism as **simple and small** as possible\"?",
+      "options": [
+        "Economy of mechanism",
+        "Least privilege",
+        "Least common mechanism",
+        "Psychological acceptability"
+      ],
+      "answer": 0,
+      "explanation": "[SS75] principle 1 (KISS): the mechanism must be easy to **audit and verify**, because testing cannot give assurance. Least privilege is about rights, least common mechanism about shared mechanisms, psychological acceptability about ease of use."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"Base access decisions on **permission** rather than **exclusion**\"?",
+      "options": [
+        "Fail-safe defaults",
+        "Complete mediation",
+        "Separation of privilege",
+        "Least privilege"
+      ],
+      "answer": 0,
+      "explanation": "Principle 2: decide by whitelist; on error, stay as secure as if nothing failed, err on the side of the policy, and **do not try to fix**."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"**Every access to every object** must be checked for authority\"?",
+      "options": [
+        "Complete mediation",
+        "Fail-safe defaults",
+        "Least privilege",
+        "Economy of mechanism"
+      ],
+      "answer": 0,
+      "explanation": "Principle 3, implemented by a **reference monitor** that mediates all actions of subjects on objects and writes an audit log."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"No single accident, deception, or breach of trust is sufficient to compromise the protected information\"?",
+      "options": [
+        "Separation of privilege",
+        "Least privilege",
+        "Least common mechanism",
+        "Complete mediation"
+      ],
+      "answer": 0,
+      "explanation": "Principle 5: require **several conditions** (two keys for a safe, two factors to log in). Least privilege limits the rights of each principal; it does not require several of them."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"Minimize the amount of mechanism **common to more than one user** and depended on by all users\"?",
+      "options": [
+        "Least common mechanism",
+        "Economy of mechanism",
+        "Least privilege",
+        "Separation of privilege"
+      ],
+      "answer": 0,
+      "explanation": "Principle 7: every shared mechanism is a potential **information path** between users (`/tmp`, a shared cache). It is about mechanisms and isolation of data, not about reusing well-tested code."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"Every program and every user should operate using the **least set of privileges** necessary to complete the job\"?",
+      "options": [
+        "Least privilege",
+        "Separation of privilege",
+        "Least common mechanism",
+        "Fail-safe defaults"
+      ],
+      "answer": 0,
+      "explanation": "Principle 6: rights are added as needed and discarded after use (damage control, need-to-know, data minimization). It is related to fail-safe defaults: a compromised principal with few rights leaves the system in a safe state."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"The human interface must be designed for **ease of use**, so that users routinely and automatically apply the protection mechanisms correctly\"?",
+      "options": [
+        "Psychological acceptability",
+        "Economy of mechanism",
+        "Open design",
+        "Fail-safe defaults"
+      ],
+      "answer": 0,
+      "explanation": "Principle 8: hide the complexity, match the users' mental model, be culturally acceptable. Economy of mechanism is about a simple *design* for auditors, not about the users' experience."
+    },
+    {
+      "type": "scq",
+      "question": "What is **compromise recording**?",
+      "options": [
+        "Reliably record that a compromise occurred, in place of more elaborate mechanisms that completely prevent loss",
+        "Record every access attempt so that compromises become impossible",
+        "Encrypt the records so that a compromise reveals nothing",
+        "Compare the cost of the attack with the attacker's resources"
+      ],
+      "answer": 0,
+      "explanation": "Principle 10, from physical security: tamper-evident logs that may enable recovery. It detects, it does not prevent. The last option is the **work factor**."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **Trusted Computing Base** (TCB)?",
+      "options": [
+        "Every component (hardware, firmware, software) on which the security policy relies",
+        "The set of components that have been formally verified",
+        "The components that users trust, such as their browser",
+        "The part of the system that runs with root privileges"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2: a failure *inside* the TCB may violate the policy, a failure outside should not matter. It must be kept **small** (economy of mechanism, smaller attack surface). Being trusted does not mean being verified, and root programs are only part of it."
+    },
+    {
+      "type": "scq",
+      "question": "What is the only proper use of the verb \"to trust\" in security engineering?",
+      "options": [
+        "\"X trusts Y will do Z\"",
+        "\"X is trusted\"",
+        "\"X is trustworthy\"",
+        "\"X trusts Y\""
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2: trust is always about a **specific behaviour**: who trusts whom to do what. \"Trusted\" alone hides the assumption."
+    },
+    {
+      "type": "scq",
+      "question": "What does **open design** keep secret?",
+      "options": [
+        "Only the key elements: the key in crypto, the password in authentication, the noise in obfuscation",
+        "Nothing at all: keys are published too",
+        "The algorithm, so that the attacker has to reverse engineer it first",
+        "The implementation, but not the specification"
+      ],
+      "answer": 0,
+      "explanation": "Principle 4 / Kerckhoffs: the algorithm is public, only keys are secret. Every extra secret is a failure point (GSM's A5/1 and DVD's CSS were reverse engineered)."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **work factor** principle?",
+      "options": [
+        "Compare the cost of circumventing the mechanism with the resources of a potential attacker",
+        "Make the mechanism cost as much effort as possible to the attacker, whatever its value",
+        "Reliably record that a compromise has occurred",
+        "Measure security by the number of hours of testing"
+      ],
+      "answer": 0,
+      "explanation": "Principle 9, from physical security: it helps refine the threat model, but cost is hard to quantify in IT (cost of a bug? of an insider? an exploit found once is reused by many). The third option is **compromise recording**, principle 10."
+    },
+    {
+      "type": "scq",
+      "question": "A streaming site checks the subscription in the database **only at login**, then trusts a session cookie `{'user':'Alice','status':'paid'}`. Alice unsubscribes and keeps watching until her session expires. Which principle is violated?",
+      "options": [
+        "Complete mediation",
+        "Fail-safe defaults",
+        "Least privilege",
+        "Open design"
+      ],
+      "answer": 0,
+      "explanation": "The \"Gold Member\" cookie (Lecture 2): the access is checked once, not at every access to every object. The database was correctly updated; the check was simply never redone."
+    },
+    {
+      "type": "scq",
+      "question": "For a while, MongoDB's default installation had authentication off and listened on **all interfaces** (0.0.0.0). Which principle did it break?",
+      "options": [
+        "Fail-safe defaults",
+        "Economy of mechanism",
+        "Complete mediation",
+        "Least common mechanism"
+      ],
+      "answer": 0,
+      "explanation": "A dangerous default: the safe state must be the default, not something users must configure from the manual. Attackers scanned the Internet and left ransom notes (ransomware, Lecture 2)."
+    },
+    {
+      "type": "scq",
+      "question": "Admins opened S3 buckets to \"Any Authenticated AWS User\" thinking it meant users of *their* account; it meant anyone with any AWS account. Which principle does the course illustrate with this?",
+      "options": [
+        "Psychological acceptability",
+        "Open design",
+        "Separation of privilege",
+        "Complete mediation"
+      ],
+      "answer": 0,
+      "explanation": "The users' **mental model** must match the policy, and admins are users of configuration UIs too. AWS later added a fail-safe default (block public access), with its own tradeoff: sharing became harder."
+    },
+    {
+      "type": "scq",
+      "question": "A root program writes `/tmp/starting.log`; an ordinary user first runs `ln -s /var/log/dmesg /tmp/starting.log`, and the root program overwrites a system log. Which principle is at the heart of the problem?",
+      "options": [
+        "Least common mechanism",
+        "Psychological acceptability",
+        "Open design",
+        "Separation of privilege"
+      ],
+      "answer": 0,
+      "explanation": "The shared `/tmp` is a mechanism common to low-privilege users and root processes: an unintended path between them (symlink attack, Lecture 2). Fix: a private temporary directory per user.",
+      "code": "# run by root\necho \"Service is starting...\" > /tmp/starting.log\n\n# run before, by an ordinary user\nln -s /var/log/dmesg /tmp/starting.log"
+    },
+    {
+      "type": "scq",
+      "question": "A single manager can create a vendor, create an order **and** approve its payment; a corrupted manager pays a shell company. The fix splits the roles between Procurement and Finance. Which principle is it?",
+      "options": [
+        "Separation of privilege",
+        "Least common mechanism",
+        "Least privilege",
+        "Fail-safe defaults"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2's payment example, with a threat model where at most one principal is corrupted: no single breach of trust may suffice. It is \"checks and balances\". Least privilege alone would not force two people to collude."
+    },
+    {
+      "type": "scq",
+      "question": "Here is the gist of Heartbleed's server code. Which line is missing?",
+      "options": [
+        "`if (claimed_length > actual_length) { error; }` before copying",
+        "`free(buffer)` after the reply is sent",
+        "Encrypting the reply with the TLS session key",
+        "`claimed_length = claimed_length % 64000`"
+      ],
+      "answer": 0,
+      "explanation": "Heartbleed (Lecture 2): the attacker sends 1 byte, claims 64 000, and the server echoes 64 000 bytes, i.e. 63 999 bytes of its private memory. One missing bounds check, hidden for two years in a huge codebase: **economy of mechanism** (a non-essential feature added attack surface). The reply was encrypted anyway: TLS's crypto was not the problem.",
+      "code": "receive(request)            // data + claimed_length\nbuffer = malloc(claimed_length)\nmemcpy(buffer, request.data, claimed_length)\nsend(buffer)"
+    },
+    {
+      "type": "num",
+      "question": "In Heartbleed, the attacker sends **1 byte** of data but claims to have sent **64 000**. How many bytes of the server's private memory come back in the reply?",
+      "answer": 63999,
+      "unit": "bytes",
+      "explanation": "The server copies the claimed length: 64 000 bytes, of which the first is the attacker's own byte. 64 000 − 1 = **63 999** bytes of private memory (keys, passwords...)."
+    },
+    {
+      "type": "scq",
+      "question": "Hiding a server on a random port (0–65535) instead of 80: how many bits of \"secret\" does it add for a scanner?",
+      "options": [
+        "16 bits: 65 536 ports, which an Internet-wide scan checks easily",
+        "65 536 bits",
+        "8 bits, one per byte of the port number",
+        "32 bits, like an IPv4 address"
+      ],
+      "answer": 0,
+      "explanation": "65 536 = 2¹⁶, so log₂ gives **16 bits**. The course: the whole IPv4 space (2³² ≈ 4 billion addresses) was scanned in about 3 minutes in 2013; picking a random port **is not hiding the service** (open design, no security through obscurity). Confusing the number of values with the number of bits is the classic slip."
+    },
+    {
+      "type": "scq",
+      "question": "The IPv4 space (2³² addresses) was scanned in about **3 minutes**. Roughly how many addresses per second is that?",
+      "options": [
+        "About 24 million per second",
+        "About 1.4 million per second",
+        "About 4 billion per second",
+        "About 400 000 per second"
+      ],
+      "answer": 0,
+      "explanation": "2³² ≈ 4.29 × 10⁹ addresses in 3 × 60 = 180 s: 4.29 × 10⁹ / 180 ≈ **2.4 × 10⁷** per second. Dividing by 3 000 instead of 180 gives 1.4 million (minutes taken as 1000 s), dividing by 1 s keeps 4 billion, and dividing by 3 × 3600 gives 400 000 (hours instead of minutes)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are difficulties of **complete mediation** listed in the course?",
+      "options": [
+        "Performance: checking everything is slow",
+        "Time of check vs. time of use: the permission may change in between",
+        "Distributed systems: you can only check what you see",
+        "It requires keeping the design secret",
+        "It contradicts fail-safe defaults"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 2: performance, **TOCTOU**, distribution. It does not need secrecy (open design is compatible), and it goes together with fail-safe defaults."
+    },
+    {
+      "type": "mcq",
+      "question": "What are the problems of **separation of privilege** given in the course?",
+      "options": [
+        "Availability: all conditions are needed, e.g. no phone, no bank login",
+        "Responsibility: with several people, nobody in particular is accountable",
+        "Complexity: how and when are the conditions combined?",
+        "It makes the TCB bigger than a single admin would",
+        "It requires open design"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 2: availability, responsibility, complexity (recall economy of mechanism)."
+    },
+    {
+      "type": "tf",
+      "question": "Fail-safe defaults: when an error leaves the system in an uncertain state, the safe reaction is to go back to a known safe state (deny, stop, roll back), not to try to fix it.",
+      "answer": true,
+      "explanation": "After an error the state is unknown, so steps \"towards a fix\" may not be safe. The space of non-permissions is infinite, so a blacklist always forgets something; a missing permission is easy to detect and solve."
+    },
+    {
+      "type": "tf",
+      "question": "Least common mechanism forbids reusing the same well-tested library in several programs.",
+      "answer": false,
+      "explanation": "It is about **mechanisms**, not code: reusable code tested many times **helps** security. The problem is the isolation of **data** between users (Lecture 2)."
+    },
+    {
+      "type": "tf",
+      "question": "Penetration testing can give the assurance that a mechanism has no flaw, if it is long enough.",
+      "answer": false,
+      "explanation": "Penetration testing is valuable but cannot give assurance: one cannot test every input the adversary may choose. Only a mechanism small and simple enough to be checked completely can (economy of mechanism)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which statements about **compromise recording** (tamper-evident logs) are true?",
+      "options": [
+        "The log needs its own protection, or the adversary erases it",
+        "A log can itself be a privacy vulnerability",
+        "Knowing that keys leaked does not bring them back",
+        "Logging guarantees that every compromise is detected",
+        "Logs make the other mechanisms unnecessary"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 2: logs are not magic: recovery may be impossible, the log's integrity and availability need protection, and a log of who talks to an oncologist reveals health data. **Logging is not a guarantee that the compromise is detected.**"
+    },
+    {
+      "type": "order",
+      "question": "Put Alice's free ride on the \"Gold Member\" streaming site in order.",
+      "items": [
+        "Alice subscribes and pays",
+        "She logs in: the site checks the database once and sets a cookie `status: paid`",
+        "She unsubscribes: the database now says unpaid",
+        "She keeps watching premium content: only the cookie is checked",
+        "Her session expires"
+      ],
+      "explanation": "Lecture 2: the database was right all along, but nobody asked it again after login. Every access must be checked (**complete mediation**), not only the first."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the diagram of the **reference monitor**.",
+      "nodes": {
+        "s": "Subject",
+        "rm": {
+          "blank": [
+            "reference monitor",
+            "monitor"
+          ]
+        },
+        "o": "Object",
+        "pol": {
+          "blank": [
+            "policy",
+            "security policy",
+            "access control policy"
+          ]
+        },
+        "log": {
+          "blank": [
+            "audit log",
+            "log"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "s",
+          "rm",
+          "o"
+        ],
+        [
+          "pol",
+          "log"
+        ]
+      ],
+      "edges": [
+        [
+          "s",
+          "rm",
+          "request"
+        ],
+        [
+          "rm",
+          "o",
+          "if allowed"
+        ],
+        [
+          "pol",
+          "rm"
+        ],
+        [
+          "rm",
+          "log",
+          "writes"
+        ]
+      ],
+      "explanation": "Lecture 2: the reference monitor mediates **all** actions of subjects on objects (complete mediation), takes the request and the **policy** as input, and writes to an **audit log** (compromise recording)."
+    },
+    {
+      "type": "scq",
+      "question": "Lecture 3 puts access checks in one central reference monitor instead of a \"checks soup\". Which principles does this choice serve, and which one does it strain?",
+      "options": [
+        "It serves economy of mechanism and complete mediation, at the cost of least common mechanism",
+        "It serves least common mechanism, at the cost of complete mediation",
+        "It serves open design, at the cost of fail-safe defaults",
+        "It serves every principle at once, with no tradeoff"
+      ],
+      "answer": 0,
+      "explanation": "Principles pull against each other (Lecture 2 recap): one monitor is small and checks every access, but it is shared by everybody, so its failure breaks the policy for all. The course: follow the one better for security, and know the risk of the one you bend."
+    },
+    {
+      "type": "mcq",
+      "question": "Which pairs (example → principle it breaks) are right?",
+      "options": [
+        "GSM's secret A5/1 cipher, reverse engineered → open design",
+        "A setuid-root Python interpreter → least privilege",
+        "A password policy so complex that users write passwords on sticky notes → psychological acceptability",
+        "A per-user private temp directory → least common mechanism",
+        "Two keys to open a safe → economy of mechanism"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A per-user temp directory *follows* least common mechanism, and two keys *follow* separation of privilege. A setuid-root interpreter gives full root to anyone for any action (Lecture 3). GSM: Lectures 2, 5 and 8."
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "title": "Applied cryptography I",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is the core requirement on encryption E and decryption D?",
+      "options": [
+        "For every key K and message M, D_K(E_K(M)) = M, and inverting E_K must be hard without K",
+        "E_K(M) must be impossible to invert, even with the key",
+        "D_K(E_K(M)) = M for at least one key K",
+        "E and D must be secret algorithms"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: **correctness** (with the key, invert easily) and **security** (without it, hard) pull in opposite directions. The algorithms are public (open design): only the key is secret."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **key space**, and what is the ideal situation for Eve?",
+      "options": [
+        "The set of all possible keys; ideally her only viable attack is to try every key (brute force)",
+        "The memory where keys are stored; ideally she cannot reach it",
+        "The length of the ciphertext; ideally it is longer than the message",
+        "The set of messages; ideally she must try every message"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: a secure scheme forces the attacker into brute force over the key space. But a big key space is not enough (substitution cipher)."
+    },
+    {
+      "type": "scq",
+      "question": "What does **\"N bits of security\"** mean?",
+      "options": [
+        "The best attack needs about 2ᴺ attempts",
+        "The key is N bits long",
+        "The best attack needs about N attempts",
+        "The best attack needs about N² attempts"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: an N-bit key should give close to N bits of security. A 1024-bit key broken in 2⁴⁰ attempts has 40 bits of security and is considered **broken** (faster than brute force), even if 2⁴⁰ were still a lot of work."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **Known Plaintext Attack** (KPA)?",
+      "options": [
+        "Eve is given several (M, C) pairs encrypted with the key, and must find the key to decrypt other messages",
+        "Eve chooses messages and gets their encryption",
+        "Eve only sees ciphertexts",
+        "Eve measures the time the device takes to decrypt"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5. Realistic: standard headers (\"From:\", timestamps, packet destinations) and guesses. Choosing the messages is **CPA**; seeing only ciphertexts is the passive eavesdropper; timing is a side channel."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **Chosen Plaintext Attack** (CPA)?",
+      "options": [
+        "Eve can have arbitrary messages of her choice encrypted with the key: she has an encryption oracle",
+        "Eve is given some (M, C) pairs that she did not choose",
+        "Eve can decrypt any ciphertext of her choice",
+        "Eve observes the power consumed by the device"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: e.g. a few minutes on Alice's phone, or an encryption API. Strictly stronger than KPA."
+    },
+    {
+      "type": "scq",
+      "question": "What is **perfect secrecy**?",
+      "options": [
+        "For every m and c, Pr(M = m | E_K(M) = c) = Pr(M = m): the ciphertext gives no new information about the message",
+        "The ciphertext cannot be decrypted in less than 2¹²⁸ operations",
+        "Every ciphertext is equally likely, whatever the key",
+        "The key is never sent over the network"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: even with infinite computing power, Eve learns nothing. The one-time pad achieves it; a strong cipher with a 128-bit key only gives *computational* security."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **stream cipher**?",
+      "options": [
+        "A short key and a public IV feed a key stream generator; the pseudo-random stream S is XORed with the message: C = M ⊕ S",
+        "A cipher that encrypts fixed-size blocks independently, C_i = E_K(M_i)",
+        "A one-time pad whose key is as long as the message",
+        "A cipher where each letter is replaced by another letter of a secret permutation"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: a pseudo-OTP (ChaCha20). Secure only if S is indistinguishable from random. The other options are ECB, the OTP itself, and the substitution cipher.",
+      "img": "img/w05-stream.svg"
+    },
+    {
+      "type": "scq",
+      "question": "What is a **trapdoor function**, as used for public-key crypto in the course?",
+      "options": [
+        "A function easy to compute in one direction but hard to compute in the other",
+        "A function with a secret backdoor left by its designers",
+        "A function that is equally hard in both directions",
+        "A function that maps any input to a fixed-size output"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: e.g. modular exponentiation (easy) vs. discrete logarithm (hard) for Diffie-Hellman, or multiplying vs. factoring for RSA. The last option is a hash function (Lecture 6)."
+    },
+    {
+      "type": "scq",
+      "question": "Encrypt `ATTACK` with Caesar, K = 3.",
+      "options": [
+        "`DWWDFN`",
+        "`XQQXZH`",
+        "`BUUBDL`",
+        "`DWWDEN`"
+      ],
+      "answer": 0,
+      "explanation": "Shift each letter by +3: A→D, T→W, C→F, K→N. The traps shift by −3 (XQQXZH), by +1 (BUUBDL), or slip on C (C→E instead of F)."
+    },
+    {
+      "type": "scq",
+      "question": "How many bits of security does a Caesar cipher (25 useful keys) offer against brute force?",
+      "options": [
+        "About 4.6 bits",
+        "25 bits",
+        "About 1.4 bits (log₁₀ 25)",
+        "About 3.2 bits (ln 25)"
+      ],
+      "answer": 0,
+      "explanation": "log₂(25) ≈ **4.64** bits (Lecture 5). Taking the number of keys as bits, or log₁₀ / ln instead of log₂, are the classic slips. And frequency analysis reduces it to a single try."
+    },
+    {
+      "type": "scq",
+      "question": "A substitution cipher has 26! ≈ 4 × 10²⁶ keys. How many bits is that, and what is it worth?",
+      "options": [
+        "About 88 bits, yet frequency analysis breaks it in a few tries",
+        "About 88 bits, so it is secure",
+        "About 26 bits, since there are 26 letters",
+        "About 4.7 bits, log₂ 26"
+      ],
+      "answer": 0,
+      "explanation": "log₂(26!) ≈ 88.4. But the cipher keeps the statistics of the language: with a long ciphertext, frequency analysis makes the key space **irrelevant**. Big key space: necessary, not sufficient."
+    },
+    {
+      "type": "scq",
+      "question": "Under a **CPA**, how many queries does Eve need to recover a substitution cipher's whole key?",
+      "options": [
+        "One: the encryption of `abcdefghijklmnopqrstuvwxyz` is the permutation itself",
+        "26 queries, one per letter",
+        "26! queries",
+        "None: CPA gives no advantage over KPA here"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: the substitution cipher is completely broken by one chosen plaintext."
+    },
+    {
+      "type": "order",
+      "question": "Order the adversary models from the **weakest** to the **strongest**.",
+      "items": [
+        "Passive eavesdropper (ciphertext only)",
+        "Known Plaintext Attack",
+        "Chosen Plaintext Attack"
+      ],
+      "explanation": "Lecture 5: passive < KPA < CPA. In KPA Eve does not choose the pairs, in CPA she does. A scheme secure against the stronger adversary is secure against the weaker ones."
+    },
+    {
+      "type": "tf",
+      "question": "A cipher proven secure against CPA can still leak its key through a timing attack.",
+      "answer": true,
+      "explanation": "Side channels (timing, power analysis) attack the **implementation**, not the maths (Lecture 5): code that takes longer when a key bit is 1 leaks it. Realistic when you own a device holding someone else's key (smart card, DRM)."
+    },
+    {
+      "type": "plot",
+      "question": "Each extra bit of key **doubles** the brute-force work. Draw the number of keys to try, y = 2ˣ, for a key of x bits (x from 0 to 10).",
+      "fn": "2^x",
+      "x": [
+        0,
+        10
+      ],
+      "y": [
+        0,
+        1100
+      ],
+      "explanation": "2⁰ = 1, 2⁵ = 32, 2⁸ = 256, 2¹⁰ = 1024: exponential growth, flat at first then exploding. That is why 2⁴⁰ ≈ 10¹² is easy for a laptop and 2¹²⁸ is out of reach for all computers on Earth (Lecture 5)."
+    },
+    {
+      "type": "scq",
+      "question": "A laptop tries **10⁹ keys per second**. Roughly how long does an exhaustive search of a **40-bit** key take?",
+      "options": [
+        "About 18 minutes",
+        "About 40 seconds",
+        "About 12 days",
+        "About 1.1 seconds"
+      ],
+      "answer": 0,
+      "explanation": "2⁴⁰ ≈ 1.1 × 10¹² keys / 10⁹ per second ≈ 1 100 s ≈ **18 min**. 40 s mixes up the 40 bits with 40 × 10⁹ keys; 12 days divides by 10⁶ instead of 10⁹; 1.1 s treats 2⁴⁰ as 10⁹. On average the key is found halfway: about 9 min."
+    },
+    {
+      "type": "scq",
+      "question": "Going from a 56-bit to a 64-bit key multiplies the brute-force work by...",
+      "options": [
+        "256",
+        "8",
+        "64/56 ≈ 1.14",
+        "2⁶⁴"
+      ],
+      "answer": 0,
+      "explanation": "8 more bits: 2⁸ = **256** times more work. Adding 8 (bits, not work), the ratio of lengths, or the whole space are the classic slips."
+    },
+    {
+      "type": "scq",
+      "question": "Compute the OTP encryption: M = `0110 1001`, K = `1100 0011`.",
+      "options": [
+        "`1010 1010`",
+        "`0101 0101`",
+        "`0100 0001`",
+        "`1110 1011`"
+      ],
+      "answer": 0,
+      "explanation": "C = M ⊕ K bit by bit (1 when the bits differ): 0110⊕1100 = 1010, 1001⊕0011 = 1010. `0101 0101` is the complement (XNOR), `0100 0001` an AND, `1110 1011` an OR."
+    },
+    {
+      "type": "scq",
+      "question": "Alice reuses an OTP key: C₁ = `1011 0110` and C₂ = `0011 1100` were encrypted with the same K. What does Eve compute without the key?",
+      "options": [
+        "M₁ ⊕ M₂ = `1000 1010`",
+        "K = `1000 1010`",
+        "M₁ ⊕ M₂ = `0111 0101`",
+        "Nothing: the OTP is perfectly secret"
+      ],
+      "answer": 0,
+      "explanation": "C₁ ⊕ C₂ = (M₁⊕K) ⊕ (M₂⊕K) = M₁ ⊕ M₂ = `1000 1010`: the key cancels out. That is not the key, and perfect secrecy holds only for a key **used once**. With a dictionary of 5-letter words she can then find M₁, M₂ and K."
+    },
+    {
+      "type": "scq",
+      "question": "In ASCII, letters start with `01` and the space with `00`. At one position, the first two bits of M₁ ⊕ M₂ are `01`. What does Eve learn?",
+      "options": [
+        "One of the two messages has a space at this position, the other a letter",
+        "Both messages have a letter there",
+        "Both have a space there",
+        "The key bit is 1 there"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: 01 ⊕ 01 = 00 (two letters), 00 ⊕ 00 = 00 (two spaces), 01 ⊕ 00 = **01**: one space, one letter. Word boundaries leak, feeding frequency analysis."
+    },
+    {
+      "type": "scq",
+      "question": "Bob receives an OTP-encrypted \"PAY 0100 CHF\". Eve wants the first digit `0` (0x30) to become `9` (0x39) without knowing K. Which mask must she XOR into that ciphertext byte?",
+      "options": [
+        "0x09",
+        "0x39",
+        "0x30",
+        "She cannot: she needs the key"
+      ],
+      "answer": 0,
+      "explanation": "C' = C ⊕ Δ decrypts to M ⊕ Δ (malleability). 0x30 ⊕ 0x09 = 0x39. XORing 0x39 would give 0x30 ⊕ 0x39 = 0x09, not '9'. Confidentiality ≠ integrity (Lecture 5)."
+    },
+    {
+      "type": "scq",
+      "question": "LFSR with initial state a₀..a₃ = 1, 0, 0, 0 and aₙ = aₙ₋₃ ⊕ aₙ₋₄. What are a₄ to a₇?",
+      "options": [
+        "1, 0, 0, 1",
+        "1, 1, 0, 0",
+        "0, 0, 0, 1",
+        "1, 0, 1, 0"
+      ],
+      "answer": 0,
+      "explanation": "a₄ = a₁⊕a₀ = 0⊕1 = 1; a₅ = a₂⊕a₁ = 0; a₆ = a₃⊕a₂ = 0; a₇ = a₄⊕a₃ = 1⊕0 = **1** (the course's example: 1,0,0,0,1,0,0,1,1...). Using aₙ₋₁ and aₙ₋₂ instead gives other sequences."
+    },
+    {
+      "type": "num",
+      "question": "An L-bit LFSR with a primitive polynomial has the maximal period. For L = 4, how many output bits before the stream repeats?",
+      "answer": 15,
+      "explanation": "Maximal period = 2ᴸ − 1 = 16 − 1 = **15**: every non-zero state appears once (the all-zero state would stay zero forever). Over one period: 2ᴸ⁻¹ = 8 ones and 7 zeros. The course's 4-bit example does repeat after 15 bits."
+    },
+    {
+      "type": "tf",
+      "question": "An LFSR whose output passes statistical tests of randomness is a good key stream generator.",
+      "answer": false,
+      "explanation": "It is **linear**: Berlekamp-Massey rebuilds the state from about 2L output bits (easy in a KPA). \"Looks random\" is not \"unpredictable\". Never use it alone; A5/1 combined several and is still broken."
+    },
+    {
+      "type": "scq",
+      "question": "Why does a stream cipher take a public **IV** in addition to the key?",
+      "options": [
+        "So that each message gets a different stream: with the same stream twice, C₁ ⊕ C₂ = M₁ ⊕ M₂",
+        "To make the key longer",
+        "To authenticate the sender",
+        "Because the key must stay public"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: without an IV the same key always gives the same stream, i.e. a two-time pad. The IV does not need to be secret, only fresh."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are properties of **stream ciphers** listed in the course?",
+      "options": [
+        "Fast: linear time, constant space",
+        "Low error propagation",
+        "Low diffusion: one plaintext bit changes one ciphertext bit",
+        "Susceptible to modification, like the OTP",
+        "Immune to tampering",
+        "Errors spread over the next blocks"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 5 table. Tamper resistance and error propagation are the **block cipher** profile (Lecture 6)."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the Diffie-Hellman exchange (public p and g).",
+      "nodes": {
+        "pub": "Public: prime p, generator g",
+        "a": "Alice picks secret a",
+        "b": "Bob picks secret b",
+        "A": {
+          "blank": [
+            "g^a mod p",
+            "g^a",
+            "A = g^a mod p",
+            "ga mod p"
+          ]
+        },
+        "B": {
+          "blank": [
+            "g^b mod p",
+            "g^b",
+            "B = g^b mod p",
+            "gb mod p"
+          ]
+        },
+        "ka": {
+          "blank": [
+            "B^a mod p",
+            "B^a",
+            "K = B^a mod p"
+          ]
+        },
+        "kb": {
+          "blank": [
+            "A^b mod p",
+            "A^b",
+            "K = A^b mod p"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "pub"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "ka",
+          "kb"
+        ]
+      ],
+      "edges": [
+        [
+          "pub",
+          "a"
+        ],
+        [
+          "pub",
+          "b"
+        ],
+        [
+          "a",
+          "A",
+          "sends"
+        ],
+        [
+          "b",
+          "B",
+          "sends"
+        ],
+        [
+          "A",
+          "kb",
+          "to Bob"
+        ],
+        [
+          "B",
+          "ka",
+          "to Alice"
+        ]
+      ],
+      "explanation": "Lecture 5: A = gᵃ mod p and B = gᵇ mod p are public; Alice computes Bᵃ, Bob Aᵇ, both equal g^(ab) mod p. Eve sees p, g, A, B but would need a or b (discrete logarithm)."
+    },
+    {
+      "type": "num",
+      "question": "Diffie-Hellman with p = 23, g = 5. Alice picks a = 6, Bob picks b = 15. What is the **shared key** K?",
+      "answer": 2,
+      "explanation": "A = 5⁶ mod 23 = 15625 mod 23 = 8; B = 5¹⁵ mod 23 = 19. Alice: K = 19⁶ mod 23 = **2**; Bob: K = 8¹⁵ mod 23 = 2. Classic slips: g^(a+b) = 5²¹ mod 23 = 14, or A·B mod 23 = 14 (multiplying the public values)."
+    },
+    {
+      "type": "scq",
+      "question": "Diffie-Hellman with p = 23, g = 5, a = 4, b = 3 (the course's toy example). What does Eve see, and what is K?",
+      "options": [
+        "She sees 23, 5, A = 4 and B = 10; K = 18",
+        "She sees 23, 5, A = 4 and B = 10; K = 17",
+        "She sees 23, 5, a = 4 and b = 3; K = 18",
+        "She sees A = 625 and B = 125; K = 18"
+      ],
+      "answer": 0,
+      "explanation": "A = 5⁴ mod 23 = 625 mod 23 = 4, B = 5³ mod 23 = 125 mod 23 = 10, K = 10⁴ mod 23 = 4³ mod 23 = 64 mod 23 = **18**. 17 is 5^(4+3) mod 23 (adding exponents); a and b are never sent; the values are always reduced mod p."
+    },
+    {
+      "type": "scq",
+      "question": "Why is plain Diffie-Hellman vulnerable to a **man in the middle**?",
+      "options": [
+        "It gives key agreement but no authenticity: Eve does one exchange with Alice and another with Bob",
+        "Because the discrete logarithm is easy for small p",
+        "Because the shared key is sent in clear",
+        "Because g and p are public"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: Eve sends her own values, shares K_AE with Alice and K_BE with Bob, and reads, modifies and relays everything. Secure against a *passive* Eve only. Fix: signatures and certificate authorities (Lecture 6)."
+    },
+    {
+      "type": "scq",
+      "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA: p = 5, q = 11, e = 3. What is the private exponent d?",
+      "options": [
+        "27",
+        "37",
+        "13",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "n = 55, φ(n) = (p−1)(q−1) = 4 × 10 = 40, and d = e⁻¹ mod φ(n): 3 × 27 = 81 = 2 × 40 + 1 ✓. 37 is the inverse modulo **n** (3 × 37 = 111 = 2 × 55 + 1), the classic slip; 13 is φ/e rounded down; 3 confuses d with e."
+    },
+    {
+      "type": "num",
+      "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA with n = 55, e = 3. Encrypt the message m = 2: c = mᵉ mod n.",
+      "answer": 8,
+      "explanation": "c = 2³ mod 55 = **8**. Decryption with d = 27 gives 8²⁷ mod 55 = 2 back. (Real RSA uses padding, e.g. RSA-OAEP, Lecture 6: never textbook RSA.)"
+    },
+    {
+      "type": "scq",
+      "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA: p = 3, q = 11, e = 7, so d = 3. Bob receives c = 16. What is the message?",
+      "options": [
+        "4",
+        "16³ = 4096",
+        "7",
+        "16 mod 7 = 2"
+      ],
+      "answer": 0,
+      "explanation": "m = c^d mod n = 16³ mod 33 = 4096 mod 33 = 4096 − 124 × 33 = **4**. Check: 4⁷ mod 33 = 16384 mod 33 = 16 ✓. Forgetting the reduction mod n gives 4096."
+    },
+    {
+      "type": "scq",
+      "question": "WEP encrypts with RC4 and a 24-bit IV that repeats every few thousand frames (Lecture 8). Which Lecture 5 concept explains why this is fatal?",
+      "options": [
+        "A repeated IV gives a repeated key stream: a two-time pad, C₁ ⊕ C₂ = M₁ ⊕ M₂",
+        "RC4 is a block cipher used in ECB mode",
+        "The IV must be secret and WEP sends it in clear",
+        "A 24-bit IV gives only 24 bits of security to the key"
+      ],
+      "answer": 0,
+      "explanation": "Same key + same IV = same stream (Lecture 5). The IV is public by design; the problem is its reuse. With 2²⁴ IVs, a repetition comes after about 2¹² frames (birthday, Lectures 6 and 8)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which lessons connect Lecture 5 to Lecture 2?",
+      "options": [
+        "\"Only the key is secret\" is open design (Kerckhoffs)",
+        "\"Never design your own crypto, use vetted standards\" is economy of mechanism and open design",
+        "GSM's secret A5/1 was reverse engineered and broken",
+        "A secret algorithm adds bits of security",
+        "Side channels are prevented by fail-safe defaults"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 5 recap. Secrecy of the algorithm is a failure point, not extra security; side channels are an implementation problem (and a covert channel, Lecture 4)."
+    }
+  ]
+}

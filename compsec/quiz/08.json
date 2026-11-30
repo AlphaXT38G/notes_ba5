@@ -1,0 +1,366 @@
+{
+  "title": "Adversarial thinking I",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is the **attack engineering process**?",
+      "options": [
+        "The security engineering process read backwards: exploit flaws of the policy and threat model, of the mechanisms' design, and of the implementation and operation",
+        "A methodology to rank threats by business risk",
+        "The steps of a penetration test contract",
+        "A database of software errors that lead to vulnerabilities"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: each step of the defender's process (Lecture 1) is a place where a mistake can be exploited. The traps are **P.A.S.T.A.**, pentesting, and the **CWE** (Lecture 9)."
+    },
+    {
+      "type": "scq",
+      "question": "What is **threat modelling**?",
+      "options": [
+        "The process of identifying potential threats and unprotected resources, to prioritize where to put security mechanisms",
+        "Describing the adversary's capabilities and resources",
+        "Writing the security policy",
+        "Simulating attacks on a production system"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: \"what can go wrong?\" — the most relevant threats, what problems they cause, where to put effort. The first trap is the threat model itself (Lecture 1), an input of the process."
+    },
+    {
+      "type": "scq",
+      "question": "In an **attack tree**, what are the root, the branches and the leaves?",
+      "options": [
+        "The attack goal; the ways to achieve it; the weak resources",
+        "The weak resources; the defences; the attack goal",
+        "The defender; the attackers; the assets",
+        "The most likely attack; the less likely ones; the impossible ones"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: goal at the root, ways as branches (OR, or AND when all children are needed), weak resources as leaves: the points to fix first."
+    },
+    {
+      "type": "scq",
+      "question": "What does **P.A.S.T.A.** start from?",
+      "options": [
+        "Business goals, processes and use cases: it finds threats in the business model and prioritizes by risk",
+        "The list of known software errors",
+        "The six types of threats an adversary can embody",
+        "A deck of cards with the adversary's motivations"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8. The traps are the CWE, **STRIDE** and the **Security Cards** (human impact, motivations, resources, methods)."
+    },
+    {
+      "type": "scq",
+      "question": "In STRIDE, **Repudiation** threatens which property?",
+      "options": [
+        "Non-repudiation",
+        "Integrity",
+        "Authenticity",
+        "Availability"
+      ],
+      "answer": 0,
+      "explanation": "STRIDE is the negation of properties (Lecture 8): Spoofing → authenticity, Tampering → integrity, **Repudiation → non-repudiation**, Information disclosure → confidentiality, Denial of service → availability, Elevation of privilege → authorization."
+    },
+    {
+      "type": "scq",
+      "question": "\"Bob the minion gains access to the system with Gru's credentials.\" Which STRIDE threat is it?",
+      "options": [
+        "Elevation of privilege",
+        "Spoofing",
+        "Tampering",
+        "Information disclosure"
+      ],
+      "answer": 0,
+      "explanation": "The course's example of E (authorization). One could argue spoofing (he pretends to be Gru), but the course files it under elevation of privilege: he gains rights he should not have."
+    },
+    {
+      "type": "scq",
+      "question": "\"The minions flood Dr. Nefario's lab with bananas and he cannot receive the latest weapons.\" Which STRIDE threat?",
+      "options": [
+        "Denial of service",
+        "Tampering",
+        "Repudiation",
+        "Elevation of privilege"
+      ],
+      "answer": 0,
+      "explanation": "Availability is attacked (Lecture 8's D)."
+    },
+    {
+      "type": "flow",
+      "question": "Complete STRIDE: each threat and the property it threatens.",
+      "nodes": {
+        "s": "Spoofing",
+        "t": "Tampering",
+        "r": "Repudiation",
+        "i": "Information disclosure",
+        "d": "Denial of service",
+        "e": "Elevation of privilege",
+        "ps": {
+          "blank": [
+            "authenticity",
+            "authentication"
+          ]
+        },
+        "pt": {
+          "blank": "integrity"
+        },
+        "pr": "Non-repudiation",
+        "pi": {
+          "blank": "confidentiality"
+        },
+        "pd": {
+          "blank": "availability"
+        },
+        "pe": {
+          "blank": [
+            "authorization",
+            "authorisation",
+            "access control"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "s",
+          "t",
+          "r"
+        ],
+        [
+          "ps",
+          "pt",
+          "pr"
+        ],
+        [
+          "i",
+          "d",
+          "e"
+        ],
+        [
+          "pi",
+          "pd",
+          "pe"
+        ]
+      ],
+      "edges": [
+        [
+          "s",
+          "ps"
+        ],
+        [
+          "t",
+          "pt"
+        ],
+        [
+          "r",
+          "pr"
+        ],
+        [
+          "i",
+          "pi"
+        ],
+        [
+          "d",
+          "pd"
+        ],
+        [
+          "e",
+          "pe"
+        ]
+      ],
+      "explanation": "Lecture 8: ask, for each entity and each flow, \"can someone spoof / tamper / repudiate / disclose / deny / elevate here?\"."
+    },
+    {
+      "type": "scq",
+      "question": "GSM: only the phone authenticates to the network, because base stations were once too expensive to fake. Today a cheap **fake BTS** does a man in the middle. Which step of the attack engineering process is exploited?",
+      "options": [
+        "Policy and threat model: capabilities beyond those the threat model considered",
+        "Design: a weak cipher",
+        "Implementation: a programming bug",
+        "Operation: an IV that repeats"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: the threat model was right in the 1990s and wrong today (commodity hardware). Mutual authentication (Lecture 7) would have stopped it."
+    },
+    {
+      "type": "scq",
+      "question": "Car ECUs talk over the CAN bus, designed for an adversary **inside** the car. Once ECUs are reachable over GSM/WiFi, a remote attacker stops a Jeep on the highway. Which step was exploited?",
+      "options": [
+        "Policy and threat model: unforeseen access capabilities",
+        "Design: weak cryptographic primitives",
+        "Implementation: a missing bounds check",
+        "Misidentified assets"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: the adversary got **remote access** to functions the threat model only exposed to someone physically in the car. Same for weakly protected IoT devices (the Smart Grid)."
+    },
+    {
+      "type": "scq",
+      "question": "The Tesla Model S key fob used a secret algorithm that researchers reverse engineered, recovering the key in seconds. Which step, and which principle?",
+      "options": [
+        "Design weakness of the mechanism; open design (no security by obscurity)",
+        "Threat model; least privilege",
+        "Implementation; complete mediation",
+        "Operation; separation of privilege"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: weak cryptographic primitives (also GSM's A5/1 and A5/2, broken by ciphertext-only attacks in real time). Secret algorithms get reverse engineered (Lecture 2)."
+    },
+    {
+      "type": "order",
+      "question": "Put the **HSM key extraction** (PKCS#11) in order.",
+      "items": [
+        "A strong key is stored in the HSM",
+        "Ask the HSM to derive a new key of 1 byte from the secret key, at offset 0",
+        "Use the new key for an allowed operation, e.g. an HMAC on a known input",
+        "Brute force that 1-byte key: 256 tries",
+        "Repeat at every other offset until the whole key is recovered"
+      ],
+      "explanation": "Lecture 8: PKCS#11 protected the **key** as an asset, but not its **bytes**: misidentified assets (step 1 of the attack engineering process)."
+    },
+    {
+      "type": "num",
+      "question": "With the PKCS#11 trick, how many HMAC trials does an attacker need, in the worst case, to recover a **128-bit** key byte by byte?",
+      "answer": 4096,
+      "explanation": "128 bits = 16 bytes; each byte has 2⁸ = 256 values: 16 × 256 = **4096** = 2¹² trials instead of 2¹²⁸. Raising 256 to the 16th power (256¹⁶ = 2¹²⁸) is the slip: the bytes are attacked **one after the other**, so the work adds up."
+    },
+    {
+      "type": "scq",
+      "question": "WEP uses RC4 with a **24-bit IV**. By the birthday paradox, after about how many frames is a repeated IV expected?",
+      "options": [
+        "About 2¹² = 4096",
+        "About 2²⁴ ≈ 16 million",
+        "About 24",
+        "About 2²³ ≈ 8 million (half the IVs)"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: √(2²⁴) = 2¹²: the same birthday bound as hash collisions (n/2 bits, Lecture 6). 2²⁴ is the number of IVs and 2²³ half of it: the birthday bound is a **square root**, not a fraction of the space; 24 confuses bits with values. A busy network sends 4096 frames in seconds."
+    },
+    {
+      "type": "plot",
+      "question": "Probability that a WEP IV has repeated after x **thousand** random frames, p ≈ 1 − e^(−(1000x)²/2²⁵) (2²⁴ IVs). Draw it for x from 0 to 12.",
+      "fn": "1-exp(-(1000x)^2/33554432)",
+      "x": [
+        0,
+        12
+      ],
+      "y": [
+        0,
+        1
+      ],
+      "explanation": "At x = 4 (≈ 4096 frames) p ≈ 0.39, at x ≈ 4.8 it crosses 0.5, at x = 8 p ≈ 0.85, at x = 12 p ≈ 0.99: repetitions every 5000–6000 frames, as the course says. A repeated IV is a repeated key stream: a two-time pad (Lecture 5).",
+      "tolerance": 0.08
+    },
+    {
+      "type": "scq",
+      "question": "Why is WEP's repeating IV fatal?",
+      "options": [
+        "Same key + same IV gives the same RC4 key stream: a repeated one-time pad; with RC4's quirks even the key falls",
+        "The IV is sent in clear, so the key can be read from it",
+        "RC4 is a block cipher used in ECB mode",
+        "A 24-bit IV means the key only has 24 bits"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8 (and 5): the IV is public by design; the problem is its **reuse**. The attacker speeds it up by spoofing MAC addresses so that the access point sends more frames."
+    },
+    {
+      "type": "scq",
+      "question": "`someone ALL=(ALL, !root) /usr/bin/vi`. Why does `sudo -u#-1 vi` give a root `vi`?",
+      "options": [
+        "The \"not root\" check sees −1, not 0, but the UID-changing routine reads −1 as \"do nothing\", and sudo itself runs as root (setuid)",
+        "−1 is the UID of nobody, which has every right",
+        "sudo adds 1 to the UID, so −1 becomes 0",
+        "vi is setuid root, so it always runs as root"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8, CVE-2019-14287: the check and the action did not understand the same number the same way. −1 is also 4294967295 as an unsigned 32-bit value. Only exploitable with such \"all except root\" rules.",
+      "code": "someone ALL=(ALL, !root) /usr/bin/vi\n\nsudo -u#1003 vi   # runs as otheruser: allowed\nsudo -u#0 vi      # refused: not allowed as root\nsudo -u#-1 vi     # root!"
+    },
+    {
+      "type": "num",
+      "question": "In CVE-2019-14287, `-1` is the same 32 bits as which **unsigned** number?",
+      "answer": 4294967295,
+      "explanation": "In two's complement, −1 on 32 bits is all ones: 2³² − 1 = **4 294 967 295**. `sudo -u#4294967295` triggered the same bug. (2³² = 4 294 967 296 is one too many.)"
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **implementation flaws** listed in the course?",
+      "options": [
+        "Forgetting checks, or checking the wrong things",
+        "Not sanitizing, or sanitizing incorrectly",
+        "Forgetting to protect what needs protection",
+        "Confusion about the origin or reliability of data (ambient authority, confused deputy)",
+        "Choosing a threat model that is too weak",
+        "Using a secret algorithm"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 8, step 3. A weak threat model is step 1, a secret (weak) algorithm step 2."
+    },
+    {
+      "type": "tf",
+      "question": "If a thorough penetration test finds no attack, the system can be considered secure.",
+      "answer": false,
+      "explanation": "Lecture 8: the attack space is never fully explored. Hence fail-safe defaults (deny unless allowed) and sanitization by whitelist."
+    },
+    {
+      "type": "tf",
+      "question": "A student may scan and test the EPFL network to train, as long as no data is damaged.",
+      "answer": false,
+      "explanation": "Lecture 8: you **cannot freely hack around**. Attacking without authorization is illegal; pentesting is done under contract, within an agreed scope."
+    },
+    {
+      "type": "scq",
+      "question": "In this attack tree for \"Log in as Rick\", which leaf does a **challenge-response** login close?",
+      "options": [
+        "Replay an old login message",
+        "Phishing",
+        "Keylogger",
+        "Leaked database"
+      ],
+      "answer": 0,
+      "explanation": "A fresh challenge R makes old answers worthless (Lecture 7). Phishing and keyloggers steal the password itself; a leaked database is a storage problem (salted slow hashes). Each leaf needs its own fix.",
+      "img": "img/w08-tree.svg"
+    },
+    {
+      "type": "tf",
+      "question": "In this attack tree, the root is an OR of its branches: fixing one leaf is enough to stop the attacker from logging in as Rick.",
+      "answer": false,
+      "explanation": "OR = the attacker needs **one** way (weakest link, Lecture 1): every open leaf is still a way in. With an AND node, closing one child would block that node. Threat modelling ranks the leaves to fix first.",
+      "img": "img/w08-tree.svg"
+    },
+    {
+      "type": "mcq",
+      "question": "Map each real attack to the earlier chapter it revisits. Which pairs are right?",
+      "options": [
+        "WEP → reused one-time pad (Lecture 5) and birthday bound (Lecture 6)",
+        "sudo -u#-1 → UID and setuid (Lecture 3), broken complete mediation (Lecture 2)",
+        "GSM fake BTS → missing mutual authentication (Lecture 7)",
+        "Tesla key fob → open design (Lecture 2)",
+        "HSM key extraction → covert channel through timing (Lecture 4)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 8 recap. The HSM attack uses an official API function, not a timing channel: it is a misidentified asset (the key's bytes)."
+    },
+    {
+      "type": "scq",
+      "question": "A hospital moves its patient database to the cloud \"protected by the same password policy as before\". Which question does Lecture 8 tell you to ask first?",
+      "options": [
+        "Did the threat model change? New principals (the cloud provider, remote attackers) and new capabilities may be outside it",
+        "Is the password long enough?",
+        "Which cipher mode does the database use?",
+        "Is the database written in a memory-safe language?"
+      ],
+      "answer": 0,
+      "explanation": "Step 1 of the attack engineering process: misidentified principals/assets and capabilities beyond the threat model (as for cars and GSM). Only then design and implementation (steps 2 and 3)."
+    }
+  ]
+}

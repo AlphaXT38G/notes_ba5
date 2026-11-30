@@ -1,43 +1,361 @@
 {
-  "title": "Basics",
+  "title": "Basics (and Log4Shell)",
   "questions": [
     {
       "type": "scq",
-      "question": "In the CIA triad, which property prevents the unauthorized **modification** of information?",
-      "options": ["Confidentiality", "Integrity", "Availability", "Authenticity"],
-      "answer": 1,
-      "explanation": "Confidentiality prevents unauthorized disclosure, integrity unauthorized modification, availability unauthorized denial of service."
-    },
-    {
-      "type": "tf",
-      "question": "The adversary can be one of the principals of the security policy.",
-      "answer": false,
-      "explanation": "Principals (subjects) are people, programs, services... but never the adversary."
+      "question": "What is **computer security**, as defined in the course?",
+      "options": [
+        "Properties of a computer system must hold in the presence of a resourced, strategic adversary",
+        "A system gives the expected output for every given input",
+        "A system copes with errors in its input and execution without crashing",
+        "Well-formed programs cannot produce bad or dangerous outputs"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: security adds a **deliberate, strategic adversary** to what engineering usually asks. The three traps are the definitions of **correctness** (expected output), **robustness** (cope with errors) and **safety** (no dangerous output): they cover random errors, not an adversary who makes the worst case happen on purpose."
     },
     {
       "type": "scq",
-      "question": "A password shown in plaintext on the screen is...",
-      "options": ["a vulnerability", "a threat", "a harm", "a security mechanism"],
+      "question": "Which definition is the one of **integrity**?",
+      "options": [
+        "Prevention of unauthorized modification of information",
+        "Prevention of unauthorized disclosure of information",
+        "Prevention of unauthorized denial of service",
+        "Assurance that entities are who they say they are"
+      ],
       "answer": 0,
-      "explanation": "A vulnerability is a weakness an adversary could exploit; the threat is the adversary's goal, the harm what actually happens."
+      "explanation": "CIA triad (Lecture 1): **confidentiality** = no unauthorized *disclosure*, **integrity** = no unauthorized *modification*, **availability** = no unauthorized *denial of service*. The last option is **authenticity**, one of the not-so-traditional properties."
+    },
+    {
+      "type": "scq",
+      "question": "Which definition is the one of **non-repudiation**?",
+      "options": [
+        "An entity cannot deny having performed an action",
+        "One can use a digital system without revealing one's identity",
+        "Entities are who they say they are",
+        "Information cannot be modified by unauthorized parties"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: non-repudiation (e.g. paying online; digital signatures, Lecture 6) forbids saying \"I never did that\". The traps are **anonymity**, **authenticity** and **integrity**."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **security policy**?",
+      "options": [
+        "A high-level description of the security properties that must hold, in relation to assets and principals",
+        "A description of the resources and capabilities of the adversary",
+        "A technical mechanism that ensures the properties hold against the adversary",
+        "A rigorous argument that the mechanisms maintain the properties"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: the **policy** says *what* must hold (properties, on assets, for principals). The traps are the **threat model** (the adversary's resources and capabilities), a **security mechanism**, and a **security argument**."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **threat model**?",
+      "options": [
+        "A description of the resources available to the adversary and of its capabilities (observe, influence, corrupt...)",
+        "The list of assets and principals of the system",
+        "The feared event: who might attack which asset, with what goal",
+        "A specific weakness that an adversary could exploit"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: the threat model describes the adversary: **capabilities** (observe, influence, corrupt) and **resources** (computing power, time, storage). The second option is a **threat**, the third a **vulnerability**, the first belongs to the **policy**."
+    },
+    {
+      "type": "scq",
+      "question": "In the course's vocabulary, a password shown in plaintext on the screen is...",
+      "options": [
+        "a vulnerability",
+        "a threat",
+        "a harm",
+        "a security mechanism"
+      ],
+      "answer": 0,
+      "explanation": "**Vulnerability** = a specific weakness an adversary could exploit. The **threat** is the feared event (\"a student wants to learn my password by looking over my shoulder\"), the **harm** what happens if it materializes (\"the adversary learns my password\")."
+    },
+    {
+      "type": "scq",
+      "question": "\"A hacker wants to steal money by breaking into the bank's system.\" In the course's vocabulary, this is...",
+      "options": [
+        "a threat",
+        "a vulnerability",
+        "a harm",
+        "a threat model"
+      ],
+      "answer": 0,
+      "explanation": "A **threat** is the feared event, the adversary's goal. The **harm** would be \"the adversary steals the money\" (what actually happens); a **vulnerability** is a weakness (\"the banking API is not protected\"); the **threat model** describes the adversary's capabilities and resources."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **security argument**?",
+      "options": [
+        "A rigorous argument (verbal or mathematical) that the mechanisms maintain the policy, subject to the assumptions of the threat model",
+        "A test campaign showing that no known attack works on the system",
+        "A proof that the system is secure against every possible adversary",
+        "A list of the mechanisms deployed in the system"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: the argument is always **relative to the threat model**; \"secure against every adversary\" means nothing. Testing that known attacks fail is not an argument either (Lecture 2: testing gives no assurance; Lecture 8: finding no attack does not prove security)."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **security mechanism**?",
+      "options": [
+        "A technical mechanism (software, hardware, crypto, procedures...) used to ensure that the policy is not violated by an adversary within the threat model",
+        "Any component of the system on which the security policy relies",
+        "A high-level description of the properties that must hold",
+        "A piece of software that detects attacks after they happened"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1. Mechanisms can be software, hardware, maths, architecture, people or procedures: they **can be engineered**. The first trap is the **TCB** (Lecture 2), the second the **policy**; detection is only one kind of mechanism (compromise recording)."
+    },
+    {
+      "type": "scq",
+      "question": "What makes the course's adversary **strategic**?",
+      "options": [
+        "It always picks the optimal way to use its resources to violate a security property",
+        "It attacks at random and hopes to get lucky",
+        "It has unlimited resources and capabilities",
+        "It only uses attacks already published as CVEs"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: the adversary is a malicious entity aiming to breach the policy, and it is **strategic**: the best attack within its resources. It is not all-powerful: a useful threat model must **constrain** it, otherwise no security argument is possible."
     },
     {
       "type": "mcq",
-      "question": "Which statements about composing security mechanisms are true?",
+      "question": "Which are **assets** (objects) of a security policy, and not principals?",
       "options": [
-        "Defence in depth (AND): secure as long as one mechanism holds",
-        "Weakest link (OR): insecure as soon as any one mechanism fails",
-        "Security grows linearly with the number of mechanisms",
-        "Humans are often the weakest link"
+        "The salary file",
+        "The memory of the server",
+        "The payroll program",
+        "The HR employee"
       ],
-      "answer": [0, 1, 3],
-      "explanation": "Security does not increase linearly with the number of mechanisms; social engineering and weak passwords are frequently the weakest link."
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 1: **assets** = anything of value that needs protection (data, files, memory...). **Principals** = people, programs, services... that act: the payroll program and the employee are principals."
+    },
+    {
+      "type": "tf",
+      "question": "The adversary can be one of the **principals** of the security policy.",
+      "answer": false,
+      "explanation": "Principals (subjects) are people, programs, services... but **never the adversary** (Lecture 1): the adversary may be outside the system, not a user, or overlooked. Bad adversarial modelling is a main source of problems."
+    },
+    {
+      "type": "tf",
+      "question": "\"This system is secure\" is a meaningful statement on its own.",
+      "answer": false,
+      "explanation": "Lecture 1: the sentence is void of content. Only \"secure **under this threat model**\" means something: a system is secure if an adversary constrained by a specific threat model cannot violate the policy."
+    },
+    {
+      "type": "tf",
+      "question": "Since the adversary rarely finds them, very low-probability failures can be ignored when designing a secure system.",
+      "answer": false,
+      "explanation": "That is the reasoning of safety/robustness against *random* errors. A **strategic adversary** makes the worst case happen whenever it pays: if a bad event is possible, the adversary will provoke it (Lecture 1)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are among the lessons the course draws from **Log4Shell**?",
+      "options": [
+        "Sanitize user inputs",
+        "Know which components are in your software (SBOM)",
+        "Dangerous features should be disabled by default",
+        "Defence in depth: one flaw can bypass a single defence",
+        "Keep the logging library's design secret so that attackers cannot find the flaw",
+        "Logging is dangerous, so production servers should not log user messages"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 0: Log4j expanded `${jndi:...}` in logged text, so a chat message made the server download and run the attacker's code. Lessons: sanitize inputs, software supply chain, **SBOM**, defence in depth, safe defaults, CVEs. Secrecy is the opposite of **open design** (Lecture 2), and logs are not the problem: unsanitized input is."
+    },
+    {
+      "type": "scq",
+      "question": "A bank account is protected by a password **and** a code sent to the phone; an attacker must get both to log in. How do the two mechanisms compose?",
+      "options": [
+        "Defence in depth: the account stays secure as long as one of them holds",
+        "Weakest link: the account falls as soon as either one is broken",
+        "Security adds up: two mechanisms make the account twice as secure",
+        "Neither: the two factors are independent of each other"
+      ],
+      "answer": 0,
+      "explanation": "Two-factor authentication is the course's example of **defence in depth** (AND): the strongest mechanism sets the strength. Security does **not** increase linearly with the number of mechanisms.",
+      "img": "img/w01-composition.svg"
+    },
+    {
+      "type": "scq",
+      "question": "An account can be opened **either** with the password **or** by answering the recovery question \"What is your pet's name?\". How do the two mechanisms compose?",
+      "options": [
+        "Weakest link: the adversary only needs one of the two, so the weaker one sets the strength",
+        "Defence in depth: the adversary must break both",
+        "They compose linearly: the account is as strong as both together",
+        "It depends only on the password's strength"
+      ],
+      "answer": 0,
+      "explanation": "Password recovery with a security question is the course's **weakest link** example (OR): either secret opens the account, so adding the question made it *weaker*. Here the pet's name is probably on social networks."
+    },
+    {
+      "type": "mcq",
+      "question": "\"The adversary can observe my connection, has one week of computation, and controls a bank employee.\" Which of these are **capabilities**, and not resources?",
+      "options": [
+        "Observing the connection",
+        "Controlling (corrupting) a bank employee",
+        "One week of computation"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 1: **capabilities** = what the adversary can do to the system: observe, influence, corrupt entities. **Resources** = computing power, time, storage. A week of computation is a resource."
+    },
+    {
+      "type": "scq",
+      "question": "A company's policy: \"the log of transactions must not be tampered with by a single employee\". Which mechanism does the course give for it?",
+      "options": [
+        "Keep a copy of the log on several computers, so that no single employee has access to all of them",
+        "Encrypt the log with a key known to all employees",
+        "Let employees sign their own entries",
+        "Keep the log on a single, well-hidden server"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1's example: replication over machines that no single principal controls. Encryption hides content but does not stop tampering by someone who has the key; a hidden server is obscurity (Lecture 2) and one employee could still control it."
+    },
+    {
+      "type": "scq",
+      "question": "Which case of reasoning matches **worst-case** security?",
+      "options": [
+        "No assumption on users, worst adversary: strong but pessimistic guarantees, e.g. cryptographic primitives",
+        "Typical users, worst adversary: risk-based guarantees with better utility, e.g. data anonymization",
+        "Typical users, typical adversary: the guarantees of ordinary testing",
+        "Worst users, typical adversary: robustness against input errors"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1 table: **worst case** = worst user input and worst adversary, strong but low performance (crypto); **average case** = typical users, still the worst adversary, more fragile but better utility (anonymization). The adversary is always the worst one."
     },
     {
       "type": "order",
-      "question": "Put the three stages of the security engineering process in order.",
-      "items": ["High-level specification", "Security design", "Secure implementation"],
-      "explanation": "Specify (policy, threat model), design (mechanisms and the security argument), then implement and test."
+      "question": "Put the three stages of the **security engineering process** in order.",
+      "items": [
+        "High-level specification: architecture, policy, threat model",
+        "Security design: choose mechanisms, state the security argument",
+        "Secure implementation: implement, check conformance, test"
+      ],
+      "explanation": "Lecture 1: specify, design, implement. The threat model comes **first**: without it no security argument is possible, since you cannot argue against an adversary you never described."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the chain of the course's vocabulary.",
+      "nodes": {
+        "v": {
+          "blank": [
+            "vulnerability",
+            "a vulnerability"
+          ]
+        },
+        "t": {
+          "blank": [
+            "threat",
+            "a threat"
+          ]
+        },
+        "h": {
+          "blank": [
+            "harm",
+            "the harm"
+          ]
+        },
+        "pwd": "Password shown in plaintext",
+        "goal": "A student wants to learn my password",
+        "res": "The student learns my password"
+      },
+      "rows": [
+        [
+          "v",
+          "t",
+          "h"
+        ],
+        [
+          "pwd",
+          "goal",
+          "res"
+        ]
+      ],
+      "edges": [
+        [
+          "v",
+          "t",
+          "exploited to realize"
+        ],
+        [
+          "t",
+          "h",
+          "materializes as"
+        ],
+        [
+          "v",
+          "pwd"
+        ],
+        [
+          "t",
+          "goal"
+        ],
+        [
+          "h",
+          "res"
+        ]
+      ],
+      "explanation": "Lecture 1: a **vulnerability** (weakness) is exploited to realize a **threat** (the feared event, the adversary's goal), which materializes as a **harm** (what actually happens). If the properties hold within the threat model, no vulnerability can be exploited to realize a threat: no harm."
+    },
+    {
+      "type": "tf",
+      "question": "To break the system, the attacker needs one way to violate one property; to claim security, the defender must show that no strategy of the adversary violates the policy.",
+      "answer": true,
+      "explanation": "This asymmetry (Lecture 1) is why security is hard: one hole is enough for the attacker, the defender must exclude all of them, within the threat model."
+    },
+    {
+      "type": "scq",
+      "question": "Bank of America's \"Keep the change\" rounds each purchase up to the next dollar and saves the difference; for the first three months it does not charge the rounding, it only adds the cents to the savings. What does the **security mindset** spot?",
+      "options": [
+        "Many tiny purchases priced $X.01 each yield $0.99 of free savings",
+        "Customers may forget how much they saved",
+        "The bank cannot round amounts that are already whole dollars",
+        "Purchases above $100 overflow the savings account"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 0: \"Good engineering is about how things can be made to work; the security mindset is about how they can be made to **fail**\" (Schneier). The adversary picks the inputs that maximize the gain: $0.01 purchases."
+    },
+    {
+      "type": "scq",
+      "question": "A hospital's policy protects patient records; its threat model says \"the adversary is an outsider on the Internet\". A nurse sells records to a journalist. What does the course say?",
+      "options": [
+        "The system may well be secure under its threat model: the insider was outside it, so the policy gave no guarantee against her",
+        "The system was insecure because security must hold against every adversary",
+        "The nurse is a principal, so she cannot be the adversary and this is not a security problem",
+        "The security argument proves that the attack did not happen"
+      ],
+      "answer": 0,
+      "explanation": "Policies are written **within** a threat model and give no guarantee outside it (Lecture 1). Misidentified capabilities (an insider) are exactly step 1 of the attack engineering process (Lecture 8). The nurse is a principal for her job, but the policy must consider that principals can be corrupted."
+    },
+    {
+      "type": "mcq",
+      "question": "A CEO says: \"We added a firewall, an antivirus and encryption: three mechanisms, so we are three times more secure.\" Which answers of the course apply?",
+      "options": [
+        "Security does not increase linearly with the number of mechanisms",
+        "Without a threat model and a security argument, \"more secure\" means nothing",
+        "If the mechanisms protect different ways in (OR), the weakest one sets the strength",
+        "Three mechanisms always form defence in depth, so the claim is roughly right",
+        "Encryption alone guarantees integrity, so the other two are redundant"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 1: composition is hard; defence in depth only when the adversary must break **all** of them, weakest link when **one** suffices. And encryption does not give integrity (Lecture 5: the one-time pad is malleable)."
     }
   ]
 }

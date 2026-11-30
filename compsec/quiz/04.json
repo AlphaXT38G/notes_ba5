@@ -1,0 +1,428 @@
+{
+  "title": "Mandatory access control",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is **MAC** (mandatory access control)?",
+      "options": [
+        "A central security policy assigns permissions, and subjects cannot override it, even for objects they created",
+        "The owner of each object decides who may access it",
+        "Access is granted according to the MAC address of the machine",
+        "Each subject carries a list of the objects it may access"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the policy must be enforced despite subjects trying to subvert it; the \"owner\" may not exist. The first trap is DAC, the last is capabilities."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **security model**, in the course?",
+      "options": [
+        "A design pattern for a specific security property or set of properties",
+        "A complete security policy, ready to deploy",
+        "A mechanism that enforces confidentiality",
+        "A mathematical proof that a system is secure"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: a model is neither a policy nor a mechanism; it is a way of reasoning to build policies. Who the subjects and objects are, and which mechanisms enforce it, are still the engineer's job: the devil is in the details."
+    },
+    {
+      "type": "scq",
+      "question": "What does **dominance** mean? (l₁, c₁) dominates (l₂, c₂) if and only if...",
+      "options": [
+        "l₁ ≥ l₂ **and** c₂ ⊆ c₁",
+        "l₁ ≥ l₂ **or** c₂ ⊆ c₁",
+        "l₁ ≥ l₂ and c₁ ⊆ c₂",
+        "l₁ > l₂, whatever the categories"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: a higher label **and** all the categories of the other level. A general without the Nuclear category cannot read a Nuclear paper. The traps take OR, reverse the inclusion, or forget the categories."
+    },
+    {
+      "type": "scq",
+      "question": "What is the BLP **ss-property** (simple security property)?",
+      "options": [
+        "If (subject, object, read) is a current access, the subject's level dominates the object's: no read up",
+        "If a subject observes O₁ and alters O₂, then level(O₂) dominates level(O₁): no write down",
+        "Every access must be in the access control matrix",
+        "A subject may not read objects below its level: no read down"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: ss = **no read up**. The second option is the ∗-property, the third the ds-property, and \"no read down\" is BIBA's simple integrity rule."
+    },
+    {
+      "type": "scq",
+      "question": "What is the BLP **∗-property** (star property)?",
+      "options": [
+        "If a subject has simultaneous observe access to O₁ and alter access to O₂, then level(O₂) dominates level(O₁): no write down",
+        "If a subject reads an object, its level dominates the object's",
+        "A subject may only write objects of exactly its own level",
+        "A subject may not write objects above its level: no write up"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: ∗ = **no write down**. Writing up is allowed but only as *append* (blind writes), because reading up is forbidden; full write (observe + alter) only at one's own level. \"No write up\" is BIBA's ∗-integrity."
+    },
+    {
+      "type": "scq",
+      "question": "What is the BLP **ds-property**?",
+      "options": [
+        "An access that takes place must be in the access control matrix (need-to-know)",
+        "Every subject must declassify what it writes",
+        "The subject's clearance must dominate its current level",
+        "Two subjects of different levels may not share a resource"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the discretionary property puts a **DAC** matrix inside the levels: all Secret staff should not read all Secret files. MAC needs DAC."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **covert channel**?",
+      "options": [
+        "Any channel that allows information flows contrary to the security policy",
+        "An encrypted channel between two subjects of the same level",
+        "A channel used by administrators to declassify documents",
+        "A channel hidden from the adversary by obscurity"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: storage channels (shared counters, IDs, metadata) and timing channels (CPU use, cache, queues). They come from shared resources (least common mechanism)."
+    },
+    {
+      "type": "scq",
+      "question": "What is **sanitization**?",
+      "options": [
+        "Lifting objects of low integrity to high integrity",
+        "Removing the classification label of an object",
+        "Erasing a disk so that no data can be recovered",
+        "Lowering a subject's level after it read low data"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4 (BIBA). Removing a label is **declassification** (BLP), lowering a subject is the **low-water-mark**. Sanitization must positively verify the object (whitelist)."
+    },
+    {
+      "type": "scq",
+      "question": "What is **declassification**?",
+      "options": [
+        "Removing the classification label of an object, under the control of the security policy",
+        "Lifting low-integrity data to high integrity",
+        "Giving a subject a higher clearance",
+        "Deleting objects that are no longer needed"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: necessary (the officer must one day tell the soldier \"Attack!\"), but cannot be made inherently safe: Word history keeps deleted text, black boxes in a PDF can be lifted."
+    },
+    {
+      "type": "mcq",
+      "question": "Labels Admin < Nurse < Surgeon < Doctor; categories DEMOGRAPHICS, ANALYSIS, RESULTS. Which statements are **true**?",
+      "options": [
+        "(D, {}) dominates (S, {})",
+        "(S, {DEMOGRAPHICS, RESULTS}) dominates (N, {DEMOGRAPHICS})",
+        "(S, {}) dominates (N, {RESULTS})",
+        "(D, {ANALYSIS, RESULTS}) dominates (S, {DEMOGRAPHICS})"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 4's exercise. (S,{}) vs (N,{RESULTS}): higher label but {RESULTS} ⊄ {}. (D,{ANA,RES}) vs (S,{DEM}): higher label but DEMOGRAPHICS is missing, so they are **incomparable**."
+    },
+    {
+      "type": "scq",
+      "question": "In this lattice (C < S, categories Cr and Nu), which pair is **incomparable**?",
+      "options": [
+        "(S, {Nu}) and (C, {Cr, Nu})",
+        "(S, {Cr, Nu}) and (C, {Nu})",
+        "(S, {}) and (C, {})",
+        "(C, {Cr, Nu}) and (C, {Cr})"
+      ],
+      "answer": 0,
+      "explanation": "(S,{Nu}) has the higher label but lacks Cr; (C,{Cr,Nu}) has more categories but the lower label: neither dominates. The others are related: (S,{Cr,Nu}) dominates (C,{Nu}) by transitivity. Dominance is only a **partial** order.",
+      "img": "img/w04-lattice.svg"
+    },
+    {
+      "type": "scq",
+      "question": "Same lattice. Which level is the **bottom** (dominated by every level)?",
+      "options": [
+        "(C, {})",
+        "(S, {})",
+        "(C, {Cr, Nu})",
+        "There is none: dominance is a partial order"
+      ],
+      "answer": 0,
+      "explanation": "Lowest label and no category. A partial order can still have a top, (S, {Cr, Nu}), and a bottom: \"top and bottom elements\" are one of the three lattice properties (Lecture 4).",
+      "img": "img/w04-lattice.svg"
+    },
+    {
+      "type": "scq",
+      "question": "A subject cleared (S, {Nu}) works at current level (S, {Nu}). Which access does BLP allow?",
+      "options": [
+        "Append to an object at (S, {Cr, Nu})",
+        "Read an object at (S, {Cr})",
+        "Write (append) to an object at (C, {Nu})",
+        "Read an object at (S, {Cr, Nu})"
+      ],
+      "answer": 0,
+      "explanation": "Reading needs level(subject) ⪰ level(object): (S,{Cr}) and (S,{Cr,Nu}) contain Cr, which the subject lacks. Appending needs level(object) ⪰ level(subject): (S,{Cr,Nu}) ⪰ (S,{Nu}) ✓ (blind write up). Writing to (C,{Nu}) is a write **down**.",
+      "img": "img/w04-lattice.svg"
+    },
+    {
+      "type": "mcq",
+      "question": "In the army example of BLP, which actions are **allowed**?",
+      "options": [
+        "An Unclassified soldier reports \"tanks moving\" to a Secret officer",
+        "The Secret officer reads a Secret document",
+        "The Secret officer orders \"Attack!\" to the Unclassified soldier",
+        "The soldier reads the officer's Secret report"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Write up and read at one's level are fine; \"Attack!\" is a write down (∗-property) and reading the report a read up (ss). The order needs **declassification**."
+    },
+    {
+      "type": "scq",
+      "question": "Why is the ss-property (no read up) **not enough** for confidentiality?",
+      "options": [
+        "A Trojan run by a Secret subject reads Secret data (allowed) and writes it into an Unclassified object, which a low subject reads (allowed)",
+        "Because subjects can change their clearance at will",
+        "Because the matrix may contain errors",
+        "Because Top Secret subjects can always read everything"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the information flowed **down** without any read up. The ∗-property (no write down) closes that path."
+    },
+    {
+      "type": "tf",
+      "question": "The Basic Security Theorem says: if the initial state is secure and every transition preserves the ss-, ∗- and ds-properties, every later state is secure, whatever the inputs.",
+      "answer": true,
+      "explanation": "It is an induction: a system can be analysed one single-step transition at a time. It does not stop covert channels, which come from changes of levels and shared resources."
+    },
+    {
+      "type": "order",
+      "question": "Put the steps of the covert channel of the course in order (level(s₁) = TS, level(s₂) = C).",
+      "items": [
+        "s₂ creates o₂, so level(o₂) = C",
+        "s₁, at current level C, reads o₂",
+        "s₁ raises o₂ to TS, or leaves it at C",
+        "s₂ tries to access o₂: success or failure leaks 1 bit from TS to C"
+      ],
+      "explanation": "Lecture 4: every step respects BLP (BLP says nothing about changing an object's level), yet 1 bit flows down: \"when the troops move, o₂ will disappear\"."
+    },
+    {
+      "type": "num",
+      "question": "A covert channel is slowed to **1 bit per second**. How many **minutes** does a 2048-bit asymmetric key take to leak?",
+      "answer": 34.1,
+      "tolerance": 0.5,
+      "unit": "min",
+      "explanation": "2048 bits / 1 bit/s = 2048 s; 2048 / 60 ≈ **34 min** (the course's figure). A 512-bit key leaks in 512 s ≈ 8.5 min. Slow is fine for long documents, not for keys: they live in dedicated hardware."
+    },
+    {
+      "type": "scq",
+      "question": "Why does the DoD require cryptographic keys to be stored on **dedicated hardware**?",
+      "options": [
+        "Covert channels can be slowed to about 1 bit/s but not eliminated, and a key is short enough to leak in minutes",
+        "Because keys are too large for ordinary memory",
+        "Because BLP forbids software from reading keys",
+        "Because dedicated hardware is cheaper than software"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: isolation and noise only slow covert channels (hard to go under ~1 bit/s). A 3 Mb document then takes many hours, but a key leaks in minutes."
+    },
+    {
+      "type": "scq",
+      "question": "BIBA's two strict rules are...",
+      "options": [
+        "No read down (simple integrity) and no write up (∗-integrity)",
+        "No read up and no write down",
+        "No read down and no write down",
+        "No write up and no execute down"
+      ],
+      "answer": 0,
+      "explanation": "BIBA is the **dual** of BLP: dirty data must not flow up. A high subject reading low data would be corrupted; a low subject writing high data would corrupt it."
+    },
+    {
+      "type": "scq",
+      "question": "Under BIBA, which action is **allowed**?",
+      "options": [
+        "The bank director writes a rule that every employee then reads",
+        "An employee rewrites the director's rule",
+        "The OS (high integrity) reads a file downloaded from the web (low) to configure itself",
+        "A web page in the browser writes into the system's configuration files"
+      ],
+      "answer": 0,
+      "explanation": "High writes down, low reads up: fine. The other three are a write up, a read down, and a write up (Lecture 4: a web application should at most write `/tmp`)."
+    },
+    {
+      "type": "scq",
+      "question": "With the BIBA **low-water-mark policy for subjects**, a process at high integrity reads a low-integrity network packet. What happens?",
+      "options": [
+        "Its current level drops to low for the session: it can no longer write high objects",
+        "The read is refused",
+        "The packet is raised to high integrity",
+        "The process keeps its level but the packet is logged"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the subject's current level becomes min(current-level, level(object)). It mitigates a network Trojan, but causes **label creep**: subjects keep dropping until nobody can write high."
+    },
+    {
+      "type": "scq",
+      "question": "With the **low-water-mark policy for objects**, a low process writes into a high database. Why does the course call it dangerous?",
+      "options": [
+        "The database is relabelled low: the violation is only detected, the tampering already happened",
+        "The write is refused, so the process crashes",
+        "The process is raised to high integrity",
+        "Nothing is recorded, so the write goes unnoticed"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: detection, not prevention. Mitigation: work on a replica, then sanitize and upgrade it, or delete it."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are the three principles that support **integrity** in the course?",
+      "options": [
+        "Separation of duties",
+        "Rotation of duties",
+        "Secure logging",
+        "Declassification",
+        "Open design"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 4: several principals per operation, limited time in a role, tamper-evident logs consistent across entities."
+    },
+    {
+      "type": "tf",
+      "question": "To sanitize the caption of a photo, checking that it does not contain `<script>` is a good approach.",
+      "answer": false,
+      "explanation": "That is a blacklist: the set of bad inputs is large and undefined. The course: accept only a restricted set of characters, or escape everything outside it (**whitelist**, fail-safe defaults)."
+    },
+    {
+      "type": "scq",
+      "question": "Conflict sets {Pepsi, Coca-Cola} and {Microsoft Audit, Microsoft Investments}. Alice has accessed Pepsi, then Microsoft Investments. Which access is **denied**?",
+      "options": [
+        "Coca-Cola",
+        "Pepsi again",
+        "Microsoft Investments again",
+        "IBM, which is in no conflict set and that nobody else touches"
+      ],
+      "answer": 0,
+      "explanation": "Chinese Wall (Lecture 4): no access that allows a flow between two labels of one conflict set. She has seen Pepsi, so Coca-Cola is closed. Microsoft Audit would be closed too."
+    },
+    {
+      "type": "scq",
+      "question": "Alice works on Pepsi; Bob works on Coca-Cola **and** IBM. Alice asks to access IBM. Decision?",
+      "options": [
+        "Denied: Pepsi information could flow to Coca-Cola through IBM and Bob (indirect flow)",
+        "Allowed: IBM is in no conflict set with Pepsi",
+        "Allowed, but only for reading",
+        "Denied, because Bob's history is merged with Alice's"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4's indirect flow: Pepsi → Alice → IBM → Bob → Coca-Cola. Sanitized \"general market information\" can be un-labelled and shared."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the tree of MAC models.",
+      "nodes": {
+        "mac": "MAC: a central policy decides",
+        "ml": "Multilevel models (levels, dominance)",
+        "cw": {
+          "blank": [
+            "Chinese Wall",
+            "chinese wall model",
+            "brewer nash"
+          ]
+        },
+        "blp": {
+          "blank": [
+            "Bell-La Padula",
+            "BLP",
+            "Bell La Padula",
+            "Bell-LaPadula"
+          ]
+        },
+        "biba": {
+          "blank": "BIBA"
+        },
+        "conf": "Confidentiality: no read up, no write down",
+        "integ": "Integrity: no read down, no write up"
+      },
+      "rows": [
+        [
+          "mac"
+        ],
+        [
+          "ml",
+          "cw"
+        ],
+        [
+          "blp",
+          "biba"
+        ],
+        [
+          "conf",
+          "integ"
+        ]
+      ],
+      "edges": [
+        [
+          "mac",
+          "ml"
+        ],
+        [
+          "mac",
+          "cw",
+          "conflicts of interest"
+        ],
+        [
+          "ml",
+          "blp"
+        ],
+        [
+          "ml",
+          "biba"
+        ],
+        [
+          "blp",
+          "conf"
+        ],
+        [
+          "biba",
+          "integ"
+        ]
+      ],
+      "explanation": "Lecture 4's tree: the multilevel models BLP (confidentiality, key concept declassification) and BIBA (integrity, its dual, key concept sanitization); the Chinese Wall adds the subject's history."
+    },
+    {
+      "type": "scq",
+      "question": "A web server (high integrity) pastes a user's form field (low) into an SQL query. In BIBA's terms, what went wrong?",
+      "options": [
+        "Low data entered a high subject without sanitization: the root cause of SQL injection",
+        "The server read up, which BIBA forbids",
+        "The user wrote down, which BLP forbids",
+        "Nothing in BIBA's terms: SQL injection is a confidentiality problem"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4 (and Lecture 9): web server (high) ← client input (low) → SQL interpreter. Same pattern: setuid program ← user input → buffer overflow. Fix: positively verify (whitelist) before lifting."
+    },
+    {
+      "type": "mcq",
+      "question": "Which statements cross Lecture 4 with the other chapters correctly?",
+      "options": [
+        "Covert channels are the price of breaking least common mechanism (Lecture 2)",
+        "BLP's ds-property is a DAC access control matrix (Lecture 3)",
+        "PKI gives confidentiality only if public keys have high integrity (Lectures 5–6)",
+        "BIBA guarantees availability",
+        "Declassification is a form of sanitization that can be made safe with a blacklist"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Course recap of Lecture 4. BIBA can *bootstrap* availability (integrity of replicated logs) but gives no availability by itself; declassification cannot be made safe."
+    }
+  ]
+}

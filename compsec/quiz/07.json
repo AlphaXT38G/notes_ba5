@@ -1,0 +1,435 @@
+{
+  "title": "Authentication",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is **authentication**?",
+      "options": [
+        "The process of verifying a claimed identity: binding the actor to a principal",
+        "Deciding whether a principal may perform an action on an object",
+        "Verifying that a message comes from its sender and was not modified",
+        "Encrypting the channel between a user and a server"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7. It comes **before** authorization (access control, the first trap). The second trap is **message** authentication (MACs, signatures: provenance + integrity of a message), a tool that authentication protocols use."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are the three **traditional** authentication factors?",
+      "options": [
+        "What you know",
+        "What you are",
+        "What you have",
+        "Where you are",
+        "How you act",
+        "Who you know"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 7: password, biometrics, token. Location, behaviour and social ties are the **modern** ones (soft biometrics), already used by banking apps."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **salt**, in password storage?",
+      "options": [
+        "A random value per password, stored in clear next to H(password ‖ salt)",
+        "A secret key, the same for all passwords, kept on another server",
+        "A random value that must be kept secret, like the password",
+        "A second hash applied to the first one"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7, option 3: the same password looks different for every user, so a dictionary must be redone for each salt. The salt is **public**; a secret key on a second server is a different defence."
+    },
+    {
+      "type": "scq",
+      "question": "In biometrics, what is a **false positive**?",
+      "options": [
+        "A wrong authentication that is accepted: someone else's biometric matches",
+        "A true authentication that is rejected",
+        "A user who enrolled twice",
+        "A template stored on the wrong server"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: false positive = impostor accepted; false negative = legitimate user rejected. Lowering one raises the other (a threshold decides)."
+    },
+    {
+      "type": "scq",
+      "question": "What is **2FA**?",
+      "options": [
+        "Combining two of the three different factors (know, have, are), e.g. a bank card and its PIN",
+        "Asking for two passwords",
+        "Logging in from two devices",
+        "Checking the password twice to avoid typos"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: the attacker must steal two **different kinds** of things. Two passwords are the same factor (and Lecture 1's defence in depth needs independent mechanisms)."
+    },
+    {
+      "type": "scq",
+      "question": "Rick logs in by sending `(Rick, Enc('Wubbalubba'))`. Eve cannot decrypt it. What can she still do?",
+      "options": [
+        "Copy the message and replay it later to log in as Rick",
+        "Nothing: the password is encrypted",
+        "Decrypt it by frequency analysis",
+        "Change Rick's password"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: a **replay attack**: Morty decrypts a valid password and accepts. Eve never learnt the password. Fix: a standard channel (TLS) and challenge-response."
+    },
+    {
+      "type": "order",
+      "question": "Put the steps of a **challenge-response** login in order.",
+      "items": [
+        "Rick: \"I want to log in\"",
+        "Morty draws a fresh random R from a large space and sends it",
+        "Rick sends Enc(password, R)",
+        "Morty checks the password and R",
+        "Morty deletes R"
+      ],
+      "explanation": "Lecture 7: R makes the answer fresh (it answers *this* request) and the password never encrypts to the same value twice. A replayed message fails since its R is deleted.",
+      "img": "img/w07-challenge.svg"
+    },
+    {
+      "type": "scq",
+      "question": "Why must the challenge R come from a **large** space?",
+      "options": [
+        "So that it never repeats and cannot be predicted: otherwise an old answer can be replayed",
+        "So that the password is longer",
+        "So that the server can store all past challenges",
+        "To slow down the login"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: with a small space Eve records answers until the same R comes back (or predicts it). Same idea as the anti-CSRF token (Lecture 9) and the nonces of Lecture 6."
+    },
+    {
+      "type": "scq",
+      "question": "Why is storing passwords **encrypted** not enough?",
+      "options": [
+        "The key must be on the same machine to check logins, so whoever steals the file can steal the key",
+        "Encryption is too slow for logins",
+        "Encrypted passwords cannot be compared",
+        "Encryption makes passwords longer"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7, option 1: steal file + key ⇒ every password. Hashing needs no key."
+    },
+    {
+      "type": "scq",
+      "question": "Passwords are stored as H(password), with a fast unsalted hash. Which attack does the course describe?",
+      "options": [
+        "An offline dictionary attack: hash every word of a dictionary once and look the hashes up in the stolen file",
+        "A replay attack on the login channel",
+        "Inverting the hash, which pre-image resistance forbids",
+        "A timing attack on the comparison"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: anyone can hash, users pick common passwords, the 8-character space is explorable, GPUs run it in parallel, and the dictionary (or a rainbow table) is reused for every file. LinkedIn 2012: unsalted SHA-1, 90 % recovered."
+    },
+    {
+      "type": "scq",
+      "question": "With 52 letters, 10 digits and 32 symbols (94 characters), how many bits of entropy does a **uniformly random** 8-character password have?",
+      "options": [
+        "About 52 bits",
+        "8 bits",
+        "About 16 bits",
+        "About 752 bits (94 × 8)"
+      ],
+      "answer": 0,
+      "explanation": "94⁸ ≈ 6.1 × 10¹⁵ ≈ 2^52.4: 8 × log₂ 94 = 8 × 6.55 ≈ **52** bits (Lecture 7: 94⁸ ≈ 2⁵²). Counting one bit per character, taking log₁₀ instead of log₂ (8 × 1.97 ≈ 16), or multiplying 94 × 8 are the classic slips. And real passwords are not uniform: much less in practice."
+    },
+    {
+      "type": "num",
+      "question": "A password of **8 lowercase letters** (26 possible), chosen uniformly at random. How many bits of entropy? (one decimal)",
+      "answer": 37.6,
+      "tolerance": 0.2,
+      "unit": "bits",
+      "explanation": "Entropy = length × log₂(alphabet) = 8 × log₂ 26 = 8 × 4.70 ≈ **37.6** bits. With log₁₀ you would get 11.3, with ln 26.1: the base must be 2 to count bits."
+    },
+    {
+      "type": "plot",
+      "question": "Draw the entropy (in bits) of a uniformly random password over 94 characters, as a function of its length x (0 to 12 characters).",
+      "fn": "6.55x",
+      "x": [
+        0,
+        12
+      ],
+      "y": [
+        0,
+        80
+      ],
+      "explanation": "Entropy = x × log₂ 94 ≈ 6.55 x: a straight line (8 characters ≈ 52 bits, 12 ≈ 79). Entropy grows **linearly** with the length, so the number of passwords to try, 2^entropy = 94ˣ, grows **exponentially**: each character multiplies the attacker's work by 94."
+    },
+    {
+      "type": "scq",
+      "question": "A GPU computes **10¹⁰** unsalted hashes per second. How long to hash **every** 8-character password over 94 characters (94⁸ ≈ 6.1 × 10¹⁵)?",
+      "options": [
+        "About 7 days",
+        "About 1.7 hours",
+        "About 170 days",
+        "About 19 years"
+      ],
+      "answer": 0,
+      "explanation": "6.1 × 10¹⁵ / 10¹⁰ = 6.1 × 10⁵ s; / 86 400 s per day ≈ **7 days** (on average the password is found after half: 3.5 days). 1.7 hours reads the speed as 10¹² per second; 170 days divides by 3600 and takes the hours for days; 19 years reads the speed as 10⁷."
+    },
+    {
+      "type": "scq",
+      "question": "A stolen file has **1 000** users, the attacker's dictionary **10⁶** words. How many hash computations to test the whole dictionary against **all** users, unsalted vs. salted?",
+      "options": [
+        "10⁶ unsalted vs. 10⁹ salted",
+        "10⁶ in both cases",
+        "10⁹ in both cases",
+        "10³ unsalted vs. 10⁶ salted"
+      ],
+      "answer": 0,
+      "explanation": "Unsalted: hash each word once, then look up all users. Salted: redo the dictionary per salt: 10⁶ × 10³ = 10⁹. The course: a **targeted** attack on one password costs the same; recovering them all becomes very expensive."
+    },
+    {
+      "type": "tf",
+      "question": "A salt makes a targeted dictionary attack on **one** password harder.",
+      "answer": false,
+      "explanation": "The salt is stored in clear: for one user, the attacker hashes each word with that salt, exactly as costly as before. Salts kill reuse across users and files (and rainbow tables). Slow hashes (bcrypt, scrypt, argon2) are what slows a targeted attack."
+    },
+    {
+      "type": "mcq",
+      "question": "Which **complementary defences** of password storage does the course list?",
+      "options": [
+        "Slow hash functions (bcrypt, scrypt, argon2), repeated",
+        "A second server doing a keyed computation, which kills offline attacks",
+        "Access control on the file (`/etc/shadow`, readable by root only)",
+        "Rules that raise the passwords' entropy",
+        "Encrypting the hashes with ECB",
+        "Keeping the hash function secret"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 7. ECB leaks equal passwords (Adobe), and a secret hash function is obscurity (open design, Lecture 2)."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the check of a login with salted storage. The entry is (Rick, h, salt).",
+      "nodes": {
+        "in": {
+          "text": "Rick sends password p",
+          "shape": "round"
+        },
+        "get": {
+          "blank": [
+            "salt",
+            "read salt",
+            "get the salt",
+            "the salt",
+            "read the salt"
+          ]
+        },
+        "hash": {
+          "blank": [
+            "H(p || salt)",
+            "H(p‖salt)",
+            "h' = H(p || salt)",
+            "H(p+salt)",
+            "hash(p || salt)",
+            "hash p with salt",
+            "hash(p+salt)",
+            "H(salt || p)"
+          ]
+        },
+        "cmp": {
+          "text": "h' = h ?",
+          "shape": "diamond"
+        },
+        "ok": "Accept",
+        "no": "Reject"
+      },
+      "rows": [
+        [
+          "in"
+        ],
+        [
+          "get"
+        ],
+        [
+          "hash"
+        ],
+        [
+          "cmp"
+        ],
+        [
+          "ok",
+          "no"
+        ]
+      ],
+      "edges": [
+        [
+          "in",
+          "get"
+        ],
+        [
+          "get",
+          "hash"
+        ],
+        [
+          "hash",
+          "cmp"
+        ],
+        [
+          "cmp",
+          "ok",
+          "yes"
+        ],
+        [
+          "cmp",
+          "no",
+          "no"
+        ]
+      ],
+      "explanation": "Lecture 7: take the salt of Rick's entry, compute h' = H(p ‖ salt), compare with the stored h. The salt is not secret."
+    },
+    {
+      "type": "scq",
+      "question": "Facebook's password onion stacks md5, a salted HMAC, a **remote** HMAC, scrypt and another HMAC. Why the onion?",
+      "options": [
+        "Legacy: old entries were MD5 hashes, and you cannot rehash a password you do not know, so layers are added on top",
+        "Because each extra hash adds 128 bits of security",
+        "To keep the algorithm secret",
+        "Because MD5 is the fastest hash"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: coping with legacy. Each layer is a defence: salt, a remote keyed hash (second server), a slow function (scrypt)."
+    },
+    {
+      "type": "scq",
+      "question": "A checker compares the guess with `Wubbalubba` letter by letter and **stops at the first mismatch**. With 94 characters and 10 letters, about how many guesses does a timing attacker need?",
+      "options": [
+        "About 94 × 10 = 940",
+        "About 94¹⁰",
+        "About 10⁹⁴",
+        "About 94 + 10 = 104"
+      ],
+      "answer": 0,
+      "explanation": "The time to reject tells how many letters are right, so the attacker finds one letter at a time: at most 94 tries per position, 10 positions ⇒ **940** instead of 94¹⁰ ≈ 5 × 10¹⁹ (Lecture 7, a side channel as in Lecture 5).",
+      "code": "def check(guess, real):\n    for i in range(len(real)):\n        if guess[i] != real[i]:\n            return False   # rejects early\n    return True"
+    },
+    {
+      "type": "scq",
+      "question": "How does the course fix the letter-by-letter timing leak?",
+      "options": [
+        "Do the same operations for accept and reject; comparing hashes does it, since more correct letters do not give a hash with more correct letters",
+        "Add a random delay before answering",
+        "Compare the letters from the end",
+        "Limit the password to 4 characters"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: always check everything. Comparing H(guess) to H(password) removes the link between correct letters and time. (Random delays average out; reversing the order still leaks.)"
+    },
+    {
+      "type": "scq",
+      "question": "A **bank** and a **gym** both use fingerprints. How should each set its threshold?",
+      "options": [
+        "The bank wants few false positives (users may retry); the gym wants few false negatives (some non-members may get in)",
+        "Both want zero false positives and zero false negatives",
+        "The bank wants few false negatives, the gym few false positives",
+        "The threshold only affects speed, not errors"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: decreasing false negatives increases false positives. Keep the assets safe (bank) or keep the users happy (gym)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which **problems of biometrics** does the course list?",
+      "options": [
+        "Hard to keep secret: fingerprints on glasses, photos everywhere",
+        "Revocation is (nearly) impossible",
+        "A stolen template links a person across systems",
+        "They may reveal private information (health)",
+        "They are easy to delegate to a friend",
+        "They must be remembered"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 7. Being hard to delegate and having nothing to remember are **advantages**. Liveness detection fights the first problem."
+    },
+    {
+      "type": "order",
+      "question": "Put the steps of **biometric authentication** in order.",
+      "items": [
+        "Enrollment: a sensor captures the biometric",
+        "It is processed into a template, which is stored",
+        "Verification: the biometric is captured and processed again",
+        "The new template is compared with the stored one, against a threshold"
+      ],
+      "explanation": "Lecture 7: enrollment then verification; the comparison is never exact."
+    },
+    {
+      "type": "scq",
+      "question": "A time-based token sends v = h^n(seed) with an ordinary **hash** h. Eve observes v_n. What can she do?",
+      "options": [
+        "Compute v_{n+1} = h(v_n) and answer the next challenge as Rick",
+        "Nothing: the hash is pre-image resistant",
+        "Recover the seed by inverting h",
+        "Only replay v_n within the same interval"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: h^(n+1)(seed) = h(h^n(seed)) = h(v_n), and **anyone can compute a hash**. A keyed function f, keyed with the secret shared with the server, stops this (the same reason MACs need a key)."
+    },
+    {
+      "type": "tf",
+      "question": "Storing and processing a biometric template **locally** (on the phone) is more privacy-preserving, but harder to secure and to update, than doing it remotely.",
+      "answer": true,
+      "explanation": "Lecture 7: local = the server never sees the biometric; remote = easier to secure and update, less privacy-friendly."
+    },
+    {
+      "type": "scq",
+      "question": "A login protocol must resist a **man in the middle** and **replay**. What does the course prescribe?",
+      "options": [
+        "Signatures against the MITM, challenges / nonces against replay, and a standard protocol (TLS 1.3, ISO 9798-3) rather than your own",
+        "A longer password against both",
+        "Encrypting the password against both",
+        "Hashing the password twice"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: building authentication protocols is hard, **don't design your own**."
+    },
+    {
+      "type": "scq",
+      "question": "A service stores passwords as unsalted MD5 and allows **unlimited** login attempts. In the CWE terms of Lecture 9, which two porous defences is that?",
+      "options": [
+        "CWE-759 (one-way hash without a salt) and CWE-307 (no restriction of excessive authentication attempts)",
+        "CWE-79 (XSS) and CWE-352 (CSRF)",
+        "CWE-494 (code without integrity check) and CWE-829 (untrusted include)",
+        "CWE-78 (OS command injection) and CWE-22 (path traversal)"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9 maps porous defences to Lecture 7: CWE-759 enables offline dictionary attacks after a leak, CWE-307 online guessing. MD5 is also CWE-327 (broken algorithm, Lecture 6)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which links between Lecture 7 and earlier lectures are right?",
+      "options": [
+        "Password storage relies on the pre-image resistance of hashes (Lecture 6)",
+        "The letter-by-letter check leaks through a side channel (Lecture 5)",
+        "Tokens need a keyed function for the same reason MACs need a key (Lecture 6)",
+        "Authentication must succeed before access control can apply (Lecture 3)",
+        "Challenge-response replaces the need for TLS",
+        "Biometrics give non-repudiation because they cannot be copied"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 7 recap. TLS is still needed (the course: encrypt the whole channel with a standard protocol); biometrics can be copied (fingerprints on glasses)."
+    }
+  ]
+}
