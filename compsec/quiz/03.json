@@ -24,6 +24,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 3: in DAC the **owner** assigns permissions (chmod, Windows, social networks). In MAC a **central policy** decides and even the creator cannot override it. The reference monitor *enforces* decisions, it does not set them."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **access control matrix**?",
+      "options": [
+        "An abstract representation of all permitted (subject, object, access right) triplets",
+        "The table that every operating system stores in memory to check accesses",
+        "The list of the objects owned by each user",
+        "A list of the forbidden accesses"
+      ],
+      "answer": 0,
+      "explanation": "Lampson's matrix is **abstract**, never stored as such: O(f·u) entries, very sparse, slow, not extensible. It is cut into columns (ACLs) or rows (capabilities). It lists what is *permitted* (a whitelist)."
     }
   ]
 }
