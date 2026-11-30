@@ -406,6 +406,23 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4 (and Lecture 9): web server (high) ← client input (low) → SQL interpreter. Same pattern: setuid program ← user input → buffer overflow. Fix: positively verify (whitelist) before lifting."
+    },
+    {
+      "type": "mcq",
+      "question": "Which statements cross Lecture 4 with the other chapters correctly?",
+      "options": [
+        "Covert channels are the price of breaking least common mechanism (Lecture 2)",
+        "BLP's ds-property is a DAC access control matrix (Lecture 3)",
+        "PKI gives confidentiality only if public keys have high integrity (Lectures 5–6)",
+        "BIBA guarantees availability",
+        "Declassification is a form of sanitization that can be made safe with a blacklist"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Course recap of Lecture 4. BIBA can *bootstrap* availability (integrity of replicated logs) but gives no availability by itself; declassification cannot be made safe."
     }
   ]
 }
