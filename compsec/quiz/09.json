@@ -363,6 +363,18 @@
         3
       ],
       "explanation": "Lecture 9's \"each porous defence is a lecture\". CWE-807 is about sanitization and BIBA (Lecture 4), not covert channels."
+    },
+    {
+      "type": "scq",
+      "question": "Which class do the **buffer overflow family** (CWE-120, 131, 190) and path traversal (CWE-22) belong to?",
+      "options": [
+        "Risky resource management",
+        "Insecure interaction between components",
+        "Porous defenses",
+        "None: they are hardware bugs"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: the system acts on unsanitized inputs and mis-manages resources (memory, paths). XSS, CSRF and command injection are insecure interaction between components."
     }
   ]
 }
