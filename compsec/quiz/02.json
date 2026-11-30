@@ -84,6 +84,18 @@
       ],
       "answer": 0,
       "explanation": "Principle 8: hide the complexity, match the users' mental model, be culturally acceptable. Economy of mechanism is about a simple *design* for auditors, not about the users' experience."
+    },
+    {
+      "type": "scq",
+      "question": "What is **compromise recording**?",
+      "options": [
+        "Reliably record that a compromise occurred, in place of more elaborate mechanisms that completely prevent loss",
+        "Record every access attempt so that compromises become impossible",
+        "Encrypt the records so that a compromise reveals nothing",
+        "Compare the cost of the attack with the attacker's resources"
+      ],
+      "answer": 0,
+      "explanation": "Principle 10, from physical security: tamper-evident logs that may enable recovery. It detects, it does not prevent. The last option is the **work factor**."
     }
   ]
 }
