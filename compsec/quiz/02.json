@@ -48,6 +48,18 @@
       ],
       "answer": 0,
       "explanation": "Principle 5: require **several conditions** (two keys for a safe, two factors to log in). Least privilege limits the rights of each principal; it does not require several of them."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"Minimize the amount of mechanism **common to more than one user** and depended on by all users\"?",
+      "options": [
+        "Least common mechanism",
+        "Economy of mechanism",
+        "Least privilege",
+        "Separation of privilege"
+      ],
+      "answer": 0,
+      "explanation": "Principle 7: every shared mechanism is a potential **information path** between users (`/tmp`, a shared cache). It is about mechanisms and isolation of data, not about reusing well-tested code."
     }
   ]
 }
