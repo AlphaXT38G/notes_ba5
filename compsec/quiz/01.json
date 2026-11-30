@@ -12,6 +12,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 1: security adds a **deliberate, strategic adversary** to what engineering usually asks. The three traps are the definitions of **correctness** (expected output), **robustness** (cope with errors) and **safety** (no dangerous output): they cover random errors, not an adversary who makes the worst case happen on purpose."
+    },
+    {
+      "type": "scq",
+      "question": "Which definition is the one of **integrity**?",
+      "options": [
+        "Prevention of unauthorized modification of information",
+        "Prevention of unauthorized disclosure of information",
+        "Prevention of unauthorized denial of service",
+        "Assurance that entities are who they say they are"
+      ],
+      "answer": 0,
+      "explanation": "CIA triad (Lecture 1): **confidentiality** = no unauthorized *disclosure*, **integrity** = no unauthorized *modification*, **availability** = no unauthorized *denial of service*. The last option is **authenticity**, one of the not-so-traditional properties."
     }
   ]
 }
