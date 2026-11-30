@@ -418,6 +418,12 @@
         ]
       ],
       "explanation": "Lecture 6: the tag is checked **first**; a forged ciphertext is rejected without ever reaching the decryption algorithm. Two separate keys, K1 to encrypt, K2 to MAC."
+    },
+    {
+      "type": "tf",
+      "question": "A MAC gives non-repudiation, like a signature, as long as the key stays secret.",
+      "answer": false,
+      "explanation": "Both parties can compute the MAC, so neither can prove the other wrote it. MAC: integrity + authentication **between the two**, fast. Signature: also convinces a third party, non-repudiation, slow."
     }
   ]
 }
