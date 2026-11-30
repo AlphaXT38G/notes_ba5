@@ -390,6 +390,18 @@
         ]
       ],
       "explanation": "Lecture 2: the reference monitor mediates **all** actions of subjects on objects (complete mediation), takes the request and the **policy** as input, and writes to an **audit log** (compromise recording)."
+    },
+    {
+      "type": "scq",
+      "question": "Lecture 3 puts access checks in one central reference monitor instead of a \"checks soup\". Which principles does this choice serve, and which one does it strain?",
+      "options": [
+        "It serves economy of mechanism and complete mediation, at the cost of least common mechanism",
+        "It serves least common mechanism, at the cost of complete mediation",
+        "It serves open design, at the cost of fail-safe defaults",
+        "It serves every principle at once, with no tradeoff"
+      ],
+      "answer": 0,
+      "explanation": "Principles pull against each other (Lecture 2 recap): one monitor is small and checks every access, but it is shared by everybody, so its failure breaks the policy for all. The course: follow the one better for security, and know the risk of the one you bend."
     }
   ]
 }
