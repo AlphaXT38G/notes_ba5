@@ -60,6 +60,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 1: the threat model describes the adversary: **capabilities** (observe, influence, corrupt) and **resources** (computing power, time, storage). The second option is a **threat**, the third a **vulnerability**, the first belongs to the **policy**."
+    },
+    {
+      "type": "scq",
+      "question": "In the course's vocabulary, a password shown in plaintext on the screen is...",
+      "options": [
+        "a vulnerability",
+        "a threat",
+        "a harm",
+        "a security mechanism"
+      ],
+      "answer": 0,
+      "explanation": "**Vulnerability** = a specific weakness an adversary could exploit. The **threat** is the feared event (\"a student wants to learn my password by looking over my shoulder\"), the **harm** what happens if it materializes (\"the adversary learns my password\")."
     }
   ]
 }
