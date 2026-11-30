@@ -84,6 +84,90 @@
       ],
       "answer": 0,
       "explanation": "Availability is attacked (Lecture 8's D)."
+    },
+    {
+      "type": "flow",
+      "question": "Complete STRIDE: each threat and the property it threatens.",
+      "nodes": {
+        "s": "Spoofing",
+        "t": "Tampering",
+        "r": "Repudiation",
+        "i": "Information disclosure",
+        "d": "Denial of service",
+        "e": "Elevation of privilege",
+        "ps": {
+          "blank": [
+            "authenticity",
+            "authentication"
+          ]
+        },
+        "pt": {
+          "blank": "integrity"
+        },
+        "pr": "Non-repudiation",
+        "pi": {
+          "blank": "confidentiality"
+        },
+        "pd": {
+          "blank": "availability"
+        },
+        "pe": {
+          "blank": [
+            "authorization",
+            "authorisation",
+            "access control"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "s",
+          "t",
+          "r"
+        ],
+        [
+          "ps",
+          "pt",
+          "pr"
+        ],
+        [
+          "i",
+          "d",
+          "e"
+        ],
+        [
+          "pi",
+          "pd",
+          "pe"
+        ]
+      ],
+      "edges": [
+        [
+          "s",
+          "ps"
+        ],
+        [
+          "t",
+          "pt"
+        ],
+        [
+          "r",
+          "pr"
+        ],
+        [
+          "i",
+          "pi"
+        ],
+        [
+          "d",
+          "pd"
+        ],
+        [
+          "e",
+          "pe"
+        ]
+      ],
+      "explanation": "Lecture 8: ask, for each entity and each flow, \"can someone spoof / tamper / repudiate / disclose / deny / elevate here?\"."
     }
   ]
 }
