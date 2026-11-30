@@ -265,6 +265,19 @@
       ],
       "answer": 0,
       "explanation": "Each digit is r=4, w=2, x=1 for owner, group, other: 7 = 4+2+1 = rwx, 5 = 4+1 = r-x, 4 = r--. The traps read 4 as r-x, 6 instead of 7, or swap owner and group."
+    },
+    {
+      "type": "scq",
+      "question": "A file shows `-rwsr-xr-x root root`. What is the octal mode and what does it mean?",
+      "options": [
+        "4755: setuid; anyone may run it, and it runs as root",
+        "1755: sticky bit; only root may delete it",
+        "2755: setgid; it runs with the launcher's group",
+        "0755: the `s` is just a typo for `x`"
+      ],
+      "answer": 0,
+      "explanation": "The `s` in the owner's x place is **setuid** (`chmod +s` or 4xxx, Lecture 3), as on `/bin/passwd`; 1xxx is sticky (a `t` in the other x place), 2xxx setgid (an `s` in the group x place).",
+      "code": "-rwsr-xr-x 1 root root 68208 /bin/passwd"
     }
   ]
 }
