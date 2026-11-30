@@ -168,6 +168,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 3. A new group per exception leads to explosion. Negative permissions must be checked **first** (deny overrides allow, fail-safe): checked after the group's allow, they would never apply."
+    },
+    {
+      "type": "scq",
+      "question": "Alice is both Doctor and Nurse. Acting as **Nurse**, can she write a patient's treatment?",
+      "options": [
+        "No: she has only the permissions of her active role, and Nurse can read but not write the treatment",
+        "Yes: she has the union of the permissions of all her roles",
+        "Yes, because roles are checked from the highest to the lowest",
+        "No, because a subject can only hold one role"
+      ],
+      "answer": 0,
+      "explanation": "RBAC (Lecture 3): permissions → roles → subjects, and the subject acts in **one active role** (least privilege). The union of everything is the rule of **groups**, not roles."
     }
   ]
 }
