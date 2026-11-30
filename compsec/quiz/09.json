@@ -387,6 +387,23 @@
       ],
       "answer": 0,
       "explanation": "The course closes on it: the root cause is always trusting input you do not control. The logger (high) took low data unsanitized (BIBA), and loaded remote code (CWE-829/494)."
+    },
+    {
+      "type": "mcq",
+      "question": "A bank's transfer page uses `GET /transfer?to=X&amount=Y` with cookie-based sessions, and its cookies are `SameSite=Lax`. Which statements are right?",
+      "options": [
+        "A GET that changes state breaks the \"side-effect free\" defence",
+        "Lax cookies are still sent on top-level GET navigations, so a link can still forge a transfer",
+        "An anti-CSRF token in the request would stop the forged link",
+        "SameSite solves every CSRF, so the bank is safe",
+        "SOP blocks the forged link because it comes from another site"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 9: SameSite solves many cases but not a state-changing GET. Make transfers POST with a token (a fresh secret the attacker cannot guess)."
     }
   ]
 }
