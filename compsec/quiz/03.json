@@ -410,6 +410,12 @@
       "question": "Big systems use MAC and small ones DAC.",
       "answer": false,
       "explanation": "Not a question of scale (Lecture 3): it is about **who decides**. Test: can Alice decide alone who reads the file she created? Yes → DAC (a huge social network), no → MAC."
+    },
+    {
+      "type": "tf",
+      "question": "`sudo` runs one command as root, whereas `su` (by default) switches to root for everything that follows.",
+      "answer": true,
+      "explanation": "Lecture 3: never log in as root; `su` is dangerous since nothing afterwards is checked. root is in the TCB."
     }
   ]
 }
