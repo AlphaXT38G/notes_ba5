@@ -30,6 +30,18 @@
         2
       ],
       "explanation": "Lecture 7: password, biometrics, token. Location, behaviour and social ties are the **modern** ones (soft biometrics), already used by banking apps."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **salt**, in password storage?",
+      "options": [
+        "A random value per password, stored in clear next to H(password ‖ salt)",
+        "A secret key, the same for all passwords, kept on another server",
+        "A random value that must be kept secret, like the password",
+        "A second hash applied to the first one"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7, option 3: the same password looks different for every user, so a dictionary must be redone for each salt. The salt is **public**; a secret key on a second server is a different defence."
     }
   ]
 }
