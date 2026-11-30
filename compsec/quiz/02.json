@@ -289,6 +289,12 @@
       "question": "Fail-safe defaults: when an error leaves the system in an uncertain state, the safe reaction is to go back to a known safe state (deny, stop, roll back), not to try to fix it.",
       "answer": true,
       "explanation": "After an error the state is unknown, so steps \"towards a fix\" may not be safe. The space of non-permissions is infinite, so a blacklist always forgets something; a missing permission is easy to detect and solve."
+    },
+    {
+      "type": "tf",
+      "question": "Least common mechanism forbids reusing the same well-tested library in several programs.",
+      "answer": false,
+      "explanation": "It is about **mechanisms**, not code: reusable code tested many times **helps** security. The problem is the isolation of **data** between users (Lecture 2)."
     }
   ]
 }
