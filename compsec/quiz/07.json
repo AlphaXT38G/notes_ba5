@@ -103,6 +103,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: with a small space Eve records answers until the same R comes back (or predicts it). Same idea as the anti-CSRF token (Lecture 9) and the nonces of Lecture 6."
+    },
+    {
+      "type": "scq",
+      "question": "Why is storing passwords **encrypted** not enough?",
+      "options": [
+        "The key must be on the same machine to check logins, so whoever steals the file can steal the key",
+        "Encryption is too slow for logins",
+        "Encrypted passwords cannot be compared",
+        "Encryption makes passwords longer"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7, option 1: steal file + key ⇒ every password. Hashing needs no key."
     }
   ]
 }
