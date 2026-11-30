@@ -202,7 +202,9 @@ make the reader **understand** the course, not recite it, and to train for the e
    absurd answers. In the generator or by hand, writing the right option first is fine: options
    are shuffled.
 7. **Every question has an `explanation`** that says why the right answer is right **and why each
-   trap is wrong**, and points to the notion of the course (lecture, section, example).### Check it, see it
+   trap is wrong**, and points to the notion of the course (lecture, section, example).
+8. **A missing question type is not worked around**: if a notion needs a type the engine does not
+   have, say so and propose to add it to quiz-engine (its `AGENTS.md`, "Adding a question type").### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
 with the file and the question, and that quiz is left out of the site. Check before pushing, and
