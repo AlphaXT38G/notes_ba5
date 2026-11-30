@@ -321,6 +321,79 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4's indirect flow: Pepsi → Alice → IBM → Bob → Coca-Cola. Sanitized \"general market information\" can be un-labelled and shared."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the tree of MAC models.",
+      "nodes": {
+        "mac": "MAC: a central policy decides",
+        "ml": "Multilevel models (levels, dominance)",
+        "cw": {
+          "blank": [
+            "Chinese Wall",
+            "chinese wall model",
+            "brewer nash"
+          ]
+        },
+        "blp": {
+          "blank": [
+            "Bell-La Padula",
+            "BLP",
+            "Bell La Padula",
+            "Bell-LaPadula"
+          ]
+        },
+        "biba": {
+          "blank": "BIBA"
+        },
+        "conf": "Confidentiality: no read up, no write down",
+        "integ": "Integrity: no read down, no write up"
+      },
+      "rows": [
+        [
+          "mac"
+        ],
+        [
+          "ml",
+          "cw"
+        ],
+        [
+          "blp",
+          "biba"
+        ],
+        [
+          "conf",
+          "integ"
+        ]
+      ],
+      "edges": [
+        [
+          "mac",
+          "ml"
+        ],
+        [
+          "mac",
+          "cw",
+          "conflicts of interest"
+        ],
+        [
+          "ml",
+          "blp"
+        ],
+        [
+          "ml",
+          "biba"
+        ],
+        [
+          "blp",
+          "conf"
+        ],
+        [
+          "biba",
+          "integ"
+        ]
+      ],
+      "explanation": "Lecture 4's tree: the multilevel models BLP (confidentiality, key concept declassification) and BIBA (integrity, its dual, key concept sanitization); the Chinese Wall adds the subject's history."
     }
   ]
 }
