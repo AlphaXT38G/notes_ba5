@@ -132,6 +132,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: M is sent anyway, so inverting h gains nothing. Second pre-image: Eve would find M' with the same hash and reuse S. Collision: Eve prepares two messages with the same hash and gets the harmless one signed. Determinism is needed to recompute h(M)."
+    },
+    {
+      "type": "scq",
+      "question": "Eve prepares a harmless contract and a harmful one **with the same hash**, gets Bob to sign the harmless one, and attaches the signature to the harmful one. Which property did the hash fail?",
+      "options": [
+        "Collision resistance",
+        "Pre-image resistance",
+        "Second pre-image resistance",
+        "Unforgeability of the signature"
+      ],
+      "answer": 0,
+      "explanation": "Eve chose **both** messages: a collision. Second pre-image would be if she had to match a contract Bob wrote himself. The signature scheme itself was not broken: its hash was."
     }
   ]
 }
