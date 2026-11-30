@@ -77,6 +77,18 @@
         2
       ],
       "explanation": "Lecture 9: unsanitized data between subsystems; acting on unsanitized inputs / resources; defences that miss checks or only partly cover (broken complete mediation)."
+    },
+    {
+      "type": "scq",
+      "question": "`GET /skirt.php?sku=123&lang=en`. Where are the parameters, and what should a GET **not** do?",
+      "options": [
+        "In the URL's query string; it should not change data on the server",
+        "In the request body; it should not read data",
+        "In a cookie; it should not be cached",
+        "In the URL; it should not be used by search engines"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: GET parameters after `?`, separated by `&`; POST data in the body. A GET *should* be side-effect free, but nothing enforces it (`GET /user/delete?id=123` crawled by a search engine deletes a user)."
     }
   ]
 }
