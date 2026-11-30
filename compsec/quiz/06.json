@@ -225,6 +225,19 @@
       "answer": 0,
       "explanation": "ECB: C_i = E_K(M_i), so equal plaintext blocks give equal ciphertext blocks: only 2 distinct ones, and the pattern PAY/BOB/PAY/BOB shows (the ECB penguin). In CBC or CTR, with a fresh IV / nonce, the 6 blocks would all look different.",
       "img": "img/w06-ecb.svg"
+    },
+    {
+      "type": "scq",
+      "question": "CBC decryption: which formula gives M_i?",
+      "options": [
+        "M_i = D_K(C_i) ⊕ C_{i−1}, with C₀ = IV",
+        "M_i = D_K(C_i ⊕ C_{i−1})",
+        "M_i = D_K(C_i) ⊕ M_{i−1}",
+        "M_i = E_K(C_i) ⊕ C_{i−1}"
+      ],
+      "answer": 0,
+      "explanation": "Encryption is C_i = E_K(M_i ⊕ C_{i−1}); decryption undoes it in reverse order: decrypt, then XOR the previous **ciphertext** block. The traps XOR before decrypting, chain on the plaintext, or use E instead of D.",
+      "img": "img/w06-cbc.svg"
     }
   ]
 }
