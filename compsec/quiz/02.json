@@ -237,6 +237,18 @@
       ],
       "answer": 0,
       "explanation": "65 536 = 2¹⁶, so log₂ gives **16 bits**. The course: the whole IPv4 space (2³² ≈ 4 billion addresses) was scanned in about 3 minutes in 2013; picking a random port **is not hiding the service** (open design, no security through obscurity). Confusing the number of values with the number of bits is the classic slip."
+    },
+    {
+      "type": "scq",
+      "question": "The IPv4 space (2³² addresses) was scanned in about **3 minutes**. Roughly how many addresses per second is that?",
+      "options": [
+        "About 24 million per second",
+        "About 1.4 million per second",
+        "About 4 billion per second",
+        "About 400 000 per second"
+      ],
+      "answer": 0,
+      "explanation": "2³² ≈ 4.29 × 10⁹ addresses in 3 × 60 = 180 s: 4.29 × 10⁹ / 180 ≈ **2.4 × 10⁷** per second. Dividing by 3 000 instead of 180 gives 1.4 million (minutes taken as 1000 s), dividing by 1 s keeps 4 billion, and dividing by 3 × 3600 gives 400 000 (hours instead of minutes)."
     }
   ]
 }
