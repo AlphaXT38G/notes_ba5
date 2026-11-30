@@ -180,7 +180,18 @@ make the reader **understand** the course, not recite it, and to train for the e
 3. **One file per week / chapter**, named like the chapter (`01.json` for `week/01.tex`), about
    **15 to 25 questions** (more when the chapter has many definitions), with a **progressive
    difficulty**: a few warm-up questions, then application, then **2 or 3 hard questions that cross
-   several chapters**. (The quiz shuffles the questions it draws, but keep that order in the file.)### Check it, see it
+   several chapters**. (The quiz shuffles the questions it draws, but keep that order in the file.)
+4. **What to ask**:
+   - **every definition** of the course, as "which is the definition of X?" (or the reverse), the
+     wrong options being the definitions of neighbouring notions;
+   - then: **apply** a notion to a new scenario, **spot the flaw** in a piece of code or a protocol
+     (`code`), **choose the right mechanism / method** for a situation, **predict what happens** if a
+     protection / hypothesis is removed;
+   - **exam-like exercises and calculations** (sizes, probabilities, orders of magnitude, small
+     worked examples of the course's algorithms...): as `num`, or as `scq` whose wrong options are
+     the **classic mistakes** (a forgotten factor, the wrong logarithm base, bits vs. bytes, adding
+     instead of multiplying, a wrong modulus...). The explanation shows the computation **step by
+     step** and says which slip gives which wrong option.### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
 with the file and the question, and that quiz is left out of the site. Check before pushing, and
