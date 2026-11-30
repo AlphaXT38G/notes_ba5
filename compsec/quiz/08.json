@@ -60,6 +60,18 @@
       ],
       "answer": 0,
       "explanation": "STRIDE is the negation of properties (Lecture 8): Spoofing → authenticity, Tampering → integrity, **Repudiation → non-repudiation**, Information disclosure → confidentiality, Denial of service → availability, Elevation of privilege → authorization."
+    },
+    {
+      "type": "scq",
+      "question": "\"Bob the minion gains access to the system with Gru's credentials.\" Which STRIDE threat is it?",
+      "options": [
+        "Elevation of privilege",
+        "Spoofing",
+        "Tampering",
+        "Information disclosure"
+      ],
+      "answer": 0,
+      "explanation": "The course's example of E (authorization). One could argue spoofing (he pretends to be Gru), but the course files it under elevation of privilege: he gains rights he should not have."
     }
   ]
 }
