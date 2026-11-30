@@ -139,6 +139,23 @@
         2
       ],
       "explanation": "Lecture 3 table. The three wrong options are advantages of **capabilities** (stored with the subject: audit of a subject, delegation, portability)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **problems of capabilities**?",
+      "options": [
+        "Revoking one permission on an object is hard",
+        "Transferability: once given, how to prevent sharing?",
+        "Authenticity: how to check a capability is not forged?",
+        "Listing all the rights of a subject is hard",
+        "They need ambient authority"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 3. Listing a subject's rights is *easy* with capabilities (it is the row), and capabilities carry their authority explicitly: **no ambient authority**, which is why they stop confused deputies."
     }
   ]
 }
