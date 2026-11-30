@@ -24,6 +24,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: a model is neither a policy nor a mechanism; it is a way of reasoning to build policies. Who the subjects and objects are, and which mechanisms enforce it, are still the engineer's job: the devil is in the details."
+    },
+    {
+      "type": "scq",
+      "question": "What does **dominance** mean? (l₁, c₁) dominates (l₂, c₂) if and only if...",
+      "options": [
+        "l₁ ≥ l₂ **and** c₂ ⊆ c₁",
+        "l₁ ≥ l₂ **or** c₂ ⊆ c₁",
+        "l₁ ≥ l₂ and c₁ ⊆ c₂",
+        "l₁ > l₂, whatever the categories"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: a higher label **and** all the categories of the other level. A general without the Nuclear category cannot read a Nuclear paper. The traps take OR, reverse the inclusion, or forget the categories."
     }
   ]
 }
