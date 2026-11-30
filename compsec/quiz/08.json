@@ -305,6 +305,12 @@
       "question": "If a thorough penetration test finds no attack, the system can be considered secure.",
       "answer": false,
       "explanation": "Lecture 8: the attack space is never fully explored. Hence fail-safe defaults (deny unless allowed) and sanitization by whitelist."
+    },
+    {
+      "type": "tf",
+      "question": "A student may scan and test the EPFL network to train, as long as no data is damaged.",
+      "answer": false,
+      "explanation": "Lecture 8: you **cannot freely hack around**. Attacking without authorization is illegal; pentesting is done under contract, within an agreed scope."
     }
   ]
 }
