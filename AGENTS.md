@@ -191,7 +191,13 @@ make the reader **understand** the course, not recite it, and to train for the e
      worked examples of the course's algorithms...): as `num`, or as `scq` whose wrong options are
      the **classic mistakes** (a forgotten factor, the wrong logarithm base, bits vs. bytes, adding
      instead of multiplying, a wrong modulus...). The explanation shows the computation **step by
-     step** and says which slip gives which wrong option.### Check it, see it
+     step** and says which slip gives which wrong option.
+5. **Vary the types in every file**, not only `scq`: `mcq` for "which of these properties / attacks
+   / defences...", `tf` for misconceptions and traps of the course, `order` for the steps of a
+   protocol, an algorithm or an attack, `flow` for schemas (protocols to complete, trees,
+   decision flows, models; keep blanks short: a word or a formula, with the accepted variants),
+   `plot` when a curve means something (exponential vs. linear growth, a probability...), `num` for
+   numbers, and pictures (`img`, SVGs drawn in `quiz/img/`) when a schema makes the question clearer.### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
 with the file and the question, and that quiz is left out of the site. Check before pushing, and
