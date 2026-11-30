@@ -78,6 +78,19 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: a **replay attack**: Morty decrypts a valid password and accepts. Eve never learnt the password. Fix: a standard channel (TLS) and challenge-response."
+    },
+    {
+      "type": "order",
+      "question": "Put the steps of a **challenge-response** login in order.",
+      "items": [
+        "Rick: \"I want to log in\"",
+        "Morty draws a fresh random R from a large space and sends it",
+        "Rick sends Enc(password, R)",
+        "Morty checks the password and R",
+        "Morty deletes R"
+      ],
+      "explanation": "Lecture 7: R makes the answer fresh (it answers *this* request) and the password never encrypts to the same value twice. A replayed message fails since its R is deleted.",
+      "img": "img/w07-challenge.svg"
     }
   ]
 }
