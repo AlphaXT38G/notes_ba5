@@ -97,6 +97,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: e.g. modular exponentiation (easy) vs. discrete logarithm (hard) for Diffie-Hellman, or multiplying vs. factoring for RSA. The last option is a hash function (Lecture 6)."
+    },
+    {
+      "type": "scq",
+      "question": "Encrypt `ATTACK` with Caesar, K = 3.",
+      "options": [
+        "`DWWDFN`",
+        "`XQQXZH`",
+        "`BUUBDL`",
+        "`DWWDEN`"
+      ],
+      "answer": 0,
+      "explanation": "Shift each letter by +3: A→D, T→W, C→F, K→N. The traps shift by −3 (XQQXZH), by +1 (BUUBDL), or slip on C (C→E instead of F)."
     }
   ]
 }
