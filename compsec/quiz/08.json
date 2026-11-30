@@ -249,6 +249,18 @@
       ],
       "explanation": "At x = 4 (≈ 4096 frames) p ≈ 0.39, at x ≈ 4.8 it crosses 0.5, at x = 8 p ≈ 0.85, at x = 12 p ≈ 0.99: repetitions every 5000–6000 frames, as the course says. A repeated IV is a repeated key stream: a two-time pad (Lecture 5).",
       "tolerance": 0.08
+    },
+    {
+      "type": "scq",
+      "question": "Why is WEP's repeating IV fatal?",
+      "options": [
+        "Same key + same IV gives the same RC4 key stream: a repeated one-time pad; with RC4's quirks even the key falls",
+        "The IV is sent in clear, so the key can be read from it",
+        "RC4 is a block cipher used in ECB mode",
+        "A 24-bit IV means the key only has 24 bits"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8 (and 5): the IV is public by design; the problem is its **reuse**. The attacker speeds it up by spoofing MAC addresses so that the access point sends more frames."
     }
   ]
 }
