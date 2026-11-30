@@ -262,6 +262,25 @@
       ],
       "answer": 0,
       "explanation": "M₇ = D_K(C₇) ⊕ C₆: the previous ciphertext block, nothing else (no need to decrypt blocks 1 to 6). The IV is only needed for block 1."
+    },
+    {
+      "type": "mcq",
+      "question": "Which statements about **CTR** mode are true?",
+      "options": [
+        "C_i = E_K(Nonce + i) ⊕ M_i: it turns a block cipher into a stream cipher",
+        "Blocks can be encrypted and decrypted in parallel",
+        "Decryption only needs E_K, not D_K",
+        "Reusing a nonce with the same key repeats the key stream",
+        "A wrong nonce only corrupts the first block",
+        "Identical plaintext blocks give identical ciphertext blocks"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 6. A wrong nonce shifts every counter, so every block is wrong; equal blocks look different since each counter is different. A reused nonce is a two-time pad (Lecture 5)."
     }
   ]
 }
