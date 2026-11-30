@@ -36,6 +36,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 1: non-repudiation (e.g. paying online; digital signatures, Lecture 6) forbids saying \"I never did that\". The traps are **anonymity**, **authenticity** and **integrity**."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **security policy**?",
+      "options": [
+        "A high-level description of the security properties that must hold, in relation to assets and principals",
+        "A description of the resources and capabilities of the adversary",
+        "A technical mechanism that ensures the properties hold against the adversary",
+        "A rigorous argument that the mechanisms maintain the properties"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: the **policy** says *what* must hold (properties, on assets, for principals). The traps are the **threat model** (the adversary's resources and capabilities), a **security mechanism**, and a **security argument**."
     }
   ]
 }
