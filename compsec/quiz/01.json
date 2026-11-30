@@ -147,6 +147,12 @@
       "question": "\"This system is secure\" is a meaningful statement on its own.",
       "answer": false,
       "explanation": "Lecture 1: the sentence is void of content. Only \"secure **under this threat model**\" means something: a system is secure if an adversary constrained by a specific threat model cannot violate the policy."
+    },
+    {
+      "type": "tf",
+      "question": "Since the adversary rarely finds them, very low-probability failures can be ignored when designing a secure system.",
+      "answer": false,
+      "explanation": "That is the reasoning of safety/robustness against *random* errors. A **strategic adversary** makes the worst case happen whenever it pays: if a bad event is possible, the adversary will provoke it (Lecture 1)."
     }
   ]
 }
