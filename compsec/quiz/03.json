@@ -392,6 +392,18 @@
         "A handle is given (or not); later uses go through the handle"
       ],
       "explanation": "Lecture 3: the DACL is compared with the access token **when the handle is created**; without permission, no handle. Negative ACEs come first so an earlier allow cannot bypass a denial."
+    },
+    {
+      "type": "scq",
+      "question": "A DACL: ACE1 *deny* Andrew read/write/execute; ACE2 *allow* Group A write; ACE3 *allow* Everyone read/execute. Andrew is in groups A, B, C. What does Andrew's thread get?",
+      "options": [
+        "Nothing: ACE1 denies him, and deny entries come first",
+        "Write, from ACE2",
+        "Read and execute, from ACE3",
+        "Write, read and execute: allows add up"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3's example. Jane, in group A only, gets write (ACE2) and read/execute (ACE3). Andrew is stopped by the negative entry, evaluated first (fail-safe)."
     }
   ]
 }
