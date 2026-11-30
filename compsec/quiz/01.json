@@ -315,6 +315,18 @@
       "question": "To break the system, the attacker needs one way to violate one property; to claim security, the defender must show that no strategy of the adversary violates the policy.",
       "answer": true,
       "explanation": "This asymmetry (Lecture 1) is why security is hard: one hole is enough for the attacker, the defender must exclude all of them, within the threat model."
+    },
+    {
+      "type": "scq",
+      "question": "Bank of America's \"Keep the change\" rounds each purchase up to the next dollar and saves the difference; for the first three months it does not charge the rounding, it only adds the cents to the savings. What does the **security mindset** spot?",
+      "options": [
+        "Many tiny purchases priced $X.01 each yield $0.99 of free savings",
+        "Customers may forget how much they saved",
+        "The bank cannot round amounts that are already whole dollars",
+        "Purchases above $100 overflow the savings account"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 0: \"Good engineering is about how things can be made to work; the security mindset is about how they can be made to **fail**\" (Schneier). The adversary picks the inputs that maximize the gain: $0.01 purchases."
     }
   ]
 }
