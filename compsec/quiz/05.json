@@ -24,6 +24,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: a secure scheme forces the attacker into brute force over the key space. But a big key space is not enough (substitution cipher)."
+    },
+    {
+      "type": "scq",
+      "question": "What does **\"N bits of security\"** mean?",
+      "options": [
+        "The best attack needs about 2ᴺ attempts",
+        "The key is N bits long",
+        "The best attack needs about N attempts",
+        "The best attack needs about N² attempts"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: an N-bit key should give close to N bits of security. A 1024-bit key broken in 2⁴⁰ attempts has 40 bits of security and is considered **broken** (faster than brute force), even if 2⁴⁰ were still a lot of work."
     }
   ]
 }
