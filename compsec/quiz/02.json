@@ -266,6 +266,23 @@
         2
       ],
       "explanation": "Lecture 2: performance, **TOCTOU**, distribution. It does not need secrecy (open design is compatible), and it goes together with fail-safe defaults."
+    },
+    {
+      "type": "mcq",
+      "question": "What are the problems of **separation of privilege** given in the course?",
+      "options": [
+        "Availability: all conditions are needed, e.g. no phone, no bank login",
+        "Responsibility: with several people, nobody in particular is accountable",
+        "Complexity: how and when are the conditions combined?",
+        "It makes the TCB bigger than a single admin would",
+        "It requires open design"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 2: availability, responsibility, complexity (recall economy of mechanism)."
     }
   ]
 }
