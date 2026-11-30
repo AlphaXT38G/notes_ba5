@@ -180,6 +180,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 8: the threat model was right in the 1990s and wrong today (commodity hardware). Mutual authentication (Lecture 7) would have stopped it."
+    },
+    {
+      "type": "scq",
+      "question": "Car ECUs talk over the CAN bus, designed for an adversary **inside** the car. Once ECUs are reachable over GSM/WiFi, a remote attacker stops a Jeep on the highway. Which step was exploited?",
+      "options": [
+        "Policy and threat model: unforeseen access capabilities",
+        "Design: weak cryptographic primitives",
+        "Implementation: a missing bounds check",
+        "Misidentified assets"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: the adversary got **remote access** to functions the threat model only exposed to someone physically in the car. Same for weakly protected IoT devices (the Smart Grid)."
     }
   ]
 }
