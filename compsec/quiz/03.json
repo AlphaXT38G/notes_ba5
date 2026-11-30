@@ -48,6 +48,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 3: ACL = column, with the object (`file3: {(Alice, read), (Bob, read/write)}`); a **capability** list is the row, carried by the subject. Blanks are not stored."
+    },
+    {
+      "type": "scq",
+      "question": "What is **ambient authority**?",
+      "options": [
+        "An action succeeds by naming only the operation and the objects; the subject with the authority is implicit",
+        "Authority given to every user of the system by default",
+        "A capability that can be passed freely from one subject to another",
+        "The authority of the administrator over every object"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: in `open(\"file1\", \"rw\")` the subject is missing, it is understood to be the process owner. Convenient, but the program cannot say *for whom* it acts: the root of the **confused deputy**."
     }
   ]
 }
