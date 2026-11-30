@@ -238,6 +238,18 @@
       ],
       "answer": 0,
       "explanation": "BIBA is the **dual** of BLP: dirty data must not flow up. A high subject reading low data would be corrupted; a low subject writing high data would corrupt it."
+    },
+    {
+      "type": "scq",
+      "question": "Under BIBA, which action is **allowed**?",
+      "options": [
+        "The bank director writes a rule that every employee then reads",
+        "An employee rewrites the director's rule",
+        "The OS (high integrity) reads a file downloaded from the web (low) to configure itself",
+        "A web page in the browser writes into the system's configuration files"
+      ],
+      "answer": 0,
+      "explanation": "High writes down, low reads up: fine. The other three are a write up, a read down, and a write up (Lecture 4: a web application should at most write `/tmp`)."
     }
   ]
 }
