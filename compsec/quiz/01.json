@@ -120,6 +120,21 @@
       ],
       "answer": 0,
       "explanation": "Lecture 1: the adversary is a malicious entity aiming to breach the policy, and it is **strategic**: the best attack within its resources. It is not all-powerful: a useful threat model must **constrain** it, otherwise no security argument is possible."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **assets** (objects) of a security policy, and not principals?",
+      "options": [
+        "The salary file",
+        "The memory of the server",
+        "The payroll program",
+        "The HR employee"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 1: **assets** = anything of value that needs protection (data, files, memory...). **Principals** = people, programs, services... that act: the payroll program and the employee are principals."
     }
   ]
 }
