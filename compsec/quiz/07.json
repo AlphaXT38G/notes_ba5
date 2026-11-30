@@ -381,6 +381,12 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: h^(n+1)(seed) = h(h^n(seed)) = h(v_n), and **anyone can compute a hash**. A keyed function f, keyed with the secret shared with the server, stops this (the same reason MACs need a key)."
+    },
+    {
+      "type": "tf",
+      "question": "Storing and processing a biometric template **locally** (on the phone) is more privacy-preserving, but harder to secure and to update, than doing it remotely.",
+      "answer": true,
+      "explanation": "Lecture 7: local = the server never sees the biometric; remote = easier to secure and update, less privacy-friendly."
     }
   ]
 }
