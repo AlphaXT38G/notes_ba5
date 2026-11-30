@@ -227,6 +227,19 @@
         2
       ],
       "explanation": "Lecture 3: (1) expensive and error-prone, (2) ambient authority stays but is checked, (3) removes the ambient authority. Hiding names is obscurity (open design, Lecture 2)."
+    },
+    {
+      "type": "scq",
+      "question": "`-rwxr-x--- 1 alice devs ... run.sh`. Bob is **not** alice and is in group `devs`. What may Bob do?",
+      "options": [
+        "Read and execute, not write",
+        "Everything: owner bits apply to group members too",
+        "Nothing: `---` applies to him",
+        "Read only: execute needs to be the owner"
+      ],
+      "answer": 0,
+      "explanation": "Order matters (Lecture 3): owner? no. In the file's group? yes → **group bits** `r-x`. Only that class is checked.",
+      "code": "-rwxr-x--- 1 alice devs 512 Sep 24 11:35 run.sh"
     }
   ]
 }
