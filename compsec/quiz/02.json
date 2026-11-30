@@ -301,6 +301,23 @@
       "question": "Penetration testing can give the assurance that a mechanism has no flaw, if it is long enough.",
       "answer": false,
       "explanation": "Penetration testing is valuable but cannot give assurance: one cannot test every input the adversary may choose. Only a mechanism small and simple enough to be checked completely can (economy of mechanism)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which statements about **compromise recording** (tamper-evident logs) are true?",
+      "options": [
+        "The log needs its own protection, or the adversary erases it",
+        "A log can itself be a privacy vulnerability",
+        "Knowing that keys leaked does not bring them back",
+        "Logging guarantees that every compromise is detected",
+        "Logs make the other mechanisms unnecessary"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 2: logs are not magic: recovery may be impossible, the log's integrity and availability need protection, and a log of who talks to an oncologist reveals health data. **Logging is not a guarantee that the compromise is detected.**"
     }
   ]
 }
