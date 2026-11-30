@@ -402,6 +402,23 @@
       ],
       "answer": 0,
       "explanation": "Principles pull against each other (Lecture 2 recap): one monitor is small and checks every access, but it is shared by everybody, so its failure breaks the policy for all. The course: follow the one better for security, and know the risk of the one you bend."
+    },
+    {
+      "type": "mcq",
+      "question": "Which pairs (example → principle it breaks) are right?",
+      "options": [
+        "GSM's secret A5/1 cipher, reverse engineered → open design",
+        "A setuid-root Python interpreter → least privilege",
+        "A password policy so complex that users write passwords on sticky notes → psychological acceptability",
+        "A per-user private temp directory → least common mechanism",
+        "Two keys to open a safe → economy of mechanism"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A per-user temp directory *follows* least common mechanism, and two keys *follow* separation of privilege. A setuid-root interpreter gives full root to anyone for any action (Lecture 3). GSM: Lectures 2, 5 and 8."
     }
   ]
 }
