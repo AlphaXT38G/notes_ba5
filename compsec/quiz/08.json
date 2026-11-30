@@ -261,6 +261,19 @@
       ],
       "answer": 0,
       "explanation": "Lecture 8 (and 5): the IV is public by design; the problem is its **reuse**. The attacker speeds it up by spoofing MAC addresses so that the access point sends more frames."
+    },
+    {
+      "type": "scq",
+      "question": "`someone ALL=(ALL, !root) /usr/bin/vi`. Why does `sudo -u#-1 vi` give a root `vi`?",
+      "options": [
+        "The \"not root\" check sees −1, not 0, but the UID-changing routine reads −1 as \"do nothing\", and sudo itself runs as root (setuid)",
+        "−1 is the UID of nobody, which has every right",
+        "sudo adds 1 to the UID, so −1 becomes 0",
+        "vi is setuid root, so it always runs as root"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8, CVE-2019-14287: the check and the action did not understand the same number the same way. −1 is also 4294967295 as an unsigned 32-bit value. Only exploitable with such \"all except root\" rules.",
+      "code": "someone ALL=(ALL, !root) /usr/bin/vi\n\nsudo -u#1003 vi   # runs as otheruser: allowed\nsudo -u#0 vi      # refused: not allowed as root\nsudo -u#-1 vi     # root!"
     }
   ]
 }
