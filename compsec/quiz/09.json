@@ -186,6 +186,18 @@
       "answer": 0,
       "explanation": "Lecture 9, CWE-352: the browser attaches the HR cookie (ambient authority), `$_SESSION` names the victim (origin account), `$_POST` names the attacker (destination). SOP allows sending a simple POST.",
       "code": "session_start();\nif (! session_is_registered(\"username\")) { exit; }\n$origin = findAccount($_SESSION['username']);\n$dest   = findAccount($_POST['firstname'], $_POST['lastname']);\nsend_money($origin, $dest, $_POST['amount']);"
+    },
+    {
+      "type": "scq",
+      "question": "CSRF is an instance of which earlier problem?",
+      "options": [
+        "The confused deputy, enabled by ambient authority (Lecture 3)",
+        "The covert channel (Lecture 4)",
+        "The replay attack (Lecture 7)",
+        "The man in the middle (Lecture 5)"
+      ],
+      "answer": 0,
+      "explanation": "The victim's browser (the deputy) is confused into an action that seems authorized by her. Like the pay-per-use compiler writing into `bill` with its own rights."
     }
   ]
 }
