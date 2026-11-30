@@ -283,6 +283,12 @@
         2
       ],
       "explanation": "Lecture 2: availability, responsibility, complexity (recall economy of mechanism)."
+    },
+    {
+      "type": "tf",
+      "question": "Fail-safe defaults: when an error leaves the system in an uncertain state, the safe reaction is to go back to a known safe state (deny, stop, roll back), not to try to fix it.",
+      "answer": true,
+      "explanation": "After an error the state is unknown, so steps \"towards a fix\" may not be safe. The space of non-permissions is infinite, so a blacklist always forgets something; a missing permission is easy to detect and solve."
     }
   ]
 }
