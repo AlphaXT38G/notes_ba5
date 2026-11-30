@@ -115,6 +115,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7, option 1: steal file + key ⇒ every password. Hashing needs no key."
+    },
+    {
+      "type": "scq",
+      "question": "Passwords are stored as H(password), with a fast unsalted hash. Which attack does the course describe?",
+      "options": [
+        "An offline dictionary attack: hash every word of a dictionary once and look the hashes up in the stolen file",
+        "A replay attack on the login channel",
+        "Inverting the hash, which pre-image resistance forbids",
+        "A timing attack on the comparison"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: anyone can hash, users pick common passwords, the 8-character space is explorable, GPUs run it in parallel, and the dictionary (or a rainbow table) is reused for every file. LinkedIn 2012: unsalted SHA-1, 90 % recovered."
     }
   ]
 }
