@@ -180,6 +180,23 @@
       ],
       "answer": 0,
       "explanation": "RBAC (Lecture 3): permissions → roles → subjects, and the subject acts in **one active role** (least privilege). The union of everything is the rule of **groups**, not roles."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are the **problems of RBAC** listed in the course?",
+      "options": [
+        "Role explosion: fine-grained roles everywhere",
+        "Limited expressiveness: \"Alice's doctor\" vs. \"any doctor\"",
+        "Separation of duty: two doctors must be distinct, but two Doctor roles look the same",
+        "Roles cannot be revoked",
+        "Each subject can only have one role"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 3. A subject may have several roles (Alice is Doctor and Nurse), only one is active at a time; revoking a role is simple."
     }
   ]
 }
