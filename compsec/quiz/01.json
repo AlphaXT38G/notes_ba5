@@ -185,6 +185,18 @@
       "answer": 0,
       "explanation": "Two-factor authentication is the course's example of **defence in depth** (AND): the strongest mechanism sets the strength. Security does **not** increase linearly with the number of mechanisms.",
       "img": "img/w01-composition.svg"
+    },
+    {
+      "type": "scq",
+      "question": "An account can be opened **either** with the password **or** by answering the recovery question \"What is your pet's name?\". How do the two mechanisms compose?",
+      "options": [
+        "Weakest link: the adversary only needs one of the two, so the weaker one sets the strength",
+        "Defence in depth: the adversary must break both",
+        "They compose linearly: the account is as strong as both together",
+        "It depends only on the password's strength"
+      ],
+      "answer": 0,
+      "explanation": "Password recovery with a security question is the course's **weakest link** example (OR): either secret opens the account, so adding the question made it *weaker*. Here the pet's name is probably on social networks."
     }
   ]
 }
