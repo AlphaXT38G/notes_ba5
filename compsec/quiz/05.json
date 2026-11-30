@@ -133,6 +133,18 @@
       ],
       "answer": 0,
       "explanation": "log₂(26!) ≈ 88.4. But the cipher keeps the statistics of the language: with a long ciphertext, frequency analysis makes the key space **irrelevant**. Big key space: necessary, not sufficient."
+    },
+    {
+      "type": "scq",
+      "question": "Under a **CPA**, how many queries does Eve need to recover a substitution cipher's whole key?",
+      "options": [
+        "One: the encryption of `abcdefghijklmnopqrstuvwxyz` is the permutation itself",
+        "26 queries, one per letter",
+        "26! queries",
+        "None: CPA gives no advantage over KPA here"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: the substitution cipher is completely broken by one chosen plaintext."
     }
   ]
 }
