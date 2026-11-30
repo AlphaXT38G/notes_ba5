@@ -193,6 +193,18 @@
       "answer": 0,
       "explanation": "The shared `/tmp` is a mechanism common to low-privilege users and root processes: an unintended path between them (symlink attack, Lecture 2). Fix: a private temporary directory per user.",
       "code": "# run by root\necho \"Service is starting...\" > /tmp/starting.log\n\n# run before, by an ordinary user\nln -s /var/log/dmesg /tmp/starting.log"
+    },
+    {
+      "type": "scq",
+      "question": "A single manager can create a vendor, create an order **and** approve its payment; a corrupted manager pays a shell company. The fix splits the roles between Procurement and Finance. Which principle is it?",
+      "options": [
+        "Separation of privilege",
+        "Least common mechanism",
+        "Least privilege",
+        "Fail-safe defaults"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2's payment example, with a threat model where at most one principal is corrupted: no single breach of trust may suffice. It is \"checks and balances\". Least privilege alone would not force two people to collude."
     }
   ]
 }
