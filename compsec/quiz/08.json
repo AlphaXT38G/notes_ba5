@@ -12,6 +12,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 8: each step of the defender's process (Lecture 1) is a place where a mistake can be exploited. The traps are **P.A.S.T.A.**, pentesting, and the **CWE** (Lecture 9)."
+    },
+    {
+      "type": "scq",
+      "question": "What is **threat modelling**?",
+      "options": [
+        "The process of identifying potential threats and unprotected resources, to prioritize where to put security mechanisms",
+        "Describing the adversary's capabilities and resources",
+        "Writing the security policy",
+        "Simulating attacks on a production system"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: \"what can go wrong?\" — the most relevant threats, what problems they cause, where to put effort. The first trap is the threat model itself (Lecture 1), an input of the process."
     }
   ]
 }
