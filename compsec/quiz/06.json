@@ -36,6 +36,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: here M is **fixed** by the challenge. Collisions must exist (infinitely many inputs, finitely many outputs): they must only be hard to find."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **MAC** (message authentication code)?",
+      "options": [
+        "A short tag MAC_K(M) computed with a shared secret key, hard to produce for a message without K",
+        "A signature made with the sender's secret key and checked with his public key",
+        "The hash of the message, sent along with it",
+        "The network address of the sender's machine"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: integrity + authentication between the two key holders, but **no non-repudiation**. A plain hash is computable by anyone (Eve can replace both), and a MAC address is a network thing."
     }
   ]
 }
