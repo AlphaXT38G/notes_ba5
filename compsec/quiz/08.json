@@ -234,6 +234,21 @@
       ],
       "answer": 0,
       "explanation": "Lecture 8: √(2²⁴) = 2¹²: the same birthday bound as hash collisions (n/2 bits, Lecture 6). 2²⁴ is the number of IVs and 2²³ half of it: the birthday bound is a **square root**, not a fraction of the space; 24 confuses bits with values. A busy network sends 4096 frames in seconds."
+    },
+    {
+      "type": "plot",
+      "question": "Probability that a WEP IV has repeated after x **thousand** random frames, p ≈ 1 − e^(−(1000x)²/2²⁵) (2²⁴ IVs). Draw it for x from 0 to 12.",
+      "fn": "1-exp(-(1000x)^2/33554432)",
+      "x": [
+        0,
+        12
+      ],
+      "y": [
+        0,
+        1
+      ],
+      "explanation": "At x = 4 (≈ 4096 frames) p ≈ 0.39, at x ≈ 4.8 it crosses 0.5, at x = 8 p ≈ 0.85, at x = 12 p ≈ 0.99: repetitions every 5000–6000 frames, as the course says. A repeated IV is a repeated key stream: a two-time pad (Lecture 5).",
+      "tolerance": 0.08
     }
   ]
 }
