@@ -159,6 +159,11 @@ type `1 000`, `1'000`, `4,6` or `2.5e6`:
 ```json
 {"type": "num", "question": "Bits of entropy of 8 random lowercase letters?", "answer": 37.6, "tolerance": 0.2, "unit": "bits"}
 ```
+
+Any question can also show a **picture** of the quiz folder under its text (`"img": "img/lattice.svg"`:
+a schema, a diagram; draw SVGs with their own white background so they stay readable on the dark
+screens) and an **extract of code** kept line by line (`"code": "for i in range(3):\n    print(i)"`),
+for "find the flaw" questions.
 ### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
