@@ -327,6 +327,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 0: \"Good engineering is about how things can be made to work; the security mindset is about how they can be made to **fail**\" (Schneier). The adversary picks the inputs that maximize the gain: $0.01 purchases."
+    },
+    {
+      "type": "scq",
+      "question": "A hospital's policy protects patient records; its threat model says \"the adversary is an outsider on the Internet\". A nurse sells records to a journalist. What does the course say?",
+      "options": [
+        "The system may well be secure under its threat model: the insider was outside it, so the policy gave no guarantee against her",
+        "The system was insecure because security must hold against every adversary",
+        "The nurse is a principal, so she cannot be the adversary and this is not a security problem",
+        "The security argument proves that the attack did not happen"
+      ],
+      "answer": 0,
+      "explanation": "Policies are written **within** a threat model and give no guarantee outside it (Lecture 1). Misidentified capabilities (an insider) are exactly step 1 of the attack engineering process (Lecture 8). The nurse is a principal for her job, but the policy must consider that principals can be corrupted."
     }
   ]
 }
