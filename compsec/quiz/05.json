@@ -223,6 +223,18 @@
       ],
       "answer": 0,
       "explanation": "C₁ ⊕ C₂ = (M₁⊕K) ⊕ (M₂⊕K) = M₁ ⊕ M₂ = `1000 1010`: the key cancels out. That is not the key, and perfect secrecy holds only for a key **used once**. With a dictionary of 5-letter words she can then find M₁, M₂ and K."
+    },
+    {
+      "type": "scq",
+      "question": "In ASCII, letters start with `01` and the space with `00`. At one position, the first two bits of M₁ ⊕ M₂ are `01`. What does Eve learn?",
+      "options": [
+        "One of the two messages has a space at this position, the other a letter",
+        "Both messages have a letter there",
+        "Both have a space there",
+        "The key bit is 1 there"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: 01 ⊕ 01 = 00 (two letters), 00 ⊕ 00 = 00 (two spaces), 01 ⊕ 00 = **01**: one space, one letter. Word boundaries leak, feeding frequency analysis."
     }
   ]
 }
