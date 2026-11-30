@@ -253,6 +253,18 @@
       "answer": 0,
       "explanation": "Lecture 3's warning: **only one class is checked**, owner first. Being in the group does not help the owner. (She can still `chmod` it back, since she owns it.)",
       "code": "----rwx--- 1 carol staff 128 Sep 24 12:00 notes.txt"
+    },
+    {
+      "type": "scq",
+      "question": "Which permissions does `chmod 754 file` give?",
+      "options": [
+        "`rwxr-xr--`",
+        "`rwxr-xr-x`",
+        "`rw-r-xr--`",
+        "`r-xrw-r--`"
+      ],
+      "answer": 0,
+      "explanation": "Each digit is r=4, w=2, x=1 for owner, group, other: 7 = 4+2+1 = rwx, 5 = 4+1 = r-x, 4 = r--. The traps read 4 as r-x, 6 instead of 7, or swap owner and group."
     }
   ]
 }
