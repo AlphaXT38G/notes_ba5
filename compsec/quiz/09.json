@@ -36,6 +36,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9. STRIDE (Lecture 8) reasons about what the adversary can do; the CWE lists known errors not to repeat. CVEs (Lecture 0) are concrete vulnerabilities, e.g. Log4Shell."
+    },
+    {
+      "type": "scq",
+      "question": "What is an **origin**, for the Same Origin Policy?",
+      "options": [
+        "The triple (protocol, host, port)",
+        "The domain name only",
+        "The IP address of the server",
+        "The full URL, path included"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: `https://example.com/a` and `https://example.com/b` have the same origin; a different protocol, host (www.) or port does not."
     }
   ]
 }
