@@ -416,6 +416,18 @@
       "question": "`sudo` runs one command as root, whereas `su` (by default) switches to root for everything that follows.",
       "answer": true,
       "explanation": "Lecture 3: never log in as root; `su` is dangerous since nothing afterwards is checked. root is in the TCB."
+    },
+    {
+      "type": "scq",
+      "question": "A system administrator makes `/usr/bin/python3` setuid root \"so that students can run the lab scripts that need root\". What is the problem?",
+      "options": [
+        "Anyone gets a root shell with `python3 -c 'import os; os.setuid(0); os.system(\"/bin/sh\")'`: a general-purpose program in the TCB, against least privilege",
+        "None, as long as the lab scripts are audited",
+        "Python ignores the setuid bit, so the scripts still fail",
+        "Only the owner of python3 can now run it"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: a setuid-root program runs as root whoever launches it, and the launcher controls its input. Never make an interpreter or editor setuid; prefer small audited programs, dropping privileges, or `sudo` limited to one command."
     }
   ]
 }
