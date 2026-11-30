@@ -176,7 +176,11 @@ make the reader **understand** the course, not recite it, and to train for the e
    not from general knowledge of the field. Something the course does not cover (an exercise the
    student asked for anyway) says so in its question, e.g. "(Not computed in the course...)".
 2. **First list the notions of each week or chapter** and show the list (to the user, or in the PR)
-   before writing the quizzes. Every important notion of the week must be tested.### Check it, see it
+   before writing the quizzes. Every important notion of the week must be tested.
+3. **One file per week / chapter**, named like the chapter (`01.json` for `week/01.tex`), about
+   **15 to 25 questions** (more when the chapter has many definitions), with a **progressive
+   difficulty**: a few warm-up questions, then application, then **2 or 3 hard questions that cross
+   several chapters**. (The quiz shuffles the questions it draws, but keep that order in the file.)### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
 with the file and the question, and that quiz is left out of the site. Check before pushing, and
