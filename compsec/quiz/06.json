@@ -296,6 +296,18 @@
         1
       ],
       "explanation": "Lecture 6: the opposite profile of stream ciphers. Block ciphers are slower (a whole block must be accumulated) and propagate errors in some modes (CBC)."
+    },
+    {
+      "type": "scq",
+      "question": "Alice and Bob share a MAC key. Charlie is shown {M = \"I don't like Charlie\"; MAC_K(M)}. What can he conclude?",
+      "options": [
+        "That Alice or Bob wrote it, but not which one",
+        "That Bob wrote it, since he sent it",
+        "That Alice wrote it",
+        "Nothing at all: MACs only give confidentiality"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: both hold K, so both can compute the tag: **repudiation**. A signature (one secret key, one owner) would convince a third party."
     }
   ]
 }
