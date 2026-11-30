@@ -399,6 +399,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: building authentication protocols is hard, **don't design your own**."
+    },
+    {
+      "type": "scq",
+      "question": "A service stores passwords as unsalted MD5 and allows **unlimited** login attempts. In the CWE terms of Lecture 9, which two porous defences is that?",
+      "options": [
+        "CWE-759 (one-way hash without a salt) and CWE-307 (no restriction of excessive authentication attempts)",
+        "CWE-79 (XSS) and CWE-352 (CSRF)",
+        "CWE-494 (code without integrity check) and CWE-829 (untrusted include)",
+        "CWE-78 (OS command injection) and CWE-22 (path traversal)"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9 maps porous defences to Lecture 7: CWE-759 enables offline dictionary attacks after a leak, CWE-307 online guessing. MD5 is also CWE-327 (broken algorithm, Lecture 6)."
     }
   ]
 }
