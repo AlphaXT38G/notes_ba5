@@ -204,6 +204,84 @@
       "question": "The Same Origin Policy stops CSRF, because the attacker's page and the HR site have different origins.",
       "answer": false,
       "explanation": "SOP stops **reading** another origin's data, and still lets a page **send** simple requests (GET, POST). CSRF only sends; it never needs to read the answer (Lecture 9)."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the CSRF attack: what the browser keeps after login, the HTTP method of the forged request, and the classic problem CSRF is an instance of.",
+      "nodes": {
+        "login": "Victim logs into the HR site",
+        "cookie": {
+          "blank": [
+            "cookie",
+            "session cookie",
+            "cookies",
+            "a cookie"
+          ]
+        },
+        "visit": "Victim visits the attacker's page",
+        "post": {
+          "blank": [
+            "POST",
+            "a POST",
+            "POST request"
+          ]
+        },
+        "pay": "HR accepts the session and pays the attacker",
+        "cd": {
+          "blank": [
+            "confused deputy",
+            "the confused deputy",
+            "confused deputy problem"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "login"
+        ],
+        [
+          "cookie"
+        ],
+        [
+          "visit"
+        ],
+        [
+          "post"
+        ],
+        [
+          "pay"
+        ],
+        [
+          "cd"
+        ]
+      ],
+      "edges": [
+        [
+          "login",
+          "cookie",
+          "browser stores"
+        ],
+        [
+          "cookie",
+          "visit"
+        ],
+        [
+          "visit",
+          "post",
+          "hidden form + victim's cookie"
+        ],
+        [
+          "post",
+          "pay"
+        ],
+        [
+          "pay",
+          "cd",
+          "an instance of"
+        ]
+      ],
+      "explanation": "Lecture 9's four steps: log in, the browser keeps the **cookie**, a malicious page makes the browser send a **POST** to HR with the attacker's data and the victim's cookie, HR accepts and pays. A **confused deputy** (Lecture 3) enabled by ambient authority.",
+      "img": "img/w09-csrf.svg"
     }
   ]
 }
