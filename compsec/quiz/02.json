@@ -156,6 +156,18 @@
       ],
       "answer": 0,
       "explanation": "The \"Gold Member\" cookie (Lecture 2): the access is checked once, not at every access to every object. The database was correctly updated; the check was simply never redone."
+    },
+    {
+      "type": "scq",
+      "question": "For a while, MongoDB's default installation had authentication off and listened on **all interfaces** (0.0.0.0). Which principle did it break?",
+      "options": [
+        "Fail-safe defaults",
+        "Economy of mechanism",
+        "Complete mediation",
+        "Least common mechanism"
+      ],
+      "answer": 0,
+      "explanation": "A dangerous default: the safe state must be the default, not something users must configure from the manual. Attackers scanned the Internet and left ransom notes (ransomware, Lecture 2)."
     }
   ]
 }
