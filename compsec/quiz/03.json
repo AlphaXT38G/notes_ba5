@@ -197,6 +197,19 @@
         2
       ],
       "explanation": "Lecture 3. A subject may have several roles (Alice is Doctor and Nurse), only one is active at a time; revoking a role is simple."
+    },
+    {
+      "type": "scq",
+      "question": "The pay-per-use compiler takes `(input, output)`, writes usage into `bill` and errors into `output`. Alice can only read `bill`. She calls the compiler with `(input, bill)`. What happens and why?",
+      "options": [
+        "`bill` is overwritten with error messages: the compiler writes it with its own authority (confused deputy)",
+        "The call fails: Alice cannot write `bill`, so the compiler cannot either",
+        "The compiler detects that `output = bill` because ACLs record who called it",
+        "Nothing: the compiler writes errors only when the input is wrong"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: ACL systems check the rights of the process (ambient authority), i.e. the compiler's, which may write `bill`. Fixes: re-implement access control in the deputy, let it check the caller's rights, or **capabilities** (Alice cannot hand over a capability to write `bill`).",
+      "img": "img/w03-compiler.svg"
     }
   ]
 }
