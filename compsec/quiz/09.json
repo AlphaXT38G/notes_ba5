@@ -345,6 +345,24 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9: the advertiser's script runs with the page's authority. Frames isolate (imperfectly) parts of a page."
+    },
+    {
+      "type": "mcq",
+      "question": "Which pairs (porous defence → lecture it implements badly) are right?",
+      "options": [
+        "CWE-759, one-way hash without a salt → authentication (Lecture 7)",
+        "CWE-862, missing authorization → access control (Lectures 3–4)",
+        "CWE-250, execution with unnecessary privileges → least privilege (Lecture 2)",
+        "CWE-327, broken or risky crypto → cryptography (Lectures 5–6)",
+        "CWE-807, reliance on untrusted inputs in a security decision → covert channels (Lecture 4)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 9's \"each porous defence is a lecture\". CWE-807 is about sanitization and BIBA (Lecture 4), not covert channels."
     }
   ]
 }
