@@ -12,6 +12,24 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7. It comes **before** authorization (access control, the first trap). The second trap is **message** authentication (MACs, signatures: provenance + integrity of a message), a tool that authentication protocols use."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are the three **traditional** authentication factors?",
+      "options": [
+        "What you know",
+        "What you are",
+        "What you have",
+        "Where you are",
+        "How you act",
+        "Who you know"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 7: password, biometrics, token. Location, behaviour and social ties are the **modern** ones (soft biometrics), already used by banking apps."
     }
   ]
 }
