@@ -281,6 +281,21 @@
         3
       ],
       "explanation": "Lecture 6. A wrong nonce shifts every counter, so every block is wrong; equal blocks look different since each counter is different. A reused nonce is a two-time pad (Lecture 5)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **strengths of block ciphers** compared with stream ciphers?",
+      "options": [
+        "High diffusion",
+        "Immunity to tampering: hard to insert symbols undetected",
+        "Speed: no need to wait for a whole block",
+        "No error propagation"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 6: the opposite profile of stream ciphers. Block ciphers are slower (a whole block must be accumulated) and propagate errors in some modes (CBC)."
     }
   ]
 }
