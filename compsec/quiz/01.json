@@ -84,6 +84,18 @@
       ],
       "answer": 0,
       "explanation": "A **threat** is the feared event, the adversary's goal. The **harm** would be \"the adversary steals the money\" (what actually happens); a **vulnerability** is a weakness (\"the banking API is not protected\"); the **threat model** describes the adversary's capabilities and resources."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **security argument**?",
+      "options": [
+        "A rigorous argument (verbal or mathematical) that the mechanisms maintain the policy, subject to the assumptions of the threat model",
+        "A test campaign showing that no known attack works on the system",
+        "A proof that the system is secure against every possible adversary",
+        "A list of the mechanisms deployed in the system"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: the argument is always **relative to the threat model**; \"secure against every adversary\" means nothing. Testing that known attacks fail is not an argument either (Lecture 2: testing gives no assurance; Lecture 8: finding no attack does not prove security)."
     }
   ]
 }
