@@ -12,6 +12,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: the policy must be enforced despite subjects trying to subvert it; the \"owner\" may not exist. The first trap is DAC, the last is capabilities."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **security model**, in the course?",
+      "options": [
+        "A design pattern for a specific security property or set of properties",
+        "A complete security policy, ready to deploy",
+        "A mechanism that enforces confidentiality",
+        "A mathematical proof that a system is secure"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: a model is neither a policy nor a mechanism; it is a way of reasoning to build policies. Who the subjects and objects are, and which mechanisms enforce it, are still the engineer's job: the devil is in the details."
     }
   ]
 }
