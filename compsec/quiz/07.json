@@ -118,7 +118,7 @@
     },
     {
       "type": "scq",
-      "question": "Passwords are stored as H(password), with a fast unsalted hash. Which attack does the course describe?",
+      "question": "Passwords are stored as H(password), with a fast unsalted hash. Which attack does this allow?",
       "options": [
         "An offline dictionary attack: hash every word of a dictionary once and look the hashes up in the stolen file",
         "A replay attack on the login channel",
@@ -194,7 +194,7 @@
     },
     {
       "type": "mcq",
-      "question": "Which **complementary defences** of password storage does the course list?",
+      "question": "Which are **complementary defences** of password storage?",
       "options": [
         "Slow hash functions (bcrypt, scrypt, argon2), repeated",
         "A second server doing a keyed computation, which kills offline attacks",
@@ -318,7 +318,7 @@
     },
     {
       "type": "scq",
-      "question": "How does the course fix the letter-by-letter timing leak?",
+      "question": "How is the letter-by-letter timing leak fixed?",
       "options": [
         "Do the same operations for accept and reject; comparing hashes does it, since more correct letters do not give a hash with more correct letters",
         "Add a random delay before answering",
@@ -342,7 +342,7 @@
     },
     {
       "type": "mcq",
-      "question": "Which **problems of biometrics** does the course list?",
+      "question": "What are the **problems of biometrics**?",
       "options": [
         "Hard to keep secret: fingerprints on glasses, photos everywhere",
         "Revocation is (nearly) impossible",
@@ -390,7 +390,7 @@
     },
     {
       "type": "scq",
-      "question": "A login protocol must resist a **man in the middle** and **replay**. What does the course prescribe?",
+      "question": "A login protocol must resist a **man in the middle** and **replay**. What does it need?",
       "options": [
         "Signatures against the MITM, challenges / nonces against replay, and a standard protocol (TLS 1.3, ISO 9798-3) rather than your own",
         "A longer password against both",
@@ -402,7 +402,7 @@
     },
     {
       "type": "scq",
-      "question": "A service stores passwords as unsalted MD5 and allows **unlimited** login attempts. In the CWE terms of Lecture 9, which two porous defences is that?",
+      "question": "A service stores passwords as unsalted MD5 and allows **unlimited** login attempts. In CWE terms, which two porous defences is that?",
       "options": [
         "CWE-759 (one-way hash without a salt) and CWE-307 (no restriction of excessive authentication attempts)",
         "CWE-79 (XSS) and CWE-352 (CSRF)",
@@ -414,13 +414,13 @@
     },
     {
       "type": "mcq",
-      "question": "Which links between Lecture 7 and earlier lectures are right?",
+      "question": "Which statements about authenticating users are true?",
       "options": [
-        "Password storage relies on the pre-image resistance of hashes (Lecture 6)",
-        "The letter-by-letter check leaks through a side channel (Lecture 5)",
-        "Tokens need a keyed function for the same reason MACs need a key (Lecture 6)",
-        "Authentication must succeed before access control can apply (Lecture 3)",
-        "Challenge-response replaces the need for TLS",
+        "Storing H(password) relies on the pre-image resistance of the hash",
+        "A letter-by-letter comparison leaks, through its timing, how many letters are right",
+        "A time-based token needs a keyed function: an unkeyed hash can be computed by anyone",
+        "Authentication binds the actor to a principal before authorization decides",
+        "Challenge-response replaces the need for an encrypted channel such as TLS",
         "Biometrics give non-repudiation because they cannot be copied"
       ],
       "answer": [
@@ -429,7 +429,7 @@
         2,
         3
       ],
-      "explanation": "Lecture 7 recap. TLS is still needed (the course: encrypt the whole channel with a standard protocol); biometrics can be copied (fingerprints on glasses)."
+      "explanation": "Pre-image resistance: whoever reads the file cannot recover a password directly (Lectures 6–7). The early reject is a timing side channel (Lectures 5 and 7). With an unkeyed hash, v_{n+1} = h(v_n) is computable by anyone (same reason MACs need a key). Authentication comes before authorization (Lectures 3 and 7). Challenge-response stops replay but the whole channel must still be encrypted with a standard protocol (TLS); and biometrics can be copied (fingerprints on glasses, photos)."
     }
   ]
 }
