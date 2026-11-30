@@ -84,6 +84,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: storage channels (shared counters, IDs, metadata) and timing channels (CPU use, cache, queues). They come from shared resources (least common mechanism)."
+    },
+    {
+      "type": "scq",
+      "question": "What is **sanitization**?",
+      "options": [
+        "Lifting objects of low integrity to high integrity",
+        "Removing the classification label of an object",
+        "Erasing a disk so that no data can be recovered",
+        "Lowering a subject's level after it read low data"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4 (BIBA). Removing a label is **declassification** (BLP), lowering a subject is the **low-water-mark**. Sanitization must positively verify the object (whitelist)."
     }
   ]
 }
