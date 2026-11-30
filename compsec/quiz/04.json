@@ -136,6 +136,19 @@
       "answer": 0,
       "explanation": "(S,{Nu}) has the higher label but lacks Cr; (C,{Cr,Nu}) has more categories but the lower label: neither dominates. The others are related: (S,{Cr,Nu}) dominates (C,{Nu}) by transitivity. Dominance is only a **partial** order.",
       "img": "img/w04-lattice.svg"
+    },
+    {
+      "type": "scq",
+      "question": "Same lattice. Which level is the **bottom** (dominated by every level)?",
+      "options": [
+        "(C, {})",
+        "(S, {})",
+        "(C, {Cr, Nu})",
+        "There is none: dominance is a partial order"
+      ],
+      "answer": 0,
+      "explanation": "Lowest label and no category. A partial order can still have a top, (S, {Cr, Nu}), and a bottom: \"top and bottom elements\" are one of the three lattice properties (Lecture 4).",
+      "img": "img/w04-lattice.svg"
     }
   ]
 }
