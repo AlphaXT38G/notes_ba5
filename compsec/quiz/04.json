@@ -60,6 +60,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: ∗ = **no write down**. Writing up is allowed but only as *append* (blind writes), because reading up is forbidden; full write (observe + alter) only at one's own level. \"No write up\" is BIBA's ∗-integrity."
+    },
+    {
+      "type": "scq",
+      "question": "What is the BLP **ds-property**?",
+      "options": [
+        "An access that takes place must be in the access control matrix (need-to-know)",
+        "Every subject must declassify what it writes",
+        "The subject's clearance must dominate its current level",
+        "Two subjects of different levels may not share a resource"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the discretionary property puts a **DAC** matrix inside the levels: all Secret staff should not read all Secret files. MAC needs DAC."
     }
   ]
 }
