@@ -156,6 +156,13 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: an n-bit hash only gives about **n/2** bits of collision resistance: 2^(256/2) = 2¹²⁸. 2²⁵⁶ is the pre-image effort, 2²⁵⁵ its average; 256² mixes up the square root with a square."
+    },
+    {
+      "type": "num",
+      "question": "A toy hash outputs **64 bits**. About how many bits of **collision resistance** does it offer?",
+      "answer": 32,
+      "unit": "bits",
+      "explanation": "Birthday bound: n/2 = 64/2 = **32** bits, i.e. about 2³² ≈ 4 × 10⁹ hashes, a few seconds on a GPU. For pre-images it would still be 64 bits."
     }
   ]
 }
