@@ -173,14 +173,16 @@ make the reader **understand** the course, not recite it, and to train for the e
 1. **Read the whole course before writing a single question**: the course notes, the explained
    version if there is one, the cheat sheet, the weekly notes and any other document of the subject.
    Questions come from **this course**: its notations, its examples, its definitions, its numbers;
-   not from general knowledge of the field. Something the course does not cover (an exercise the
-   student asked for anyway) says so in its question, e.g. "(Not computed in the course...)".
+   not from general knowledge of the field; never invent a fact the course does not give.
+   Something the course does not cover (an exercise the student asked for anyway) says so in its
+   **explanation**, e.g. "Not computed in the course...".
 2. **First list the notions of each week or chapter** and show the list (to the user, or in the PR)
    before writing the quizzes. Every important notion of the week must be tested.
 3. **One file per week / chapter**, named like the chapter (`01.json` for `week/01.tex`), about
    **15 to 25 questions** (more when the chapter has many definitions), with a **progressive
-   difficulty**: a few warm-up questions, then application, then **2 or 3 hard questions that cross
-   several chapters**. (The quiz shuffles the questions it draws, but keep that order in the file.)
+   difficulty**: a few warm-up questions, then application, then **2 or 3 hard questions that
+   combine notions of several chapters** (asked on the notions themselves, see 5). (The quiz
+   shuffles the questions it draws, but keep that order in the file.)
 4. **What to ask**:
    - **every definition** of the course, as "which is the definition of X?" (or the reverse), the
      wrong options being the definitions of neighbouring notions;
@@ -192,23 +194,33 @@ make the reader **understand** the course, not recite it, and to train for the e
      the **classic mistakes** (a forgotten factor, the wrong logarithm base, bits vs. bytes, adding
      instead of multiplying, a wrong modulus...). The explanation shows the computation **step by
      step** and says which slip gives which wrong option.
-5. **Vary the types in every file**, not only `scq`: `mcq` for "which of these properties / attacks
+5. **Ask about the notions, never about the course**: a question and its options talk about the
+   subject itself, as an exam would, never about the course as a document. Not "Which problems of
+   biometrics does the course list?" but "What are the problems of biometrics?"; not "How does the
+   course fix the timing leak?" but "How is the timing leak fixed?"; never "in the course", "the
+   course's example", "Lecture 3", "(Lecture 6)" in a question or an option. No meta questions
+   either ("Which links between Lecture 7 and earlier lectures are right?", "map each attack to
+   the chapter it revisits"): they test where things are in the notes, not the notions. To make
+   the reader combine chapters, ask a question whose answer needs notions of several chapters.
+   Pointing to the lecture is for the **explanation** only.
+6. **Vary the types in every file**, not only `scq`: `mcq` for "which of these properties / attacks
    / defences...", `tf` for misconceptions and traps of the course, `order` for the steps of a
    protocol, an algorithm or an attack, `flow` for schemas (protocols to complete, trees,
    decision flows, models; keep blanks short: a word or a formula, with the accepted variants),
    `plot` when a curve means something (exponential vs. linear growth, a probability...), `num` for
    numbers, and pictures (`img`, SVGs drawn in `quiz/img/`) when a schema makes the question clearer.
-6. **Wrong options are plausible**: mistakes a student who misunderstood would really make, never
+7. **Wrong options are plausible**: mistakes a student who misunderstood would really make, never
    absurd answers. In the generator or by hand, writing the right option first is fine: options
    are shuffled.
-7. **Every question has an `explanation`** that says why the right answer is right **and why each
+8. **Every question has an `explanation`** that says why the right answer is right **and why each
    trap is wrong**, and points to the notion of the course (lecture, section, example).
-8. **A missing question type is not worked around**: if a notion needs a type the engine does not
+9. **A missing question type is not worked around**: if a notion needs a type the engine does not
    have, say so and propose to add it to quiz-engine (its `AGENTS.md`, "Adding a question type").
-9. **Check**: `python -m quiz_engine check <subject>/quiz`, fix every error; then build and open the
+10. **Check**: `python -m quiz_engine check <subject>/quiz`, fix every error; then build and open the
    quiz in the page (below) and play it, especially the `flow`, `order`, `plot` and `num` questions.
    Finally **reread every answer and every computation a second time** (a listing of each question
-   with the answer marked right helps): a wrong answer marked right is worse than no question.
+   with the answer marked right helps): a wrong answer marked right is worse than no question. Also
+   search the questions and options for "course", "lecture" and "chapter" (point 5).
 
 ### Check it, see it
 
