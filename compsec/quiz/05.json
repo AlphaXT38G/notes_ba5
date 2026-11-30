@@ -161,6 +161,20 @@
       "question": "A cipher proven secure against CPA can still leak its key through a timing attack.",
       "answer": true,
       "explanation": "Side channels (timing, power analysis) attack the **implementation**, not the maths (Lecture 5): code that takes longer when a key bit is 1 leaks it. Realistic when you own a device holding someone else's key (smart card, DRM)."
+    },
+    {
+      "type": "plot",
+      "question": "Each extra bit of key **doubles** the brute-force work. Draw the number of keys to try, y = 2ˣ, for a key of x bits (x from 0 to 10).",
+      "fn": "2^x",
+      "x": [
+        0,
+        10
+      ],
+      "y": [
+        0,
+        1100
+      ],
+      "explanation": "2⁰ = 1, 2⁵ = 32, 2⁸ = 256, 2¹⁰ = 1024: exponential growth, flat at first then exploding. That is why 2⁴⁰ ≈ 10¹² is easy for a laptop and 2¹²⁸ is out of reach for all computers on Earth (Lecture 5)."
     }
   ]
 }
