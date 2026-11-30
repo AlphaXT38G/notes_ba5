@@ -206,6 +206,14 @@
         "s₂ tries to access o₂: success or failure leaks 1 bit from TS to C"
       ],
       "explanation": "Lecture 4: every step respects BLP (BLP says nothing about changing an object's level), yet 1 bit flows down: \"when the troops move, o₂ will disappear\"."
+    },
+    {
+      "type": "num",
+      "question": "A covert channel is slowed to **1 bit per second**. How many **minutes** does a 2048-bit asymmetric key take to leak?",
+      "answer": 34.1,
+      "tolerance": 0.5,
+      "unit": "min",
+      "explanation": "2048 bits / 1 bit/s = 2048 s; 2048 / 60 ≈ **34 min** (the course's figure). A 512-bit key leaks in 512 s ≈ 8.5 min. Slow is fine for long documents, not for keys: they live in dedicated hardware."
     }
   ]
 }
