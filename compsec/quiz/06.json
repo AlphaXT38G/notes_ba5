@@ -178,6 +178,23 @@
       ],
       "explanation": "p(10) ≈ 0.13, p(23) ≈ 0.52, p(40) ≈ 0.89, p(60) ≈ 0.99: an S curve that crosses 50 % at about 22–23 people (≈ 1.18 × √365), far fewer than 365. The same √N bound gives n/2 bits of collision resistance for hashes and WEP's repeated IVs after about 2¹² frames (Lecture 8).",
       "tolerance": 0.08
+    },
+    {
+      "type": "mcq",
+      "question": "Which hash functions does the course list as **insecure**?",
+      "options": [
+        "MD5",
+        "SHA-1",
+        "SHA-0",
+        "SHA-256 (SHA-2)",
+        "SHA-3"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 6: MD5 (128 bits) and SHA-0/SHA-1 (160 bits) are broken; SHA-2 is OK (but slow), SHA-3 OK. Don't design your own."
     }
   ]
 }
