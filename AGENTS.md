@@ -197,7 +197,10 @@ make the reader **understand** the course, not recite it, and to train for the e
    protocol, an algorithm or an attack, `flow` for schemas (protocols to complete, trees,
    decision flows, models; keep blanks short: a word or a formula, with the accepted variants),
    `plot` when a curve means something (exponential vs. linear growth, a probability...), `num` for
-   numbers, and pictures (`img`, SVGs drawn in `quiz/img/`) when a schema makes the question clearer.### Check it, see it
+   numbers, and pictures (`img`, SVGs drawn in `quiz/img/`) when a schema makes the question clearer.
+6. **Wrong options are plausible**: mistakes a student who misunderstood would really make, never
+   absurd answers. In the generator or by hand, writing the right option first is fine: options
+   are shuffled.### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
 with the file and the question, and that quiz is left out of the site. Check before pushing, and
