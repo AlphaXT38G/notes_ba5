@@ -278,6 +278,13 @@
       "answer": 0,
       "explanation": "The `s` in the owner's x place is **setuid** (`chmod +s` or 4xxx, Lecture 3), as on `/bin/passwd`; 1xxx is sticky (a `t` in the other x place), 2xxx setgid (an `s` in the group x place).",
       "code": "-rwsr-xr-x 1 root root 68208 /bin/passwd"
+    },
+    {
+      "type": "num",
+      "question": "`drwxr-x--- manager_A core_devs /project_beta`. manager_A is the owner, developer_B is in `core_devs`, intern_C is not. Each of the three runs `cd /project_beta`, `ls /project_beta` and `touch /project_beta/new.txt`. How many of these **9 commands** succeed?",
+      "answer": 5,
+      "explanation": "On a directory: x = `cd`, r = `ls`, w = create (`touch` of a new file). manager_A, owner `rwx`: 3 succeed. developer_B, group `r-x`: `cd` and `ls`, not `touch` → 2. intern_C, other `---`: 0. Total **5**. (Lecture 3's exercise; being sudo is not needed for manager_A.)",
+      "code": "drwxr-x--- 2 manager_A core_devs 4096 Sep 24 11:35 /project_beta"
     }
   ]
 }
