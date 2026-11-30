@@ -174,7 +174,9 @@ make the reader **understand** the course, not recite it, and to train for the e
    version if there is one, the cheat sheet, the weekly notes and any other document of the subject.
    Questions come from **this course**: its notations, its examples, its definitions, its numbers;
    not from general knowledge of the field. Something the course does not cover (an exercise the
-   student asked for anyway) says so in its question, e.g. "(Not computed in the course...)".### Check it, see it
+   student asked for anyway) says so in its question, e.g. "(Not computed in the course...)".
+2. **First list the notions of each week or chapter** and show the list (to the user, or in the PR)
+   before writing the quizzes. Every important notion of the week must be tested.### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
 with the file and the question, and that quiz is left out of the site. Check before pushing, and
