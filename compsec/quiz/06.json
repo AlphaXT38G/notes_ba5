@@ -24,6 +24,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: pre-image (one-way), second pre-image (the attacker is given M), collision (the attacker picks both). Hashes have no key."
+    },
+    {
+      "type": "scq",
+      "question": "Which property is **second pre-image resistance**?",
+      "options": [
+        "Given M, it is difficult to find M' ≠ M with h(M') = h(M)",
+        "Given H, it is difficult to find M with h(M) = H",
+        "It is difficult to find any pair M ≠ M' with the same hash",
+        "Two different messages never have the same hash"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: here M is **fixed** by the challenge. Collisions must exist (infinitely many inputs, finitely many outputs): they must only be hard to find."
     }
   ]
 }
