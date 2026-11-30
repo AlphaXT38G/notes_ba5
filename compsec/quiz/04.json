@@ -123,6 +123,19 @@
         1
       ],
       "explanation": "Lecture 4's exercise. (S,{}) vs (N,{RESULTS}): higher label but {RESULTS} ⊄ {}. (D,{ANA,RES}) vs (S,{DEM}): higher label but DEMOGRAPHICS is missing, so they are **incomparable**."
+    },
+    {
+      "type": "scq",
+      "question": "In this lattice (C < S, categories Cr and Nu), which pair is **incomparable**?",
+      "options": [
+        "(S, {Nu}) and (C, {Cr, Nu})",
+        "(S, {Cr, Nu}) and (C, {Nu})",
+        "(S, {}) and (C, {})",
+        "(C, {Cr, Nu}) and (C, {Cr})"
+      ],
+      "answer": 0,
+      "explanation": "(S,{Nu}) has the higher label but lacks Cr; (C,{Cr,Nu}) has more categories but the lower label: neither dominates. The others are related: (S,{Cr,Nu}) dominates (C,{Nu}) by transitivity. Dominance is only a **partial** order.",
+      "img": "img/w04-lattice.svg"
     }
   ]
 }
