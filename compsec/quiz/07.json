@@ -91,6 +91,18 @@
       ],
       "explanation": "Lecture 7: R makes the answer fresh (it answers *this* request) and the password never encrypts to the same value twice. A replayed message fails since its R is deleted.",
       "img": "img/w07-challenge.svg"
+    },
+    {
+      "type": "scq",
+      "question": "Why must the challenge R come from a **large** space?",
+      "options": [
+        "So that it never repeats and cannot be predicted: otherwise an old answer can be replayed",
+        "So that the password is longer",
+        "So that the server can store all past challenges",
+        "To slow down the login"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: with a small space Eve records answers until the same R comes back (or predicts it). Same idea as the anti-CSRF token (Lecture 9) and the nonces of Lecture 6."
     }
   ]
 }
