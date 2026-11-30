@@ -48,6 +48,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: ss = **no read up**. The second option is the ∗-property, the third the ds-property, and \"no read down\" is BIBA's simple integrity rule."
+    },
+    {
+      "type": "scq",
+      "question": "What is the BLP **∗-property** (star property)?",
+      "options": [
+        "If a subject has simultaneous observe access to O₁ and alter access to O₂, then level(O₂) dominates level(O₁): no write down",
+        "If a subject reads an object, its level dominates the object's",
+        "A subject may only write objects of exactly its own level",
+        "A subject may not write objects above its level: no write up"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: ∗ = **no write down**. Writing up is allowed but only as *append* (blind writes), because reading up is forbidden; full write (observe + alter) only at one's own level. \"No write up\" is BIBA's ∗-integrity."
     }
   ]
 }
