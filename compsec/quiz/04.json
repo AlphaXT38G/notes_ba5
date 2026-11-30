@@ -226,6 +226,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: isolation and noise only slow covert channels (hard to go under ~1 bit/s). A 3 Mb document then takes many hours, but a key leaks in minutes."
+    },
+    {
+      "type": "scq",
+      "question": "BIBA's two strict rules are...",
+      "options": [
+        "No read down (simple integrity) and no write up (∗-integrity)",
+        "No read up and no write down",
+        "No read down and no write down",
+        "No write up and no execute down"
+      ],
+      "answer": 0,
+      "explanation": "BIBA is the **dual** of BLP: dirty data must not flow up. A high subject reading low data would be corrupted; a low subject writing high data would corrupt it."
     }
   ]
 }
