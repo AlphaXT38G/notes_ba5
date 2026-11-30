@@ -198,6 +198,12 @@
       ],
       "answer": 0,
       "explanation": "The victim's browser (the deputy) is confused into an action that seems authorized by her. Like the pay-per-use compiler writing into `bill` with its own rights."
+    },
+    {
+      "type": "tf",
+      "question": "The Same Origin Policy stops CSRF, because the attacker's page and the HR site have different origins.",
+      "answer": false,
+      "explanation": "SOP stops **reading** another origin's data, and still lets a page **send** simple requests (GET, POST). CSRF only sends; it never needs to read the answer (Lecture 9)."
     }
   ]
 }
