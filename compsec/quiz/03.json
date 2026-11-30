@@ -109,6 +109,18 @@
       "answer": 0,
       "explanation": "Read the cell (subject, object): Bob has read, write on file3. Alice only reads file3, Bob has nothing on file1, Alice nothing on file2. A blank cell means **no permission** (fail-safe).",
       "img": "img/w03-matrix.svg"
+    },
+    {
+      "type": "scq",
+      "question": "A system has **10 000 users** and **1 000 000 files**. How many cells does its access control matrix have?",
+      "options": [
+        "10¹⁰ (ten billion)",
+        "10⁶ + 10⁴ ≈ 1 010 000",
+        "10²⁴",
+        "10⁶"
+      ],
+      "answer": 0,
+      "explanation": "O(f · u) = 10⁶ × 10⁴ = **10¹⁰**, almost all empty: that is why the matrix is never stored and is cut into ACLs or capabilities. Adding instead of multiplying gives the second option; 10²⁴ multiplies the exponents."
     }
   ]
 }
