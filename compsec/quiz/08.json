@@ -280,6 +280,25 @@
       "question": "In CVE-2019-14287, `-1` is the same 32 bits as which **unsigned** number?",
       "answer": 4294967295,
       "explanation": "In two's complement, −1 on 32 bits is all ones: 2³² − 1 = **4 294 967 295**. `sudo -u#4294967295` triggered the same bug. (2³² = 4 294 967 296 is one too many.)"
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **implementation flaws** listed in the course?",
+      "options": [
+        "Forgetting checks, or checking the wrong things",
+        "Not sanitizing, or sanitizing incorrectly",
+        "Forgetting to protect what needs protection",
+        "Confusion about the origin or reliability of data (ambient authority, confused deputy)",
+        "Choosing a threat model that is too weak",
+        "Using a secret algorithm"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 8, step 3. A weak threat model is step 1, a secret (weak) algorithm step 2."
     }
   ]
 }
