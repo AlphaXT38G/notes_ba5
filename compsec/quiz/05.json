@@ -271,6 +271,18 @@
       "question": "An LFSR whose output passes statistical tests of randomness is a good key stream generator.",
       "answer": false,
       "explanation": "It is **linear**: Berlekamp-Massey rebuilds the state from about 2L output bits (easy in a KPA). \"Looks random\" is not \"unpredictable\". Never use it alone; A5/1 combined several and is still broken."
+    },
+    {
+      "type": "scq",
+      "question": "Why does a stream cipher take a public **IV** in addition to the key?",
+      "options": [
+        "So that each message gets a different stream: with the same stream twice, C₁ ⊕ C₂ = M₁ ⊕ M₂",
+        "To make the key longer",
+        "To authenticate the sender",
+        "Because the key must stay public"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: without an IV the same key always gives the same stream, i.e. a two-time pad. The IV does not need to be secret, only fresh."
     }
   ]
 }
