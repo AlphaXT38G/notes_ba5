@@ -109,6 +109,18 @@
       ],
       "answer": 0,
       "explanation": "Shift each letter by +3: A→D, T→W, C→F, K→N. The traps shift by −3 (XQQXZH), by +1 (BUUBDL), or slip on C (C→E instead of F)."
+    },
+    {
+      "type": "scq",
+      "question": "How many bits of security does a Caesar cipher (25 useful keys) offer against brute force?",
+      "options": [
+        "About 4.6 bits",
+        "25 bits",
+        "About 1.4 bits (log₁₀ 25)",
+        "About 3.2 bits (ln 25)"
+      ],
+      "answer": 0,
+      "explanation": "log₂(25) ≈ **4.64** bits (Lecture 5). Taking the number of keys as bits, or log₁₀ / ln instead of log₂, are the classic slips. And frequency analysis reduces it to a single try."
     }
   ]
 }
