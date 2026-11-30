@@ -249,6 +249,23 @@
       ],
       "answer": 0,
       "explanation": "2³² ≈ 4.29 × 10⁹ addresses in 3 × 60 = 180 s: 4.29 × 10⁹ / 180 ≈ **2.4 × 10⁷** per second. Dividing by 3 000 instead of 180 gives 1.4 million (minutes taken as 1000 s), dividing by 1 s keeps 4 billion, and dividing by 3 × 3600 gives 400 000 (hours instead of minutes)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are difficulties of **complete mediation** listed in the course?",
+      "options": [
+        "Performance: checking everything is slow",
+        "Time of check vs. time of use: the permission may change in between",
+        "Distributed systems: you can only check what you see",
+        "It requires keeping the design secret",
+        "It contradicts fail-safe defaults"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 2: performance, **TOCTOU**, distribution. It does not need secrecy (open design is compatible), and it goes together with fail-safe defaults."
     }
   ]
 }
