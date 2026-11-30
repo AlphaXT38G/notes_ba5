@@ -180,6 +180,19 @@
       ],
       "answer": 0,
       "explanation": "The users' **mental model** must match the policy, and admins are users of configuration UIs too. AWS later added a fail-safe default (block public access), with its own tradeoff: sharing became harder."
+    },
+    {
+      "type": "scq",
+      "question": "A root program writes `/tmp/starting.log`; an ordinary user first runs `ln -s /var/log/dmesg /tmp/starting.log`, and the root program overwrites a system log. Which principle is at the heart of the problem?",
+      "options": [
+        "Least common mechanism",
+        "Psychological acceptability",
+        "Open design",
+        "Separation of privilege"
+      ],
+      "answer": 0,
+      "explanation": "The shared `/tmp` is a mechanism common to low-privilege users and root processes: an unintended path between them (symlink attack, Lecture 2). Fix: a private temporary directory per user.",
+      "code": "# run by root\necho \"Service is starting...\" > /tmp/starting.log\n\n# run before, by an ordinary user\nln -s /var/log/dmesg /tmp/starting.log"
     }
   ]
 }
