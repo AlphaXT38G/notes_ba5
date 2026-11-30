@@ -120,6 +120,18 @@
         "Alice checks V_PK(h(M), S)"
       ],
       "explanation": "Lecture 6: public-key operations are slow, so Bob signs the short hash. The hash being deterministic, Alice recomputes the same H."
+    },
+    {
+      "type": "scq",
+      "question": "Bob signs h(M) instead of M. Which hash property is **not** needed for the signature's security?",
+      "options": [
+        "Pre-image resistance",
+        "Second pre-image resistance",
+        "Collision resistance",
+        "Determinism"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: M is sent anyway, so inverting h gains nothing. Second pre-image: Eve would find M' with the same hash and reuse S. Collision: Eve prepares two messages with the same hash and gets the harmless one signed. Determinism is needed to recompute h(M)."
     }
   ]
 }
