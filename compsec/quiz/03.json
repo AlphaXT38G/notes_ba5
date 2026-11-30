@@ -428,6 +428,23 @@
       ],
       "answer": 0,
       "explanation": "Lecture 3: a setuid-root program runs as root whoever launches it, and the launcher controls its input. Never make an interpreter or editor setuid; prefer small audited programs, dropping privileges, or `sudo` limited to one command."
+    },
+    {
+      "type": "mcq",
+      "question": "CSRF (Lecture 9) and the pay-per-use compiler are the same problem. Which statements hold?",
+      "options": [
+        "Both rely on ambient authority: the deputy acts with its own (or the victim's) rights for whoever asks",
+        "The browser carrying the victim's cookie plays the compiler's role",
+        "Capabilities (an unguessable token handed over with the request) are the cure in both",
+        "Both are solved by making the deputy setuid",
+        "Both are prevented by the Same Origin Policy"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Confused deputy (Lecture 3) in a browser (Lecture 9): cookies are ambient authority. An anti-CSRF token is like a capability: the attacker cannot hand it over. SOP does not stop CSRF (it only stops reading across origins)."
     }
   ]
 }
