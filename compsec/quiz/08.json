@@ -48,6 +48,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 8. The traps are the CWE, **STRIDE** and the **Security Cards** (human impact, motivations, resources, methods)."
+    },
+    {
+      "type": "scq",
+      "question": "In STRIDE, **Repudiation** threatens which property?",
+      "options": [
+        "Non-repudiation",
+        "Integrity",
+        "Authenticity",
+        "Availability"
+      ],
+      "answer": 0,
+      "explanation": "STRIDE is the negation of properties (Lecture 8): Spoofing → authenticity, Tampering → integrity, **Repudiation → non-repudiation**, Information disclosure → confidentiality, Denial of service → availability, Elevation of privilege → authorization."
     }
   ]
 }
