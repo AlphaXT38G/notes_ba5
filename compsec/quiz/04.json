@@ -274,6 +274,23 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: detection, not prevention. Mitigation: work on a replica, then sanitize and upgrade it, or delete it."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are the three principles that support **integrity** in the course?",
+      "options": [
+        "Separation of duties",
+        "Rotation of duties",
+        "Secure logging",
+        "Declassification",
+        "Open design"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 4: several principals per operation, limited time in a role, tamper-evident logs consistent across entities."
     }
   ]
 }
