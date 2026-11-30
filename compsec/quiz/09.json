@@ -89,6 +89,17 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9: GET parameters after `?`, separated by `&`; POST data in the body. A GET *should* be side-effect free, but nothing enforces it (`GET /user/delete?id=123` crawled by a search engine deletes a user)."
+    },
+    {
+      "type": "order",
+      "question": "Put the lifetime of a **GET** request to a PHP page in order.",
+      "items": [
+        "The browser sends `GET /index.php` with its headers",
+        "The web server sees `.php` and passes the request to the PHP interpreter",
+        "PHP runs the script and builds the HTML as a string",
+        "The web server sends the HTML back to the browser, which renders it"
+      ],
+      "explanation": "Lecture 9: PHP builds pages on the fly from `$_GET`, `$_POST`, `$_SESSION`; `echo` outputs HTML."
     }
   ]
 }
