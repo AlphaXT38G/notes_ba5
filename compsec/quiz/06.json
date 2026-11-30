@@ -3,7 +3,7 @@
   "questions": [
     {
       "type": "scq",
-      "question": "What is a **hash function**, as defined in the course?",
+      "question": "What is a **hash function**?",
       "options": [
         "An unkeyed, deterministic, fast function mapping a message of any length to a short fixed-length output",
         "A keyed function whose output only the key holder can compute",
@@ -181,7 +181,7 @@
     },
     {
       "type": "mcq",
-      "question": "Which hash functions does the course list as **insecure**?",
+      "question": "Which hash functions are **insecure**?",
       "options": [
         "MD5",
         "SHA-1",
@@ -335,7 +335,7 @@
     },
     {
       "type": "scq",
-      "question": "Which composition does the course recommend for confidentiality **and** integrity with symmetric keys?",
+      "question": "Which composition should be used for confidentiality **and** integrity with symmetric keys?",
       "options": [
         "Encrypt-then-MAC: send C ‖ MAC_K(C) with C = E_K(M)",
         "Encrypt-and-MAC: send E_K(M) ‖ MAC_K(M)",
@@ -427,7 +427,7 @@
     },
     {
       "type": "scq",
-      "question": "Adobe stored passwords encrypted with a block cipher in **ECB** (Lecture 7's table). What could attackers see without the key?",
+      "question": "Adobe stored passwords encrypted with a block cipher in **ECB**. What could attackers see without the key?",
       "options": [
         "Which users had the same password, since equal plaintexts give equal ciphertexts",
         "Nothing: without the key ECB hides everything",
