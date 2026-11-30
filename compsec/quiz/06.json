@@ -332,6 +332,18 @@
       ],
       "answer": 0,
       "explanation": "After M the chain value is T; the next block (M' ⊕ T) gives E_K((M' ⊕ T) ⊕ T) = E_K(M') = T'. Eve forged a tag without the key: CBC-MAC is only secure for **fixed-length** messages."
+    },
+    {
+      "type": "scq",
+      "question": "Which composition does the course recommend for confidentiality **and** integrity with symmetric keys?",
+      "options": [
+        "Encrypt-then-MAC: send C ‖ MAC_K(C) with C = E_K(M)",
+        "Encrypt-and-MAC: send E_K(M) ‖ MAC_K(M)",
+        "MAC-then-Encrypt: send E_K(M ‖ MAC_K(M))",
+        "Encryption alone: a good cipher gives integrity"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: only EtM protects the ciphertext, so forged ciphertexts are rejected **before** decrypting (fail-safe defaults). E&M leaks repeated messages and needs decrypting first; MtE needs decrypting first. Use separate keys."
     }
   ]
 }
