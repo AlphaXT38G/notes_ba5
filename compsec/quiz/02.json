@@ -168,6 +168,18 @@
       ],
       "answer": 0,
       "explanation": "A dangerous default: the safe state must be the default, not something users must configure from the manual. Attackers scanned the Internet and left ransom notes (ransomware, Lecture 2)."
+    },
+    {
+      "type": "scq",
+      "question": "Admins opened S3 buckets to \"Any Authenticated AWS User\" thinking it meant users of *their* account; it meant anyone with any AWS account. Which principle does the course illustrate with this?",
+      "options": [
+        "Psychological acceptability",
+        "Open design",
+        "Separation of privilege",
+        "Complete mediation"
+      ],
+      "answer": 0,
+      "explanation": "The users' **mental model** must match the policy, and admins are users of configuration UIs too. AWS later added a fail-safe default (block public access), with its own tradeoff: sharing became harder."
     }
   ]
 }
