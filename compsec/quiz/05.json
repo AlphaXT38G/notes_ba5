@@ -395,6 +395,18 @@
       "question": "Diffie-Hellman with p = 23, g = 5. Alice picks a = 6, Bob picks b = 15. What is the **shared key** K?",
       "answer": 2,
       "explanation": "A = 5⁶ mod 23 = 15625 mod 23 = 8; B = 5¹⁵ mod 23 = 19. Alice: K = 19⁶ mod 23 = **2**; Bob: K = 8¹⁵ mod 23 = 2. Classic slips: g^(a+b) = 5²¹ mod 23 = 14, or A·B mod 23 = 14 (multiplying the public values)."
+    },
+    {
+      "type": "scq",
+      "question": "Diffie-Hellman with p = 23, g = 5, a = 4, b = 3 (the course's toy example). What does Eve see, and what is K?",
+      "options": [
+        "She sees 23, 5, A = 4 and B = 10; K = 18",
+        "She sees 23, 5, A = 4 and B = 10; K = 17",
+        "She sees 23, 5, a = 4 and b = 3; K = 18",
+        "She sees A = 625 and B = 125; K = 18"
+      ],
+      "answer": 0,
+      "explanation": "A = 5⁴ mod 23 = 625 mod 23 = 4, B = 5³ mod 23 = 125 mod 23 = 10, K = 10⁴ mod 23 = 4³ mod 23 = 64 mod 23 = **18**. 17 is 5^(4+3) mod 23 (adding exponents); a and b are never sent; the values are always reduced mod p."
     }
   ]
 }
