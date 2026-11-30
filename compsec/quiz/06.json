@@ -424,6 +424,18 @@
       "question": "A MAC gives non-repudiation, like a signature, as long as the key stays secret.",
       "answer": false,
       "explanation": "Both parties can compute the MAC, so neither can prove the other wrote it. MAC: integrity + authentication **between the two**, fast. Signature: also convinces a third party, non-repudiation, slow."
+    },
+    {
+      "type": "scq",
+      "question": "Adobe stored passwords encrypted with a block cipher in **ECB** (Lecture 7's table). What could attackers see without the key?",
+      "options": [
+        "Which users had the same password, since equal plaintexts give equal ciphertexts",
+        "Nothing: without the key ECB hides everything",
+        "The passwords themselves, since ECB is not encryption",
+        "Only the length of the key"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6 (ECB leaks equal blocks) meets Lecture 7 (password storage): plus the password hints stored in clear, the most common passwords became obvious. Salted slow hashes would have avoided both problems."
     }
   ]
 }
