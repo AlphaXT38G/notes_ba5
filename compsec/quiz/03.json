@@ -404,6 +404,12 @@
       ],
       "answer": 0,
       "explanation": "Lecture 3's example. Jane, in group A only, gets write (ACE2) and read/execute (ACE3). Andrew is stopped by the negative entry, evaluated first (fail-safe)."
+    },
+    {
+      "type": "tf",
+      "question": "Big systems use MAC and small ones DAC.",
+      "answer": false,
+      "explanation": "Not a question of scale (Lecture 3): it is about **who decides**. Test: can Alice decide alone who reads the file she created? Yes → DAC (a huge social network), no → MAC."
     }
   ]
 }
