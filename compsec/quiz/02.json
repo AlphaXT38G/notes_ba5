@@ -205,6 +205,19 @@
       ],
       "answer": 0,
       "explanation": "Lecture 2's payment example, with a threat model where at most one principal is corrupted: no single breach of trust may suffice. It is \"checks and balances\". Least privilege alone would not force two people to collude."
+    },
+    {
+      "type": "scq",
+      "question": "Here is the gist of Heartbleed's server code. Which line is missing?",
+      "options": [
+        "`if (claimed_length > actual_length) { error; }` before copying",
+        "`free(buffer)` after the reply is sent",
+        "Encrypting the reply with the TLS session key",
+        "`claimed_length = claimed_length % 64000`"
+      ],
+      "answer": 0,
+      "explanation": "Heartbleed (Lecture 2): the attacker sends 1 byte, claims 64 000, and the server echoes 64 000 bytes, i.e. 63 999 bytes of its private memory. One missing bounds check, hidden for two years in a huge codebase: **economy of mechanism** (a non-essential feature added attack surface). The reply was encrypted anyway: TLS's crypto was not the problem.",
+      "code": "receive(request)            // data + claimed_length\nbuffer = malloc(claimed_length)\nmemcpy(buffer, request.data, claimed_length)\nsend(buffer)"
     }
   ]
 }
