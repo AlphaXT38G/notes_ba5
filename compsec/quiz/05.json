@@ -60,6 +60,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: e.g. a few minutes on Alice's phone, or an encryption API. Strictly stronger than KPA."
+    },
+    {
+      "type": "scq",
+      "question": "What is **perfect secrecy**?",
+      "options": [
+        "For every m and c, Pr(M = m | E_K(M) = c) = Pr(M = m): the ciphertext gives no new information about the message",
+        "The ciphertext cannot be decrypted in less than 2¹²⁸ operations",
+        "Every ciphertext is equally likely, whatever the key",
+        "The key is never sent over the network"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: even with infinite computing power, Eve learns nothing. The one-time pad achieves it; a strong cipher with a 128-bit key only gives *computational* security."
     }
   ]
 }
