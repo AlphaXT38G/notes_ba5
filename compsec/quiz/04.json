@@ -177,6 +177,18 @@
         1
       ],
       "explanation": "Write up and read at one's level are fine; \"Attack!\" is a write down (∗-property) and reading the report a read up (ss). The order needs **declassification**."
+    },
+    {
+      "type": "scq",
+      "question": "Why is the ss-property (no read up) **not enough** for confidentiality?",
+      "options": [
+        "A Trojan run by a Secret subject reads Secret data (allowed) and writes it into an Unclassified object, which a low subject reads (allowed)",
+        "Because subjects can change their clearance at will",
+        "Because the matrix may contain errors",
+        "Because Top Secret subjects can always read everything"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the information flowed **down** without any read up. The ∗-property (no write down) closes that path."
     }
   ]
 }
