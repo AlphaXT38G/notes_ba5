@@ -139,6 +139,14 @@
       ],
       "answer": 0,
       "explanation": "94⁸ ≈ 6.1 × 10¹⁵ ≈ 2^52.4: 8 × log₂ 94 = 8 × 6.55 ≈ **52** bits (Lecture 7: 94⁸ ≈ 2⁵²). Counting one bit per character, taking log₁₀ instead of log₂ (8 × 1.97 ≈ 16), or multiplying 94 × 8 are the classic slips. And real passwords are not uniform: much less in practice."
+    },
+    {
+      "type": "num",
+      "question": "A password of **8 lowercase letters** (26 possible), chosen uniformly at random. How many bits of entropy? (one decimal)",
+      "answer": 37.6,
+      "tolerance": 0.2,
+      "unit": "bits",
+      "explanation": "Entropy = length × log₂(alphabet) = 8 × log₂ 26 = 8 × 4.70 ≈ **37.6** bits. With log₁₀ you would get 11.3, with ln 26.1: the base must be 2 to count bits."
     }
   ]
 }
