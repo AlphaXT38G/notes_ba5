@@ -212,6 +212,19 @@
         2
       ],
       "explanation": "Lecture 6: nobody but the sender can produce a valid signature, and any modification invalidates it. A signature does not hide the message, and an old signed message can be replayed (Lecture 7: challenges and nonces)."
+    },
+    {
+      "type": "scq",
+      "question": "A message has 6 blocks: M₁ = M₃ = M₅ = \"PAY\", M₂ = M₄ = M₆ = \"BOB\". Encrypted in **ECB**, how many **distinct** ciphertext blocks are there?",
+      "options": [
+        "2",
+        "6",
+        "1",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "ECB: C_i = E_K(M_i), so equal plaintext blocks give equal ciphertext blocks: only 2 distinct ones, and the pattern PAY/BOB/PAY/BOB shows (the ECB penguin). In CBC or CTR, with a fresh IV / nonce, the 6 blocks would all look different.",
+      "img": "img/w06-ecb.svg"
     }
   ]
 }
