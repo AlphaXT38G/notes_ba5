@@ -259,6 +259,12 @@
       ],
       "answer": 0,
       "explanation": "a₄ = a₁⊕a₀ = 0⊕1 = 1; a₅ = a₂⊕a₁ = 0; a₆ = a₃⊕a₂ = 0; a₇ = a₄⊕a₃ = 1⊕0 = **1** (the course's example: 1,0,0,0,1,0,0,1,1...). Using aₙ₋₁ and aₙ₋₂ instead gives other sequences."
+    },
+    {
+      "type": "num",
+      "question": "An L-bit LFSR with a primitive polynomial has the maximal period. For L = 4, how many output bits before the stream repeats?",
+      "answer": 15,
+      "explanation": "Maximal period = 2ᴸ − 1 = 16 − 1 = **15**: every non-zero state appears once (the all-zero state would stay zero forever). Over one period: 2ᴸ⁻¹ = 8 ones and 7 zeros. The course's 4-bit example does repeat after 15 bits."
     }
   ]
 }
