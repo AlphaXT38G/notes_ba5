@@ -1,0 +1,17 @@
+{
+  "title": "Applied cryptography I",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is the core requirement on encryption E and decryption D?",
+      "options": [
+        "For every key K and message M, D_K(E_K(M)) = M, and inverting E_K must be hard without K",
+        "E_K(M) must be impossible to invert, even with the key",
+        "D_K(E_K(M)) = M for at least one key K",
+        "E and D must be secret algorithms"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: **correctness** (with the key, invert easily) and **security** (without it, hard) pull in opposite directions. The algorithms are public (open design): only the key is secret."
+    }
+  ]
+}
