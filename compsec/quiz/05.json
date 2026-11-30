@@ -431,6 +431,12 @@
       ],
       "answer": 0,
       "explanation": "n = 55, φ(n) = (p−1)(q−1) = 4 × 10 = 40, and d = e⁻¹ mod φ(n): 3 × 27 = 81 = 2 × 40 + 1 ✓. 37 is the inverse modulo **n** (3 × 37 = 111 = 2 × 55 + 1), the classic slip; 13 is φ/e rounded down; 3 confuses d with e."
+    },
+    {
+      "type": "num",
+      "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA with n = 55, e = 3. Encrypt the message m = 2: c = mᵉ mod n.",
+      "answer": 8,
+      "explanation": "c = 2³ mod 55 = **8**. Decryption with d = 27 gives 8²⁷ mod 55 = 2 back. (Real RSA uses padding, e.g. RSA-OAEP, Lecture 6: never textbook RSA.)"
     }
   ]
 }
