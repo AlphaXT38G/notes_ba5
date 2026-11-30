@@ -84,6 +84,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 3: e.g. `-rwsr-xr-x root ... /bin/passwd` lets anyone change their password in a root-owned file. The second option is the **sticky bit**; nobody (UID −2) is a way to sandbox."
+    },
+    {
+      "type": "scq",
+      "question": "What does the **sticky bit** do on a directory such as `/tmp`?",
+      "options": [
+        "Only a file's owner (or root) can delete or rename it in that directory",
+        "Files in it are kept in memory for faster access",
+        "Programs in it run with the owner's privileges",
+        "Nobody can list the directory's content"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: \"restricted deletion bit\" (`chmod +t`). On files Linux ignores it (historically: keep a program in swap). Running with the owner's privileges is setuid."
     }
   ]
 }
