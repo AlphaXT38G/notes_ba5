@@ -295,6 +295,12 @@
       "question": "Least common mechanism forbids reusing the same well-tested library in several programs.",
       "answer": false,
       "explanation": "It is about **mechanisms**, not code: reusable code tested many times **helps** security. The problem is the isolation of **data** between users (Lecture 2)."
+    },
+    {
+      "type": "tf",
+      "question": "Penetration testing can give the assurance that a mechanism has no flaw, if it is long enough.",
+      "answer": false,
+      "explanation": "Penetration testing is valuable but cannot give assurance: one cannot test every input the adversary may choose. Only a mechanism small and simple enough to be checked completely can (economy of mechanism)."
     }
   ]
 }
