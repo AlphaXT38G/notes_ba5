@@ -48,6 +48,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9: `https://example.com/a` and `https://example.com/b` have the same origin; a different protocol, host (www.) or port does not."
+    },
+    {
+      "type": "scq",
+      "question": "What does the **Same Origin Policy** do?",
+      "options": [
+        "It stops scripts of one origin from reading data of another origin, and only lets them send \"simple\" requests (GET, POST)",
+        "It stops any request from one site to another",
+        "It encrypts cookies so other sites cannot use them",
+        "It checks that every POST comes from the site's own pages"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: exceptions are granted by the other origin through CORS headers. It does **not** stop a cross-site POST, hence CSRF."
     }
   ]
 }
