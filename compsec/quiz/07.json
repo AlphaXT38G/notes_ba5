@@ -290,6 +290,18 @@
         ]
       ],
       "explanation": "Lecture 7: take the salt of Rick's entry, compute h' = H(p ‖ salt), compare with the stored h. The salt is not secret."
+    },
+    {
+      "type": "scq",
+      "question": "Facebook's password onion stacks md5, a salted HMAC, a **remote** HMAC, scrypt and another HMAC. Why the onion?",
+      "options": [
+        "Legacy: old entries were MD5 hashes, and you cannot rehash a password you do not know, so layers are added on top",
+        "Because each extra hash adds 128 bits of security",
+        "To keep the algorithm secret",
+        "Because MD5 is the fastest hash"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: coping with legacy. Each layer is a defence: salt, a remote keyed hash (second server), a slow function (scrypt)."
     }
   ]
 }
