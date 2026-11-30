@@ -172,6 +172,19 @@
         3
       ],
       "explanation": "Lecture 0: Log4j expanded `${jndi:...}` in logged text, so a chat message made the server download and run the attacker's code. Lessons: sanitize inputs, software supply chain, **SBOM**, defence in depth, safe defaults, CVEs. Secrecy is the opposite of **open design** (Lecture 2), and logs are not the problem: unsanitized input is."
+    },
+    {
+      "type": "scq",
+      "question": "A bank account is protected by a password **and** a code sent to the phone; an attacker must get both to log in. How do the two mechanisms compose?",
+      "options": [
+        "Defence in depth: the account stays secure as long as one of them holds",
+        "Weakest link: the account falls as soon as either one is broken",
+        "Security adds up: two mechanisms make the account twice as secure",
+        "Neither: the two factors are independent of each other"
+      ],
+      "answer": 0,
+      "explanation": "Two-factor authentication is the course's example of **defence in depth** (AND): the strongest mechanism sets the strength. Security does **not** increase linearly with the number of mechanisms.",
+      "img": "img/w01-composition.svg"
     }
   ]
 }
