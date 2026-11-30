@@ -318,6 +318,18 @@
         2
       ],
       "explanation": "Lecture 2: logs are not magic: recovery may be impossible, the log's integrity and availability need protection, and a log of who talks to an oncologist reveals health data. **Logging is not a guarantee that the compromise is detected.**"
+    },
+    {
+      "type": "order",
+      "question": "Put Alice's free ride on the \"Gold Member\" streaming site in order.",
+      "items": [
+        "Alice subscribes and pays",
+        "She logs in: the site checks the database once and sets a cookie `status: paid`",
+        "She unsubscribes: the database now says unpaid",
+        "She keeps watching premium content: only the cookie is checked",
+        "Her session expires"
+      ],
+      "explanation": "Lecture 2: the database was right all along, but nobody asked it again after login. Every access must be checked (**complete mediation**), not only the first."
     }
   ]
 }
