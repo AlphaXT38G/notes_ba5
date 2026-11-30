@@ -381,6 +381,17 @@
         ]
       ],
       "explanation": "Lecture 3: owner, else group, else other, and **only that class** is checked. root (UID 0) skips all of it: never denied."
+    },
+    {
+      "type": "order",
+      "question": "Windows: put the steps of an access in order.",
+      "items": [
+        "The user logs in: the process gets an access token (user, groups recursively, privileges)",
+        "The process asks to open the object",
+        "The token is compared with the object's DACL, deny ACEs first",
+        "A handle is given (or not); later uses go through the handle"
+      ],
+      "explanation": "Lecture 3: the DACL is compared with the access token **when the handle is created**; without permission, no handle. Negative ACEs come first so an earlier allow cannot bypass a denial."
     }
   ]
 }
