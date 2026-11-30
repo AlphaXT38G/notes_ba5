@@ -200,7 +200,9 @@ make the reader **understand** the course, not recite it, and to train for the e
    numbers, and pictures (`img`, SVGs drawn in `quiz/img/`) when a schema makes the question clearer.
 6. **Wrong options are plausible**: mistakes a student who misunderstood would really make, never
    absurd answers. In the generator or by hand, writing the right option first is fine: options
-   are shuffled.### Check it, see it
+   are shuffled.
+7. **Every question has an `explanation`** that says why the right answer is right **and why each
+   trap is wrong**, and points to the notion of the course (lecture, section, example).### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
 with the file and the question, and that quiz is left out of the site. Check before pushing, and
