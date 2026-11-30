@@ -24,6 +24,18 @@
       ],
       "answer": 0,
       "explanation": "CIA triad (Lecture 1): **confidentiality** = no unauthorized *disclosure*, **integrity** = no unauthorized *modification*, **availability** = no unauthorized *denial of service*. The last option is **authenticity**, one of the not-so-traditional properties."
+    },
+    {
+      "type": "scq",
+      "question": "Which definition is the one of **non-repudiation**?",
+      "options": [
+        "An entity cannot deny having performed an action",
+        "One can use a digital system without revealing one's identity",
+        "Entities are who they say they are",
+        "Information cannot be modified by unauthorized parties"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: non-repudiation (e.g. paying online; digital signatures, Lecture 6) forbids saying \"I never did that\". The traps are **anonymity**, **authenticity** and **integrity**."
     }
   ]
 }
