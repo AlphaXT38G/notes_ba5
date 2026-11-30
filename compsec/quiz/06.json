@@ -108,6 +108,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: encryption pair for confidentiality (Alice's public key), signing pair for authentication (Bob's secret signing key). Alice decrypts with her secret key and verifies with Bob's verification public key."
+    },
+    {
+      "type": "order",
+      "question": "Put the steps of a signature on a hash in order.",
+      "items": [
+        "Bob computes H = h(M)",
+        "Bob computes S = Sign_SK(H)",
+        "Bob sends M and S",
+        "Alice recomputes h(M) from the received M",
+        "Alice checks V_PK(h(M), S)"
+      ],
+      "explanation": "Lecture 6: public-key operations are slow, so Bob signs the short hash. The hash being deterministic, Alice recomputes the same H."
     }
   ]
 }
