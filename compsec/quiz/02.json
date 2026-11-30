@@ -132,6 +132,18 @@
       ],
       "answer": 0,
       "explanation": "Principle 4 / Kerckhoffs: the algorithm is public, only keys are secret. Every extra secret is a failure point (GSM's A5/1 and DVD's CSS were reverse engineered)."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **work factor** principle?",
+      "options": [
+        "Compare the cost of circumventing the mechanism with the resources of a potential attacker",
+        "Make the mechanism cost as much effort as possible to the attacker, whatever its value",
+        "Reliably record that a compromise has occurred",
+        "Measure security by the number of hours of testing"
+      ],
+      "answer": 0,
+      "explanation": "Principle 9, from physical security: it helps refine the threat model, but cost is hard to quantify in IT (cost of a bug? of an insider? an exploit found once is reused by many). The third option is **compromise recording**, principle 10."
     }
   ]
 }
