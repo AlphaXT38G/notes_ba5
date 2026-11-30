@@ -96,6 +96,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 1: the argument is always **relative to the threat model**; \"secure against every adversary\" means nothing. Testing that known attacks fail is not an argument either (Lecture 2: testing gives no assurance; Lecture 8: finding no attack does not prove security)."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **security mechanism**?",
+      "options": [
+        "A technical mechanism (software, hardware, crypto, procedures...) used to ensure that the policy is not violated by an adversary within the threat model",
+        "Any component of the system on which the security policy relies",
+        "A high-level description of the properties that must hold",
+        "A piece of software that detects attacks after they happened"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1. Mechanisms can be software, hardware, maths, architecture, people or procedures: they **can be engineered**. The first trap is the **TCB** (Lecture 2), the second the **policy**; detection is only one kind of mechanism (compromise recording)."
     }
   ]
 }
