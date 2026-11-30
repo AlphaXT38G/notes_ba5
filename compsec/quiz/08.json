@@ -24,6 +24,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 8: \"what can go wrong?\" — the most relevant threats, what problems they cause, where to put effort. The first trap is the threat model itself (Lecture 1), an input of the process."
+    },
+    {
+      "type": "scq",
+      "question": "In an **attack tree**, what are the root, the branches and the leaves?",
+      "options": [
+        "The attack goal; the ways to achieve it; the weak resources",
+        "The weak resources; the defences; the attack goal",
+        "The defender; the attackers; the assets",
+        "The most likely attack; the less likely ones; the impossible ones"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: goal at the root, ways as branches (OR, or AND when all children are needed), weak resources as leaves: the points to fix first."
     }
   ]
 }
