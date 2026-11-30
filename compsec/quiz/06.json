@@ -96,6 +96,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: only Bob can sign, **anyone** can verify with his public key from the PKI. That is why a third party (a judge) can check it: non-repudiation."
+    },
+    {
+      "type": "scq",
+      "question": "With two key pairs per user, what does Bob send to Alice for a message both confidential and authenticated?",
+      "options": [
+        "E_{PK_Alice}(M) and Sign_{SK_Bob}(h(M))",
+        "E_{PK_Bob}(M) and Sign_{SK_Alice}(h(M))",
+        "E_{SK_Bob}(M) and Sign_{PK_Alice}(h(M))",
+        "E_{PK_Alice}(M) and Sign_{PK_Bob}(h(M))"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: encryption pair for confidentiality (Alice's public key), signing pair for authentication (Bob's secret signing key). Alice decrypts with her secret key and verifies with Bob's verification public key."
     }
   ]
 }
