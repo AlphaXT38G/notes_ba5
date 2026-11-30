@@ -436,6 +436,22 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6 (ECB leaks equal blocks) meets Lecture 7 (password storage): plus the password hints stored in clear, the most common passwords became obvious. Salted slow hashes would have avoided both problems."
+    },
+    {
+      "type": "mcq",
+      "question": "A software update is downloaded over plain HTTP and installed. Which mechanisms would let the client reject a tampered update?",
+      "options": [
+        "A signature by the vendor, verified with the vendor's public key",
+        "Checking the signature before installing (CWE-494)",
+        "Encrypting the update with a stream cipher",
+        "A MAC with a key embedded in every client",
+        "Comparing the update's hash with a hash downloaded from the same server"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lectures 6 and 9: CWE-494, download of code without integrity check. Encryption does not give integrity; a key shared by all clients lets anyone with a client forge tags; a hash fetched from the same channel is replaced along with the file. A signature binds the update to the vendor."
     }
   ]
 }
