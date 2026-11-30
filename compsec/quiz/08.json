@@ -331,6 +331,24 @@
       "answer": false,
       "explanation": "OR = the attacker needs **one** way (weakest link, Lecture 1): every open leaf is still a way in. With an AND node, closing one child would block that node. Threat modelling ranks the leaves to fix first.",
       "img": "img/w08-tree.svg"
+    },
+    {
+      "type": "mcq",
+      "question": "Map each real attack to the earlier chapter it revisits. Which pairs are right?",
+      "options": [
+        "WEP → reused one-time pad (Lecture 5) and birthday bound (Lecture 6)",
+        "sudo -u#-1 → UID and setuid (Lecture 3), broken complete mediation (Lecture 2)",
+        "GSM fake BTS → missing mutual authentication (Lecture 7)",
+        "Tesla key fob → open design (Lecture 2)",
+        "HSM key extraction → covert channel through timing (Lecture 4)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 8 recap. The HSM attack uses an official API function, not a timing channel: it is a misidentified asset (the key's bytes)."
     }
   ]
 }
