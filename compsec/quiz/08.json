@@ -283,7 +283,7 @@
     },
     {
       "type": "mcq",
-      "question": "Which are **implementation flaws** listed in the course?",
+      "question": "Which are **implementation flaws**?",
       "options": [
         "Forgetting checks, or checking the wrong things",
         "Not sanitizing, or sanitizing incorrectly",
@@ -334,13 +334,13 @@
     },
     {
       "type": "mcq",
-      "question": "Map each real attack to the earlier chapter it revisits. Which pairs are right?",
+      "question": "Which explanations of these real attacks are right?",
       "options": [
-        "WEP → reused one-time pad (Lecture 5) and birthday bound (Lecture 6)",
-        "sudo -u#-1 → UID and setuid (Lecture 3), broken complete mediation (Lecture 2)",
-        "GSM fake BTS → missing mutual authentication (Lecture 7)",
-        "Tesla key fob → open design (Lecture 2)",
-        "HSM key extraction → covert channel through timing (Lecture 4)"
+        "WEP: a repeated IV gives the same RC4 key stream, a two-time pad",
+        "sudo -u#-1: −1 passes the \"not root\" check but means \"do not change the UID\" to a routine running as root",
+        "GSM fake base station: the network never authenticates to the phone",
+        "Tesla key fob: a secret algorithm, reverse engineered and weak",
+        "HSM key extraction: a timing side channel on the HMAC computation"
       ],
       "answer": [
         0,
@@ -348,11 +348,11 @@
         2,
         3
       ],
-      "explanation": "Lecture 8 recap. The HSM attack uses an official API function, not a timing channel: it is a misidentified asset (the key's bytes)."
+      "explanation": "Lecture 8. The HSM attack uses an official PKCS#11 function: derive a 1-byte key at each offset, HMAC a known input, brute force 256 values per byte. The bytes of the key were not protected as assets: a misidentified asset, not a timing channel."
     },
     {
       "type": "scq",
-      "question": "A hospital moves its patient database to the cloud \"protected by the same password policy as before\". Which question does Lecture 8 tell you to ask first?",
+      "question": "A hospital moves its patient database to the cloud \"protected by the same password policy as before\". Which question should be asked first?",
       "options": [
         "Did the threat model change? New principals (the cloud provider, remote attackers) and new capabilities may be outside it",
         "Is the password long enough?",
