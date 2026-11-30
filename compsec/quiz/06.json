@@ -72,6 +72,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: it answers \"is this really Alice's key?\", which is what defeats the man in the middle of plain Diffie-Hellman. Secret keys never leave their owner."
+    },
+    {
+      "type": "scq",
+      "question": "Bob wants to send Alice a **confidential** message with public-key encryption. Which key does he use?",
+      "options": [
+        "Alice's public key",
+        "Alice's secret key",
+        "Bob's secret key",
+        "Bob's public key"
+      ],
+      "answer": 0,
+      "explanation": "Encrypt with the **receiver's public key**, only her secret key decrypts (RSA-OAEP). Anyone can write to Alice, only Alice can read. Bob's secret key would be for *signing*."
     }
   ]
 }
