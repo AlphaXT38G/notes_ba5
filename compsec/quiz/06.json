@@ -84,6 +84,18 @@
       ],
       "answer": 0,
       "explanation": "Encrypt with the **receiver's public key**, only her secret key decrypts (RSA-OAEP). Anyone can write to Alice, only Alice can read. Bob's secret key would be for *signing*."
+    },
+    {
+      "type": "scq",
+      "question": "Bob **signs** a message for Alice. Which key signs and which verifies?",
+      "options": [
+        "Bob's secret key signs, Bob's public key verifies",
+        "Alice's public key signs, Alice's secret key verifies",
+        "Bob's public key signs, Bob's secret key verifies",
+        "Bob's secret key signs, Alice's secret key verifies"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: only Bob can sign, **anyone** can verify with his public key from the PKI. That is why a third party (a judge) can check it: non-repudiation."
     }
   ]
 }
