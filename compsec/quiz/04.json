@@ -72,6 +72,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: the discretionary property puts a **DAC** matrix inside the levels: all Secret staff should not read all Secret files. MAC needs DAC."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **covert channel**?",
+      "options": [
+        "Any channel that allows information flows contrary to the security policy",
+        "An encrypted channel between two subjects of the same level",
+        "A channel used by administrators to declassify documents",
+        "A channel hidden from the adversary by obscurity"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: storage channels (shared counters, IDs, metadata) and timing channels (CPU use, cache, queues). They come from shared resources (least common mechanism)."
     }
   ]
 }
