@@ -302,6 +302,93 @@
         3
       ],
       "explanation": "Lecture 5 table. Tamper resistance and error propagation are the **block cipher** profile (Lecture 6)."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the Diffie-Hellman exchange (public p and g).",
+      "nodes": {
+        "pub": "Public: prime p, generator g",
+        "a": "Alice picks secret a",
+        "b": "Bob picks secret b",
+        "A": {
+          "blank": [
+            "g^a mod p",
+            "g^a",
+            "A = g^a mod p",
+            "ga mod p"
+          ]
+        },
+        "B": {
+          "blank": [
+            "g^b mod p",
+            "g^b",
+            "B = g^b mod p",
+            "gb mod p"
+          ]
+        },
+        "ka": {
+          "blank": [
+            "B^a mod p",
+            "B^a",
+            "K = B^a mod p"
+          ]
+        },
+        "kb": {
+          "blank": [
+            "A^b mod p",
+            "A^b",
+            "K = A^b mod p"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "pub"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "ka",
+          "kb"
+        ]
+      ],
+      "edges": [
+        [
+          "pub",
+          "a"
+        ],
+        [
+          "pub",
+          "b"
+        ],
+        [
+          "a",
+          "A",
+          "sends"
+        ],
+        [
+          "b",
+          "B",
+          "sends"
+        ],
+        [
+          "A",
+          "kb",
+          "to Bob"
+        ],
+        [
+          "B",
+          "ka",
+          "to Alice"
+        ]
+      ],
+      "explanation": "Lecture 5: A = gᵃ mod p and B = gᵇ mod p are public; Alice computes Bᵃ, Bob Aᵇ, both equal g^(ab) mod p. Eve sees p, g, A, B but would need a or b (discrete logarithm)."
     }
   ]
 }
