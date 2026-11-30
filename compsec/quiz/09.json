@@ -100,6 +100,18 @@
         "The web server sends the HTML back to the browser, which renders it"
       ],
       "explanation": "Lecture 9: PHP builds pages on the fly from `$_GET`, `$_POST`, `$_SESSION`; `echo` outputs HTML."
+    },
+    {
+      "type": "scq",
+      "question": "Why does a PHP login page answer a POST with `header('Location: /dashboard.php')`?",
+      "options": [
+        "Post/Redirect/Get: refreshing the page then repeats a GET, not the form submission",
+        "To protect against CSRF",
+        "To encrypt the password",
+        "Because PHP cannot answer a POST with a page"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: it avoids submitting the form twice. It is not a CSRF defence."
     }
   ]
 }
