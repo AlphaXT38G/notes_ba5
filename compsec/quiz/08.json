@@ -192,6 +192,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 8: the adversary got **remote access** to functions the threat model only exposed to someone physically in the car. Same for weakly protected IoT devices (the Smart Grid)."
+    },
+    {
+      "type": "scq",
+      "question": "The Tesla Model S key fob used a secret algorithm that researchers reverse engineered, recovering the key in seconds. Which step, and which principle?",
+      "options": [
+        "Design weakness of the mechanism; open design (no security by obscurity)",
+        "Threat model; least privilege",
+        "Implementation; complete mediation",
+        "Operation; separation of privilege"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: weak cryptographic primitives (also GSM's A5/1 and A5/2, broken by ciphertext-only attacks in real time). Secret algorithms get reverse engineered (Lecture 2)."
     }
   ]
 }
