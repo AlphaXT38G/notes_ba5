@@ -173,6 +173,19 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9: never bring low (user) data into high (OS, server, page) without sanitization (BIBA, Lecture 4), and sanitize **for the destination**: `htmlspecialchars` for HTML, prepared statements for SQL, no shell for program arguments."
+    },
+    {
+      "type": "scq",
+      "question": "The HR script below pays from the account of the logged-in user. A logged-in victim visits the attacker's page, which auto-submits a hidden form to `payStudent.php` with firstname=Malicious, lastname=Student, amount=1000 CHF. What happens?",
+      "options": [
+        "1000 CHF go from the victim's account to the Malicious Student: her cookie made the session check pass",
+        "Nothing: the session check fails because the request comes from another site",
+        "The Same Origin Policy blocks the POST",
+        "The money goes from the attacker's account, since he wrote the form"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9, CWE-352: the browser attaches the HR cookie (ambient authority), `$_SESSION` names the victim (origin account), `$_POST` names the attacker (destination). SOP allows sending a simple POST.",
+      "code": "session_start();\nif (! session_is_registered(\"username\")) { exit; }\n$origin = findAccount($_SESSION['username']);\n$dest   = findAccount($_POST['firstname'], $_POST['lastname']);\nsend_money($origin, $dest, $_POST['amount']);"
     }
   ]
 }
