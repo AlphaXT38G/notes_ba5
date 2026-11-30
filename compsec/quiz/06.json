@@ -359,6 +359,65 @@
         1
       ],
       "explanation": "Lecture 6 table: E&M verifies the plaintext's integrity but leaks equal messages (the MAC is deterministic) and does not protect the ciphertext. SSH used a variant and was attackable."
+    },
+    {
+      "type": "flow",
+      "question": "Complete what the receiver does with an **Encrypt-then-MAC** message C ‖ T.",
+      "nodes": {
+        "in": {
+          "text": "Receive C ‖ T",
+          "shape": "round"
+        },
+        "chk": {
+          "text": "MAC_K2(C) = T ?",
+          "shape": "diamond"
+        },
+        "rej": {
+          "blank": [
+            "reject",
+            "drop",
+            "discard",
+            "reject it"
+          ]
+        },
+        "dec": {
+          "blank": [
+            "decrypt",
+            "decrypt C",
+            "M = D_K1(C)",
+            "D_K1(C)"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "in"
+        ],
+        [
+          "chk"
+        ],
+        [
+          "dec",
+          "rej"
+        ]
+      ],
+      "edges": [
+        [
+          "in",
+          "chk"
+        ],
+        [
+          "chk",
+          "dec",
+          "yes"
+        ],
+        [
+          "chk",
+          "rej",
+          "no"
+        ]
+      ],
+      "explanation": "Lecture 6: the tag is checked **first**; a forged ciphertext is rejected without ever reaching the decryption algorithm. Two separate keys, K1 to encrypt, K2 to MAC."
     }
   ]
 }
