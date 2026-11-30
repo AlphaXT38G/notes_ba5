@@ -36,6 +36,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: a higher label **and** all the categories of the other level. A general without the Nuclear category cannot read a Nuclear paper. The traps take OR, reverse the inclusion, or forget the categories."
+    },
+    {
+      "type": "scq",
+      "question": "What is the BLP **ss-property** (simple security property)?",
+      "options": [
+        "If (subject, object, read) is a current access, the subject's level dominates the object's: no read up",
+        "If a subject observes O₁ and alters O₂, then level(O₂) dominates level(O₁): no write down",
+        "Every access must be in the access control matrix",
+        "A subject may not read objects below its level: no read down"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: ss = **no read up**. The second option is the ∗-property, the third the ds-property, and \"no read down\" is BIBA's simple integrity rule."
     }
   ]
 }
