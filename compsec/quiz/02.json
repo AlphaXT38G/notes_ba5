@@ -144,6 +144,18 @@
       ],
       "answer": 0,
       "explanation": "Principle 9, from physical security: it helps refine the threat model, but cost is hard to quantify in IT (cost of a bug? of an insider? an exploit found once is reused by many). The third option is **compromise recording**, principle 10."
+    },
+    {
+      "type": "scq",
+      "question": "A streaming site checks the subscription in the database **only at login**, then trusts a session cookie `{'user':'Alice','status':'paid'}`. Alice unsubscribes and keeps watching until her session expires. Which principle is violated?",
+      "options": [
+        "Complete mediation",
+        "Fail-safe defaults",
+        "Least privilege",
+        "Open design"
+      ],
+      "answer": 0,
+      "explanation": "The \"Gold Member\" cookie (Lecture 2): the access is checked once, not at every access to every object. The database was correctly updated; the check was simply never redone."
     }
   ]
 }
