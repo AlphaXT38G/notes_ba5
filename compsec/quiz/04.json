@@ -394,6 +394,18 @@
         ]
       ],
       "explanation": "Lecture 4's tree: the multilevel models BLP (confidentiality, key concept declassification) and BIBA (integrity, its dual, key concept sanitization); the Chinese Wall adds the subject's history."
+    },
+    {
+      "type": "scq",
+      "question": "A web server (high integrity) pastes a user's form field (low) into an SQL query. In BIBA's terms, what went wrong?",
+      "options": [
+        "Low data entered a high subject without sanitization: the root cause of SQL injection",
+        "The server read up, which BIBA forbids",
+        "The user wrote down, which BLP forbids",
+        "Nothing in BIBA's terms: SQL injection is a confidentiality problem"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4 (and Lecture 9): web server (high) ← client input (low) → SQL interpreter. Same pattern: setuid program ← user input → buffer overflow. Fix: positively verify (whitelist) before lifting."
     }
   ]
 }
