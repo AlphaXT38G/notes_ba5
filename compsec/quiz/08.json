@@ -36,6 +36,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 8: goal at the root, ways as branches (OR, or AND when all children are needed), weak resources as leaves: the points to fix first."
+    },
+    {
+      "type": "scq",
+      "question": "What does **P.A.S.T.A.** start from?",
+      "options": [
+        "Business goals, processes and use cases: it finds threats in the business model and prioritizes by risk",
+        "The list of known software errors",
+        "The six types of threats an adversary can embody",
+        "A deck of cards with the adversary's motivations"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8. The traps are the CWE, **STRIDE** and the **Security Cards** (human impact, motivations, resources, methods)."
     }
   ]
 }
