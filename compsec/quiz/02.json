@@ -96,6 +96,18 @@
       ],
       "answer": 0,
       "explanation": "Principle 10, from physical security: tamper-evident logs that may enable recovery. It detects, it does not prevent. The last option is the **work factor**."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **Trusted Computing Base** (TCB)?",
+      "options": [
+        "Every component (hardware, firmware, software) on which the security policy relies",
+        "The set of components that have been formally verified",
+        "The components that users trust, such as their browser",
+        "The part of the system that runs with root privileges"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2: a failure *inside* the TCB may violate the policy, a failure outside should not matter. It must be kept **small** (economy of mechanism, smaller attack surface). Being trusted does not mean being verified, and root programs are only part of it."
     }
   ]
 }
