@@ -149,6 +149,19 @@
       "answer": 0,
       "explanation": "Lowest label and no category. A partial order can still have a top, (S, {Cr, Nu}), and a bottom: \"top and bottom elements\" are one of the three lattice properties (Lecture 4).",
       "img": "img/w04-lattice.svg"
+    },
+    {
+      "type": "scq",
+      "question": "A subject cleared (S, {Nu}) works at current level (S, {Nu}). Which access does BLP allow?",
+      "options": [
+        "Append to an object at (S, {Cr, Nu})",
+        "Read an object at (S, {Cr})",
+        "Write (append) to an object at (C, {Nu})",
+        "Read an object at (S, {Cr, Nu})"
+      ],
+      "answer": 0,
+      "explanation": "Reading needs level(subject) ⪰ level(object): (S,{Cr}) and (S,{Cr,Nu}) contain Cr, which the subject lacks. Appending needs level(object) ⪰ level(subject): (S,{Cr,Nu}) ⪰ (S,{Nu}) ✓ (blind write up). Writing to (C,{Nu}) is a write **down**.",
+      "img": "img/w04-lattice.svg"
     }
   ]
 }
