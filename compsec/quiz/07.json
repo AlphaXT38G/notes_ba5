@@ -42,6 +42,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7, option 3: the same password looks different for every user, so a dictionary must be redone for each salt. The salt is **public**; a secret key on a second server is a different defence."
+    },
+    {
+      "type": "scq",
+      "question": "In biometrics, what is a **false positive**?",
+      "options": [
+        "A wrong authentication that is accepted: someone else's biometric matches",
+        "A true authentication that is rejected",
+        "A user who enrolled twice",
+        "A template stored on the wrong server"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: false positive = impostor accepted; false negative = legitimate user rejected. Lowering one raises the other (a threshold decides)."
     }
   ]
 }
