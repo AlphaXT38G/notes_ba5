@@ -72,6 +72,19 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: even with infinite computing power, Eve learns nothing. The one-time pad achieves it; a strong cipher with a 128-bit key only gives *computational* security."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **stream cipher**?",
+      "options": [
+        "A short key and a public IV feed a key stream generator; the pseudo-random stream S is XORed with the message: C = M ⊕ S",
+        "A cipher that encrypts fixed-size blocks independently, C_i = E_K(M_i)",
+        "A one-time pad whose key is as long as the message",
+        "A cipher where each letter is replaced by another letter of a secret permutation"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: a pseudo-OTP (ChaCha20). Secure only if S is indistinguishable from random. The other options are ECB, the OTP itself, and the substitution cipher.",
+      "img": "img/w05-stream.svg"
     }
   ]
 }
