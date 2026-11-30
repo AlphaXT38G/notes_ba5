@@ -308,6 +308,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: both hold K, so both can compute the tag: **repudiation**. A signature (one secret key, one owner) would convince a third party."
+    },
+    {
+      "type": "scq",
+      "question": "CBC-MAC uses a **fixed IV** and outputs only the **last block**. Why the fixed IV?",
+      "options": [
+        "The verifier must recompute the same tag; with a random IV an attacker could also adjust the IV to fix the first block",
+        "To make the MAC faster",
+        "Because the IV must stay secret",
+        "So that the tag hides the message"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: a MAC must be recomputable. CBC-MAC is deterministic, and the last block depends on the whole message."
     }
   ]
 }
