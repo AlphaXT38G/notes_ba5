@@ -112,6 +112,19 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9: it avoids submitting the form twice. It is not a CSRF defence."
+    },
+    {
+      "type": "scq",
+      "question": "This script lists a user's folder. Which input deletes everything under `/home`?",
+      "options": [
+        "`; rm -rf`",
+        "`../ctroncoso`",
+        "`<script>alert(1)</script>`",
+        "`ctroncoso && ls`"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9, CWE-78: `;` ends `ls -l /home/` and starts a new command, `rm -rf` (recursive, without asking), run with the **server's** privileges. `../` is path traversal (a listing), `<script>` is XSS (harmless in a shell), `&& ls` runs a harmless second command.",
+      "code": "$userName = $_POST[\"userName\"];   // no check!\n$command  = 'ls -l /home/' . $userName;\nsystem($command);"
     }
   ]
 }
