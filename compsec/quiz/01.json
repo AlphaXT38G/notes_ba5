@@ -72,6 +72,18 @@
       ],
       "answer": 0,
       "explanation": "**Vulnerability** = a specific weakness an adversary could exploit. The **threat** is the feared event (\"a student wants to learn my password by looking over my shoulder\"), the **harm** what happens if it materializes (\"the adversary learns my password\")."
+    },
+    {
+      "type": "scq",
+      "question": "\"A hacker wants to steal money by breaking into the bank's system.\" In the course's vocabulary, this is...",
+      "options": [
+        "a threat",
+        "a vulnerability",
+        "a harm",
+        "a threat model"
+      ],
+      "answer": 0,
+      "explanation": "A **threat** is the feared event, the adversary's goal. The **harm** would be \"the adversary steals the money\" (what actually happens); a **vulnerability** is a weakness (\"the banking API is not protected\"); the **threat model** describes the adversary's capabilities and resources."
     }
   ]
 }
