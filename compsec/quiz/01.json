@@ -223,6 +223,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 1's example: replication over machines that no single principal controls. Encryption hides content but does not stop tampering by someone who has the key; a hidden server is obscurity (Lecture 2) and one employee could still control it."
+    },
+    {
+      "type": "scq",
+      "question": "Which case of reasoning matches **worst-case** security?",
+      "options": [
+        "No assumption on users, worst adversary: strong but pessimistic guarantees, e.g. cryptographic primitives",
+        "Typical users, worst adversary: risk-based guarantees with better utility, e.g. data anonymization",
+        "Typical users, typical adversary: the guarantees of ordinary testing",
+        "Worst users, typical adversary: robustness against input errors"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1 table: **worst case** = worst user input and worst adversary, strong but low performance (crypto); **average case** = typical users, still the worst adversary, more fragile but better utility (anonymization). The adversary is always the worst one."
     }
   ]
 }
