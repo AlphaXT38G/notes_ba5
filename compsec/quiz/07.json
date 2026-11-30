@@ -66,6 +66,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: the attacker must steal two **different kinds** of things. Two passwords are the same factor (and Lecture 1's defence in depth needs independent mechanisms)."
+    },
+    {
+      "type": "scq",
+      "question": "Rick logs in by sending `(Rick, Enc('Wubbalubba'))`. Eve cannot decrypt it. What can she still do?",
+      "options": [
+        "Copy the message and replay it later to log in as Rick",
+        "Nothing: the password is encrypted",
+        "Decrypt it by frequency analysis",
+        "Change Rick's password"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: a **replay attack**: Morty decrypts a valid password and accepts. Eve never learnt the password. Fix: a standard channel (TLS) and challenge-response."
     }
   ]
 }
