@@ -285,6 +285,18 @@
       "answer": 5,
       "explanation": "On a directory: x = `cd`, r = `ls`, w = create (`touch` of a new file). manager_A, owner `rwx`: 3 succeed. developer_B, group `r-x`: `cd` and `ls`, not `touch` → 2. intern_C, other `---`: 0. Total **5**. (Lecture 3's exercise; being sudo is not needed for manager_A.)",
       "code": "drwxr-x--- 2 manager_A core_devs 4096 Sep 24 11:35 /project_beta"
+    },
+    {
+      "type": "scq",
+      "question": "Same `/project_beta` (`drwxr-x---`, other `---`). Inside it, `Foo` is `drwxr-xr-x` and `Foo/intern_project.txt` is `-rw-r--r--`. intern_C runs `cat /project_beta/Foo/intern_project.txt`. Result?",
+      "options": [
+        "Permission denied: intern_C cannot traverse `/project_beta` (no x for other)",
+        "It works: the file is readable by others (`r--`)",
+        "It works: `Foo` is `r-x` for others",
+        "It works if intern_C first runs `cd /project_beta/Foo`"
+      ],
+      "answer": 0,
+      "explanation": "Every directory **on the path** needs x (Lecture 3). Knowing the path is not having access. The fix asks manager_A (owner of `/project_beta`): add intern_C to `core_devs` rather than `chmod o+x`, which opens it to everybody (least privilege)."
     }
   ]
 }
