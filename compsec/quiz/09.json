@@ -1,0 +1,17 @@
+{
+  "title": "Adversarial thinking II",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Why does the course stress that HTTP is **stateless**?",
+      "options": [
+        "Each request is executed without knowledge of the previous ones, so the state (e.g. the login) must travel inside requests: cookies",
+        "Because HTTP does not keep connections encrypted",
+        "Because servers cannot store any data",
+        "Because each request must contain the user's password"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: neither browser nor server keeps state by HTTP itself; sessions are rebuilt on top with cookies, which every application re-implements (one reason why CSRF defences are hard)."
+    }
+  ]
+}
