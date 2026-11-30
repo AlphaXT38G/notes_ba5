@@ -153,6 +153,12 @@ the drawing may stray, as a share of the y range, 0.06 by default):
 {"type": "plot", "question": "Draw the curve of **y = x²**", "fn": "x^2", "x": [-3, 3], "y": [-1, 9]}
 ```
 
+A number to type (`num`): the answer, an optional `tolerance` (same unit) and `unit`. The reader may
+type `1 000`, `1'000`, `4,6` or `2.5e6`:
+
+```json
+{"type": "num", "question": "Bits of entropy of 8 random lowercase letters?", "answer": 37.6, "tolerance": 0.2, "unit": "bits"}
+```
 ### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
