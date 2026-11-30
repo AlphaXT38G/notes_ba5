@@ -48,6 +48,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 1: the **policy** says *what* must hold (properties, on assets, for principals). The traps are the **threat model** (the adversary's resources and capabilities), a **security mechanism**, and a **security argument**."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **threat model**?",
+      "options": [
+        "A description of the resources available to the adversary and of its capabilities (observe, influence, corrupt...)",
+        "The list of assets and principals of the system",
+        "The feared event: who might attack which asset, with what goal",
+        "A specific weakness that an adversary could exploit"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: the threat model describes the adversary: **capabilities** (observe, influence, corrupt) and **resources** (computing power, time, storage). The second option is a **threat**, the third a **vulnerability**, the first belongs to the **policy**."
     }
   ]
 }
