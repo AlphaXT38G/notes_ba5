@@ -88,7 +88,7 @@
     },
     {
       "type": "scq",
-      "question": "What is a **trapdoor function**, as used for public-key crypto in the course?",
+      "question": "What is a **trapdoor function**, as used in public-key cryptography?",
       "options": [
         "A function easy to compute in one direction but hard to compute in the other",
         "A function with a secret backdoor left by its designers",
@@ -286,7 +286,7 @@
     },
     {
       "type": "mcq",
-      "question": "Which are properties of **stream ciphers** listed in the course?",
+      "question": "Which are properties of **stream ciphers**?",
       "options": [
         "Fast: linear time, constant space",
         "Low error propagation",
@@ -398,7 +398,7 @@
     },
     {
       "type": "scq",
-      "question": "Diffie-Hellman with p = 23, g = 5, a = 4, b = 3 (the course's toy example). What does Eve see, and what is K?",
+      "question": "Diffie-Hellman with p = 23, g = 5, a = 4, b = 3. What does Eve see, and what is K?",
       "options": [
         "She sees 23, 5, A = 4 and B = 10; K = 18",
         "She sees 23, 5, A = 4 and B = 10; K = 17",
@@ -422,7 +422,7 @@
     },
     {
       "type": "scq",
-      "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA: p = 5, q = 11, e = 3. What is the private exponent d?",
+      "question": "Toy RSA: p = 5, q = 11, e = 3. What is the private exponent d?",
       "options": [
         "27",
         "37",
@@ -430,17 +430,17 @@
         "3"
       ],
       "answer": 0,
-      "explanation": "n = 55, φ(n) = (p−1)(q−1) = 4 × 10 = 40, and d = e⁻¹ mod φ(n): 3 × 27 = 81 = 2 × 40 + 1 ✓. 37 is the inverse modulo **n** (3 × 37 = 111 = 2 × 55 + 1), the classic slip; 13 is φ/e rounded down; 3 confuses d with e."
+      "explanation": "Not computed in the course, which only says that RSA relies on factoring (Lecture 5); added for practice. n = 55, φ(n) = (p−1)(q−1) = 4 × 10 = 40, and d = e⁻¹ mod φ(n): 3 × 27 = 81 = 2 × 40 + 1 ✓. 37 is the inverse modulo **n** (3 × 37 = 111 = 2 × 55 + 1), the classic slip; 13 is φ/e rounded down; 3 confuses d with e."
     },
     {
       "type": "num",
-      "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA with n = 55, e = 3. Encrypt the message m = 2: c = mᵉ mod n.",
+      "question": "Toy RSA with n = 55, e = 3. Encrypt the message m = 2: c = mᵉ mod n.",
       "answer": 8,
-      "explanation": "c = 2³ mod 55 = **8**. Decryption with d = 27 gives 8²⁷ mod 55 = 2 back. (Real RSA uses padding, e.g. RSA-OAEP, Lecture 6: never textbook RSA.)"
+      "explanation": "Not computed in the course, which only says that RSA relies on factoring (Lecture 5); added for practice. c = 2³ mod 55 = **8**. Decryption with d = 27 gives 8²⁷ mod 55 = 2 back. (Real RSA uses padding, e.g. RSA-OAEP, Lecture 6: never textbook RSA.)"
     },
     {
       "type": "scq",
-      "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA: p = 3, q = 11, e = 7, so d = 3. Bob receives c = 16. What is the message?",
+      "question": "Toy RSA: p = 3, q = 11, e = 7, so d = 3. Bob receives c = 16. What is the message?",
       "options": [
         "4",
         "16³ = 4096",
@@ -448,36 +448,36 @@
         "16 mod 7 = 2"
       ],
       "answer": 0,
-      "explanation": "m = c^d mod n = 16³ mod 33 = 4096 mod 33 = 4096 − 124 × 33 = **4**. Check: 4⁷ mod 33 = 16384 mod 33 = 16 ✓. Forgetting the reduction mod n gives 4096."
+      "explanation": "Not computed in the course, which only says that RSA relies on factoring (Lecture 5); added for practice. m = c^d mod n = 16³ mod 33 = 4096 mod 33 = 4096 − 124 × 33 = **4**. Check: 4⁷ mod 33 = 16384 mod 33 = 16 ✓. Forgetting the reduction mod n gives 4096."
     },
     {
       "type": "scq",
-      "question": "WEP encrypts with RC4 and a 24-bit IV that repeats every few thousand frames (Lecture 8). Which Lecture 5 concept explains why this is fatal?",
+      "question": "A device encrypts with a stream cipher whose IV is a counter that **restarts at 0 at every reboot**, always with the same key. What does an eavesdropper gain?",
       "options": [
-        "A repeated IV gives a repeated key stream: a two-time pad, C₁ ⊕ C₂ = M₁ ⊕ M₂",
-        "RC4 is a block cipher used in ECB mode",
-        "The IV must be secret and WEP sends it in clear",
-        "A 24-bit IV gives only 24 bits of security to the key"
+        "After each reboot the same key streams come back: C₁ ⊕ C₂ = M₁ ⊕ M₂ for two messages with the same IV",
+        "Nothing: the IV is public anyway",
+        "The key, read directly from the IV",
+        "Only the length of the messages"
       ],
       "answer": 0,
-      "explanation": "Same key + same IV = same stream (Lecture 5). The IV is public by design; the problem is its reuse. With 2²⁴ IVs, a repetition comes after about 2¹² frames (birthday, Lectures 6 and 8)."
+      "explanation": "Same key + same IV = same stream S (Lecture 5): a two-time pad, the key stream cancels out and frequency analysis or a dictionary does the rest. The IV is public by design, so being public is not the problem: being **reused** is. It does not reveal the key directly. WEP made the same mistake with a 24-bit IV (Lecture 8)."
     },
     {
       "type": "mcq",
-      "question": "Which lessons connect Lecture 5 to Lecture 2?",
+      "question": "Which statements about the secrecy of cryptographic designs are true?",
       "options": [
-        "\"Only the key is secret\" is open design (Kerckhoffs)",
-        "\"Never design your own crypto, use vetted standards\" is economy of mechanism and open design",
+        "Only the key must be secret; the algorithm is public",
+        "Vetted standard algorithms are better than designing your own",
         "GSM's secret A5/1 was reverse engineered and broken",
-        "A secret algorithm adds bits of security",
-        "Side channels are prevented by fail-safe defaults"
+        "A secret algorithm adds bits of security on top of the key",
+        "Keeping the algorithm secret prevents side-channel attacks"
       ],
       "answer": [
         0,
         1,
         2
       ],
-      "explanation": "Lecture 5 recap. Secrecy of the algorithm is a failure point, not extra security; side channels are an implementation problem (and a covert channel, Lecture 4)."
+      "explanation": "Kerckhoffs and open design (Lectures 2 and 5): every secret is a failure point, and secret algorithms get reverse engineered (A5/1, DVD's CSS, the Tesla key fob). \"Never design your own crypto\" is economy of mechanism and open design. Bits of security count the work of the best attack on the key, not the secrecy of the algorithm, and side channels attack the implementation (timing, power) whether the algorithm is known or not."
     }
   ]
 }
