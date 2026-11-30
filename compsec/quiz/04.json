@@ -262,6 +262,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: the subject's current level becomes min(current-level, level(object)). It mitigates a network Trojan, but causes **label creep**: subjects keep dropping until nobody can write high."
+    },
+    {
+      "type": "scq",
+      "question": "With the **low-water-mark policy for objects**, a low process writes into a high database. Why does the course call it dangerous?",
+      "options": [
+        "The database is relabelled low: the violation is only detected, the tampering already happened",
+        "The write is refused, so the process crashes",
+        "The process is raised to high integrity",
+        "Nothing is recorded, so the write goes unnoticed"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: detection, not prevention. Mitigation: work on a replica, then sanitize and upgrade it, or delete it."
     }
   ]
 }
