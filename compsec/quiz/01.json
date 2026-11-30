@@ -339,6 +339,23 @@
       ],
       "answer": 0,
       "explanation": "Policies are written **within** a threat model and give no guarantee outside it (Lecture 1). Misidentified capabilities (an insider) are exactly step 1 of the attack engineering process (Lecture 8). The nurse is a principal for her job, but the policy must consider that principals can be corrupted."
+    },
+    {
+      "type": "mcq",
+      "question": "A CEO says: \"We added a firewall, an antivirus and encryption: three mechanisms, so we are three times more secure.\" Which answers of the course apply?",
+      "options": [
+        "Security does not increase linearly with the number of mechanisms",
+        "Without a threat model and a security argument, \"more secure\" means nothing",
+        "If the mechanisms protect different ways in (OR), the weakest one sets the strength",
+        "Three mechanisms always form defence in depth, so the claim is roughly right",
+        "Encryption alone guarantees integrity, so the other two are redundant"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 1: composition is hard; defence in depth only when the adversary must break **all** of them, weakest link when **one** suffices. And encryption does not give integrity (Lecture 5: the one-time pad is malleable)."
     }
   ]
 }
