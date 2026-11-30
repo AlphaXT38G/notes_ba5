@@ -320,6 +320,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: a MAC must be recomputable. CBC-MAC is deterministic, and the last block depends on the whole message."
+    },
+    {
+      "type": "scq",
+      "question": "Eve knows T = MAC_K(M) and T' = MAC_K(M') for a one-block M' (CBC-MAC, lengths not fixed). For which message is T' also a valid tag?",
+      "options": [
+        "M ‖ (M' ⊕ T)",
+        "M ‖ M'",
+        "M' ‖ M",
+        "M ⊕ M'"
+      ],
+      "answer": 0,
+      "explanation": "After M the chain value is T; the next block (M' ⊕ T) gives E_K((M' ⊕ T) ⊕ T) = E_K(M') = T'. Eve forged a tag without the key: CBC-MAC is only secure for **fixed-length** messages."
     }
   ]
 }
