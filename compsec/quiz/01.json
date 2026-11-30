@@ -235,6 +235,16 @@
       ],
       "answer": 0,
       "explanation": "Lecture 1 table: **worst case** = worst user input and worst adversary, strong but low performance (crypto); **average case** = typical users, still the worst adversary, more fragile but better utility (anonymization). The adversary is always the worst one."
+    },
+    {
+      "type": "order",
+      "question": "Put the three stages of the **security engineering process** in order.",
+      "items": [
+        "High-level specification: architecture, policy, threat model",
+        "Security design: choose mechanisms, state the security argument",
+        "Secure implementation: implement, check conformance, test"
+      ],
+      "explanation": "Lecture 1: specify, design, implement. The threat model comes **first**: without it no security argument is possible, since you cannot argue against an adversary you never described."
     }
   ]
 }
