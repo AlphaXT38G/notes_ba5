@@ -437,6 +437,18 @@
       "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA with n = 55, e = 3. Encrypt the message m = 2: c = mᵉ mod n.",
       "answer": 8,
       "explanation": "c = 2³ mod 55 = **8**. Decryption with d = 27 gives 8²⁷ mod 55 = 2 back. (Real RSA uses padding, e.g. RSA-OAEP, Lecture 6: never textbook RSA.)"
+    },
+    {
+      "type": "scq",
+      "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA: p = 3, q = 11, e = 7, so d = 3. Bob receives c = 16. What is the message?",
+      "options": [
+        "4",
+        "16³ = 4096",
+        "7",
+        "16 mod 7 = 2"
+      ],
+      "answer": 0,
+      "explanation": "m = c^d mod n = 16³ mod 33 = 4096 mod 33 = 4096 − 124 × 33 = **4**. Check: 4⁷ mod 33 = 16384 mod 33 = 16 ✓. Forgetting the reduction mod n gives 4096."
     }
   ]
 }
