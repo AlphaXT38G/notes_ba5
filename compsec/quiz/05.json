@@ -419,6 +419,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: Eve sends her own values, shares K_AE with Alice and K_BE with Bob, and reads, modifies and relays everything. Secure against a *passive* Eve only. Fix: signatures and certificate authorities (Lecture 6)."
+    },
+    {
+      "type": "scq",
+      "question": "(Not computed in the course, which only says that RSA relies on factoring; added for practice.) Toy RSA: p = 5, q = 11, e = 3. What is the private exponent d?",
+      "options": [
+        "27",
+        "37",
+        "13",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "n = 55, φ(n) = (p−1)(q−1) = 4 × 10 = 40, and d = e⁻¹ mod φ(n): 3 × 27 = 81 = 2 × 40 + 1 ✓. 37 is the inverse modulo **n** (3 × 37 = 111 = 2 × 55 + 1), the classic slip; 13 is φ/e rounded down; 3 confuses d with e."
     }
   ]
 }
