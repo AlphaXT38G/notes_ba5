@@ -369,6 +369,18 @@
         "The new template is compared with the stored one, against a threshold"
       ],
       "explanation": "Lecture 7: enrollment then verification; the comparison is never exact."
+    },
+    {
+      "type": "scq",
+      "question": "A time-based token sends v = h^n(seed) with an ordinary **hash** h. Eve observes v_n. What can she do?",
+      "options": [
+        "Compute v_{n+1} = h(v_n) and answer the next challenge as Rick",
+        "Nothing: the hash is pre-image resistant",
+        "Recover the seed by inverting h",
+        "Only replay v_n within the same interval"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: h^(n+1)(seed) = h(h^n(seed)) = h(v_n), and **anyone can compute a hash**. A keyed function f, keyed with the secret shared with the server, stops this (the same reason MACs need a key)."
     }
   ]
 }
