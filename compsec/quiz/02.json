@@ -60,6 +60,18 @@
       ],
       "answer": 0,
       "explanation": "Principle 7: every shared mechanism is a potential **information path** between users (`/tmp`, a shared cache). It is about mechanisms and isolation of data, not about reusing well-tested code."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"Every program and every user should operate using the **least set of privileges** necessary to complete the job\"?",
+      "options": [
+        "Least privilege",
+        "Separation of privilege",
+        "Least common mechanism",
+        "Fail-safe defaults"
+      ],
+      "answer": 0,
+      "explanation": "Principle 6: rights are added as needed and discarded after use (damage control, need-to-know, data minimization). It is related to fail-safe defaults: a compromised principal with few rights leaves the system in a safe state."
     }
   ]
 }
