@@ -161,6 +161,18 @@
         "The victim's browser runs it and sends her cookie for that site to the attacker"
       ],
       "explanation": "Lecture 9: the browser trusts the site, the site trusted the input. With the session cookie the attacker logs in as the victim without credentials."
+    },
+    {
+      "type": "scq",
+      "question": "Why are injection attacks so pervasive, according to the course?",
+      "options": [
+        "Cross-subsystem sanitization is hard: subsystem A (PHP) must know the valid inputs of subsystem B (shell, HTML parser, SQL engine)",
+        "Because PHP has no string functions",
+        "Because browsers run every script they receive by design",
+        "Because SQL is a secret language"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: never bring low (user) data into high (OS, server, page) without sanitization (BIBA, Lecture 4), and sanitize **for the destination**: `htmlspecialchars` for HTML, prepared statements for SQL, no shell for program arguments."
     }
   ]
 }
