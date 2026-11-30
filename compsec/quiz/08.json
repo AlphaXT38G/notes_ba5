@@ -324,6 +324,13 @@
       "answer": 0,
       "explanation": "A fresh challenge R makes old answers worthless (Lecture 7). Phishing and keyloggers steal the password itself; a leaked database is a storage problem (salted slow hashes). Each leaf needs its own fix.",
       "img": "img/w08-tree.svg"
+    },
+    {
+      "type": "tf",
+      "question": "In this attack tree, the root is an OR of its branches: fixing one leaf is enough to stop the attacker from logging in as Rick.",
+      "answer": false,
+      "explanation": "OR = the attacker needs **one** way (weakest link, Lecture 1): every open leaf is still a way in. With an AND node, closing one child would block that node. Threat modelling ranks the leaves to fix first.",
+      "img": "img/w08-tree.svg"
     }
   ]
 }
