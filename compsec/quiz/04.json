@@ -195,6 +195,17 @@
       "question": "The Basic Security Theorem says: if the initial state is secure and every transition preserves the ss-, ∗- and ds-properties, every later state is secure, whatever the inputs.",
       "answer": true,
       "explanation": "It is an induction: a system can be analysed one single-step transition at a time. It does not stop covert channels, which come from changes of levels and shared resources."
+    },
+    {
+      "type": "order",
+      "question": "Put the steps of the covert channel of the course in order (level(s₁) = TS, level(s₂) = C).",
+      "items": [
+        "s₂ creates o₂, so level(o₂) = C",
+        "s₁, at current level C, reads o₂",
+        "s₁ raises o₂ to TS, or leaves it at C",
+        "s₂ tries to access o₂: success or failure leaks 1 bit from TS to C"
+      ],
+      "explanation": "Lecture 4: every step respects BLP (BLP says nothing about changing an object's level), yet 1 bit flows down: \"when the troops move, o₂ will disappear\"."
     }
   ]
 }
