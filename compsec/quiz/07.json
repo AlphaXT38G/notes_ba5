@@ -185,6 +185,12 @@
       ],
       "answer": 0,
       "explanation": "Unsalted: hash each word once, then look up all users. Salted: redo the dictionary per salt: 10⁶ × 10³ = 10⁹. The course: a **targeted** attack on one password costs the same; recovering them all becomes very expensive."
+    },
+    {
+      "type": "tf",
+      "question": "A salt makes a targeted dictionary attack on **one** password harder.",
+      "answer": false,
+      "explanation": "The salt is stored in clear: for one user, the attacker hashes each word with that salt, exactly as costly as before. Salts kill reuse across users and files (and rainbow tables). Slow hashes (bcrypt, scrypt, argon2) are what slows a targeted attack."
     }
   ]
 }
