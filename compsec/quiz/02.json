@@ -330,6 +330,66 @@
         "Her session expires"
       ],
       "explanation": "Lecture 2: the database was right all along, but nobody asked it again after login. Every access must be checked (**complete mediation**), not only the first."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the diagram of the **reference monitor**.",
+      "nodes": {
+        "s": "Subject",
+        "rm": {
+          "blank": [
+            "reference monitor",
+            "monitor"
+          ]
+        },
+        "o": "Object",
+        "pol": {
+          "blank": [
+            "policy",
+            "security policy",
+            "access control policy"
+          ]
+        },
+        "log": {
+          "blank": [
+            "audit log",
+            "log"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "s",
+          "rm",
+          "o"
+        ],
+        [
+          "pol",
+          "log"
+        ]
+      ],
+      "edges": [
+        [
+          "s",
+          "rm",
+          "request"
+        ],
+        [
+          "rm",
+          "o",
+          "if allowed"
+        ],
+        [
+          "pol",
+          "rm"
+        ],
+        [
+          "rm",
+          "log",
+          "writes"
+        ]
+      ],
+      "explanation": "Lecture 2: the reference monitor mediates **all** actions of subjects on objects (complete mediation), takes the request and the **policy** as input, and writes to an **audit log** (compromise recording)."
     }
   ]
 }
