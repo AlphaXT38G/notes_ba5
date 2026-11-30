@@ -214,6 +214,18 @@
       "tolerance": 0.5,
       "unit": "min",
       "explanation": "2048 bits / 1 bit/s = 2048 s; 2048 / 60 ≈ **34 min** (the course's figure). A 512-bit key leaks in 512 s ≈ 8.5 min. Slow is fine for long documents, not for keys: they live in dedicated hardware."
+    },
+    {
+      "type": "scq",
+      "question": "Why does the DoD require cryptographic keys to be stored on **dedicated hardware**?",
+      "options": [
+        "Covert channels can be slowed to about 1 bit/s but not eliminated, and a key is short enough to leak in minutes",
+        "Because keys are too large for ordinary memory",
+        "Because BLP forbids software from reading keys",
+        "Because dedicated hardware is cheaper than software"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: isolation and noise only slow covert channels (hard to go under ~1 bit/s). A 3 Mb document then takes many hours, but a key leaks in minutes."
     }
   ]
 }
