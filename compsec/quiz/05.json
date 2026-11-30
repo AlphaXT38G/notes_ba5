@@ -121,6 +121,18 @@
       ],
       "answer": 0,
       "explanation": "log₂(25) ≈ **4.64** bits (Lecture 5). Taking the number of keys as bits, or log₁₀ / ln instead of log₂, are the classic slips. And frequency analysis reduces it to a single try."
+    },
+    {
+      "type": "scq",
+      "question": "A substitution cipher has 26! ≈ 4 × 10²⁶ keys. How many bits is that, and what is it worth?",
+      "options": [
+        "About 88 bits, yet frequency analysis breaks it in a few tries",
+        "About 88 bits, so it is secure",
+        "About 26 bits, since there are 26 letters",
+        "About 4.7 bits, log₂ 26"
+      ],
+      "answer": 0,
+      "explanation": "log₂(26!) ≈ 88.4. But the cipher keeps the statistics of the language: with a long ciphertext, frequency analysis makes the key space **irrelevant**. Big key space: necessary, not sufficient."
     }
   ]
 }
