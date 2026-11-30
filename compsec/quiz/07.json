@@ -173,6 +173,18 @@
       ],
       "answer": 0,
       "explanation": "6.1 × 10¹⁵ / 10¹⁰ = 6.1 × 10⁵ s; / 86 400 s per day ≈ **7 days** (on average the password is found after half: 3.5 days). 1.7 hours reads the speed as 10¹² per second; 170 days divides by 3600 and takes the hours for days; 19 years reads the speed as 10⁷."
+    },
+    {
+      "type": "scq",
+      "question": "A stolen file has **1 000** users, the attacker's dictionary **10⁶** words. How many hash computations to test the whole dictionary against **all** users, unsalted vs. salted?",
+      "options": [
+        "10⁶ unsalted vs. 10⁹ salted",
+        "10⁶ in both cases",
+        "10⁹ in both cases",
+        "10³ unsalted vs. 10⁶ salted"
+      ],
+      "answer": 0,
+      "explanation": "Unsalted: hash each word once, then look up all users. Salted: redo the dictionary per salt: 10⁶ × 10³ = 10⁹. The course: a **targeted** attack on one password costs the same; recovering them all becomes very expensive."
     }
   ]
 }
