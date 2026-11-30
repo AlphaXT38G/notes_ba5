@@ -1,0 +1,17 @@
+{
+  "title": "Principles of computer security",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Which principle says: \"Keep the design of the security mechanism as **simple and small** as possible\"?",
+      "options": [
+        "Economy of mechanism",
+        "Least privilege",
+        "Least common mechanism",
+        "Psychological acceptability"
+      ],
+      "answer": 0,
+      "explanation": "[SS75] principle 1 (KISS): the mechanism must be easy to **audit and verify**, because testing cannot give assurance. Least privilege is about rights, least common mechanism about shared mechanisms, psychological acceptability about ease of use."
+    }
+  ]
+}
