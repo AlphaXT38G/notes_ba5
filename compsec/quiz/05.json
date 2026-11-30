@@ -461,6 +461,23 @@
       ],
       "answer": 0,
       "explanation": "Same key + same IV = same stream (Lecture 5). The IV is public by design; the problem is its reuse. With 2²⁴ IVs, a repetition comes after about 2¹² frames (birthday, Lectures 6 and 8)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which lessons connect Lecture 5 to Lecture 2?",
+      "options": [
+        "\"Only the key is secret\" is open design (Kerckhoffs)",
+        "\"Never design your own crypto, use vetted standards\" is economy of mechanism and open design",
+        "GSM's secret A5/1 was reverse engineered and broken",
+        "A secret algorithm adds bits of security",
+        "Side channels are prevented by fail-safe defaults"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 5 recap. Secrecy of the algorithm is a failure point, not extra security; side channels are an implementation problem (and a covert channel, Lecture 4)."
     }
   ]
 }
