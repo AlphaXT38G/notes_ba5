@@ -349,6 +349,18 @@
         3
       ],
       "explanation": "Lecture 8 recap. The HSM attack uses an official API function, not a timing channel: it is a misidentified asset (the key's bytes)."
+    },
+    {
+      "type": "scq",
+      "question": "A hospital moves its patient database to the cloud \"protected by the same password policy as before\". Which question does Lecture 8 tell you to ask first?",
+      "options": [
+        "Did the threat model change? New principals (the cloud provider, remote attackers) and new capabilities may be outside it",
+        "Is the password long enough?",
+        "Which cipher mode does the database use?",
+        "Is the database written in a memory-safe language?"
+      ],
+      "answer": 0,
+      "explanation": "Step 1 of the attack engineering process: misidentified principals/assets and capabilities beyond the threat model (as for cars and GSM). Only then design and implementation (steps 2 and 3)."
     }
   ]
 }
