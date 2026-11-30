@@ -48,6 +48,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5. Realistic: standard headers (\"From:\", timestamps, packet destinations) and guesses. Choosing the messages is **CPA**; seeing only ciphertexts is the passive eavesdropper; timing is a side channel."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **Chosen Plaintext Attack** (CPA)?",
+      "options": [
+        "Eve can have arbitrary messages of her choice encrypted with the key: she has an encryption oracle",
+        "Eve is given some (M, C) pairs that she did not choose",
+        "Eve can decrypt any ciphertext of her choice",
+        "Eve observes the power consumed by the device"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: e.g. a few minutes on Alice's phone, or an encryption API. Strictly stronger than KPA."
     }
   ]
 }
