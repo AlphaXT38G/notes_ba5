@@ -162,6 +162,21 @@
       "answer": 0,
       "explanation": "Reading needs level(subject) ⪰ level(object): (S,{Cr}) and (S,{Cr,Nu}) contain Cr, which the subject lacks. Appending needs level(object) ⪰ level(subject): (S,{Cr,Nu}) ⪰ (S,{Nu}) ✓ (blind write up). Writing to (C,{Nu}) is a write **down**.",
       "img": "img/w04-lattice.svg"
+    },
+    {
+      "type": "mcq",
+      "question": "In the army example of BLP, which actions are **allowed**?",
+      "options": [
+        "An Unclassified soldier reports \"tanks moving\" to a Secret officer",
+        "The Secret officer reads a Secret document",
+        "The Secret officer orders \"Attack!\" to the Unclassified soldier",
+        "The soldier reads the officer's Secret report"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Write up and read at one's level are fine; \"Attack!\" is a write down (∗-property) and reading the report a read up (ss). The order needs **declassification**."
     }
   ]
 }
