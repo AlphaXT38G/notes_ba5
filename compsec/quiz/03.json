@@ -36,6 +36,18 @@
       ],
       "answer": 0,
       "explanation": "Lampson's matrix is **abstract**, never stored as such: O(f·u) entries, very sparse, slow, not extensible. It is cut into columns (ACLs) or rows (capabilities). It lists what is *permitted* (a whitelist)."
+    },
+    {
+      "type": "scq",
+      "question": "An **ACL** is...",
+      "options": [
+        "a column of the matrix, stored with the object: its list of (subject, rights)",
+        "a row of the matrix, stored with the subject: its list of (object, rights)",
+        "the whole matrix, stored by the reference monitor",
+        "a list of the roles a subject may activate"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: ACL = column, with the object (`file3: {(Alice, read), (Bob, read/write)}`); a **capability** list is the row, carried by the subject. Blanks are not stored."
     }
   ]
 }
