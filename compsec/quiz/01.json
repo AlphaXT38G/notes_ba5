@@ -197,6 +197,20 @@
       ],
       "answer": 0,
       "explanation": "Password recovery with a security question is the course's **weakest link** example (OR): either secret opens the account, so adding the question made it *weaker*. Here the pet's name is probably on social networks."
+    },
+    {
+      "type": "mcq",
+      "question": "\"The adversary can observe my connection, has one week of computation, and controls a bank employee.\" Which of these are **capabilities**, and not resources?",
+      "options": [
+        "Observing the connection",
+        "Controlling (corrupting) a bank employee",
+        "One week of computation"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 1: **capabilities** = what the adversary can do to the system: observe, influence, corrupt entities. **Resources** = computing power, time, storage. A week of computation is a resource."
     }
   ]
 }
