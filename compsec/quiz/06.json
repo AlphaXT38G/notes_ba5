@@ -144,6 +144,18 @@
       ],
       "answer": 0,
       "explanation": "Eve chose **both** messages: a collision. Second pre-image would be if she had to match a contract Bob wrote himself. The signature scheme itself was not broken: its hash was."
+    },
+    {
+      "type": "scq",
+      "question": "By the birthday paradox, about how many hash computations does a collision search on a **256-bit** hash need?",
+      "options": [
+        "About 2¹²⁸",
+        "About 2²⁵⁶",
+        "About 2²⁵⁵",
+        "About 256²"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: an n-bit hash only gives about **n/2** bits of collision resistance: 2^(256/2) = 2¹²⁸. 2²⁵⁶ is the pre-image effort, 2²⁵⁵ its average; 256² mixes up the square root with a square."
     }
   ]
 }
