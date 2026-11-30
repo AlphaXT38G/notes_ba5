@@ -1,0 +1,17 @@
+{
+  "title": "Applied cryptography II",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is a **hash function**, as defined in the course?",
+      "options": [
+        "An unkeyed, deterministic, fast function mapping a message of any length to a short fixed-length output",
+        "A keyed function whose output only the key holder can compute",
+        "An invertible function used to encrypt short messages",
+        "A random function: the same message gives a different output each time"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6. Unkeyed is the point: anyone can compute it (which is why a token cannot use a hash, Lecture 7). A keyed fingerprint is a **MAC**. Determinism lets the verifier recompute h(M)."
+    }
+  ]
+}
