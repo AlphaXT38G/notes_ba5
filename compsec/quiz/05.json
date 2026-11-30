@@ -175,6 +175,18 @@
         1100
       ],
       "explanation": "2⁰ = 1, 2⁵ = 32, 2⁸ = 256, 2¹⁰ = 1024: exponential growth, flat at first then exploding. That is why 2⁴⁰ ≈ 10¹² is easy for a laptop and 2¹²⁸ is out of reach for all computers on Earth (Lecture 5)."
+    },
+    {
+      "type": "scq",
+      "question": "A laptop tries **10⁹ keys per second**. Roughly how long does an exhaustive search of a **40-bit** key take?",
+      "options": [
+        "About 18 minutes",
+        "About 40 seconds",
+        "About 12 days",
+        "About 1.1 seconds"
+      ],
+      "answer": 0,
+      "explanation": "2⁴⁰ ≈ 1.1 × 10¹² keys / 10⁹ per second ≈ 1 100 s ≈ **18 min**. 40 s mixes up the 40 bits with 40 × 10⁹ keys; 12 days divides by 10⁶ instead of 10⁹; 1.1 s treats 2⁴⁰ as 10⁹. On average the key is found halfway: about 9 min."
     }
   ]
 }
