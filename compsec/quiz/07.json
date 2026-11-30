@@ -339,6 +339,25 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: decreasing false negatives increases false positives. Keep the assets safe (bank) or keep the users happy (gym)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which **problems of biometrics** does the course list?",
+      "options": [
+        "Hard to keep secret: fingerprints on glasses, photos everywhere",
+        "Revocation is (nearly) impossible",
+        "A stolen template links a person across systems",
+        "They may reveal private information (health)",
+        "They are easy to delegate to a friend",
+        "They must be remembered"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 7. Being hard to delegate and having nothing to remember are **advantages**. Liveness detection fights the first problem."
     }
   ]
 }
