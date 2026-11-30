@@ -1,0 +1,17 @@
+{
+  "title": "Mandatory access control",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is **MAC** (mandatory access control)?",
+      "options": [
+        "A central security policy assigns permissions, and subjects cannot override it, even for objects they created",
+        "The owner of each object decides who may access it",
+        "Access is granted according to the MAC address of the machine",
+        "Each subject carries a list of the objects it may access"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the policy must be enforced despite subjects trying to subvert it; the \"owner\" may not exist. The first trap is DAC, the last is capabilities."
+    }
+  ]
+}
