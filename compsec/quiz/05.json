@@ -389,6 +389,12 @@
         ]
       ],
       "explanation": "Lecture 5: A = gᵃ mod p and B = gᵇ mod p are public; Alice computes Bᵃ, Bob Aᵇ, both equal g^(ab) mod p. Eve sees p, g, A, B but would need a or b (discrete logarithm)."
+    },
+    {
+      "type": "num",
+      "question": "Diffie-Hellman with p = 23, g = 5. Alice picks a = 6, Bob picks b = 15. What is the **shared key** K?",
+      "answer": 2,
+      "explanation": "A = 5⁶ mod 23 = 15625 mod 23 = 8; B = 5¹⁵ mod 23 = 19. Alice: K = 19⁶ mod 23 = **2**; Bob: K = 8¹⁵ mod 23 = 2. Classic slips: g^(a+b) = 5²¹ mod 23 = 14, or A·B mod 23 = 14 (multiplying the public values)."
     }
   ]
 }
