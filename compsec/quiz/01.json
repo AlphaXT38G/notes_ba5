@@ -141,6 +141,12 @@
       "question": "The adversary can be one of the **principals** of the security policy.",
       "answer": false,
       "explanation": "Principals (subjects) are people, programs, services... but **never the adversary** (Lecture 1): the adversary may be outside the system, not a user, or overlooked. Bad adversarial modelling is a main source of problems."
+    },
+    {
+      "type": "tf",
+      "question": "\"This system is secure\" is a meaningful statement on its own.",
+      "answer": false,
+      "explanation": "Lecture 1: the sentence is void of content. Only \"secure **under this threat model**\" means something: a system is secure if an adversary constrained by a specific threat model cannot violate the policy."
     }
   ]
 }
