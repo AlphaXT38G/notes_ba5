@@ -315,6 +315,12 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9 links it to Lecture 7's challenge-response: freshness the attacker cannot predict. It is also a capability: proof of authority handed over explicitly, not ambient."
+    },
+    {
+      "type": "num",
+      "question": "For the Same Origin Policy, how many of these URLs have the **same origin** as `https://example.com/a`?\n`https://example.com/b` · `http://example.com/a` · `https://www.example.com/a` · `https://example.com:5000/a` · `https://example.com/a/b?x=1`",
+      "answer": 2,
+      "explanation": "Same (protocol, host, port): `https://example.com/b` and `https://example.com/a/b?x=1` (path and query do not count) → **2**. `http` changes the protocol, `www.` the host, `:5000` the port."
     }
   ]
 }
