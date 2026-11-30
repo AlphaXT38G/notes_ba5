@@ -210,6 +210,86 @@
         3
       ],
       "explanation": "Lecture 7. ECB leaks equal passwords (Adobe), and a secret hash function is obscurity (open design, Lecture 2)."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the check of a login with salted storage. The entry is (Rick, h, salt).",
+      "nodes": {
+        "in": {
+          "text": "Rick sends password p",
+          "shape": "round"
+        },
+        "get": {
+          "blank": [
+            "salt",
+            "read salt",
+            "get the salt",
+            "the salt",
+            "read the salt"
+          ]
+        },
+        "hash": {
+          "blank": [
+            "H(p || salt)",
+            "H(p‖salt)",
+            "h' = H(p || salt)",
+            "H(p+salt)",
+            "hash(p || salt)",
+            "hash p with salt",
+            "hash(p+salt)",
+            "H(salt || p)"
+          ]
+        },
+        "cmp": {
+          "text": "h' = h ?",
+          "shape": "diamond"
+        },
+        "ok": "Accept",
+        "no": "Reject"
+      },
+      "rows": [
+        [
+          "in"
+        ],
+        [
+          "get"
+        ],
+        [
+          "hash"
+        ],
+        [
+          "cmp"
+        ],
+        [
+          "ok",
+          "no"
+        ]
+      ],
+      "edges": [
+        [
+          "in",
+          "get"
+        ],
+        [
+          "get",
+          "hash"
+        ],
+        [
+          "hash",
+          "cmp"
+        ],
+        [
+          "cmp",
+          "ok",
+          "yes"
+        ],
+        [
+          "cmp",
+          "no",
+          "no"
+        ]
+      ],
+      "explanation": "Lecture 7: take the salt of Rick's entry, compute h' = H(p ‖ salt), compare with the stored h. The salt is not secret."
     }
   ]
 }
