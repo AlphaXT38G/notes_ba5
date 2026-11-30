@@ -250,6 +250,18 @@
       ],
       "answer": 0,
       "explanation": "High writes down, low reads up: fine. The other three are a write up, a read down, and a write up (Lecture 4: a web application should at most write `/tmp`)."
+    },
+    {
+      "type": "scq",
+      "question": "With the BIBA **low-water-mark policy for subjects**, a process at high integrity reads a low-integrity network packet. What happens?",
+      "options": [
+        "Its current level drops to low for the session: it can no longer write high objects",
+        "The read is refused",
+        "The packet is raised to high integrity",
+        "The process keeps its level but the packet is logged"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the subject's current level becomes min(current-level, level(object)). It mitigates a network Trojan, but causes **label creep**: subjects keep dropping until nobody can write high."
     }
   ]
 }
