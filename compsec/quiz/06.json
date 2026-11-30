@@ -12,6 +12,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6. Unkeyed is the point: anyone can compute it (which is why a token cannot use a hash, Lecture 7). A keyed fingerprint is a **MAC**. Determinism lets the verifier recompute h(M)."
+    },
+    {
+      "type": "scq",
+      "question": "Which property is **pre-image resistance**?",
+      "options": [
+        "Given H = h(M), it is difficult to find M",
+        "Given M, it is difficult to find M' ≠ M with h(M') = h(M)",
+        "It is difficult to find any M ≠ M' with h(M) = h(M')",
+        "Without the key, it is difficult to compute h(M)"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: pre-image (one-way), second pre-image (the attacker is given M), collision (the attacker picks both). Hashes have no key."
     }
   ]
 }
