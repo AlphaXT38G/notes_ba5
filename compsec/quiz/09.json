@@ -150,6 +150,17 @@
       "answer": 0,
       "explanation": "Lecture 9, CWE-79 (XSS): the script is pasted into the page and runs in the victim's browser **as the trusted site**, so `document.cookie` is that site's cookie (session hijack). The others are command injection, path traversal and SQL injection, which do nothing here.",
       "code": "$username = $_GET['userName'];   // no check!\necho '<div class=\"header\"> Welcome, ' . $username . '</div>';"
+    },
+    {
+      "type": "order",
+      "question": "Put the steps of the course's **XSS** attack in order.",
+      "items": [
+        "The adversary injects a malicious script into the website through the XSS flaw",
+        "The victim requests the page with the injected code",
+        "The page is served, downloading the script to the victim's machine",
+        "The victim's browser runs it and sends her cookie for that site to the attacker"
+      ],
+      "explanation": "Lecture 9: the browser trusts the site, the site trusted the input. With the session cookie the attacker logs in as the victim without credentials."
     }
   ]
 }
