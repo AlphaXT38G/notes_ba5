@@ -72,6 +72,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 3, a problem of **ambient authority**: the pay-per-use compiler writes its error messages into `bill` with its own rights, because Alice named `bill` as output."
+    },
+    {
+      "type": "scq",
+      "question": "What do the **setuid / setgid** bits do?",
+      "options": [
+        "The program runs with the privileges of the file's owner (user / group), not of whoever launches it",
+        "Only the file's owner may run the program",
+        "Only the owner may delete or rename the file",
+        "The program runs as the user nobody"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3: e.g. `-rwsr-xr-x root ... /bin/passwd` lets anyone change their password in a root-owned file. The second option is the **sticky bit**; nobody (UID −2) is a way to sandbox."
     }
   ]
 }
