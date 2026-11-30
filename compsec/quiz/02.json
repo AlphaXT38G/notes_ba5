@@ -72,6 +72,18 @@
       ],
       "answer": 0,
       "explanation": "Principle 6: rights are added as needed and discarded after use (damage control, need-to-know, data minimization). It is related to fail-safe defaults: a compromised principal with few rights leaves the system in a safe state."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"The human interface must be designed for **ease of use**, so that users routinely and automatically apply the protection mechanisms correctly\"?",
+      "options": [
+        "Psychological acceptability",
+        "Economy of mechanism",
+        "Open design",
+        "Fail-safe defaults"
+      ],
+      "answer": 0,
+      "explanation": "Principle 8: hide the complexity, match the users' mental model, be culturally acceptable. Economy of mechanism is about a simple *design* for auditors, not about the users' experience."
     }
   ]
 }
