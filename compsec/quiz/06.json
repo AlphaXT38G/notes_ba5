@@ -250,6 +250,18 @@
       ],
       "answer": 0,
       "explanation": "M₁ = D_K(C₁) ⊕ IV uses the IV, but M_i for i ≥ 2 only uses C_i and C_{i−1} (Lecture 6). The IV being public does not make it irrelevant."
+    },
+    {
+      "type": "scq",
+      "question": "In CBC, what does Bob need to decrypt **only block 7**?",
+      "options": [
+        "C₇, C₆ and the key",
+        "All the blocks C₁ to C₇",
+        "C₇, the IV and the key",
+        "It is impossible in CBC"
+      ],
+      "answer": 0,
+      "explanation": "M₇ = D_K(C₇) ⊕ C₆: the previous ciphertext block, nothing else (no need to decrypt blocks 1 to 6). The IV is only needed for block 1."
     }
   ]
 }
