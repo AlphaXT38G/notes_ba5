@@ -1,0 +1,17 @@
+{
+  "title": "Access control basics and DAC",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is **access control**?",
+      "options": [
+        "The security mechanism that ensures all accesses and actions on objects by principals are within the security policy",
+        "The process of verifying a claimed identity",
+        "The list of all the subjects of a system and their passwords",
+        "The encryption of objects so that only authorized principals can read them"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3. The answer is authorized or denied. The first trap is **authentication**, which comes *before* (it binds the actor to a principal); authorization is access control."
+    }
+  ]
+}
