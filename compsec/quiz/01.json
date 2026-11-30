@@ -309,6 +309,12 @@
         ]
       ],
       "explanation": "Lecture 1: a **vulnerability** (weakness) is exploited to realize a **threat** (the feared event, the adversary's goal), which materializes as a **harm** (what actually happens). If the properties hold within the threat model, no vulnerability can be exploited to realize a threat: no harm."
+    },
+    {
+      "type": "tf",
+      "question": "To break the system, the attacker needs one way to violate one property; to claim security, the defender must show that no strategy of the adversary violates the policy.",
+      "answer": true,
+      "explanation": "This asymmetry (Lecture 1) is why security is hard: one hole is enough for the attacker, the defender must exclude all of them, within the threat model."
     }
   ]
 }
