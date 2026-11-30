@@ -1,0 +1,17 @@
+{
+  "title": "Adversarial thinking I",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is the **attack engineering process**?",
+      "options": [
+        "The security engineering process read backwards: exploit flaws of the policy and threat model, of the mechanisms' design, and of the implementation and operation",
+        "A methodology to rank threats by business risk",
+        "The steps of a penetration test contract",
+        "A database of software errors that lead to vulnerabilities"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: each step of the defender's process (Lecture 1) is a place where a mistake can be exploited. The traps are **P.A.S.T.A.**, pentesting, and the **CWE** (Lecture 9)."
+    }
+  ]
+}
