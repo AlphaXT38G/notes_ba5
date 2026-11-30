@@ -222,6 +222,18 @@
       "question": "With the PKCS#11 trick, how many HMAC trials does an attacker need, in the worst case, to recover a **128-bit** key byte by byte?",
       "answer": 4096,
       "explanation": "128 bits = 16 bytes; each byte has 2⁸ = 256 values: 16 × 256 = **4096** = 2¹² trials instead of 2¹²⁸. Raising 256 to the 16th power (256¹⁶ = 2¹²⁸) is the slip: the bytes are attacked **one after the other**, so the work adds up."
+    },
+    {
+      "type": "scq",
+      "question": "WEP uses RC4 with a **24-bit IV**. By the birthday paradox, after about how many frames is a repeated IV expected?",
+      "options": [
+        "About 2¹² = 4096",
+        "About 2²⁴ ≈ 16 million",
+        "About 24",
+        "About 2²³ ≈ 8 million (half the IVs)"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: √(2²⁴) = 2¹²: the same birthday bound as hash collisions (n/2 bits, Lecture 6). 2²⁴ is the number of IVs and 2²³ half of it: the birthday bound is a **square root**, not a fraction of the space; 24 confuses bits with values. A busy network sends 4096 frames in seconds."
     }
   ]
 }
