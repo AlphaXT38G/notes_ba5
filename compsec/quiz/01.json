@@ -153,6 +153,25 @@
       "question": "Since the adversary rarely finds them, very low-probability failures can be ignored when designing a secure system.",
       "answer": false,
       "explanation": "That is the reasoning of safety/robustness against *random* errors. A **strategic adversary** makes the worst case happen whenever it pays: if a bad event is possible, the adversary will provoke it (Lecture 1)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are among the lessons the course draws from **Log4Shell**?",
+      "options": [
+        "Sanitize user inputs",
+        "Know which components are in your software (SBOM)",
+        "Dangerous features should be disabled by default",
+        "Defence in depth: one flaw can bypass a single defence",
+        "Keep the logging library's design secret so that attackers cannot find the flaw",
+        "Logging is dangerous, so production servers should not log user messages"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 0: Log4j expanded `${jndi:...}` in logged text, so a chat message made the server download and run the attacker's code. Lessons: sanitize inputs, software supply chain, **SBOM**, defence in depth, safe defaults, CVEs. Secrecy is the opposite of **open design** (Lecture 2), and logs are not the problem: unsanitized input is."
     }
   ]
 }
