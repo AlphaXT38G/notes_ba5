@@ -358,6 +358,17 @@
         3
       ],
       "explanation": "Lecture 7. Being hard to delegate and having nothing to remember are **advantages**. Liveness detection fights the first problem."
+    },
+    {
+      "type": "order",
+      "question": "Put the steps of **biometric authentication** in order.",
+      "items": [
+        "Enrollment: a sensor captures the biometric",
+        "It is processed into a template, which is stored",
+        "Verification: the biometric is captured and processed again",
+        "The new template is compared with the stored one, against a threshold"
+      ],
+      "explanation": "Lecture 7: enrollment then verification; the comparison is never exact."
     }
   ]
 }
