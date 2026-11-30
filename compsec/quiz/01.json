@@ -245,6 +245,70 @@
         "Secure implementation: implement, check conformance, test"
       ],
       "explanation": "Lecture 1: specify, design, implement. The threat model comes **first**: without it no security argument is possible, since you cannot argue against an adversary you never described."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the chain of the course's vocabulary.",
+      "nodes": {
+        "v": {
+          "blank": [
+            "vulnerability",
+            "a vulnerability"
+          ]
+        },
+        "t": {
+          "blank": [
+            "threat",
+            "a threat"
+          ]
+        },
+        "h": {
+          "blank": [
+            "harm",
+            "the harm"
+          ]
+        },
+        "pwd": "Password shown in plaintext",
+        "goal": "A student wants to learn my password",
+        "res": "The student learns my password"
+      },
+      "rows": [
+        [
+          "v",
+          "t",
+          "h"
+        ],
+        [
+          "pwd",
+          "goal",
+          "res"
+        ]
+      ],
+      "edges": [
+        [
+          "v",
+          "t",
+          "exploited to realize"
+        ],
+        [
+          "t",
+          "h",
+          "materializes as"
+        ],
+        [
+          "v",
+          "pwd"
+        ],
+        [
+          "t",
+          "goal"
+        ],
+        [
+          "h",
+          "res"
+        ]
+      ],
+      "explanation": "Lecture 1: a **vulnerability** (weakness) is exploited to realize a **threat** (the feared event, the adversary's goal), which materializes as a **harm** (what actually happens). If the properties hold within the threat model, no vulnerability can be exploited to realize a threat: no harm."
     }
   ]
 }
