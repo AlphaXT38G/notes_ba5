@@ -411,6 +411,25 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9 maps porous defences to Lecture 7: CWE-759 enables offline dictionary attacks after a leak, CWE-307 online guessing. MD5 is also CWE-327 (broken algorithm, Lecture 6)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which links between Lecture 7 and earlier lectures are right?",
+      "options": [
+        "Password storage relies on the pre-image resistance of hashes (Lecture 6)",
+        "The letter-by-letter check leaks through a side channel (Lecture 5)",
+        "Tokens need a keyed function for the same reason MACs need a key (Lecture 6)",
+        "Authentication must succeed before access control can apply (Lecture 3)",
+        "Challenge-response replaces the need for TLS",
+        "Biometrics give non-repudiation because they cannot be copied"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 7 recap. TLS is still needed (the course: encrypt the whole channel with a standard protocol); biometrics can be copied (fingerprints on glasses)."
     }
   ]
 }
