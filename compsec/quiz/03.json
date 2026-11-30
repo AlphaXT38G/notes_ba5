@@ -121,6 +121,24 @@
       ],
       "answer": 0,
       "explanation": "O(f · u) = 10⁶ × 10⁴ = **10¹⁰**, almost all empty: that is why the matrix is never stored and is cut into ACLs or capabilities. Adding instead of multiplying gives the second option; 10²⁴ multiplies the exponents."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **advantages of ACLs** over capabilities?",
+      "options": [
+        "Easy to know who can access a given object",
+        "Easy to revoke the rights on a given object",
+        "Stored close to the resource",
+        "Easy to list everything a given user may access",
+        "Easy delegation",
+        "Portable credentials in a distributed system"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 3 table. The three wrong options are advantages of **capabilities** (stored with the subject: audit of a subject, delegation, portability)."
     }
   ]
 }
