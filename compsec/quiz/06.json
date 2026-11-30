@@ -344,6 +344,21 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6: only EtM protects the ciphertext, so forged ciphertexts are rejected **before** decrypting (fail-safe defaults). E&M leaks repeated messages and needs decrypting first; MtE needs decrypting first. Use separate keys."
+    },
+    {
+      "type": "mcq",
+      "question": "Which defects does **Encrypt-and-MAC** have?",
+      "options": [
+        "No integrity on the ciphertext: one must decrypt to know if it is valid",
+        "Repeated messages give repeated MACs: it reveals information about the plaintext",
+        "It cannot verify the integrity of the plaintext",
+        "It needs a public key"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 6 table: E&M verifies the plaintext's integrity but leaks equal messages (the MAC is deterministic) and does not protect the ciphertext. SSH used a variant and was attackable."
     }
   ]
 }
