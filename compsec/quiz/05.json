@@ -265,6 +265,12 @@
       "question": "An L-bit LFSR with a primitive polynomial has the maximal period. For L = 4, how many output bits before the stream repeats?",
       "answer": 15,
       "explanation": "Maximal period = 2ᴸ − 1 = 16 − 1 = **15**: every non-zero state appears once (the all-zero state would stay zero forever). Over one period: 2ᴸ⁻¹ = 8 ones and 7 zeros. The course's 4-bit example does repeat after 15 bits."
+    },
+    {
+      "type": "tf",
+      "question": "An LFSR whose output passes statistical tests of randomness is a good key stream generator.",
+      "answer": false,
+      "explanation": "It is **linear**: Berlekamp-Massey rebuilds the state from about 2L output bits (easy in a KPA). \"Looks random\" is not \"unpredictable\". Never use it alone; A5/1 combined several and is still broken."
     }
   ]
 }
