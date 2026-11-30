@@ -274,6 +274,12 @@
       "answer": 0,
       "explanation": "Lecture 8, CVE-2019-14287: the check and the action did not understand the same number the same way. −1 is also 4294967295 as an unsigned 32-bit value. Only exploitable with such \"all except root\" rules.",
       "code": "someone ALL=(ALL, !root) /usr/bin/vi\n\nsudo -u#1003 vi   # runs as otheruser: allowed\nsudo -u#0 vi      # refused: not allowed as root\nsudo -u#-1 vi     # root!"
+    },
+    {
+      "type": "num",
+      "question": "In CVE-2019-14287, `-1` is the same 32 bits as which **unsigned** number?",
+      "answer": 4294967295,
+      "explanation": "In two's complement, −1 on 32 bits is all ones: 2³² − 1 = **4 294 967 295**. `sudo -u#4294967295` triggered the same bug. (2³² = 4 294 967 296 is one too many.)"
     }
   ]
 }
