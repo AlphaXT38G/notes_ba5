@@ -60,6 +60,23 @@
       ],
       "answer": 0,
       "explanation": "Lecture 9: exceptions are granted by the other origin through CORS headers. It does **not** stop a cross-site POST, hence CSRF."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are the three CWE classes (2011)?",
+      "options": [
+        "Insecure interaction between components",
+        "Risky resource management",
+        "Porous defenses",
+        "Weak cryptography",
+        "Social engineering"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 9: unsanitized data between subsystems; acting on unsanitized inputs / resources; defences that miss checks or only partly cover (broken complete mediation)."
     }
   ]
 }
