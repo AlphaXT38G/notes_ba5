@@ -283,6 +283,25 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: without an IV the same key always gives the same stream, i.e. a two-time pad. The IV does not need to be secret, only fresh."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are properties of **stream ciphers** listed in the course?",
+      "options": [
+        "Fast: linear time, constant space",
+        "Low error propagation",
+        "Low diffusion: one plaintext bit changes one ciphertext bit",
+        "Susceptible to modification, like the OTP",
+        "Immune to tampering",
+        "Errors spread over the next blocks"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 5 table. Tamper resistance and error propagation are the **block cipher** profile (Lecture 6)."
     }
   ]
 }
