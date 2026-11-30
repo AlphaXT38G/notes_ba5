@@ -195,6 +195,23 @@
         2
       ],
       "explanation": "Lecture 6: MD5 (128 bits) and SHA-0/SHA-1 (160 bits) are broken; SHA-2 is OK (but slow), SHA-3 OK. Don't design your own."
+    },
+    {
+      "type": "mcq",
+      "question": "What does a valid **digital signature** give Alice?",
+      "options": [
+        "Sender authenticity",
+        "Message integrity",
+        "Non-repudiation",
+        "Confidentiality of the message",
+        "Freshness: the message is not a replay"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lecture 6: nobody but the sender can produce a valid signature, and any modification invalidates it. A signature does not hide the message, and an old signed message can be replayed (Lecture 7: challenges and nonces)."
     }
   ]
 }
