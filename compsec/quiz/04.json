@@ -189,6 +189,12 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: the information flowed **down** without any read up. The ∗-property (no write down) closes that path."
+    },
+    {
+      "type": "tf",
+      "question": "The Basic Security Theorem says: if the initial state is secure and every transition preserves the ss-, ∗- and ds-properties, every later state is secure, whatever the inputs.",
+      "answer": true,
+      "explanation": "It is an induction: a system can be analysed one single-step transition at a time. It does not stop covert channels, which come from changes of levels and shared resources."
     }
   ]
 }
