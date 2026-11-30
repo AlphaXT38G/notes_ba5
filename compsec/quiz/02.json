@@ -108,6 +108,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 2: a failure *inside* the TCB may violate the policy, a failure outside should not matter. It must be kept **small** (economy of mechanism, smaller attack surface). Being trusted does not mean being verified, and root programs are only part of it."
+    },
+    {
+      "type": "scq",
+      "question": "What is the only proper use of the verb \"to trust\" in security engineering?",
+      "options": [
+        "\"X trusts Y will do Z\"",
+        "\"X is trusted\"",
+        "\"X is trustworthy\"",
+        "\"X trusts Y\""
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2: trust is always about a **specific behaviour**: who trusts whom to do what. \"Trusted\" alone hides the assumption."
     }
   ]
 }
