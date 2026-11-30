@@ -60,6 +60,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 6 (CTR mode): an increasing nonce adds randomness without dependencies between blocks. Reused with the same key, it gives the same key stream."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **PKI** (Public Key Infrastructure) for?",
+      "options": [
+        "Publishing public keys and binding them to identities, so that anyone can fetch the right person's key",
+        "Storing everybody's secret keys safely",
+        "Encrypting messages faster than symmetric crypto",
+        "Generating the nonces of CTR mode"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 6: it answers \"is this really Alice's key?\", which is what defeats the man in the middle of plain Diffie-Hellman. Secret keys never leave their owner."
     }
   ]
 }
