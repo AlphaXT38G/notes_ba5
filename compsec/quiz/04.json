@@ -309,6 +309,18 @@
       ],
       "answer": 0,
       "explanation": "Chinese Wall (Lecture 4): no access that allows a flow between two labels of one conflict set. She has seen Pepsi, so Coca-Cola is closed. Microsoft Audit would be closed too."
+    },
+    {
+      "type": "scq",
+      "question": "Alice works on Pepsi; Bob works on Coca-Cola **and** IBM. Alice asks to access IBM. Decision?",
+      "options": [
+        "Denied: Pepsi information could flow to Coca-Cola through IBM and Bob (indirect flow)",
+        "Allowed: IBM is in no conflict set with Pepsi",
+        "Allowed, but only for reading",
+        "Denied, because Bob's history is merged with Alice's"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4's indirect flow: Pepsi → Alice → IBM → Bob → Coca-Cola. Sanitized \"general market information\" can be un-labelled and shared."
     }
   ]
 }
