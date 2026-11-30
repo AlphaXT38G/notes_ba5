@@ -24,6 +24,18 @@
       ],
       "answer": 0,
       "explanation": "Principle 2: decide by whitelist; on error, stay as secure as if nothing failed, err on the side of the policy, and **do not try to fix**."
+    },
+    {
+      "type": "scq",
+      "question": "Which principle says: \"**Every access to every object** must be checked for authority\"?",
+      "options": [
+        "Complete mediation",
+        "Fail-safe defaults",
+        "Least privilege",
+        "Economy of mechanism"
+      ],
+      "answer": 0,
+      "explanation": "Principle 3, implemented by a **reference monitor** that mediates all actions of subjects on objects and writes an audit log."
     }
   ]
 }
