@@ -407,6 +407,18 @@
       ],
       "answer": 0,
       "explanation": "A = 5⁴ mod 23 = 625 mod 23 = 4, B = 5³ mod 23 = 125 mod 23 = 10, K = 10⁴ mod 23 = 4³ mod 23 = 64 mod 23 = **18**. 17 is 5^(4+3) mod 23 (adding exponents); a and b are never sent; the values are always reduced mod p."
+    },
+    {
+      "type": "scq",
+      "question": "Why is plain Diffie-Hellman vulnerable to a **man in the middle**?",
+      "options": [
+        "It gives key agreement but no authenticity: Eve does one exchange with Alice and another with Bob",
+        "Because the discrete logarithm is easy for small p",
+        "Because the shared key is sent in clear",
+        "Because g and p are public"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5: Eve sends her own values, shares K_AE with Alice and K_BE with Bob, and reads, modifies and relays everything. Secure against a *passive* Eve only. Fix: signatures and certificate authorities (Lecture 6)."
     }
   ]
 }
