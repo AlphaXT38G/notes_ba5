@@ -169,7 +169,12 @@ for "find the flaw" questions.
 
 This is the method for every course's quizzes, by a human or an agent. The quizzes are there to
 make the reader **understand** the course, not recite it, and to train for the exam.
-### Check it, see it
+
+1. **Read the whole course before writing a single question**: the course notes, the explained
+   version if there is one, the cheat sheet, the weekly notes and any other document of the subject.
+   Questions come from **this course**: its notations, its examples, its definitions, its numbers;
+   not from general knowledge of the field. Something the course does not cover (an exercise the
+   student asked for anyway) says so in its question, e.g. "(Not computed in the course...)".### Check it, see it
 
 A mistake (a typo in a key, an answer out of range, a missing picture) is reported by the build
 with the file and the question, and that quiz is left out of the site. Check before pushing, and
