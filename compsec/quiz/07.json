@@ -1,0 +1,17 @@
+{
+  "title": "Authentication",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is **authentication**?",
+      "options": [
+        "The process of verifying a claimed identity: binding the actor to a principal",
+        "Deciding whether a principal may perform an action on an object",
+        "Verifying that a message comes from its sender and was not modified",
+        "Encrypting the channel between a user and a server"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7. It comes **before** authorization (access control, the first trap). The second trap is **message** authentication (MACs, signatures: provenance + integrity of a message), a tool that authentication protocols use."
+    }
+  ]
+}
