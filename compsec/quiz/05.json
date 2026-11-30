@@ -36,6 +36,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 5: an N-bit key should give close to N bits of security. A 1024-bit key broken in 2⁴⁰ attempts has 40 bits of security and is considered **broken** (faster than brute force), even if 2⁴⁰ were still a lot of work."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **Known Plaintext Attack** (KPA)?",
+      "options": [
+        "Eve is given several (M, C) pairs encrypted with the key, and must find the key to decrypt other messages",
+        "Eve chooses messages and gets their encryption",
+        "Eve only sees ciphertexts",
+        "Eve measures the time the device takes to decrypt"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 5. Realistic: standard headers (\"From:\", timestamps, packet destinations) and guesses. Choosing the messages is **CPA**; seeing only ciphertexts is the passive eavesdropper; timing is a side channel."
     }
   ]
 }
