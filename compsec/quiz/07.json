@@ -161,6 +161,18 @@
         80
       ],
       "explanation": "Entropy = x × log₂ 94 ≈ 6.55 x: a straight line (8 characters ≈ 52 bits, 12 ≈ 79). Entropy grows **linearly** with the length, so the number of passwords to try, 2^entropy = 94ˣ, grows **exponentially**: each character multiplies the attacker's work by 94."
+    },
+    {
+      "type": "scq",
+      "question": "A GPU computes **10¹⁰** unsalted hashes per second. How long to hash **every** 8-character password over 94 characters (94⁸ ≈ 6.1 × 10¹⁵)?",
+      "options": [
+        "About 7 days",
+        "About 1.7 hours",
+        "About 170 days",
+        "About 19 years"
+      ],
+      "answer": 0,
+      "explanation": "6.1 × 10¹⁵ / 10¹⁰ = 6.1 × 10⁵ s; / 86 400 s per day ≈ **7 days** (on average the password is found after half: 3.5 days). 1.7 hours reads the speed as 10¹² per second; 170 days divides by 3600 and takes the hours for days; 19 years reads the speed as 10⁷."
     }
   ]
 }
