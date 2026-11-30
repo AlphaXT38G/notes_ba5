@@ -240,6 +240,19 @@
       "answer": 0,
       "explanation": "Order matters (Lecture 3): owner? no. In the file's group? yes → **group bits** `r-x`. Only that class is checked.",
       "code": "-rwxr-x--- 1 alice devs 512 Sep 24 11:35 run.sh"
+    },
+    {
+      "type": "scq",
+      "question": "`----rwx--- 1 carol staff ... notes.txt`. carol, the owner, is also in group `staff`. Can she read the file?",
+      "options": [
+        "No: she is the owner, so only the owner bits `---` are checked",
+        "Yes: she is in the group, which has `rwx`",
+        "Yes: the owner can always read her files",
+        "Yes: the most permissive class wins"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 3's warning: **only one class is checked**, owner first. Being in the group does not help the owner. (She can still `chmod` it back, since she owns it.)",
+      "code": "----rwx--- 1 carol staff 128 Sep 24 12:00 notes.txt"
     }
   ]
 }
