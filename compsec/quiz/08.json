@@ -168,6 +168,18 @@
         ]
       ],
       "explanation": "Lecture 8: ask, for each entity and each flow, \"can someone spoof / tamper / repudiate / disclose / deny / elevate here?\"."
+    },
+    {
+      "type": "scq",
+      "question": "GSM: only the phone authenticates to the network, because base stations were once too expensive to fake. Today a cheap **fake BTS** does a man in the middle. Which step of the attack engineering process is exploited?",
+      "options": [
+        "Policy and threat model: capabilities beyond those the threat model considered",
+        "Design: a weak cipher",
+        "Implementation: a programming bug",
+        "Operation: an IV that repeats"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 8: the threat model was right in the 1990s and wrong today (commodity hardware). Mutual authentication (Lecture 7) would have stopped it."
     }
   ]
 }
