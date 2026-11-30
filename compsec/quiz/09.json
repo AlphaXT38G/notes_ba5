@@ -125,6 +125,18 @@
       "answer": 0,
       "explanation": "Lecture 9, CWE-78: `;` ends `ls -l /home/` and starts a new command, `rm -rf` (recursive, without asking), run with the **server's** privileges. `../` is path traversal (a listing), `<script>` is XSS (harmless in a shell), `&& ls` runs a harmless second command.",
       "code": "$userName = $_POST[\"userName\"];   // no check!\n$command  = 'ls -l /home/' . $userName;\nsystem($command);"
+    },
+    {
+      "type": "scq",
+      "question": "Which fix of the course's command injection is the **fail-safe** one?",
+      "options": [
+        "Accept only usernames made of letters and digits (a whitelist), and reject anything else",
+        "Reject inputs containing `;` (a blacklist)",
+        "Run the script as root so that `rm` fails safely",
+        "Hide the script's URL"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4's sanitization rule (and Lecture 9's \"in practice\"): positively verify. A blacklist of `;` forgets `&&`, `|`, backticks, newlines... Running as root makes it worse; hiding is obscurity."
     }
   ]
 }
