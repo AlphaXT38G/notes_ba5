@@ -449,6 +449,18 @@
       ],
       "answer": 0,
       "explanation": "m = c^d mod n = 16³ mod 33 = 4096 mod 33 = 4096 − 124 × 33 = **4**. Check: 4⁷ mod 33 = 16384 mod 33 = 16 ✓. Forgetting the reduction mod n gives 4096."
+    },
+    {
+      "type": "scq",
+      "question": "WEP encrypts with RC4 and a 24-bit IV that repeats every few thousand frames (Lecture 8). Which Lecture 5 concept explains why this is fatal?",
+      "options": [
+        "A repeated IV gives a repeated key stream: a two-time pad, C₁ ⊕ C₂ = M₁ ⊕ M₂",
+        "RC4 is a block cipher used in ECB mode",
+        "The IV must be secret and WEP sends it in clear",
+        "A 24-bit IV gives only 24 bits of security to the key"
+      ],
+      "answer": 0,
+      "explanation": "Same key + same IV = same stream (Lecture 5). The IV is public by design; the problem is its reuse. With 2²⁴ IVs, a repetition comes after about 2¹² frames (birthday, Lectures 6 and 8)."
     }
   ]
 }
