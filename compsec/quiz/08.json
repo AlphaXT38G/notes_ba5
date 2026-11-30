@@ -216,6 +216,12 @@
         "Repeat at every other offset until the whole key is recovered"
       ],
       "explanation": "Lecture 8: PKCS#11 protected the **key** as an asset, but not its **bytes**: misidentified assets (step 1 of the attack engineering process)."
+    },
+    {
+      "type": "num",
+      "question": "With the PKCS#11 trick, how many HMAC trials does an attacker need, in the worst case, to recover a **128-bit** key byte by byte?",
+      "answer": 4096,
+      "explanation": "128 bits = 16 bytes; each byte has 2⁸ = 256 values: 16 × 256 = **4096** = 2¹² trials instead of 2¹²⁸. Raising 256 to the 16th power (256¹⁶ = 2¹²⁸) is the slip: the bytes are attacked **one after the other**, so the work adds up."
     }
   ]
 }
