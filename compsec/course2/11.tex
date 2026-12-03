@@ -1,0 +1,395 @@
+% =========================================================
+\chapter{Lecture 11 : Network security}
+% =========================================================
+
+\begin{rembox}[title=In a nutshell]
+\textbf{What is this lecture about?} So far the network was a \textbf{tube} between Alice and Bob. It
+is not: messages are cut into \textbf{packets} that cross many routers owned by strangers. We go up the
+layers (\textbf{ARP, DNS, BGP, IP, TCP}) and find the same flaw everywhere: nobody checks who is talking.
+Then come the repairs (\textbf{DNSSEC, BGPsec, IPSec, VPN, TLS}), \textbf{denial of service}, and the
+protections around a network (\textbf{firewalls, DMZ, IDS, NAT}). \\
+\textbf{Why is it useful?} For each protocol, know four things: what it does, what is not protected,
+what the attacker gains, and how to fix it.
+\end{rembox}
+
+\section{What do we want from a network?}
+
+\begin{defnbox}[title={Four desired properties}]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|l}
+\textbf{Security of\ldots} & \textbf{The adversary must not influence\ldots} & \textbf{Needs} \\ \hline
+Naming & the link between a low-level name (address) and a high-level name (Alice) & I, Authn, Av \\
+Routing & the route and the delivery of messages & I, Authn, Av, Authz \\
+Session & the messages of a session: no change, reordering, addition or removal & I, Authn \\
+Content & the content (nor read it) & C, I
+\end{tabularx}
+\end{center}
+C confidentiality, I integrity, Av availability, Authn authentication, Authz authorization.
+\end{defnbox}
+
+\begin{defnbox}[title=Who is where]
+\begin{itemize}
+  \item \textbf{LAN} (local area network): a small area, e.g.\ a building. \textbf{WAN}: what connects LANs.
+  \item \textbf{AS} (Autonomous System): a set of networks with one routing policy, usually owned by one
+        entity (e.g.\ an Internet provider).
+  \item \textbf{Layers}: Ethernet + ARP (data link), IP + DNS, BGP for naming and routing (network), TCP/UDP (transport),
+        TLS (session), HTTP, mail\ldots{} (application).
+\end{itemize}
+\end{defnbox}
+
+\section{ARP spoofing: lying inside the LAN}
+
+\begin{defnbox}[title={Sending an IP packet, and why ARP exists}]
+A machine has a \textbf{MAC address} (48 bits, ``unique'', used inside the LAN; nothing to do with
+message authentication codes) and an \textbf{IP address} (4 bytes in IPv4). Alice compares her address
+and Bob's with her \textbf{subnet mask}:
+\begin{itemize}
+  \item \texttt{Alice AND mask = Bob AND mask}: same subnet, send directly on the LAN;
+  \item otherwise: send to the \textbf{gateway}, which routes it outside.
+\end{itemize}
+(\texttt{192.128.5.130} and \texttt{192.128.5.125}, mask \texttt{255.255.255.0}: both give
+\texttt{192.128.5.0}, same subnet.) \\
+In both cases she needs a MAC address. \textbf{ARP} (Address Resolution Protocol) translates
+\textbf{IP $\to$ MAC}: she \textbf{broadcasts} ``who has this IP?'', the owner replies ``me, here is my
+MAC'', and she \textbf{caches} the answer.
+\end{defnbox}
+
+\begin{warnbox}[title={ARP spoofing}]
+ARP packets have \textbf{no integrity check and no authentication}: anyone on the LAN can reply.
+Mallory can obtain:
+\begin{itemize}
+  \item \textbf{Man in the middle}: tell Alice ``Bob's MAC is mine'', tell Bob ``Alice's MAC is mine'',
+        then read, change or drop everything;
+  \item \textbf{Denial of service}: answer with a wrong MAC, the victim receives nothing;
+  \item \textbf{Resource theft}: use others' bandwidth if it is allocated per MAC.
+\end{itemize}
+\end{warnbox}
+
+\begin{propbox}[title=Defenses]
+\begin{itemize}
+  \item \textbf{Static, read-only entries} for critical machines (the gateway): secure, but does not scale.
+  \item \textbf{Detection software}: one IP with several MACs, or one MAC for several IPs; ask
+        other machines (\textbf{cross-check}); e-mail the administrator when an association changes. The last two are
+        \textbf{separation of privilege}: the adversary must fool more than one entity.
+\end{itemize}
+\end{propbox}
+
+\begin{goatbox}
+A goat shouts in the barn ``who is Bob?'' and believes the first one who answers ``me!''. The fox only
+has to answer. Nobody asks for papers, because the barn was built thinking that only friends
+would be inside.
+\end{goatbox}
+
+\section{DNS spoofing: lying about names}
+
+\begin{defnbox}[title={DNS (Domain Name System): domain $\to$ IP}]
+The client asks a \textbf{recursive resolver} (typically its provider's). If the answer is not in its
+cache, the resolver asks the \textbf{root} server, then the \textbf{top-level domain} server (\texttt{.ch}),
+then the \textbf{authoritative} server of the domain, and returns the IP.
+\end{defnbox}
+
+\begin{warnbox}[title={Two attacks (again, no protection of the answers)}]
+\begin{itemize}
+  \item \textbf{Cache poisoning}: put a fake (domain, IP) pair \textbf{in the resolver}: all its users are fooled.
+  \item \textbf{DNS hijacking}: modify the \textbf{response on its way} to the victim (man in the middle).
+\end{itemize}
+Effects: denial of service (\textbf{censorship}), or redirection to a malicious machine that serves malware or
+sits in the middle to monitor.
+\end{warnbox}
+
+\begin{propbox}[title=Defenses]
+\begin{itemize}
+  \item \textbf{DNSSEC}: the authoritative server \textbf{signs} its answers: no more poisoning. But they are
+        \textbf{not encrypted}: an observer still sees which sites you visit.
+  \item \textbf{DNS-over-HTTPS} (2019; also DNS-over-TLS): the exchange goes through an encrypted
+        channel: \textbf{confidentiality and integrity}.
+\end{itemize}
+\end{propbox}
+
+\section{BGP hijacking: lying about routes}
+
+\begin{defnbox}[title={BGP (Border Gateway Protocol)}]
+Builds the routing tables \textbf{between ASes}. Routers announce ``you can reach these IPs through me,
+at this cost'', and the others pick the \textbf{lowest cost} (real money: contracts, not only cables).
+Updates are constant.
+\end{defnbox}
+
+\begin{warnbox}[title={BGP hijacking}]
+BGP has a weak authentication between routers (short shared secret, MD5). Even if it were strong, it only
+proves \emph{``I am a router''}, \textbf{not ``what I say is true''}. An adversary controlling
+one router anywhere announces \textbf{false cheap routes}: the traffic comes to them, to be watched,
+modified or censored. \textbf{Real case}: in February 2013, traffic of banks, governments and
+providers was redirected daily through a Belarusian provider. \\
+\textbf{Difference with ARP/DNS spoofing}: this changes the \textbf{route}, not the
+\textbf{destination}; redirecting to another server needs a further on-path attack.
+\end{warnbox}
+
+\begin{propbox}[title=Defenses]
+\begin{itemize}
+  \item \textbf{Filtering} absurd routes (Switzerland $\to$ Italy through the US?). It only helps partly: no
+        authority defines the ``correct'' route.
+  \item \textbf{BGPsec}: each AS has a \textbf{certificate} linking its key to its IP blocks; only
+        \textbf{signed} updates are accepted. Started in 2003, still weakly deployed.
+\end{itemize}
+\end{propbox}
+
+\begin{keybox}[title={Spoofing: the lessons}]
+\begin{enumerate}
+  \item \textbf{The network is hostile.} All these protocols have the same naive threat model:
+        \textbf{insiders are trusted}.
+  \item \textbf{The solution is cryptography}: there is no central TCB to enforce a policy, and
+        signatures let parties who distrust each other verify names and routes.
+  \item But \textbf{who has authority} over a name or a route? A policy question, not a
+        cryptographic one.
+\end{enumerate}
+\end{keybox}
+
+\begin{goatbox}
+Three ways to send a goat to the fox: lie about who is who in the barn (ARP), lie in the phone book
+(DNS), lie on the road signs (BGP). The repair is always a stamp that only the rightful owner can make.
+\end{goatbox}
+
+\section{IP spoofing, IPSec and VPNs}
+
+\begin{warnbox}[title=IP spoofing]
+An IP header only has a checksum against transmission errors: anyone can write a \textbf{false source
+address}, and read the destination. Uses: \textbf{impersonation} (steal resources allocated by IP), \textbf{man in the
+middle}, and \textbf{denial of service}: send requests ``from'' the victim, so that all answers flood it.
+\end{warnbox}
+
+\begin{defnbox}[title={IPSec: cryptography at the IP level}]
+Keys come from public-key cryptography or a pre-shared symmetric key. Two protocols:
+\begin{itemize}
+  \item \textbf{AH} (Authentication Header): integrity and authentication (HMAC) of the packet
+        \textbf{and its header}, replay protection (sequence number). \textbf{No confidentiality.}
+  \item \textbf{ESP} (Encapsulating Security Payload): \textbf{can encrypt}, and/or authenticate; does not cover the
+        outer IP header.
+\end{itemize}
+Two modes:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X}
+ & \textbf{Transport} & \textbf{Tunnel} \\ \hline
+Protects & the payload only & the \textbf{whole packet} (header + payload) \\
+Header & original one, visible & a new one; the original is hidden inside
+\end{tabularx}
+\end{center}
+``AH breaks NAT, why?'' (asked in the notes): NAT rewrites the IP address, which AH authenticates, so the
+check fails.
+\end{defnbox}
+
+\begin{defnbox}[title={VPN: Virtual Private Network}]
+A private network on top of a public one, e.g.\ with IPSec in \textbf{tunnel mode}: it \textbf{looks
+like one single network}. Bob does not send \{Bob, Alice, data\} but
+\[ \{\text{Bob},\ \text{VPN},\ \mathrm{Enc}\{\text{Bob}, \text{Alice}, \text{data}\}\}. \]
+\begin{itemize}
+  \item Between Bob and the VPN's entry, an observer sees Bob but neither Alice nor the data; between
+        entry and exit, none of the three.
+  \item It does \textbf{not} stop denial of service (your IP still exists), nor authenticate
+        \textbf{programs or users} (only the network level).
+  \item \textbf{VPN as a service}: you leave through the provider, which replaces your return address by its
+        own (otherwise answers would come back without the VPN). After the exit, traffic in the clear
+        \textbf{can be spied on}.
+\end{itemize}
+\end{defnbox}
+
+\begin{warnbox}[title={A VPN is not a proxy}]
+Both hide your IP from the receiver. A \textbf{proxy} separates two networks and is a man in the middle:
+encryption is only \textbf{end-to-proxy}, it sees both sides. A \textbf{VPN} makes one
+network: encryption is \textbf{end to end} of the tunnel.
+\end{warnbox}
+
+\begin{goatbox}
+An IP packet is a postcard: anyone reads it, and you may write any sender. Transport mode puts the text
+in an envelope but leaves the addresses. Tunnel mode puts the whole postcard in a locked box addressed to the
+post office of the VPN, which opens it and delivers it.
+\end{goatbox}
+
+\section{TCP: sessions without authentication}
+
+\begin{defnbox}[title={TCP and the 3-way handshake}]
+IP has no reliability, no congestion control, no sessions, no multiplexing (which application?).
+\textbf{TCP} adds them with \textbf{ports} (22 SSH, 25 SMTP, 53 DNS, 80 HTTP, 443 HTTPS),
+\textbf{sequence numbers} and flags (\texttt{SYN} open, \texttt{ACK} acknowledge,
+\texttt{FIN}/\texttt{RST} close):
+\begin{enumerate}
+  \item client $\to$ server: \texttt{SYN}, $\mathit{Seq}_C$;
+  \item server $\to$ client: \texttt{SYN+ACK}, $\mathit{Seq}_S$, acknowledges $\mathit{Seq}_C+1$;
+  \item client $\to$ server: \texttt{ACK} of $\mathit{Seq}_S+1$. The connection is established.
+\end{enumerate}
+\end{defnbox}
+
+\begin{warnbox}[title={TCP hijacking}]
+The only ``proof'' of being part of the conversation is knowing the \textbf{sequence numbers: a very weak
+secret}. The adversary \textbf{observes} them (traffic in the clear) or \textbf{guesses} them (weak
+random generator).
+\begin{itemize}
+  \item \textbf{Robert Morris attack}: \texttt{rsh} (remote shell) authorized users by \textbf{IP
+        address only}. Send a \texttt{SYN} with the IP of an authorized host, guess $\mathit{Seq}_S$, send the
+        \texttt{ACK} with data: it runs as a shell command.
+  \item \textbf{Man in the middle}: wait until the session is open \textbf{and the login is over}, then inject
+        commands; the genuine connection is cut.
+\end{itemize}
+\textbf{Lesson}: authenticating at the start is not enough; \textbf{every packet} must be
+authenticated (complete mediation). TCP cannot really do it $\Rightarrow$ add a layer above: TLS.
+\end{warnbox}
+
+\section{TLS: the secure channel}
+
+\begin{defnbox}[title={Forward secrecy}]
+Bob sends Gru a new \textbf{session key} each day, encrypted with Gru's public key:
+$\mathrm{Enc}(PK_{Gru}, k_1)$ on Monday, $k_2$ on Tuesday\ldots{} If the adversary recorded everything and
+steals Gru's \textbf{private key} on Thursday, they recover $k_1, k_2, \ldots$ and \textbf{all the past}. \\
+\textbf{Forward secrecy}: the messages of past sessions stay secret even if long-term keys
+are compromised. \textbf{How}: \textbf{Diffie-Hellman} with fresh secrets for each session, thrown away
+afterwards; the long-term key only \textbf{signs}.
+\end{defnbox}
+
+\begin{defnbox}[title={TLS (Transport Layer Security)}]
+Above TCP, below the application. \textbf{Confidentiality}: symmetric encryption. \textbf{Authentication}
+(server, optionally client): public-key cryptography. \textbf{Integrity}: MACs and signatures.
+\textbf{Forward secrecy}. State of the art: \textbf{TLS 1.3}; its ancestor SSL is deprecated, but old versions
+survive because updating everyone is hard.
+\end{defnbox}
+
+\begin{defnbox}[title=The TLS handshake]
+Goal: agree on the algorithms and on a session key.
+\begin{enumerate}
+  \item \textbf{ClientHello}: TLS version, \textbf{cipher suites} in order of preference, session ID,
+        challenge $R_C$ (against replay).
+  \item \textbf{ServerHello}: chosen suite, \textbf{certificate} (an authority's signature on the
+        server's public key), key material ($g^a$), challenge $R_S$; optionally asks for a client certificate.
+  \item \textbf{Client}: [certificate], key material ($g^b$): both now compute the \textbf{session
+        key}. \texttt{ChangeCipherSpec}: ``from now on I encrypt and authenticate''. Then
+        \texttt{ClientFinish}, already encrypted.
+  \item \textbf{Server}: same, \texttt{ChangeCipherSpec} and \texttt{ServerFinish}.
+\end{enumerate}
+\end{defnbox}
+
+\begin{exbox}[title={Reading a cipher suite}]
+\texttt{TLS\_DHE\_RSA\_WITH\_AES\_256\_CBC\_SHA256}: key exchange \textbf{DHE}, authentication
+\textbf{RSA}, encryption \textbf{AES-256} in mode \textbf{CBC}, hash \textbf{SHA-256}.
+\begin{itemize}
+  \item \texttt{DHE}, \texttt{ECDHE} (E = ephemeral): key \textbf{agreement}, \textbf{forward secrecy}.
+  \item \texttt{TLS\_RSA\_WITH\_\ldots}: key \textbf{transport} (the client encrypts the key with the server's RSA
+        key): \textbf{no forward secrecy}. Abandoned quickly after Snowden's revelations (2013).
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+If the goat always locks its daily key in the farmer's big safe, a thief who steals the safe's key one
+day opens every old letter. With Diffie-Hellman, goat and farmer invent a new key together each day
+and eat it in the evening: there is nothing left to steal.
+\end{goatbox}
+
+\section{Denial of service (DoS)}
+
+\begin{defnbox}[title=Denial of service]
+Prevent legitimate users from accessing a service: an attack on \textbf{availability}. \textbf{Option A,
+crash} the victim through a bug. \textbf{Option B, exhaust} its resources: bandwidth, kernel tables, CPU,
+memory. (Example: about 800 kitten emojis at once froze Skype for Business, CVE-2018-8546.)
+\end{defnbox}
+
+\begin{warnbox}[title=TCP SYN flood]
+After a \texttt{SYN}, the server stores a \textbf{TCP Control Block} ($\sim$280 bytes) and waits for the
+final \texttt{ACK}. The attacker sends many \texttt{SYN}s with \textbf{false source addresses} and never
+finishes: the table of half-open connections fills up, \textbf{new clients are refused}.
+\end{warnbox}
+
+\begin{propbox}[title={Defenses: keep no state, make the attacker work}]
+\begin{itemize}
+  \item \textbf{Compress} the state of half-open connections to a few bytes.
+  \item \textbf{SYN cookies}: \textbf{push the state to the client}. The server computes the state, protects it
+        with a key only it knows, and sends it \textbf{as $\mathit{Seq}_S$}, storing \textbf{nothing}. The
+        honest client returns $\mathit{Seq}_S+1$; the server subtracts 1 and checks the cookie.
+        A false address never receives it.
+  \item \textbf{Proof of work}: require a computation first (hashes), cheap once and easy to verify,
+        expensive a million times.
+\end{itemize}
+\end{propbox}
+
+\begin{exbox}[title={DoS without flooding: TCP RST injection}]
+The Great Firewall of China watches connections and, for an undesired one, sends \textbf{forged
+\texttt{RST}} packets: the endpoints believe the other hung up. \textbf{Why not drop the packets?}
+Dropping requires holding and deciding on \textbf{every} packet (slow, and a crash cuts everything);
+injecting only requires \textbf{reading a copy and adding} a packet.
+\end{exbox}
+
+\begin{goatbox}
+A prankster books every table of the restaurant by phone and never comes. Solution: book nothing. Give each
+caller a stamped ticket, and set the table only when someone shows up with it.
+\end{goatbox}
+
+\section{Protections around the network}
+
+\begin{defnbox}[title=Firewalls]
+A router between the internal and the external network that \textbf{mediates all traffic} and allows or
+denies it according to a policy.
+\begin{itemize}
+  \item \textbf{Packet filter}: looks at \textbf{each packet alone}, only headers (IPs, ports, protocol).
+        Fast and simple, limited policies. E.g.\ only the mail server may send mail:
+        \texttt{(Src = mailserver, DestPort = 25) Allow}, then \texttt{(Src = *, DestPort = 25) Deny}.
+  \item \textbf{Application firewall}: \textbf{deep packet inspection}, looks at the \textbf{content}
+        (viruses, blocked sites, leaks). If the traffic is encrypted: block it all, or install certificates that let the
+        firewall decrypt.
+\end{itemize}
+\textbf{Limits}: full mediation is slow; it cannot authenticate principals; it decides on headers that
+anyone can \textbf{forge}. It removes the noise, it does \textbf{not} replace the security of the hosts.
+\end{defnbox}
+
+\begin{defnbox}[title={DMZ (De-Militarized Zone): defence in depth}]
+Public services (web, mail) sit in a zone \textbf{between two firewalls}: a lax outer one and a strict inner one, the
+\textbf{bastion host}.
+\begin{center}
+\small
+\begin{tabular}{l|l}
+\textbf{Allowed} & \textbf{Blocked} \\ \hline
+Internet $\to$ DMZ (these services), DMZ $\to$ Internet & Internet $\to$ LAN \\
+LAN $\to$ DMZ, LAN $\to$ Internet & \textbf{DMZ $\to$ LAN} (the critical rule)
+\end{tabular}
+\end{center}
+If the web server is compromised, the internal database stays out of reach. (Only what the bastion host
+controls and authenticates may enter the LAN.)
+\end{defnbox}
+
+\begin{defnbox}[title={IDS and NAT}]
+\begin{itemize}
+  \item \textbf{Intrusion Detection System}: a \textbf{burglar alarm, not a lock}. \textbf{Signature-based}
+        (known attacks) or \textbf{anomaly-based} (deviation from normal); on the network (NIDS) or on a host (HIDS).
+        \textbf{Blind to encrypted traffic.}
+  \item \textbf{NAT}: one public IP for many machines, with a table (internal IP, port) $\leftrightarrow$
+        (external IP, port). Made to \textbf{save IPv4 addresses}; side benefit: outsiders cannot reach a
+        machine without an already mapped port.
+\end{itemize}
+\end{defnbox}
+
+\begin{recapbox}[title={Exam-ready recap --- Lecture 11: Network security}]
+\textbf{Same flaw everywhere}: insiders trusted, no authentication, no integrity.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X}
+\textbf{Protocol} & \textbf{Attack} & \textbf{Defense} \\ \hline
+ARP (IP $\to$ MAC) & answer in place of another & static entries, cross-check \\
+DNS (name $\to$ IP) & cache poisoning, hijacking & DNSSEC (signed, not secret), DoH (encrypted) \\
+BGP (routes) & false cheap routes & filtering, BGPsec \\
+IP & false source address & IPSec (AH, ESP) \\
+TCP & guess/observe sequence numbers & TLS above \\
+TCP SYN & flood of half-open connections & SYN cookies, proof of work
+\end{tabularx}
+\end{center}
+\begin{itemize}
+  \item \textbf{IPSec}: AH = authentication; ESP = can encrypt. Transport = payload; tunnel = whole packet (VPN).
+        VPN $\neq$ proxy; no protection against DoS or at application level.
+  \item \textbf{TLS}: hello + suites + $R_C$; certificate + $g^a$ + $R_S$; $g^b$; switch to encryption; finish.
+        \textbf{Forward secrecy} with (EC)DHE, not with RSA key transport.
+  \item \textbf{DoS}: crash or exhaust; keep no state, make the adversary work. RST injection needs no flood.
+  \item \textbf{Firewall} (headers or content), \textbf{DMZ} (never DMZ $\to$ LAN), \textbf{IDS} (alarm),
+        \textbf{NAT}: useful layers, weak alone.
+\end{itemize}
+\textbf{How it builds on what came before}: a bad \textbf{threat model} (Lecture 1) is the root of every
+attack here. The repairs are the \textbf{signatures, certificates, MACs and Diffie-Hellman} of Lectures 5
+and 6 and the \textbf{challenges} of Lecture 7. Cross-checking is \textbf{separation of privilege}, per-packet
+authentication and firewalls are \textbf{complete mediation} (Lecture 2), the DMZ is \textbf{defence in
+depth}. SYN cookies store state at the client, like web cookies (Lecture 9).
+\end{recapbox}
