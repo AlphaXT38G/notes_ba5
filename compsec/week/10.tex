@@ -1,0 +1,312 @@
+% =========================================================
+\chapter{Lecture 10 : Software security}
+% =========================================================
+
+\begin{rembox}[title=In a nutshell]
+\textbf{What is this lecture about?} What happens when a C program writes or reads \textbf{outside the
+memory it owns}. We first see where variables live in memory (stack, heap, data, text), then how a
+missing length check becomes \textbf{arbitrary code execution} (code injection, control-flow hijack),
+the \textbf{mitigations} deployed today (DEP, ASLR, canaries), and how to \textbf{find bugs} before
+the attacker does (testing, fuzzing, sanitizers). \\
+\textbf{Why is it useful?} Out-of-bounds writes and reads and use-after-free are in the CWE top 8
+(Lecture 9). You must be able to \emph{read} C and draw the stack.
+\end{rembox}
+
+\section{C preliminaries: where things live in memory}
+
+\begin{defnbox}[title={Pointers, in four lines}]
+\begin{lstlisting}[language=C]
+int *pc, c;          // pc is a pointer: it stores an ADDRESS, not a value
+c = 5;
+pc = &c;             // & gives the address of c
+printf("%d", *pc);   // * reads the content at that address: prints 5
+\end{lstlisting}
+\end{defnbox}
+
+\begin{defnbox}[title={Layout of a C program, from high to low addresses}]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X}
+\textbf{Segment} & \textbf{What it contains} \\ \hline
+Stack ($\downarrow$ grows down) & local variables and arguments of functions, and what is saved at
+each call (\textbf{return address}); last in, first out \\
+Heap ($\uparrow$ grows up) & dynamic memory (\texttt{malloc}, \texttt{calloc}), until \texttt{free} \\
+BSS & global and static variables that are zero or not initialized \\
+Data & global and static variables initialized by the programmer \\
+Text & the executable instructions (and, next to them, read-only constants)
+\end{tabularx}
+\end{center}
+Each function call reserves a \textbf{stack frame} for its variables on top of the previous one; it
+disappears when the function returns.
+\end{defnbox}
+
+\begin{exbox}[title={Exercise 1: the geography of variables}]
+\begin{lstlisting}[language=C]
+int counter = 0;                 // (A)
+void process_data(int size) {    // (B) size
+  char *buffer = malloc(size);   // (C) the pointer, (D) what it points to
+  char *static_str = "Fixed";    // (E) the string literal
+  free(buffer);
+  g(buffer);
+}
+\end{lstlisting}
+\textbf{A}: Data/BSS (global). \textbf{B}, \textbf{C}: stack (argument, local variable). \textbf{D}:
+heap. \textbf{E}: text / read-only data. One heap allocation. \\
+\textbf{In \texttt{g}, after the \texttt{free}?} The address in \texttt{buffer} can still be used as a
+value, but reading the data at D is a \textbf{use-after-free}: undefined behavior. The data
+\emph{might} still be there, which is what makes it so dangerous.
+\end{exbox}
+
+\begin{exbox}[title={Exercise 2: code is data}]
+\begin{lstlisting}[language=C]
+void trigger() {
+  func_t *heap_hook = malloc(sizeof(func_t)); // func_t: pointer to a function
+  *heap_hook = secret_function;               // <- snapshot here
+  free(heap_hook);
+}
+int main() { trigger(); return 0; }
+\end{lstlisting}
+\textbf{At the snapshot}: \texttt{heap\_hook} lives on the \textbf{stack}, points to the
+\textbf{heap}, where an \textbf{address} is stored: that of \texttt{secret\_function}, in the
+\textbf{text}. \\
+\textbf{What does the call to \texttt{trigger} save on the stack?} The \textbf{return address}: the
+instruction just after the call, in \texttt{main}. In the slides' RISC-V listing, \texttt{jal} puts
+it (\texttt{0x782}) in register \texttt{ra}; \texttt{trigger} saves \texttt{ra} on its stack
+because its own call to \texttt{malloc} would overwrite it, and restores it before \texttt{ret}.
+\end{exbox}
+
+\begin{keybox}[title=The fact every attack below uses]
+\textbf{A code pointer (the return address) sits on the stack, right next to local variables the user
+can fill.} Change it, and you choose what the program runs next.
+\end{keybox}
+
+\section{Memory safety}
+
+\begin{exbox}[title={Why overflows matter: the check-in desk}]
+(An invented example.) An airline shows the desk staff a screen of 21 characters per line: flight, \textbf{passenger name},
+\textbf{ticket type}, a blank, \textbf{special instructions}. The name's length is never checked,
+and a long name continues on the next line. Alice gives as last name \texttt{Smith} + spaces +
+\texttt{First} + spaces + \texttt{Special Instrux: Give Pax Extra Champagne}: her name
+\textbf{overwrites} the fields below it. She flies first class.
+\end{exbox}
+
+\begin{defnbox}[title={Memory corruption, and the two kinds of memory safety}]
+\textbf{Memory corruption}: unintended modification of a memory location due to a \textbf{missing or
+faulty safety check} (e.g.\ \texttt{array[user1] = 42;}). C checks nothing for you.
+\begin{itemize}
+  \item \textbf{Spatial error} (wrong \emph{place}): access \textbf{outside the bounds} of the object.
+        With \texttt{char buf[12]}, writing \texttt{buf[12]}: the last valid index is 11.
+  \item \textbf{Temporal error} (wrong \emph{time}): access to an object that \textbf{no longer
+        exists}: \texttt{free(buf); buf[12] = 42;}, or a local variable after its function returned.
+\end{itemize}
+Both are \textbf{undefined behavior}: a crash (segmentation fault) if you are lucky, an exploit if not.
+\end{defnbox}
+
+\begin{warnbox}[title={Overwriting a neighbour variable}]
+\begin{lstlisting}[language=C]
+int authenticated = 0;
+char buf[80];
+gets(buf);        // reads a line from the user, of ANY length
+...               // later: if (authenticated) read the secrets
+\end{lstlisting}
+Both variables are on the stack. With more than 80 characters, the input overflows into
+\texttt{authenticated}; any value $\neq 0$ counts as authenticated: no password needed. (It depends on
+the order of variables chosen by the compiler and on the OS protections.)
+\end{warnbox}
+
+\begin{warnbox}[title={Reading a neighbour: the missing \texttt{\textbackslash 0}}]
+\begin{lstlisting}[language=C]
+char buffer[10];
+char secretData[60];
+if (argc < 2) { exit(1); }        // no argument given: stop
+strcpy(secretData, "donkeysAreTheCoolestAnimal");
+strncpy(buffer, argv[1], 10);     // copies at most 10 bytes
+printf(buffer);
+\end{lstlisting}
+C strings end with a null byte \texttt{\textbackslash 0}. \texttt{./myProgram Hello} prints
+\texttt{Hello}: the rest of the buffer is filled with \texttt{\textbackslash 0}. But
+\texttt{./myProgram 0123456789} fills all 10 bytes, so \texttt{strncpy} writes \textbf{no}
+\texttt{\textbackslash 0}; \texttt{printf} does not stop and continues into the next variable: it
+prints the secret (if \texttt{secretData} comes just after \texttt{buffer}).
+\end{warnbox}
+
+\begin{warnbox}[title={Uncontrolled format string (CWE-134)}]
+\texttt{printf("You scored \%d", score)} reads its format, then takes \texttt{score} as the value for
+\texttt{\%d}. With \texttt{printf(buffer)}, \textbf{the user writes the format}. Every specifier
+without a matching argument makes \texttt{printf} take \textbf{whatever comes next on the stack}:
+\begin{itemize}
+  \item \texttt{\%d}: prints 4 bytes of the stack; \texttt{\%d \%d \%d \%d}: goes further and further;
+  \item \texttt{\%s}: takes the value as an \emph{address} and prints until a
+        \texttt{\textbackslash 0};
+  \item \texttt{\%4\$p}: reads the 4th parameter directly, even if it does not exist;
+  \item \texttt{\%6\$n}: \textbf{writes} to the address given by the 6th parameter!
+\end{itemize}
+\textbf{Fix}: the programmer decides the format, the user only gives data:
+\texttt{printf("\%s", buffer)}.
+\end{warnbox}
+
+\section{Attack 1: code injection}
+
+\begin{defnbox}[title={The vulnerable function and its stack}]
+\begin{lstlisting}[language=C]
+void vuln(char *u1) {   // nobody checks strlen(u1) < MAX
+  char tmp[MAX];
+  strcpy(tmp, u1);      // copies until the end of u1, however long
+}
+\end{lstlisting}
+\texttt{strcpy} writes from the top of this table to the bottom (increasing addresses):
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Normal stack} & \textbf{Code injection} & \textbf{Control-flow hijack} \\ \hline
+\texttt{tmp[MAX]} & \textbf{shellcode} (attack code) & don't care \\ \hline
+saved base pointer & don't care & don't care \\ \hline
+return address & \textbf{address of the shellcode} & \textbf{address of \texttt{system()}} \\ \hline
+1st argument \texttt{u1} & & base pointer after \texttt{system()} \\ \hline
+next stack frame & & return address after \texttt{system()} \\ \hline
+ & & \textbf{argument of \texttt{system()}} \\ \hline
+\end{tabular}
+\end{center}
+\end{defnbox}
+
+\begin{defnbox}[title={Code injection, step by step}]
+\begin{enumerate}
+  \item \textbf{Memory safety violation}: \texttt{u1} is longer than \texttt{MAX}, the copy leaves
+        \texttt{tmp}.
+  \item \textbf{Integrity} (\texttt{*C}): the copy reaches and overwrites a code pointer, the return
+        address.
+  \item \textbf{Location} (\texttt{\&C}): the new value is the address of the attack code, placed in
+        \texttt{tmp} by the same copy.
+  \item \textbf{Usage} (\texttt{*\&C}): when \texttt{vuln} ends, the program ``returns'' to that
+        address.
+  \item \textbf{Attack}: the adversary's code runs, with the program's privileges.
+\end{enumerate}
+\end{defnbox}
+
+\begin{propbox}[title={Defense: Data Execution Prevention (DEP), or W\textasciicircum X}]
+Every memory page is \textbf{writable or executable, never both}. The stack is writable, so the
+shellcode there \textbf{cannot run}. Enforced by hardware, low overhead, widely deployed.
+\textbf{Limit}: no self-modifying code, i.e.\ no code produced while running (a problem for e.g.\
+JavaScript in the browser).
+\end{propbox}
+
+\section{Attack 2: code reuse (control-flow hijack)}
+
+\begin{defnbox}[title={If you cannot bring code, use the code already there}]
+DEP forbids executing what the attacker wrote, but the program and its libraries are executable. The
+attacker finds useful pieces of existing code (\textbf{gadgets}) and redirects the program to them.
+The overflow is the same (last column of the table), except that:
+\begin{itemize}
+  \item the content of \texttt{tmp} does not matter;
+  \item the return address becomes the address of, e.g., \textbf{\texttt{system()}}, which runs a
+        command;
+  \item the attacker also writes below it what \texttt{system()} expects on the stack, in
+        particular its \textbf{argument}: the command to run.
+\end{itemize}
+Chaining several gadgets lets the attacker run arbitrary sequences of instructions. DEP does not help:
+everything that runs is legitimate code.
+\end{defnbox}
+
+\begin{propbox}[title={Defense: Address Space Layout Randomization (ASLR)}]
+The attack needs the \textbf{address} of \texttt{system()}: so \textbf{randomize} where code and data
+are loaded. \textbf{Probabilistic}: the attacker can still guess. \textbf{Limits}: an
+\textbf{information leak} (e.g.\ a format string) reveals the addresses; some regions stay fixed (x86);
+a wrong guess still redirects the program somewhere; small slowdown on modern machines, larger on old ones.
+\end{propbox}
+
+\begin{propbox}[title={Defense: stack canaries}]
+Like the canary that warned miners of gas: the compiler puts a \textbf{secret value between the local
+variables and the return address}, and checks it before returning. An overflow must cross it: if it
+changed, stop. (The principle of \textbf{compromise recording}, Lecture 2.) \textbf{Limits}:
+probabilistic (guess or leak the canary, then rewrite it identically); does not stop \textbf{reads}, nor
+\textbf{targeted writes} that jump over it (\texttt{\%n}).
+\end{propbox}
+
+\begin{keybox}[title=Which defense stops what?]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X}
+\textbf{Defense} & \textbf{Breaks this step} & \textbf{Bypassed by} \\ \hline
+DEP & running injected code & code reuse \\
+ASLR & knowing the target address & leaks, guessing \\
+Canaries & silently overwriting the return address & leaks, targeted writes \\
+Safe exception handlers & hijacking error handling (only a pre-defined set of handlers; Windows) & other code pointers
+\end{tabularx}
+\end{center}
+They are used \textbf{together} (defence in depth). They make exploitation \textbf{harder, not
+impossible}.
+\end{keybox}
+
+\section{Finding bugs: software testing}
+
+\begin{defnbox}[title={Testing, and its limit}]
+\textbf{Testing}: executing a program to find \textbf{errors}, i.e.\ deviations between the observed
+and the specified behavior (functional, operational: crash, too slow). Security is harder:
+``Testing can only show the presence of bugs, never their absence'' (Dijkstra). \\
+Complete testing would need all \textbf{control-flows} (every path) and all \textbf{data-flows} (every
+value at every location): impossible, \textbf{state explosion}.
+\end{defnbox}
+
+\begin{exbox}[title={Control-flow vs.\ data-flow}]
+\begin{lstlisting}[language=C]
+int x[100];                      // valid indices: 0 to 99
+if (a >= 0 && a <= 100) { x[a] = 42; }
+\end{lstlisting}
+\texttt{a = 12} (condition true) and \texttt{a = 101} (false) cover \textbf{all control-flows}, with no
+bug seen. Only the value \texttt{a = 100} writes out of bounds: \textbf{all paths $\neq$ all values}.
+\end{exbox}
+
+\begin{defnbox}[title={Manual and automated testing}]
+\textbf{Manual} (tests and code reviews by humans): \emph{exhaustive}, all inputs (infeasible);
+\emph{functional}, all requirements (needs a specification); \emph{random} (never passes a hard check such as
+\texttt{a == sha256("Hello World")}); \emph{structural}, all code (fine for unit tests). \\
+\textbf{Automated} (an algorithm decides the tests):
+\begin{itemize}
+  \item \textbf{Static analysis}: reads the code \textbf{without running} it. Imprecise: it does not
+        know runtime values, nor aliasing (two pointers to the same memory).
+  \item \textbf{Symbolic analysis}: runs the program on \textbf{formulas}, one condition per branch.
+        Explores all paths, but \textbf{does not scale}.
+  \item \textbf{Dynamic analysis} (fuzzing): \textbf{runs} the program on many inputs. Hard to
+        cover all paths.
+\end{itemize}
+\end{defnbox}
+
+\begin{defnbox}[title=Coverage]
+A flaw is only detected if the flawed statement is executed: measure how much of the program the tests
+run. \textbf{Statement coverage}: which statements were executed. \textbf{Branch coverage}
+(current practice): which outcomes of each branch were taken. Neither means ``all values tested''.
+\begin{lstlisting}[language=C]
+int ret = -1;
+for (int i = 0; i <= len; ++i)        // bug: should be i < len
+  if (inp[i] == elem) { ret = i; break; }
+return ret;
+\end{lstlisting}
+With \texttt{elem = 2, inp = [1, 2], len = 2}, every statement runs (100\% statement coverage), but the loop
+breaks before \texttt{i = len}: the out-of-bounds read \texttt{inp[2]} is never seen.
+\end{defnbox}
+
+\begin{defnbox}[title=Fuzzing]
+Random testing that \textbf{mutates inputs to improve coverage}: run, measure the coverage, keep and
+modify the inputs that reach new code, repeat. Input generation:
+\begin{itemize}
+  \item \textbf{dumb}: random, ignores the input structure;
+  \item \textbf{generation-based}: new inputs from a \textbf{model} of what inputs look like;
+  \item \textbf{mutation-based}: modifies \textbf{valid seed inputs}, using the feedback of previous rounds.
+\end{itemize}
+Knowledge of the program: \textbf{white-box} (full code), \textbf{grey-box} (feedback of previous runs),
+\textbf{black-box} (none).
+\end{defnbox}
+
+\begin{defnbox}[title=Sanitizers]
+A test only reveals a bug if something \emph{visible} happens (assertion, segfault, division by zero,
+uncaught exception). \textbf{Sanitizers} enforce a policy at runtime, to \textbf{detect bugs earlier}.
+\begin{itemize}
+  \item \textbf{AddressSanitizer (ASan)}: forbidden \textbf{red zones} around objects and freed
+        memory, recorded in a \emph{shadow memory}. Finds out-of-bounds accesses, use-after-free,
+        double free, leaks. About \textbf{2x} slower.
+  \item \textbf{UndefinedBehaviorSanitizer (UBSan)}: signed integer overflow, bad pointers, illegal
+        \texttt{NULL} use\ldots{} The only one usable in \textbf{production}.
+\end{itemize}
+(Not the input \emph{sanitization} of Lectures 4 and 9: same word, other idea.)
+\end{defnbox}

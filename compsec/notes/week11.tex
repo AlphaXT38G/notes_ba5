@@ -1,0 +1,472 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Computer Security}}
+\fancyhead[C]{\small Network security}
+\fancyhead[R]{\small Week 11 --- 16/11-22/11/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+% separator
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% DEFINITION - blue
+\newtcolorbox{definition}{
+enhanced,
+breakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+% IMPORTANT - pink
+\newtcolorbox{important}{
+enhanced,
+breakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+% FORMULAS - green
+\newtcolorbox{formula}{
+enhanced,
+breakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries
+}
+
+% WARNING - orange
+\newtcolorbox{warning}{
+enhanced,
+breakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+% EXAMPLE - purple
+\newtcolorbox{example}{
+enhanced,
+breakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+% SUMMARY - orange
+\newtcolorbox{summary}{
+enhanced,
+breakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+
+%=========================================================
+% FIGURE BOX
+%=========================================================
+
+\newtcolorbox{figurebox}{
+enhanced,
+colback=white,
+colframe=gray,
+boxrule=0.5pt,
+arc=0mm,
+center
+}
+
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+\tcbset{top=1pt, bottom=1pt, before skip=4pt, after skip=4pt}
+\small
+
+\thispagestyle{fancy}
+
+
+
+\begin{multicols}{2}
+
+
+%=========================================================
+\section{Desired properties}
+
+
+\begin{itemize}
+
+\item \textbf{Naming security:} the association between addresses and names
+
+\item \textbf{Routing security:} the route and the delivery of messages
+
+\item \textbf{Session security:} no message modified, reordered, added or removed
+
+\item \textbf{Content security:} content not readable or influenced
+
+\end{itemize}
+
+\dots{} must not be controlled by the adversary
+
+
+\begin{important}
+
+The network is hostile! Protocols were designed with a naive threat model: insiders are trusted
+
+\end{important}
+
+
+
+%=========================================================
+\section{Spoofing: ARP, DNS, BGP}
+
+
+\begin{definition}
+
+\textbf{ARP:} IP $\to$ MAC address, inside the LAN
+
+\textbf{Attack:} anyone can answer (man in the middle, DoS)
+
+\textbf{Defense:} static entries, detection, cross-checking
+
+\end{definition}
+
+
+\begin{definition}
+
+\textbf{DNS:} domain name $\to$ IP
+
+\textbf{Cache poisoning:} fake pair in the resolver
+
+\textbf{Hijacking:} response modified on its way
+
+\textbf{Defense:} DNSSEC (signed, not confidential), DNS-over-HTTPS (confidentiality and integrity)
+
+\end{definition}
+
+
+\begin{definition}
+
+\textbf{BGP:} routes between Autonomous Systems, lowest cost wins
+
+\textbf{Hijacking:} a router announces false low-cost routes
+
+\textbf{Defense:} filtering, BGPsec (signed updates, weakly deployed)
+
+\end{definition}
+
+
+\begin{warning}
+
+BGP hijacking changes the route, not the destination
+
+\end{warning}
+
+
+
+%=========================================================
+\section{IP, IPSec and VPN}
+
+
+\textbf{IP spoofing:} nothing protects the source address (impersonation, man in the middle, DoS)
+
+
+\begin{definition}
+
+\textbf{IPSEC}
+
+\begin{itemize}
+
+\item \textbf{AH:} authentication and integrity, no confidentiality
+
+\item \textbf{ESP:} can add confidentiality
+
+\end{itemize}
+
+\textbf{Transport mode:} protects the payload, original header visible
+
+\textbf{Tunnel mode:} protects the whole packet, inside a new one
+
+\end{definition}
+
+
+\begin{definition}
+
+\textbf{VPN:} private network over a public one (e.g.\ IPSec in tunnel mode)
+
+Does not protect against DoS, does not authenticate applications
+
+\end{definition}
+
+
+\begin{warning}
+
+VPN $\neq$ proxy: a proxy sees both sides (encryption only end-to-proxy)
+
+\end{warning}
+
+
+
+%=========================================================
+\section{TCP}
+
+
+\begin{formula}
+
+\textbf{3-way handshake}
+
+C $\to$ S: SYN, SeqC
+
+S $\to$ C: SYN + ACK(SeqC+1), SeqS
+
+C $\to$ S: ACK(SeqS+1)
+
+\end{formula}
+
+
+\begin{warning}
+
+\textbf{TCP hijacking:} sequence numbers are a weak secret. If the adversary observes or guesses them, they
+can inject packets
+
+\end{warning}
+
+
+Every packet must be authenticated, not only the start $\to$ TLS
+
+
+
+%=========================================================
+\section{TLS}
+
+
+\begin{definition}
+
+\textbf{FORWARD SECRECY:} the messages of past sessions stay secret even if long term keys are
+compromised
+
+\end{definition}
+
+
+\textbf{Handshake:} agree on algorithms and on a session key
+
+\begin{enumerate}
+
+\item \textbf{ClientHello:} version, cipher suites, challenge $R_C$
+
+\item \textbf{ServerHello:} chosen suite, certificate, $g^a$, challenge $R_S$
+
+\item \textbf{Client:} $g^b$, ChangeCipherSpec, Finish (encrypted)
+
+\item \textbf{Server:} ChangeCipherSpec, Finish
+
+\end{enumerate}
+
+
+\begin{important}
+
+DHE / ECDHE: forward secrecy
+
+RSA key transport: no forward secrecy
+
+\end{important}
+
+
+
+%=========================================================
+\section{Denial of Service}
+
+
+\begin{definition}
+
+\textbf{DoS:} prevent legitimate users from accessing a service
+
+Crash the victim, or exhaust its resources
+
+\end{definition}
+
+
+\begin{example}
+
+\textbf{TCP SYN flood:} many SYN with false addresses, the server stores a block for each and has no room left
+
+\textbf{Defense:} SYN cookies (state sent to the client as SeqS, nothing stored), proof of work
+
+\end{example}
+
+
+\textbf{RST injection:} forged RST packets close the connection, without flooding
+
+
+
+%=========================================================
+\section{Other protections}
+
+
+\begin{itemize}
+
+\item \textbf{Firewall:} mediates traffic. Packet filter = headers; application firewall = content (DPI)
+
+\item \textbf{DMZ:} public services between two firewalls. DMZ $\to$ LAN is blocked!
+
+\item \textbf{IDS:} alarm, not a lock. Signatures or anomalies; blind to encrypted traffic
+
+\item \textbf{NAT:} one public IP for many machines; outsiders need a mapped port
+
+\end{itemize}
+
+
+\begin{summary}
+
+Cryptography (signatures, certificates) is the main solution
+
+Against DoS: keep no state, make the adversary work
+
+Firewalls, IDS and NAT help but are weaker
+
+\end{summary}
+
+
+
+\end{multicols}
+
+
+\end{document}
