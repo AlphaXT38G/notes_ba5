@@ -1,0 +1,938 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Electronique I}}
+\fancyhead[C]{\small Introduction aux diodes}
+\fancyhead[R]{\small Week 08 -- 26/10-01/11/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+%=========================================================
+% SEPARATOR
+%=========================================================
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% DEFINITION - blue
+
+\newtcolorbox{definition}{
+enhanced,
+breakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+
+% IMPORTANT - pink
+
+\newtcolorbox{important}{
+enhanced,
+breakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+
+% FORMULAS - green
+
+% optional argument: extra options, e.g. [unbreakable] for a box that multicols misplaces
+\newtcolorbox{formula}[1][]{
+enhanced,
+breakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries,
+#1
+}
+
+
+% WARNING - orange
+
+\newtcolorbox{warning}{
+enhanced,
+breakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+
+% EXAMPLE - purple
+
+\newtcolorbox{example}{
+enhanced,
+breakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+
+% SUMMARY - yellow
+
+\newtcolorbox{summary}{
+enhanced,
+breakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+% a box only breaks once it has a few lines on this column: no lone title at the bottom
+\tcbset{lines before break=8}
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+\thispagestyle{fancy}
+
+\footnotesize
+
+\begin{multicols}{2}
+
+%=========================================================
+\section{Introduction : où on en est}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-01.png}
+
+\end{center}
+
+
+Les diodes ouvrent le premier chapitre des \textbf{dispositifs à semi-conducteur}. Ces dispositifs donnent des composants \textbf{passifs} (qui ne font que dissiper de l'énergie) et des composants \textbf{actifs} (les transistors, qui peuvent amplifier des signaux).
+
+L'analyse de la diode est très importante pour la suite, en particulier la \textbf{méthodologie} qu'on utilisera quand les composants recevront un mélange de signaux continus et alternatifs.
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-02.png}
+
+\end{center}
+
+
+\begin{summary}
+
+\textbf{Que faudra-t-il retenir de ce chapitre ?}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{Un composant non linéaire :} bienvenue dans un monde sans loi d'Ohm linéaire. La diode suit une relation courant--tension \textbf{exponentielle}. On analyse ce comportement sans se perdre dans la physique des semi-conducteurs.
+
+\item \textbf{La modélisation analytique :} avec une exponentielle, la résolution directe est impossible, même pour une diode et une seule résistance. L'approche graphique de la \textbf{droite de charge} donne l'intuition du circuit, d'où des \textbf{modèles} simples.
+
+\item \textbf{La dualité standard vs Zener :} la diode Zener ne limite pas le passage du courant dans un sens, mais dans \textbf{deux}. On compare les deux dans des montages simples.
+
+\end{enumerate}
+
+\end{summary}
+
+
+\begin{important}
+
+\textbf{En très simple : de quoi parle ce chapitre ?}
+
+Une résistance, c'est simple : deux fois plus de tension, deux fois plus de courant. Une \textbf{diode}, c'est un \textbf{portillon à sens unique} : dans un sens, rien ne passe ; dans l'autre, il faut d'abord pousser d'environ 0,7\,V, puis tout passe d'un coup.
+
+\vspace{3pt}
+
+Le calcul exact est impossible ; on apprend donc à \textbf{remplacer la diode par un modèle simple} (\og 0,7\,V quand elle conduit, un trou quand elle bloque \fg{}) pour pouvoir réutiliser toutes les lois des semaines précédentes.
+
+\end{important}
+
+
+
+%=========================================================
+\section{La diode normale}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-03.png}
+
+\end{center}
+
+
+Quand on applique une tension à une diode, on voit \textbf{trois zones} :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item vers \textbf{0,7\,V} (diode au silicium), le courant grimpe très vite pour le moindre accroissement de tension ;
+
+\item en dessous de 0,7\,V et jusqu'à une tension négative limite (qui dépend de la construction), quasiment pas de courant, rien d'exploitable en électronique ;
+
+\item au seuil négatif, le courant redevient très important, mais \textbf{en sens inverse}. Il vient d'une combinaison d'effets physiques (effet tunnel, avalanche\ldots), destructrice ou non. Si le phénomène est prévisible et non destructif (réversible), il est exploitable : ce sont les diodes \textbf{Zener}.
+
+\end{enumerate}
+
+Le symbole est une \textbf{flèche} qui indique le sens naturel du courant : l'entrée est l'\textbf{anode}, la sortie la \textbf{cathode}. La \textbf{puissance} ($P = UI$) que peut dissiper la diode est donnée par le constructeur : elle limite le courant. Quel que soit le type de diode, un courant trop élevé la détruit.
+
+
+\begin{definition}
+
+\textbf{Tension Zener $V_Z$}
+
+La tension négative $-V_Z$ à laquelle le courant redevient important en sens inverse (effet Zener ou avalanche). Pour une diode Zener, ce régime est prévu et non destructif.
+
+\end{definition}
+
+
+\begin{important}
+
+\textbf{En très simple : les trois zones du graphe}
+
+\begin{itemize}
+
+\item \textbf{à droite} (vers $+0{,}7$\,V) : la courbe monte presque à la verticale, la diode \textbf{conduit} ;
+
+\item \textbf{au milieu} : la courbe est plate à zéro, la diode est \textbf{bloquée} ;
+
+\item \textbf{à gauche} (vers $-V_Z$) : la courbe plonge, le courant passe à l'envers (\textbf{zone Zener}).
+
+\end{itemize}
+
+\end{important}
+
+
+
+%=========================================================
+\section{Parenthèse : les semi-conducteurs}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-04.png}
+
+\end{center}
+
+
+La physique des semi-conducteurs est une matière à part entière. Une petite introduction intuitive est utile, en particulier pour les transistors (bipolaires et MOS) : l'atome et le cristal de silicium ; les bandes d'énergie (paire électron--trou, durée de vie des porteurs libres) ; le \textbf{dopage N et P}, qui augmente le nombre de porteurs libres ; la \textbf{jonction} (courant de diffusion, de conduction, barrière de potentiel).
+
+
+
+%=========================================================
+\section{Comparaison diode -- résistance}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-05.png}
+
+\end{center}
+
+
+Avec la résistance, le courant grimpe \textbf{linéairement} avec la tension (loi d'Ohm). La diode semble \textbf{bloquée} jusqu'à 0,7\,V environ, puis le courant croît de façon très brutale. La loi associée est \textbf{exponentielle}, avec 4 paramètres.
+
+\begin{formula}
+
+\[
+I_0 = \frac{V_0}{R} \qquad\qquad I_0 = I_S\left(e^{\frac{V_0}{nU_T}} - 1\right) \approx I_S\,e^{\frac{V_0}{nU_T}}
+\]
+
+où :
+
+\begin{itemize}
+
+\item $I_S$ : courant inverse de saturation [A], dépend de la technologie et de la température, très dispersé ($10^{-6}$ à $10^{-20}$\,A) ; dans les exercices, $10^{-15}$ à $10^{-10}$\,A ;
+
+\item $V_0$ (ou $V_D$) : tension aux bornes de la diode [V], $\approx 0{,}7$\,V quand le courant est significatif ;
+
+\item $U_T = \frac{kT}{q}$ : agitation thermodynamique, 26\,mV à 27\,°C [V] ;
+
+\item $n$ : facteur d'idéalité, entre 1 et 2 [sans unité].
+
+\end{itemize}
+
+\end{formula}
+
+Le terme $-1$ est négligé quand la diode fonctionne vers 0,7\,V ; il ne compte que pour des tensions très faibles (proches de 0\,V).
+
+
+\begin{important}
+
+\textbf{En très simple : droite contre exponentielle}
+
+La résistance est une \textbf{droite} : on peut prévoir le courant pour n'importe quelle tension. La diode est une courbe \textbf{plate puis verticale} : en dessous de 0,7\,V, rien ; au-dessus, quelques millivolts de plus font exploser le courant. C'est pour ça qu'une diode qui conduit a \textbf{toujours} à peu près 0,7\,V à ses bornes.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Circuit de base : impossible à calculer}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-06.png}
+
+\end{center}
+
+
+Avec deux résistances, le calcul est trivial (diviseur résistif). Avec une résistance et une diode, $U_D$ apparaît des deux côtés de l'équation, dont une fois dans une exponentielle.
+
+\begin{formula}
+
+\[
+U_D = U_0 - R_2 I_D = U_0 - R_2 I_S\,e^{\frac{U_D}{nU_T}}
+\]
+
+C'est une équation \textbf{transcendante} : pas de solution analytique (il faut des méthodes numériques).
+
+\end{formula}
+
+Trois approches : \textbf{résolution mathématique impossible}, \textbf{résolution graphique}, \textbf{utilisation de modèles}.
+
+
+
+%=========================================================
+\section{Résolution graphique : la droite de charge}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-07.png}
+
+\end{center}
+
+
+Le courant est le même dans la résistance et dans la diode. On trace sur le même graphe la caractéristique de la diode (l'exponentielle) et la \textbf{droite de charge} de la résistance. Leur \textbf{intersection} donne $I_D$ et $U_D$ (et $U_R = U_E - U_D$) : c'est le \textbf{point de polarisation} ou \textbf{point de repos}.
+
+\begin{formula}
+
+\[
+I = \frac{U_E - U_D}{R} \qquad I_{RMAX} = \frac{U_E}{R}\ (U_D = 0) \qquad I_{RMIN} = 0\ (U_D = U_E)
+\]
+
+\end{formula}
+
+
+\begin{definition}
+
+\textbf{Droite de charge}
+
+La droite $I = (U_E - U_D)/R$ : tous les couples (tension, courant) que la résistance autorise. Elle va de $U_E/R$ sur l'axe des courants à $U_E$ sur l'axe des tensions.
+
+\end{definition}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-08.png}
+
+\end{center}
+
+
+\begin{itemize}
+
+\item \textbf{Changement de résistance} (même $U_E$) : petite R, droite abrupte, fort courant ; grande R, droite plate, faible courant.
+
+\item \textbf{Changement de tension d'entrée} (même R) : la droite garde sa pente et se décale vers la droite quand $U_E$ monte.
+
+\end{itemize}
+
+Dans les deux cas, le courant change beaucoup, mais la tension de la diode reste \textbf{toujours autour de 0,7\,V}.
+
+
+\begin{important}
+
+\textbf{En très simple : deux accords}
+
+La droite dit \og ce que la résistance accepte \fg{}, la courbe \og ce que la diode accepte \fg{}. Le seul point où les deux sont d'accord, c'est le point de repos. Comme la courbe est presque verticale, ce point est presque toujours à 0,7\,V : seul le courant change.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Les modèles de la diode}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-09.png}
+
+\end{center}
+
+
+On introduit des modèles pour trois raisons :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{simplifier les calculs}, impossibles avec la loi physique ;
+
+\item \textbf{sentir les ordres de grandeur} : une erreur de 10\,\% est acceptable, la précision viendra du simulateur ;
+
+\item \textbf{introduire des éléments linéaires} : toutes les méthodes vues avant redeviennent utilisables.
+
+\end{enumerate}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-10.png}
+
+\end{center}
+
+
+\begin{definition}
+
+\textbf{Les trois modèles}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{Diode idéale} : conduit dès que la tension est positive, bloque si elle est négative. Pour la logique ou l'analogique sans précision (détection de seuil, redressement). Le courant est imposé par l'environnement.
+
+\item \textbf{Chute de tension $U_j = 0{,}7$\,V} (le plus utilisé) : quand elle conduit, la tension à ses bornes vaut $U_j$, quasi constante. Le courant dépend encore de l'environnement.
+
+\item \textbf{$U_j$ + petite résistance} : quand on superposera des signaux DC et AC ($U_j$ pour le DC, une faible résistance pour les petites variations AC, calculée plus tard).
+
+\end{enumerate}
+
+\end{definition}
+
+
+
+%=========================================================
+\section{Usage du modèle $U_j$ : DANGER !}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-11.png}
+
+\end{center}
+
+
+Circuit : $U_E = 3$\,V, $R_1 = 1$\,k$\Omega$. On suppose que la vraie tension de la diode est 0,674\,V : le modèle $U_j = 0{,}7$\,V se trompe d'environ \textbf{3\,\%} en tension. On compare deux façons de calculer le courant :
+
+\begin{formula}
+
+\[
+I_{D1} = \frac{U_E - U_j}{R_1} \ \text{(loi d'Ohm)} \qquad\qquad I_{D2} = I_S\,e^{\frac{U_j}{nU_T}} \ \text{(loi exponentielle)}
+\]
+
+\end{formula}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-12.png}
+
+\end{center}
+
+
+\begin{example}
+
+\textbf{Loi d'Ohm} : $\frac{3 - 0{,}7}{1000} = 2{,}3$\,mA contre $\frac{3 - 0{,}674}{1000} = 2{,}326$\,mA en réalité : \textbf{1\,\%} d'erreur.
+
+\vspace{3pt}
+
+\textbf{Loi exponentielle} : $\frac{e^{0{,}700/0{,}026}}{e^{0{,}674/0{,}026}} = e^{\frac{0{,}026}{0{,}026}} = e \approx 2{,}7$ : \textbf{270\,\%} d'erreur !
+
+\end{example}
+
+
+\begin{warning}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{Ne jamais utiliser le modèle $U_j$ dans la loi exponentielle.}
+
+\item Le modèle est d'autant plus fiable que $U_E$ est \textbf{grand devant 0,7\,V}. Plus on s'approche de 0,7\,V, plus l'erreur sur le courant grandit.
+
+\end{enumerate}
+
+Avec le modèle, le courant se calcule toujours par la \textbf{loi d'Ohm} : $I_D = \frac{U_E - U_j}{R}$.
+
+\end{warning}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-13.png}
+
+\end{center}
+
+
+Graphiquement : avec le modèle et la loi d'Ohm, l'intersection de la droite de charge avec la verticale $U_j$ est très proche du vrai point de repos. Avec le modèle dans l'exponentielle, on monte sur la courbe jusqu'à $U_j$ et le courant est beaucoup trop grand (comme si la charge était bien plus petite : droite beaucoup plus pentue).
+
+
+\begin{important}
+
+\textbf{En très simple : deviner la tension, demander le courant à la résistance}
+
+Sur la courbe de la diode, quelques millivolts font d'énormes différences de courant. Si on devine 0,7\,V et qu'on calcule le courant avec l'exponentielle, on se trompe énormément.
+
+\vspace{3pt}
+
+La bonne façon : on devine la tension de la diode (0,7\,V), on met le reste sur la résistance, et c'est la \textbf{résistance} qui donne le courant. Exemple : 5,7\,V et 1\,k$\Omega$ : $5{,}7 - 0{,}7 = 5$\,V sur R, donc 5\,mA.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Grands signaux : diode dans le sens normal}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-14.png}
+
+\end{center}
+
+
+Pour un diviseur résistif, la sortie est toujours une fraction de l'entrée (le sinus est réduit). Avec une diode, tout dépend si elle conduit :
+
+\begin{itemize}
+
+\item \textbf{diode bloquée} ($U_E < 0{,}7$\,V) : aucun courant, aucune chute dans R : \textbf{la sortie vaut $U_E$} ;
+
+\item \textbf{diode passante} ($U_E > 0{,}7$\,V) : la tension à ses bornes reste $\approx 0{,}7$\,V : la sortie est \textbf{écrêtée} à $U_j$.
+
+\end{itemize}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-15.png}
+
+\end{center}
+
+
+La pente de la droite de charge est constante (R ne change pas), mais sa position dépend de $U_E$. Les droites issues de tensions entre $U_j$ et $U_{EMAX}$ coupent la verticale du modèle : la diode conduit et impose 0,7\,V. Celles entre $U_{EMIN}$ et $U_j$ ne la coupent pas : la diode est bloquée et la sortie vaut l'entrée.
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-16.png}
+
+\end{center}
+
+
+En réalité, l'écrêtage n'est pas si net mais \textbf{bombé} : les droites de charge coupent la vraie exponentielle ; près de la limite de conduction, la sortie suit encore un peu l'entrée.
+
+
+\begin{definition}
+
+\textbf{Écrêtage}
+
+La sortie suit l'entrée tant que la diode est bloquée, et reste bloquée à une valeur fixe ($U_j$) dès qu'elle conduit : le haut du sinus est \og coupé \fg{}.
+
+\end{definition}
+
+
+
+%=========================================================
+\section{Grands signaux : diode en inverse}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-17.png}
+
+\end{center}
+
+
+La diode retournée pivote sa caractéristique de 180° :
+
+\begin{itemize}
+
+\item pour $U_E > -U_j$ : la diode est \textbf{bloquée}, la sortie vaut l'entrée ;
+
+\item pour $U_E < -U_j$ : la diode conduit (du bas vers le haut) ; la cathode est 0,7\,V sous l'anode, qui est à 0\,V : \textbf{$U_D = -0{,}7$\,V}.
+
+\end{itemize}
+
+
+\begin{important}
+
+\textbf{En très simple : on retourne tout}
+
+Diode dans le bon sens : on coupe le \textbf{haut} du sinus à $+0{,}7$\,V. Diode retournée : on coupe le \textbf{bas} à $-0{,}7$\,V. Le reste du sinus passe sans changement.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Diode Zener dans le sens normal}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-18.png}
+
+\end{center}
+
+
+On s'intéresse à la verticale $U_j$ \textbf{et} à la verticale négative $-V_Z$ :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item $U_j < U_E < U_{EMAX}$ : conduction \og normale \fg{}, sortie \textbf{écrêtée à $U_j$} ;
+
+\item $-V_Z < U_E < U_j$ : bloquée dans les deux sens, \textbf{sortie = entrée} ;
+
+\item $U_{EMIN} < U_E < -V_Z$ : conduction \og Zener \fg{}, sortie \textbf{écrêtée à $-V_Z$}.
+
+\end{enumerate}
+
+
+
+%=========================================================
+\section{Diode Zener dans le sens inverse}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-19.png}
+
+\end{center}
+
+
+Caractéristique pivotée de 180° (le dual) :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item $U_{EMIN} < U_E < -U_j$ : zone normale, sortie \textbf{écrêtée à $-U_j$} ;
+
+\item $-U_j < U_E < +V_Z$ : bloquée, \textbf{sortie = entrée} ;
+
+\item $+V_Z < U_E < U_{EMAX}$ : zone Zener, sortie \textbf{écrêtée à $+V_Z$}.
+
+\end{enumerate}
+
+
+\begin{important}
+
+\textbf{En très simple : la Zener coupe des deux côtés}
+
+Une Zener est un portillon à sens unique \textbf{qui cède quand on pousse très fort dans l'autre sens} (à $V_Z$), sans se casser.
+
+\vspace{3pt}
+
+Exemple : sinus de 10\,V, Zener de 5,3\,V dans le sens normal : la sortie est coupée à plat à $+0{,}7$\,V en haut et à $-5{,}3$\,V en bas ; entre les deux, elle suit l'entrée.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Exemple : deux Zener tête-bêche}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-20.png}
+
+\end{center}
+
+
+Avec deux Zener tête-bêche, les deux peuvent conduire en même temps : Z1 en zone Zener et Z2 en zone normale, ou l'inverse. La sortie vaut alors la \textbf{somme des tensions à leurs bornes}.
+
+\begin{formula}
+
+\begin{itemize}
+
+\item $v_2 = V_{Z1} + U_j$, si $v_1 > V_{Z1} + U_j$ ;
+
+\item $v_2 = -V_{Z2} - U_j$, si $v_1 < -V_{Z2} - U_j$ ;
+
+\item $v_2 = v_1$ dans tous les autres cas (diodes bloquées).
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{example}
+
+$V_{Z1} = 4{,}3$\,V, $V_{Z2} = 6{,}3$\,V : $v_2$ est écrêtée à $4{,}3 + 0{,}7 = 5$\,V en haut et à $-(6{,}3 + 0{,}7) = -7$\,V en bas.
+
+\vspace{3pt}
+
+\textbf{Solution proposée} (pas dans les slides, amplitude 12\,V) :
+
+\begin{itemize}
+
+\item 2. Courant maximal au sommet positif : $\frac{12 - 5}{R_1} \le 50$\,mA, donc $R_1 \ge 140\,\Omega$.
+
+\item 3. Avec $R_L = 100\,\Omega$ : diviseur $12\cdot\frac{100}{240} = 5$\,V d'amplitude : la sortie atteint tout juste 5\,V en haut, et $-5$\,V $> -7$\,V en bas : presque un sinus de 5\,V.
+
+\end{itemize}
+
+\end{example}
+
+
+
+%=========================================================
+\section{Montages spéciaux}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-21.png}
+
+\end{center}
+
+
+En combinant les diodes dans le sens normal ou en inverse, on crée des fonctions particulières (modèle $U_j = 0$ pour simplifier) :
+
+\begin{itemize}
+
+\item le \textbf{limiteur} : l'écrêtage à 0,7\,V, mais la diode est reliée à une tension $u_P$ : l'écrêtage est \textbf{décalé de $u_P$} ;
+
+\item le \textbf{détecteur à seuil} : rappelle l'écrêteur à $-U_j$ ; $u_1$ est comparée à $u_P$ ; l'écrêtage se fait si $u_1 - u_P < -U_j$, soit $u_1 < u_P - U_j$ : la sortie ne montre que ce qui dépasse le seuil.
+
+\end{itemize}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c07-22.png}
+
+\end{center}
+
+
+\begin{example}
+
+\textbf{Détecteur de la tension la plus élevée}, par l'absurde : $V_1 = 1$\,V, $V_2 = 2$\,V, $V_3 = 3$\,V.
+
+\begin{itemize}
+
+\item Si $D_1$ conduisait : $V_S = 1 - 0{,}7 = 0{,}3$\,V, et il y aurait 2,7\,V sur $D_3$ : impossible (une diode qui conduit est limitée à 0,7\,V).
+
+\item Si $D_2$ conduisait : 1,7\,V sur $D_3$ : impossible aussi.
+
+\item Seule $D_3$ conduit : $V_S = 3 - 0{,}7 = 2{,}3$\,V.
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{important}
+
+\textbf{En très simple : la méthode pour tout circuit à diodes}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{Supposer} un état pour chaque diode (passante = pile de 0,7\,V ; bloquée = trou).
+
+\item Calculer avec Ohm, Kirchhoff, diviseurs.
+
+\item \textbf{Vérifier} : une diode passante a son courant dans le bon sens ; une diode bloquée a moins de 0,7\,V. Sinon, changer d'hypothèse.
+
+\end{enumerate}
+
+\end{important}
+
+
+\begin{summary}
+
+\textbf{Récap pour l'examen}
+
+\begin{itemize}
+
+\item 3 zones : passante vers \textbf{0,7\,V}, bloquée, Zener/avalanche à $-V_Z$.
+
+\item Loi : $I_D \approx I_S e^{U_D/nU_T}$, $U_T = 26$\,mV, $1 < n < 2$.
+
+\item R + diode : équation transcendante ; \textbf{droite de charge}, intersection = point de repos.
+
+\item Modèles : idéale, \textbf{$U_j = 0{,}7$\,V}, $U_j$ + petite résistance.
+
+\item \textbf{DANGER} : courant par la loi d'Ohm, jamais $U_j$ dans l'exponentielle.
+
+\item Écrêtage à $U_j$ (ou $-U_j$ retournée) ; Zener : $U_j$ et $-V_Z$ (ou $-U_j$ et $+V_Z$).
+
+\item Limiteur, détecteur à seuil, détecteur de la tension la plus élevée (par l'absurde).
+
+\end{itemize}
+
+\end{summary}
+
+
+\end{multicols}
+
+\end{document}
