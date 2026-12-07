@@ -1,0 +1,591 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Game Theory and Strategic Decisions}}
+\fancyhead[C]{\small Google Ad Auctions: GSP and VCG}
+\fancyhead[R]{\small Week 10 --- 16-22/11/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+% separator
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% Boxes are kept whole (unbreakable): inside multicols, a box split by tcolorbox
+% leaves an empty column behind it.
+
+% DEFINITION - blue
+\newtcolorbox{definition}{
+enhanced,
+unbreakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+% IMPORTANT - pink
+\newtcolorbox{important}{
+enhanced,
+unbreakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+% FORMULAS - green
+\newtcolorbox{formula}{
+enhanced,
+unbreakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries
+}
+
+% WARNING - orange
+\newtcolorbox{warning}{
+enhanced,
+unbreakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+% EXAMPLE - purple
+\newtcolorbox{example}{
+enhanced,
+unbreakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+% SUMMARY - orange
+\newtcolorbox{summary}{
+enhanced,
+unbreakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+
+%=========================================================
+% FIGURE BOX
+%=========================================================
+
+\newtcolorbox{figurebox}{
+enhanced,
+colback=white,
+colframe=gray,
+boxrule=0.5pt,
+arc=0mm,
+center
+}
+
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+%\footnotesize   --> To reduce the size of the text
+
+\thispagestyle{fancy}
+
+
+
+\begin{multicols}{2}
+
+
+
+%=========================================================
+\section{Today's Agenda}
+
+
+\begin{itemize}
+
+\item \textbf{Google advertising auctions}, described by Google's chief economist Hal Varian
+(YouTube video).
+
+\item Google auctions as \textbf{multi-item auctions}.
+
+\item The format used by Google, the \textbf{Generalized Second Price (GSP)} auction, vs the
+theoretically better \textbf{Vickrey-Clarke-Groves (VCG)} auction, which keeps the nice
+properties of second-price auctions in a multi-item auction.
+
+\end{itemize}
+
+
+
+%=========================================================
+\section{Google Advertising}
+
+
+Advertising revenue of Google: \$0.07b (2001) $\rightarrow$ \$28.24b (2010) $\rightarrow$
+\$134.8b (2019).
+
+
+\begin{definition}
+
+\textbf{KEYWORD-BASED ADVERTISING}
+
+A company selling calligraphy pens pays to show its ad \textbf{selectively} to users who
+search for ``calligraphy pens''. Huge advantage over newspapers or TV.
+
+\begin{itemize}
+
+\item Auctions run \textbf{in real time}, every time a user makes a search.
+
+\item For a query, $N$ \textbf{slots} for sale, ordered from the first (most prominent) to the
+last.
+
+\item \textbf{Pay-per-click}: the winner of a slot pays a price \textbf{each time a user clicks
+on the ad}.
+
+\end{itemize}
+
+\end{definition}
+
+
+Prices are surprisingly high: top spot for ``calligraphy pens'' $\approx$ \$1.60 per click;
+``loan consolidation'', ``mortgage refinancing'': \$50 or more.
+
+
+\textbf{YouTube}: auctions in real time too, but \textbf{pay-per-view} (skippable ads) or
+\textbf{pay-per-1000 impressions}.
+
+
+
+%=========================================================
+\section{Auction Format}
+
+
+\begin{definition}
+
+\textbf{GOOGLE'S AUCTION}
+
+$n$ slots, $M$ bidders for one keyword: a \textbf{multi-item auction} (so far: one item).
+
+\begin{itemize}
+
+\item Each bidder submits \textbf{one} bid (not one per slot).
+
+\item Google gives a \textbf{score} (relevance/quality); bid $+$ score $\rightarrow$ ranking.
+
+\item The first $n$ bidders get the $n$ slots, each paying \textbf{what they should have bid to
+match the score of the bidder below them}.
+
+\end{itemize}
+
+Variation of the \textbf{Generalized Second-Price auction (GSP)}.
+
+\end{definition}
+
+
+
+%=========================================================
+\section{GSP Auctions: the Model}
+
+
+Value of an item $=$ \textbf{clickthrough rate} (intrinsic to the slot) $\times$
+\textbf{revenue per click} (intrinsic to the bidder, same for all slots). A
+\textbf{matching problem} between bidders and slots; more bidders than slots $\rightarrow$ add
+slots with clickthrough rate 0.
+
+
+\begin{example}
+
+\begin{center}
+\begin{tabular}{cc|cc}
+slot & clicks & bidder & rev./click \\
+\hline
+$a$ & 10 & $x$ & 7 \\
+$b$ & 4 & $y$ & 6 \\
+$c$ & 0 & $z$ & 1 \\
+\end{tabular}
+\end{center}
+
+Slot $a$ is worth $10 \times 7 = 70$ to $x$, $60$ to $y$, $10$ to $z$.
+
+\end{example}
+
+
+\begin{warning}
+
+Reality is more complex: the clickthrough rate also depends on the \textbf{content of the ad}
+and on the ads in the other slots.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{GSP: Truthful Bidding Is Not Dominant}
+
+
+\begin{example}
+
+\textbf{1. All bid truthfully} $(7,6,1)$: $x \rightarrow a$, $y \rightarrow b$,
+$z \rightarrow c$.
+
+\begin{itemize}
+
+\item $x$ pays \$6/click: $10 \times (7-6) = \$10$.
+
+\item $y$ pays \$1/click: $4 \times (6-1) = \$20$.
+
+\item $z$: 0.
+
+\end{itemize}
+
+\textbf{2. $x$ bids 5} $(5,6,1)$: $y \rightarrow a$, $x \rightarrow b$, $z \rightarrow c$.
+
+\begin{itemize}
+
+\item $y$ pays \$5/click: $10 \times (6-5) = \$10$.
+
+\item $x$ pays \$1/click: $4 \times (7-1) = \$24$.
+
+\item $z$: 0.
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{important}
+
+$x$ is better off \textbf{not bidding truthfully} ($24 > 10$): \textbf{truthful bidding is not
+a NE}. Your bid decides \emph{which} slot you get, and a lower slot is cheaper.
+
+\end{important}
+
+
+
+%=========================================================
+\section{GSP: Multiple Nash Equilibria}
+
+
+\begin{definition}
+
+\textbf{TWO NE OF THE EXAMPLE}
+
+\begin{itemize}
+
+\item $(x,y,z)$ bid $(5,4,2)$: \textbf{socially optimal} (slots go to whom values them most).
+
+\item $(x,y,z)$ bid $(3,5,1)$: NE, \textbf{not socially optimal}.
+
+\end{itemize}
+
+\end{definition}
+
+
+\textbf{(5,4,2)} (check not on the slides): $x$ gets $a$, pays 4: $30$; $y$ gets $b$, pays
+2: $16$; $z$: 0.
+
+\begin{itemize}
+
+\item $x$ to $b$ (bid in $(2,4)$): $4 \times (7-2) = 20 < 30$.
+
+\item $y$ to $a$ (bid $> 5$): $10 \times (6-5) = 10 < 16$.
+
+\item $z$ to $b$ or $a$: pays 4 or 5 $> 1$: loss.
+
+\end{itemize}
+
+Revenue $10 \times 4 + 4 \times 2 = \mathbf{48}$; total value $94$.
+
+
+\textbf{(3,5,1)}: $y$ gets $a$, pays 3: $30$; $x$ gets $b$, pays 1: $24$.
+
+\begin{itemize}
+
+\item $x$ to $a$ (bid $> 5$): $10 \times (7-5) = 20 < 24$.
+
+\item $y$ to $b$ (bid in $(1,3)$): $4 \times (6-1) = 20 < 30$.
+
+\end{itemize}
+
+Revenue $10 \times 3 + 4 \times 1 = \mathbf{34}$; total value $10 \times 6 + 4 \times 7 =
+88 < 94$.
+
+
+
+%=========================================================
+\section{VCG Auctions}
+
+
+\begin{definition}
+
+\textbf{VICKREY-CLARKE-GROVES PRINCIPLE}
+
+Generalizes the second-price idea: \textbf{each individual should be charged the ``harm''
+they cause to the world}.
+
+\end{definition}
+
+
+Single-item second-price: the winner pays $v_2$. Without her, the rest of the world would
+enjoy $v_2$; she compensates them for that loss. Multi-item: without the highest bidder, the
+2nd would get slot 1, the 3rd slot 2\dots\ The price is the \textbf{total loss of utility of
+the other bidders}.
+
+
+\begin{formula}
+
+Price paid by bidder $j$ when he wins slot $i$:
+
+\[
+p_{ij} = V^S_{B-j} - V^{S-i}_{B-j}
+\]
+
+\begin{itemize}
+
+\item $V^S_B$: value of all slots optimally assigned to the bidders $B$.
+
+\item $V^S_{B-j}$: same after removing bidder $j$ (value if $j$ was not there).
+
+\item $V^{S-i}_{B-j}$: after removing slot $i$ and bidder $j$ (value to the others when $j$
+gets slot $i$).
+
+\end{itemize}
+
+\end{formula}
+
+
+
+%=========================================================
+\section{VCG: Example}
+
+
+\begin{example}
+
+Everybody bids truthfully. $V^S_B = 10 \times 7 + 4 \times 6 + 0 \times 1 = 94$.
+
+\begin{itemize}
+
+\item \textbf{$x$} gets $a$. $V^S_{B-x} = 10 \times 6 + 4 \times 1 = 64$;
+$V^{S-a}_{B-x} = 4 \times 6 + 0 \times 1 = 24$ $\Rightarrow$ $x$ pays $40$, i.e.\
+\textbf{4 per click}.
+
+\item \textbf{$y$} gets $b$. $V^S_{B-y} = 10 \times 7 + 4 \times 1 = 74$;
+$V^{S-b}_{B-y} = 10 \times 7 + 0 \times 1 = 70$ $\Rightarrow$ $y$ pays $4$, i.e.\
+\textbf{1 per click}.
+
+\item (Not on the slides) $z$ gets $c$: $94 - 94 = 0$.
+
+\end{itemize}
+
+Revenue: $40 + 4 = \mathbf{44}$.
+
+\end{example}
+
+
+\begin{warning}
+
+$V^{S-i}_{B-j}$ removes \textbf{both} slot $i$ and bidder $j$, and reassigns the rest
+optimally. The VCG payment is a \textbf{total}: divide by the clickthrough rate for the price
+per click.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{GSP vs VCG}
+
+
+\begin{important}
+
+\begin{itemize}
+
+\item VCG: \textbf{bidding truthfully is dominant} $\Rightarrow$ \textbf{socially optimal}.
+
+\item GSP: multiple equilibria, some socially optimal, some not.
+
+\item Different allocations $\Rightarrow$ \textbf{revenue equivalence does not apply}.
+
+\end{itemize}
+
+\end{important}
+
+
+Which gives the highest revenue? Not possible to say in general:
+
+\begin{itemize}
+
+\item ``efficient'' GSP NE: $48 >$ VCG $44$;
+
+\item ``inefficient'' GSP NE: $34 <$ VCG $44$.
+
+\end{itemize}
+
+GSP was chosen by Google probably because it is a \textbf{simpler mechanism}.
+
+
+
+%=========================================================
+\section{Weekly Summary}
+
+
+\begin{summary}
+
+\begin{itemize}
+
+\item Google Ads: real-time keyword auctions, $N$ ranked slots, \textbf{pay-per-click};
+multi-item, one bid each.
+
+\item Value $=$ clickthrough rate $\times$ revenue per click.
+
+\item \textbf{GSP}: pay the next bid; truthful bidding \textbf{not} dominant; NE $(5,4,2)$
+(efficient, revenue 48) and $(3,5,1)$ (inefficient, 34).
+
+\item \textbf{VCG}: pay the harm caused, $p_{ij} = V^S_{B-j} - V^{S-i}_{B-j}$; truthful,
+socially optimal; $x$ pays 40, $y$ 4, revenue 44.
+
+\item No revenue equivalence between GSP and VCG; Google uses GSP (simpler).
+
+\end{itemize}
+
+\end{summary}
+
+
+
+\end{multicols}
+
+
+\end{document}
