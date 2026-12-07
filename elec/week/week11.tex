@@ -1,0 +1,1008 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Electronique I}}
+\fancyhead[C]{\small Amplificateur à transistor bipolaire}
+\fancyhead[R]{\small Week 11 -- 16-22/11/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+%=========================================================
+% SEPARATOR
+%=========================================================
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% DEFINITION - blue
+
+\newtcolorbox{definition}{
+enhanced,
+breakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+
+% IMPORTANT - pink
+
+\newtcolorbox{important}{
+enhanced,
+breakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+
+% FORMULAS - green
+
+% optional argument: extra options, e.g. [unbreakable] for a box that multicols misplaces
+\newtcolorbox{formula}[1][]{
+enhanced,
+breakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries,
+#1
+}
+
+
+% WARNING - orange
+
+\newtcolorbox{warning}{
+enhanced,
+breakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+
+% EXAMPLE - purple
+
+\newtcolorbox{example}{
+enhanced,
+breakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+
+% SUMMARY - yellow
+
+\newtcolorbox{summary}{
+enhanced,
+breakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+% a box only breaks once it has a few lines on this column: no lone title at the bottom
+\tcbset{lines before break=8}
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+\thispagestyle{fancy}
+
+\footnotesize
+
+\begin{multicols}{2}
+
+%=========================================================
+\section{Introduction : où on en est}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-01.png}
+
+\end{center}
+
+
+Ce cours est une introduction à l'\textbf{analyse petits signaux du transistor} et à son exploitation pour réaliser des \textbf{amplificateurs}. Les mécanismes d'observation, d'explication, de modélisation et d'exploitation sont comparables à ceux étudiés avec la diode. Il faut donc quelques rappels sur la diode (analyse petits signaux) et sur le bipolaire.
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-02.png}
+
+\end{center}
+
+
+\begin{summary}
+
+\textbf{Que faudra-t-il retenir de ce chapitre ?}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{La carte d'identité graphique du transistor :} comme pour la diode, la compréhension passe par l'analyse graphique. Mais le transistor est plus complexe : on exploite un système couplé de \textbf{trois réseaux de courbes} ($I_B = f(V_{BE})$, $I_C = f(I_B)$ et $I_C = f(V_{CE})$) pour visualiser son point de fonctionnement.
+
+\item \textbf{Superposition AC + DC et amplification :} on superpose un continu (polarisation DC) et une petite variation alternative (signal AC). La diode ne pouvait qu'\textbf{atténuer} ces variations ; le transistor les \textbf{amplifie}.
+
+\item \textbf{Une recette de cuisine en 3 étapes :} grâce à l'outil graphique, un modèle linéaire pour les variations et une méthode en trois étapes : (1) calculer le point de polarisation (DC) ; (2) en déduire les paramètres petits signaux ; (3) calculer le gain avec le schéma équivalent aux accroissements (AC).
+
+\end{enumerate}
+
+\end{summary}
+
+
+\begin{important}
+
+\textbf{En très simple : de quoi parle ce chapitre ?}
+
+La semaine dernière, on a réglé le robinet (le transistor) à une position fixe : c'est la \textbf{polarisation}. Cette semaine, on fait \textbf{trembler un peu la poignée} (un petit sinus sur la base) et on regarde le débit : il tremble \textbf{beaucoup plus fort}. Sur une résistance, ce gros tremblement de courant devient un gros tremblement de tension : le transistor \textbf{amplifie}.
+
+\vspace{3pt}
+
+La méthode est exactement celle de la diode : d'abord le continu, puis un modèle tout simple pour les petites variations.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Rappel : courbes et formules essentielles}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-03.png}
+
+\end{center}
+
+
+Aux chapitres précédents, on a analysé le bipolaire à partir :
+
+\begin{itemize}
+
+\item de lois exploitables quand il est en \textbf{mode normal} ;
+
+\item de l'observation de courbes caractéristiques : $I_B = f(V_{BE})$, $I_C = f(I_B)$, $I_C = f(V_{CE})$.
+
+\end{itemize}
+
+$I_C = f(V_{BE})$ se déduit facilement de $I_B = f(V_{BE})$ (exponentielle) et de $I_C = f(I_B)$ (linéaire). $I_C$ dépend de plusieurs paramètres qui interagissent : on va les décrire graphiquement.
+
+
+\begin{formula}
+
+\[
+I_B = I_S\,e^{\frac{V_{BE}}{U_T}} \qquad I_C = \beta\,I_B \qquad I_E = I_C + I_B \approx I_C
+\]
+
+\end{formula}
+
+
+\begin{important}
+
+\textbf{En très simple : les trois petits graphes}
+
+\begin{itemize}
+
+\item $I_B(V_{BE})$ : la courbe d'une \textbf{diode} (plate puis verticale vers 0,7\,V) ;
+
+\item $I_C(I_B)$ : une \textbf{droite} de pente $\beta$ (on multiplie par $\beta$) ;
+
+\item $I_C(V_{CE})$ : des lignes \textbf{horizontales}, une par valeur de $V_{BE}$ : le courant de collecteur ne dépend presque pas de $V_{CE}$ (sauf tout près de 0, la saturation).
+
+\end{itemize}
+
+\end{important}
+
+
+
+%=========================================================
+\section{Montage de base : interprétation graphique}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-04.png}
+
+\end{center}
+
+
+La droite de charge a été très utile pour comprendre la diode. Le transistor véhicule deux courants qui nous intéressent, $I_C$ et $I_B$ ; on sépare le montage en deux zones :
+
+\begin{itemize}
+
+\item la boucle de $I_B$ (avec $R_B$ et la jonction BE) ;
+
+\item la boucle de $I_C$ (avec $R_C$ et la \og zone \fg{} CE).
+
+\end{itemize}
+
+$I_B$ dépend de la diode BE et de $R_B$ ; $I_C$ dépend de la zone CE ($V_{CE}$) et de $R_C$. Dans chaque boucle, l'analyse graphique donne un \textbf{point de polarisation} (intersection de la caractéristique non linéaire et de la droite de charge). Une troisième caractéristique, bien plus simple, relie $I_C$ et $I_B$. On va faire cohabiter les trois dans un même graphique.
+
+
+\begin{definition}
+
+\textbf{L'indice 0}
+
+$I_{B0}$, $I_{C0}$, $V_{BE0}$, $V_{CE0}$ : l'indice 0 rappelle qu'il s'agit d'une valeur particulière, obtenue au \textbf{point de repos} (polarisation).
+
+\end{definition}
+
+
+
+%=========================================================
+\section{Montage de base : observations DC + AC}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-05.png}
+
+\end{center}
+
+
+Dans des conditions semblables à la diode (tension variable superposée à un continu), on observe un phénomène de nature différente : une \textbf{petite variation à l'entrée} donne de \textbf{grandes variations à la sortie}. Il y a eu \textbf{amplification}, alors qu'avec la diode il s'agissait d'une atténuation.
+
+Peut-on reprendre les principes de la diode et développer un modèle de transistor pour les variations ? \textbf{Oui !}
+
+
+
+%=========================================================
+\section{Observation sans variations}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-06.png}
+
+\end{center}
+
+
+On sépare l'analyse DC de l'AC. En appliquant $V_{10}$, on obtient à la sortie une tension $V_{C0}$ qui dépend évidemment de $V_{10}$ (la diode, elle, donnait toujours $\approx U_j$).
+
+\begin{formula}
+
+\[
+V_{C0} = V_{CC} - R_C I_{C0} = V_{CC} - R_C\beta I_{B0} = V_{CC} - R_C\beta\frac{V_{10} - U_j}{R_B} = f(V_{10})
+\]
+
+\end{formula}
+
+Intuitivement, il y a bien superposition du DC et de l'AC.
+
+
+\begin{warning}
+
+Bien vérifier que $V_{C0} > V_{B0}$, sinon le transistor est en \textbf{mode saturé}.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Variante qualitative : résistance à l'émetteur}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-07.png}
+
+\end{center}
+
+
+Petite parenthèse : l'analyse est à peine différente si on ajoute une résistance à l'émetteur (utile pour éviter l'\textbf{emballement thermique}). Par déduction logique :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item la tension de base \textbf{monte} : $V_{B0} = U_j + V_{E0}$ ;
+
+\item donc $I_{B0}$ \textbf{diminue} : $I_{B0} = (V_{10} - V_{B0})/R_B$ ;
+
+\item donc $I_{C0}$ \textbf{diminue} : $I_{C0} = \beta I_{B0}$ ;
+
+\item donc $V_{C0}$ \textbf{monte} : $V_{C0} = V_{CC} - R_C I_{C0}$.
+
+\end{enumerate}
+
+
+
+%=========================================================
+\section{Première comparaison diode -- transistor}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-08.png}
+
+\end{center}
+
+
+On obtiendra une recette aussi simple pour le transistor, mais elle repose sur des observations un peu plus élaborées. Le transistor est un dispositif plus complexe, assimilable à un \textbf{quadripôle}, alors que la diode est un \textbf{dipôle}.
+
+\begin{itemize}
+
+\item Diode : le couple $(i_D, v_D)$, \textbf{une relation} pour deux paramètres ; modèle $r_D$.
+
+\item Transistor : deux couples fortement liés, $(i_B, v_{BE})$ et $(i_C, v_{CE})$ ; \textbf{trois relations pour quatre paramètres}.
+
+\end{itemize}
+
+
+\begin{definition}
+
+\textbf{Quadripôle}
+
+Un élément vu par deux paires de bornes (une entrée, une sortie), donc quatre grandeurs : ici $i_B$, $v_{BE}$ (entrée) et $i_C$, $v_{CE}$ (sortie).
+
+\end{definition}
+
+
+
+%=========================================================
+\section{Rappel : interprétation graphique pour la diode}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-09.png}
+
+\end{center}
+
+
+L'analogie avec la diode est très utile :
+
+\begin{itemize}
+
+\item on applique une tension continue + alternative ; la diode doit toujours conduire ($V_{EMIN} > U_j$) ; on observe de faibles variations autour de $U_j$ ;
+
+\item graphiquement : trois droites de charge ($U_{EMIN}$, $U_{E0}$, $U_{EMAX}$), trois intersections avec la loi de la diode, projetées sur les axes $U_D$ et $I_D$ : la polarisation et les variations en courant et en tension ;
+
+\item les variations de courant s'obtiennent fidèlement par la \textbf{tangente} au point de polarisation, un comportement linéaire comparable à celui d'une \textbf{résistance}.
+
+\end{itemize}
+
+
+\begin{formula}
+
+\[
+\left.\frac{dI}{dU}\right|_{I_{D0}} = \frac{I_{D0}}{n\,U_T} = \frac{1}{r_D}
+\]
+
+\end{formula}
+
+
+
+%=========================================================
+\section{Recette de cuisine pour la diode}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-10.png}
+
+\end{center}
+
+
+Cette recette repose sur le théorème de superposition, car le modèle de la diode n'utilise que des éléments linéaires (tension $U_j$ pour le continu, résistance pour les variations).
+
+\begin{formula}
+
+\begin{itemize}
+
+\item $\Phi_1$ : polariser la diode : $I_0 = \frac{U_{E0} - U_j}{R_1}$ ;
+
+\item $\Phi_2$ : résistance de la diode : $r_D = \frac{nU_T}{I_0}$ ;
+
+\item $\Phi_3$ : quantifier les variations : $u_D(t) = u_{E1}(t)\frac{r_D}{R_1 + r_D}$.
+
+\end{itemize}
+
+\end{formula}
+
+
+
+%=========================================================
+\section{Étude des variations avec deux approches}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-11.png}
+
+\end{center}
+
+
+Deux approches pour modéliser le transistor en variations :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{intuitive} : s'inspirer de la recette de la diode, en montrant l'analogie entre diode et bipolaire ;
+
+\item \textbf{graphique} : reprendre l'analyse depuis le début avec l'interprétation graphique du transistor.
+
+\end{enumerate}
+
+
+
+%=========================================================
+\section{Et pour le transistor ? [1] : la diode BE}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-12.png}
+
+\end{center}
+
+
+On regarde d'abord la zone entre base et émetteur. Elle se comporte comme une diode, donc sa modélisation est la même, en trois phases :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item la \textbf{polarisation}, qui ne tient compte que des signaux continus : la mise en condition de la diode. Pour le bipolaire, le courant de polarisation est $I_B$ (ou $I_{B0}$) ;
+
+\item grâce à ce courant, la \textbf{résistance différentielle}, appelée $1/g_{BE}$ pour la diode base--émetteur ($g_{BE}$ : conductance base--émetteur), avec $n = 1$ pour le transistor ;
+
+\item à partir de $1/g_{BE}$, les \textbf{variations} aux bornes de la diode BE. Comme pour une diode normale, elles sont faibles : dans cette zone, on observe une \textbf{atténuation}, pas une amplification.
+
+\end{enumerate}
+
+
+\begin{formula}
+
+\[
+r_D = \frac{nU_T}{I_{D0}} \ \text{(diode)} \qquad\longrightarrow\qquad \frac{1}{g_{BE}} = \frac{U_T}{I_{B0}} \ \text{(transistor)} \qquad i_B = g_{BE}\,v_{BE}
+\]
+
+où $g_{BE}$ : conductance base--émetteur [A/V ou S].
+
+\end{formula}
+
+
+
+%=========================================================
+\section{Et pour le transistor ? [2] : la source de courant}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-13.png}
+
+\end{center}
+
+
+En mode linéaire (le seul exploitable pour amplifier), on a toujours $I_{C0} = \beta I_{B0}$ (courants de repos). Si on superpose des variations $i_B$, rien ne change : $I_{C0} + i_C = \beta(I_{B0} + i_B)$, donc $i_C = \beta i_B$.
+
+Le courant $i_B$ correspond aux variations de courant de la diode $D_{BE}$ ; la loi d'Ohm donne directement $i_B = g_{BE}v_{BE}$. D'où une relation entre $i_C$ et $v_{BE}$ :
+
+\begin{formula}
+
+\[
+i_C = \beta\,i_B = \beta\,g_{BE}\,v_{BE} = g_m\,v_{BE}
+\]
+
+où $g_m = \beta g_{BE}$ : \textbf{transconductance} du transistor [A/V].
+
+\end{formula}
+
+\begin{itemize}
+
+\item Pour les variations, la relation entre $i_C$ et $v_{BE}$ est \textbf{linéaire}, alors qu'en continu la relation entre $I_C$ et $V_{BE}$ est exponentielle.
+
+\item La source de courant vaut pour la polarisation \textbf{et} pour les variations : pas besoin de trois phases.
+
+\item De petites variations sur la diode $D_{BE}$ produisent de \textbf{fortes variations de courant de collecteur}. Appliquées sur une résistance, elles donnent de fortes variations de tension : une \textbf{amplification}.
+
+\end{itemize}
+
+
+\begin{important}
+
+\textbf{En très simple : pourquoi ça amplifie}
+
+Côté base, le transistor est une diode : il ne \og sent \fg{} qu'un tout petit tremblement $v_{BE}$ (quelques mV). Côté collecteur, ce tremblement est recopié en un courant $i_C = g_m v_{BE}$, et $g_m$ est grand.
+
+\vspace{3pt}
+
+Exemple : $g_m = 0{,}1$\,A/V. 10\,mV sur la base donnent 1\,mA de variation de $i_C$ ; dans $R_C = 2$\,k$\Omega$, cela fait 2\,V. 10\,mV sont devenus 2\,V.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Seconde approche : dépendance entre les paramètres}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-14.png}
+
+\end{center}
+
+
+On vérifie la dépendance entre les paramètres :
+
+\begin{itemize}
+
+\item la courbe (1) donne la relation entre $i_B$ et $v_{BE}$ ;
+
+\item la courbe (2) entre $i_C$ et $i_B$ ;
+
+\item la courbe (3) entre $I_C$ et $V_{CE}$.
+
+\end{itemize}
+
+Les quatre paramètres sont unis par des relations graphiques qu'on peut représenter \textbf{sur un même plan}.
+
+
+
+%=========================================================
+\section{Interprétation graphique de la polarisation}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-15.png}
+
+\end{center}
+
+
+Le graphique est structuré en trois cadrans :
+
+\begin{itemize}
+
+\item le cadran (1) représente $I_B = f(V_{BE})$ ;
+
+\item le cadran (2) représente $I_C = f(I_B)$, connue sous la forme $I_C = \beta I_B$ ;
+
+\item le cadran (3) représente la caractéristique de sortie $I_C = f(V_{CE})|_{V_{BEi}}$.
+
+\end{itemize}
+
+L'intersection de la droite de charge $1/R_C$ et de la caractéristique de sortie (pour $V_{BE0}$) donne le couple $(I_{C0}, V_{CE0})$. $I_{C0}$ est lié à $I_{B0}$ par $\beta$. $I_{B0}$ est associé à $V_{BE0}$ par l'intersection de la seconde droite de charge ($1/R_B$) et de la caractéristique de la diode BE. \textbf{La boucle est bouclée} : on retrouve $V_{BE0}$.
+
+
+\begin{important}
+
+\textbf{En très simple : trois graphes en un}
+
+On colle les trois petits graphes dos à dos pour qu'ils partagent leurs axes. On part de la base (en bas), on remonte par $\beta$ (à gauche), on arrive au collecteur (à droite) : un seul dessin relie l'entrée et la sortie.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Interprétation graphique des variations}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-16.png}
+
+\end{center}
+
+
+L'analyse se fait en étapes :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item on part de $V_{10}$, autour de laquelle on superpose une variation $v_1(t)$ ;
+
+\item trois droites de charge ($V_{10}$, $V_{1MIN}$, $V_{1MAX}$) donnent trois intersections : $V_{10}$ donne $(V_{BE0}, I_{B0})$, le point de polarisation ; $v_1(t)$ produit de faibles variations de tension (quasi invisibles) et de faibles variations de courant ;
+
+\item par $I_C = \beta I_B$, on obtient $I_{C0}$ depuis $I_{B0}$ et les variations $\Delta I_C$ depuis $\Delta I_B$ ;
+
+\item projetées sur l'axe des $V_{CE}$ via la droite de charge : $V_{CE0}$ et des variations $\Delta V_{CE}$. $V_{CEMAX}$ correspond à la caractéristique de $V_{BEMAX}$, $V_{CE0}$ à celle de $V_{BE0}$, $V_{CEMIN}$ à celle de $V_{BEMIN}$.
+
+\end{enumerate}
+
+
+
+%=========================================================
+\section{Analogie pour la courbe $I_B = f(V_{BE})$}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-17.png}
+
+\end{center}
+
+
+Une fois les interactions sur un même graphe, on quantifie les variations comme pour la diode. $I_B = f(V_{BE})$ est comparable à $I_D = f(V_D)$ : la tangente au point de polarisation épouse la loi tant que les variations autour de $V_{BE0}$ sont faibles (quelques mV). Elle représente un composant qui modélise une partie du transistor : une \textbf{conductance} $g_{BE}$ (elle s'appelait $1/r_D$ pour la diode).
+
+\begin{formula}
+
+\[
+g_{BE} = \frac{\Delta I_B}{\Delta V_{BE}} = \frac{i_B}{v_{BE}} = \frac{I_{B0}}{U_T} \qquad i_B = g_{BE}\,v_{BE}
+\]
+
+\end{formula}
+
+En fait, $1/g_{BE}$ est une \textbf{résistance} entre B et E.
+
+
+
+%=========================================================
+\section{Analyse de la courbe $I_C = f(V_{BE})$}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-18.png}
+
+\end{center}
+
+
+On pourrait voir l'élément de transformation comme un gain en courant ($I_C$ et $I_B$ sont reliés directement), mais on utilise plutôt la caractéristique $I_C = f(V_{BE})$, comparable à $I_C = \beta I_B = \beta f(V_{BE})$. Même démarche (tangente au point de repos) : on trouve aussi une conductance, mais c'est en réalité une \textbf{transconductance} : $V_{BE}$ est appliquée entre base et émetteur, alors que $I_C$ circule entre collecteur et émetteur. Il y a \textbf{trans}formation d'une tension d'entrée en un courant de sortie.
+
+\begin{formula}
+
+\[
+g_m = \frac{\Delta I_C}{\Delta V_{BE}} = \frac{i_C}{v_{BE}} = \frac{I_{C0}}{U_T} \qquad i_C = g_m\,v_{BE} \qquad \beta\,g_{BE} = g_m
+\]
+
+\end{formula}
+
+En symbole, $i_C$ est produit par une \textbf{source de courant commandée} $g_m v_{BE}$. La relation $I_C = f(V_{BE})$ avec une droite de charge est impossible à représenter.
+
+
+
+%=========================================================
+\section{Modélisation pour les petits signaux}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-19.png}
+
+\end{center}
+
+
+On en déduit un quadripôle qui modélise très simplement le transistor pour les variations :
+
+\begin{itemize}
+
+\item une résistance $1/g_{BE}$ entre la base et l'émetteur ;
+
+\item une source de courant commandée $g_m v_{BE}$ entre le collecteur et l'émetteur.
+
+\end{itemize}
+
+À comparer avec la diode (dipôle), qui n'était qu'une simple résistance différentielle $r_D$. Le courant base--émetteur est $\beta$ fois plus petit que le courant collecteur--émetteur, d'où $g_m = \beta g_{BE}$.
+
+\begin{formula}
+
+\[
+\beta\,g_{BE} = \frac{\beta I_{B0}}{U_T} = g_m = \frac{I_{C0}}{U_T}
+\]
+
+\end{formula}
+
+
+\begin{warning}
+
+Le troisième paramètre, la \textbf{résistance de sortie} (en parallèle avec la source $g_m v_{BE}$), est encore considéré comme \textbf{infini} : les pentes de $I_C = f(V_{CE})$ sont supposées horizontales à ce stade.
+
+\end{warning}
+
+
+\begin{important}
+
+\textbf{En très simple : le calcul de $g_m$ et $1/g_{BE}$}
+
+$I_{C0} = 2{,}6$\,mA, $\beta = 100$ : $g_m = 2{,}6\text{ mA}/26\text{ mV} = 0{,}1$\,A/V, et $1/g_{BE} = \beta/g_m = 100/0{,}1 = 1$\,k$\Omega$.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Application de la recette}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-20.png}
+
+\end{center}
+
+
+Pour analyser un schéma complet, on applique la recette en trois phases :
+
+\begin{formula}
+
+\begin{itemize}
+
+\item $\Phi_1$, polarisation : $I_{C0} = \beta I_{B0} = \beta\frac{V_{10} - U_j}{R_B}$ ;
+
+\item $\Phi_2$, paramètres : $g_m = \frac{I_{C0}}{U_T}$ et $g_{BE} = \frac{g_m}{\beta}$ ;
+
+\item $\Phi_3$, variations : on dessine le modèle complété par les composants du circuit (en ne gardant que les tensions variables) et on calcule $v_C(t)$ par rapport à $v_1(t)$ : $v_C = -R_C\,g_m\,v_{BE}$, avec $v_{BE} = v_1\frac{1/g_{BE}}{1/g_{BE} + R_B}$.
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{example}
+
+$V_{CC} = 15$\,V, $V_{10} = 5$\,V, $R_C = 1$\,k$\Omega$, $R_B = 200$\,k$\Omega$, $\beta = 200$ :
+
+\begin{itemize}
+
+\item $\Phi_1$ : $V_B = 0{,}7$\,V ; $I_B = 21{,}5\,\mu$A ; $I_C = 4{,}3$\,mA ; $V_C = 10{,}7$\,V ;
+
+\item $\Phi_2$ : $g_m = 0{,}165$\,A/V ; $1/g_{BE} = 1209\,\Omega$ ;
+
+\item $\Phi_3$ : $A_v = \frac{v_{OUT}}{v_{BE}} = -g_m R_C = -165$.
+
+\end{itemize}
+
+En module, $|v_C| = |g_m R_C v_{BE}| < |g_m R_C v_1|$ : $R_B$ en série forme un diviseur. (Calcul ajouté : $v_{BE} \approx 0{,}006\,v_1$, donc $v_C/v_1 \approx -1$.)
+
+\end{example}
+
+
+\begin{warning}
+
+Le gain est \textbf{négatif} : la sortie est \textbf{inversée} (quand $v_{BE}$ monte, $i_C$ monte, la chute dans $R_C$ augmente, $v_C$ descend).
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Parenthèse : couplage capacitif}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c10-21.png}
+
+\end{center}
+
+
+Le couplage capacitif part du principe qu'une capacité est assimilable à :
+
+\begin{itemize}
+
+\item un \textbf{court-circuit} si la fréquence est \og suffisamment \fg{} élevée ;
+
+\item un \textbf{circuit ouvert} pour les signaux continus (c'est le cas en polarisation).
+
+\end{itemize}
+
+Le montage devient comparable au précédent, avec la même recette. Avantages évidents :
+
+\begin{itemize}
+
+\item on peut polariser avec l'\textbf{alimentation}, sans tension $V_{10}$ spécifique ;
+
+\item $R_B$, qui fixe $I_B$, se retrouve \textbf{en parallèle} avec $1/g_{BE}$ et non plus en série. Cela a une répercussion importante sur le gain global (rendement épouvantable quand les résistances sont en série).
+
+\end{itemize}
+
+\begin{formula}
+
+\[
+|v_{OUT}| = |v_C| = |-R_C\,g_m\,v_{BE}| = |-g_m\,R_C\,v_1|
+\]
+
+\end{formula}
+
+Un tel montage est cependant loin d'être idéal : de nombreux problèmes se contournent avec des techniques de polarisation spécifiques (autre cours).
+
+
+\begin{important}
+
+\textbf{En très simple : pourquoi le condensateur aide}
+
+Sans condensateur, le petit signal doit traverser $R_B$ (100\,k$\Omega$) avant d'atteindre la base (1\,k$\Omega$) : presque tout est perdu dans $R_B$. Avec le condensateur, le signal arrive \textbf{directement} sur la base : $v_{BE} = v_1$.
+
+\vspace{3pt}
+
+Exemple : $g_m = 0{,}1$\,A/V, $R_C = 2$\,k$\Omega$ : $v_C = -200\,v_1$. 10\,mV à l'entrée donnent 2\,V (inversés) à la sortie.
+
+\end{important}
+
+
+\begin{summary}
+
+\textbf{Récap pour l'examen}
+
+\begin{itemize}
+
+\item Trois courbes, deux droites de charge ($1/R_B$, $1/R_C$), \og trois graphes en un \fg{}.
+
+\item DC : $V_{C0} = V_{CC} - R_C\beta\frac{V_{10} - U_j}{R_B}$ ; vérifier $V_{C0} > V_{B0}$.
+
+\item Modèle petits signaux : $1/g_{BE}$ entre B et E, $g_m v_{BE}$ entre C et E ; $g_m = \frac{I_{C0}}{U_T} = \beta g_{BE}$.
+
+\item Recette : $\Phi_1$ polarisation, $\Phi_2$ $g_m$ et $1/g_{BE}$, $\Phi_3$ schéma AC : $v_C = -g_m R_C v_{BE}$.
+
+\item $R_B$ en série : diviseur, gain écrasé ; couplage capacitif : $v_C = -g_m R_C v_1$.
+
+\item La diode atténue, le transistor \textbf{amplifie} (et inverse).
+
+\end{itemize}
+
+\end{summary}
+
+
+\end{multicols}
+
+\end{document}

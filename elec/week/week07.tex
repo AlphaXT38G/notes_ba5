@@ -1,0 +1,1106 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Electronique I}}
+\fancyhead[C]{\small Impulsions : le saut indiciel}
+\fancyhead[R]{\small Week 07 -- 19-25/10/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+%=========================================================
+% SEPARATOR
+%=========================================================
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% DEFINITION - blue
+
+\newtcolorbox{definition}{
+enhanced,
+breakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+
+% IMPORTANT - pink
+
+\newtcolorbox{important}{
+enhanced,
+breakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+
+% FORMULAS - green
+
+% optional argument: extra options, e.g. [unbreakable] for a box that multicols misplaces
+\newtcolorbox{formula}[1][]{
+enhanced,
+breakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries,
+#1
+}
+
+
+% WARNING - orange
+
+\newtcolorbox{warning}{
+enhanced,
+breakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+
+% EXAMPLE - purple
+
+\newtcolorbox{example}{
+enhanced,
+breakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+
+% SUMMARY - yellow
+
+\newtcolorbox{summary}{
+enhanced,
+breakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+% a box only breaks once it has a few lines on this column: no lone title at the bottom
+\tcbset{lines before break=8}
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+\thispagestyle{fancy}
+
+\footnotesize
+
+\begin{multicols}{2}
+
+%=========================================================
+\section{Introduction : où on en est}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-01.png}
+
+\end{center}
+
+
+Le saut indiciel est le dernier chapitre consacré spécifiquement aux \textbf{circuits RC}. Les montages de base et la plupart des principes vus les semaines précédentes reviendront dans de nombreuses applications avec des diodes, des transistors et des amplificateurs opérationnels :
+
+\begin{itemize}
+
+\item \textbf{sous forme volontaire} : le couple $[R, C]$ contribue à réaliser certaines fonctions ;
+
+\item \textbf{sous forme involontaire} : le couple $[R, C]$ est le modèle de phénomènes \textbf{parasites} qui limitent les performances du système ou le perturbent.
+
+\end{itemize}
+
+Les signaux présentés aujourd'hui (le \textbf{saut indiciel}) se retrouvent surtout dans le domaine \textbf{numérique} (signaux d'horloge carrés). Ils peuvent avoir des effets négatifs quand on mélange circuits numériques et analogiques, ces derniers pouvant être perturbés.
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-02.png}
+
+\end{center}
+
+
+\begin{summary}
+
+\textbf{Que faudra-t-il retenir de ce chapitre ?}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{Le retour au temporel (l'équation différentielle) :} face à un saut brutal (comme le front d'une horloge), le raccourci des nombres complexes ne fonctionne plus. On revient à l'analyse temporelle via les équations différentielles, limitée au \textbf{premier ordre} : un seul condensateur, entouré d'autant de résistances que nécessaire.
+
+\item \textbf{La continuité de la tension (les conditions initiales) :} face à une variation infiniment brusque ($\Delta t \to 0$), la tension aux bornes d'un condensateur ne peut pas sauter. Cette propriété dicte les conditions initiales et l'état du circuit juste après le saut.
+
+\item \textbf{La formule magique et sa recette :} une formule unique pour tous les circuits d'ordre 1 (passe-haut et passe-bas), qui ne dépend que des conditions initiales, de la valeur finale et de la constante de temps $\tau = RC$. Elle permet de résoudre les 4 \og angles \fg{} d'un signal carré.
+
+\end{enumerate}
+
+\end{summary}
+
+
+\begin{important}
+
+\textbf{En très simple : de quoi parle ce chapitre ?}
+
+Jusqu'ici on envoyait des \textbf{sinus} dans les circuits RC. Cette semaine, on envoie un \textbf{créneau} : la tension passe d'un coup de 0 à $V_0$ (un \og saut \fg{}), puis reste là.
+
+\vspace{3pt}
+
+Le condensateur ne suit pas tout de suite : il se remplit petit à petit, en \textbf{exponentielle}. Toute la semaine sert à répondre à une seule question : \og combien vaut la tension à l'instant $t$ ? \fg{}, avec une seule formule.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Sauts indiciels (signaux carrés)}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-03.png}
+
+\end{center}
+
+
+Le saut indiciel est la seconde catégorie de signaux analysés, après les sinusoïdaux. Ils sont particulièrement intéressants en électronique numérique, où les circuits sont \og pulsés \fg{} par des horloges. Selon les circuits, les sauts peuvent avoir un effet sur les \textbf{performances} (ralentissement) ou sur la \textbf{qualité des signaux} (perturbation).
+
+\begin{itemize}
+
+\item Les combinaisons R et C forment des \textbf{filtres}, volontaires ou non.
+
+\item Leur analyse temporelle explique les \textbf{limites en fréquence des circuits numériques} et les \textbf{couplages parasites} qui produisent des perturbations.
+
+\item Il faut comprendre \textbf{une formule magique} et \textbf{une recette de cuisine}.
+
+\end{itemize}
+
+
+\begin{important}
+
+\textbf{En très simple : les deux dessins de droite}
+
+\textbf{Ralentissement} : on envoie un carré parfait, il ressort avec des fronts arrondis (il met du temps à monter et à descendre). Si l'horloge va trop vite, le signal n'a même plus le temps d'arriver en haut.
+
+\vspace{3pt}
+
+\textbf{Perturbation} : on envoie un carré, il ressort sous forme de \textbf{pics} à chaque front. C'est ce qu'un fil voisin peut \og attraper \fg{} par un condensateur parasite.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Saut indiciel sur un passe-bas : observations}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-04.png}
+
+\end{center}
+
+
+On imagine un circuit RC en deux phases :
+
+\begin{itemize}
+
+\item \textbf{Repos} (interrupteur ouvert) : aucun courant dans R, et le condensateur est supposé déchargé ($V_C = 0$).
+
+\item \textbf{Interrupteur fermé} : $V_0$ est appliquée instantanément au point A. La différence de potentiel entre A et B crée un courant qui \textbf{charge} le condensateur. $V_C$ monte tant qu'un courant lui arrive. Quand $V_C$ atteint $V_0$, plus de différence de potentiel entre A et B, plus de courant : le système n'évolue plus.
+
+\end{itemize}
+
+
+\begin{definition}
+
+\textbf{Saut indiciel}
+
+Une tension qui passe \textbf{instantanément} d'une valeur à une autre (ici de 0 à $V_0$ à $t_0 = 0$), puis reste constante. C'est un front de signal carré.
+
+\end{definition}
+
+
+\begin{important}
+
+\textbf{En très simple : le tableau}
+
+\begin{itemize}
+
+\item à $t_0 = 0$ : A est déjà à $V_0$, B encore à 0 : tout le $V_0$ est sur R, le courant est maximal ;
+
+\item à $t_1$ : B monte, l'écart A--B diminue, le courant diminue ;
+
+\item à $t_2 \gg t_0$ : B a rejoint A ($V_B = V_C = V_0$), le courant est nul.
+
+\end{itemize}
+
+\end{important}
+
+
+
+%=========================================================
+\section{Saut indiciel sur un passe-bas : analyse graphique}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-05.png}
+
+\end{center}
+
+
+Le circuit est un passe-bas. On peut dessiner intuitivement l'allure des tensions et du courant :
+
+\begin{itemize}
+
+\item $i_{MAX}$ est obtenu quand la différence de potentiel entre A et B est maximale : condensateur vide ($V_B = 0$), à $t = 0$ ;
+
+\item $i_{min}$ est obtenu quand $V_B$ a atteint $V_A$ : $V_B$ est alors maximal.
+
+\end{itemize}
+
+
+\begin{formula}
+
+\[
+i_{MAX} = \frac{V_0}{R} \qquad i_{MIN} = 0 \qquad V_{B\_MIN} = 0 \qquad V_{B\_MAX} = V_0
+\]
+
+où :
+
+\begin{itemize}
+
+\item $V_0$ : tension appliquée [V] ; $R$ : résistance [$\Omega$] ; $i$ : courant [A].
+
+\end{itemize}
+
+\end{formula}
+
+Les extrémités sont faciles ; reste à savoir \textbf{comment déterminer l'allure des courbes} entre les deux.
+
+
+
+%=========================================================
+\section{Analyse mathématique : l'équation}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-06.png}
+
+\end{center}
+
+
+On fait une analyse plus formelle avec les équations différentielles. Pour un circuit linéaire, la réponse (le signal de sortie) finit par avoir \textbf{l'allure du signal} : après le saut, l'entrée est un palier, la sortie finira (au bout d'un certain temps) par être un palier aussi.
+
+\begin{formula}
+
+\[
+i = \frac{V_0 - V_C}{R} = C\frac{dV_C}{dt} \qquad\Longleftrightarrow\qquad V_0 = RC\frac{dV_C}{dt} + V_C
+\]
+
+\end{formula}
+
+L'analyse se fait en deux phases. En maths : équation \textbf{sans} second membre, puis \textbf{avec} second membre. En physique :
+
+\begin{itemize}
+
+\item le \textbf{transitoire} : ne dépend pas de l'excitation ; c'est le comportement du circuit pour revenir à l'équilibre. Équation sans second membre : $0 = RC\frac{dV_C}{dt} + V_C$ ;
+
+\item le \textbf{permanent} : dépend de l'excitation, $V_C$ a l'allure de $V_0$ : $V_0 = $ cte $\Rightarrow V_C = $ cte $\Rightarrow \frac{dV_C}{dt} = 0 \Rightarrow V_C = V_0$.
+
+\end{itemize}
+
+La réponse complète est la \textbf{somme} des deux.
+
+
+\begin{important}
+
+\textbf{En très simple : transitoire et permanent}
+
+Le \textbf{permanent}, c'est \og où le circuit finira \fg{} : ici, à $V_0$.
+
+\vspace{3pt}
+
+Le \textbf{transitoire}, c'est \og comment il y va \fg{} : une partie qui s'efface toute seule avec le temps.
+
+\vspace{3pt}
+
+Réponse = destination + chemin qui s'efface.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Analyse mathématique : développement}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-07.png}
+
+\end{center}
+
+
+On développe d'abord l'équation sans second membre en séparant les termes en $V_C$ du reste. On obtient $dV_C/V_C$, dont l'intégrale donne $\ln V_C$ (à une constante près).
+
+\begin{formula}
+
+\[
+\frac{dV_C}{V_C} = -\frac{dt}{RC} \Rightarrow \ln(V_C) = -\frac{t}{RC} + K_1 \Rightarrow V_C = K_2\,e^{-\frac{t}{RC}}
+\]
+
+Comportement complet = transitoire + permanent :
+
+\[
+V_C = V_0 + K_2\,e^{-\frac{t}{RC}}
+\]
+
+où $K_2$ est une constante à déterminer [V].
+
+\end{formula}
+
+Mais comment évaluer $K_2$ ?
+
+
+
+%=========================================================
+\section{Cas particulier : condensateur déchargé}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-08.png}
+
+\end{center}
+
+
+Il suffit d'une valeur particulière simple : à $t = 0$, le condensateur n'a pas eu le temps de se charger, donc $V_C(0) = 0 = V_0 + K_2e^0$, d'où $K_2 = -V_0$.
+
+\begin{formula}
+
+\[
+V_C = V_0\left(1 - e^{-\frac{t}{RC}}\right) = \underbrace{V_0}_{\text{permanent}} \underbrace{- V_0\,e^{-\frac{t}{RC}}}_{\text{transitoire}}
+\]
+
+\end{formula}
+
+\textbf{Interprétation} : le circuit a été perturbé par $V_0$ ($V_0$ exprime son \textbf{déficit} par rapport à son état d'équilibre) ; $-V_0e^{-t/\tau}$ dit comment l'équilibre est retrouvé.
+
+
+\begin{example}
+
+$V_0 = 10$\,V, $R = 1$\,k$\Omega$, $C = 1\,\mu$F, donc $RC = 1$\,ms :
+
+\begin{itemize}
+
+\item $t = 0$ : $V_C = 0$ et $i = 10/1000 = 10$\,mA ;
+
+\item $t = 1$\,ms : $V_C = 10(1 - e^{-1}) \approx 6{,}3$\,V ;
+
+\item $t = 5$\,ms : $V_C \approx 9{,}93$\,V, presque 10\,V.
+
+\end{itemize}
+
+(Nombres choisis pour l'exemple, pas dans les slides.)
+
+\end{example}
+
+
+
+%=========================================================
+\section{Condition initiale différente}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-09.png}
+
+\end{center}
+
+
+Les calculs se généralisent si le condensateur n'est pas vide au départ ($V_C(0) = K$) : $K = V_0 + K_2$, donc $K_2 = K - V_0$.
+
+\begin{formula}
+
+\[
+V_C = V_0 + (K - V_0)\,e^{-\frac{t}{RC}} = K + (V_0 - K)\left(1 - e^{-\frac{t}{RC}}\right)
+\]
+
+où $K$ : tension initiale du condensateur [V].
+
+\end{formula}
+
+
+\begin{important}
+
+\textbf{En très simple : un seau qu'on remplit}
+
+Le condensateur est un seau, R un tuyau étroit. Au début le seau est vide : l'eau entre vite. Plus il se remplit, moins elle pousse, plus elle entre lentement. Il ne déborde jamais : il s'approche de $V_0$ de plus en plus doucement.
+
+\vspace{3pt}
+
+S'il contenait déjà $K$ au départ, il part de $K$ au lieu de 0 ; la fin est la même.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Saut indiciel sur un passe-haut}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-10.png}
+
+\end{center}
+
+
+Pour un passe-haut, l'analyse est plus subtile à cause du condensateur placé en série. Avant le saut (interrupteur ouvert), le condensateur est déchargé ($V_C = 0$) et la tension aux bornes de R est nulle (pas de courant, boucle ouverte).
+
+Quand l'interrupteur se ferme, $V_0$ arrive instantanément en A. \textbf{Mais que vaut la tension en B ?} Ce qu'on peut affirmer : en laissant du temps au système, il trouvera un équilibre où aucun courant ne charge ni ne décharge le condensateur.
+
+
+\begin{warning}
+
+On ne peut pas répondre \og $V_B = 0$ \fg{} par réflexe : il faut savoir comment se comporte un condensateur pendant un saut (section suivante).
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Comportement de la capacité}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-11.png}
+
+\end{center}
+
+
+On observe le condensateur pour une variation qui dure 0\,s. Deux visions sont possibles.
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{Vision physique} : 0\,s, c'est une photographie. Si on déplace la photo d'un coup, rien n'a bougé à l'intérieur : même à la vitesse de la lumière, il faut du temps pour un parcours. En 0\,s, aucune charge n'a atteint le condensateur : $\Delta Q = 0$. Or $\Delta Q = C\Delta V$, donc $\Delta V = 0$.
+
+\item \textbf{Autre vision} : un saut qui dure 0\,s équivaut à une \textbf{fréquence infinie} ; l'impédance $\frac{1}{j\omega C}$ est alors nulle : un \textbf{court-circuit}.
+
+\end{enumerate}
+
+
+\begin{formula}
+
+\[
+\Delta Q = C\,\Delta V = 0 \Rightarrow \Delta V = \Delta V_A - \Delta V_B = 0 \Rightarrow \Delta V_A = \Delta V_B
+\]
+
+\[
+\underline{Z}_C = \frac{1}{j\omega C} : \quad \omega = 0 \Rightarrow \text{circuit ouvert} ; \quad \omega \to \infty \Rightarrow \text{court-circuit}
+\]
+
+\end{formula}
+
+
+\begin{important}
+
+\textbf{En très simple : une barre rigide}
+
+Pendant un saut, le condensateur est une \textbf{barre rigide} entre A et B : si on soulève A de 6\,cm d'un coup, B monte aussi de 6\,cm. Ce n'est qu'après, avec le temps, que la barre peut s'allonger ou raccourcir (se charger ou se décharger).
+
+\end{important}
+
+
+
+%=========================================================
+\section{Conséquences : quelques exemples de sauts}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-12.png}
+
+\end{center}
+
+
+Avec un saut en un temps nul, on applique le \textbf{théorème de superposition} :
+
+\begin{itemize}
+
+\item l'état qui précédait le saut (contribution d'une source \textbf{continue}) ;
+
+\item l'effet du saut (contribution d'une source \textbf{variable}), le condensateur étant un court-circuit pour ce saut.
+
+\end{itemize}
+
+À l'instant $0^+$, le saut s'ajoute à la tension qu'avait B à $0^-$. En $\Delta t = 0^+ - 0^- = 0$, la différence de potentiel aux bornes du condensateur n'a pas eu le temps de changer.
+
+
+\begin{example}
+
+\begin{itemize}
+
+\item A : 2\,V $\to$ 8\,V ($+6$\,V), B était à 5\,V $\Rightarrow$ B passe à \textbf{11\,V} ;
+
+\item A : 3\,V $\to$ 10\,V ($+7$\,V), B était à $-1$\,V $\Rightarrow$ B passe à \textbf{6\,V} ;
+
+\item A : 8\,V $\to$ 2\,V ($-6$\,V), B était à 13\,V $\Rightarrow$ B passe à \textbf{7\,V} ;
+
+\item A : 10\,V $\to$ 3\,V ($-7$\,V), B était à 4\,V $\Rightarrow$ B passe à \textbf{$-3$\,V}.
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{important}
+
+\textbf{En très simple : la règle}
+
+B fait \textbf{exactement le même saut} que A. On prend la valeur de B juste avant, on ajoute le saut de A, c'est tout.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Passe-haut : analyse complète}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-13.png}
+
+\end{center}
+
+
+Point de départ connu : $V_C(0) = 0$, donc juste après le saut $V_A = V_B = V_0$. Dès que $V_B = V_0$, il y a une tension aux bornes de R, donc un courant qui charge le condensateur ; $V_B$ descend jusqu'à se stabiliser à 0\,V.
+
+\begin{formula}
+
+\[
+i = \frac{V_B}{R} = C\frac{dV_C}{dt} = C\frac{d(V_A - V_B)}{dt}, \quad V_A = V_0 = \text{cte} \Rightarrow \frac{dV_B}{V_B} = -\frac{dt}{RC}
+\]
+
+On a directement l'équation sans second membre : \textbf{le permanent vaut 0}, et le transitoire est $V_B = K_2\,e^{-t/RC}$.
+
+\end{formula}
+
+On réutilise la méthode du passe-bas : deux expressions (permanent et transitoire) et une constante à évaluer.
+
+
+
+%=========================================================
+\section{Passe-haut : cas particulier}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-14.png}
+
+\end{center}
+
+
+$V_B(0) = V_0 = K_2e^0$, donc $K_2 = V_0$.
+
+\begin{formula}
+
+\[
+V_B = V_0\,e^{-\frac{t}{RC}}
+\]
+
+\end{formula}
+
+Le transitoire et l'expression globale se confondent ; le permanent vaut toujours 0\,V. $V_C$ a une allure symétrique à $V_B$ (elle monte de 0 à $V_0$).
+
+
+\begin{important}
+
+\textbf{En très simple : le pic}
+
+Au moment du saut, B saute en haut avec A (barre rigide), puis redescend doucement vers 0 pendant que le condensateur se charge. À la sortie d'un passe-haut, un créneau devient donc un \textbf{pic} qui retombe à chaque front.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Passe-haut : condition initiale différente}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-15.png}
+
+\end{center}
+
+
+L'expression se généralise quand le condensateur n'était pas totalement déchargé. Si avant le saut $V_B = V_A + K$, juste après le saut $V_B(0) = K + V_0 = K_2$.
+
+\begin{formula}
+
+\[
+V_B(t) = (V_0 + K)\,e^{-\frac{t}{RC}}
+\]
+
+\end{formula}
+
+
+\begin{example}
+
+On reprend le montage de la dia 10 avec un condensateur chargé : 0\,V côté A, 3\,V côté B (ce qui compte, c'est l'écart de 3\,V en faveur de B). B est relié à la masse par R, A est en l'air.
+
+\begin{itemize}
+
+\item B passe instantanément à 0 (pas de courant dans R), donc A passe instantanément à $-3$\,V (l'écart reste 3\,V).
+
+\item On connecte A à 10\,V : A passe de $-3$ à 10\,V ($+13$\,V), donc B passe de 0 à \textbf{13\,V}.
+
+\end{itemize}
+
+Le saut de $V_B$ est décalé de la tension initiale $K$ (ici $+3$\,V).
+
+\end{example}
+
+
+
+%=========================================================
+\section{Cas général : la formule magique}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-16.png}
+
+\end{center}
+
+
+Qu'il s'agisse d'un passe-bas ou d'un passe-haut, une même loi généralise le comportement. À un instant $t$, la sortie vaut sa \textbf{tension initiale} plus le \textbf{chemin parcouru} pendant le temps écoulé. Le chemin parcouru s'exprime à partir du parcours maximal ($V(\infty) - V(0)$, si on laissait le temps), pondéré par le \textbf{pourcentage du chemin parcouru}, une loi exponentielle.
+
+
+\begin{formula}
+
+\[
+V(t) = V(0) + \big(V(\infty) - V(0)\big)\cdot\left(1 - e^{-\frac{t}{RC}}\right)
+\]
+
+où :
+
+\begin{itemize}
+
+\item $V(0)$ : état initial (juste après le saut) [V] ;
+
+\item $V(\infty) - V(0)$ : chemin à parcourir [V] ;
+
+\item $1 - e^{-t/RC}$ : loi de parcours, pourcentage du chemin parcouru [sans unité] ;
+
+\item $\tau = RC$ : constante de temps [s].
+
+\end{itemize}
+
+\end{formula}
+
+\begin{itemize}
+
+\item au bout de $t = \tau$ : \textbf{63\,\%} du chemin total ;
+
+\item la pente à l'origine vaut $1/\tau$ : elle coupe la valeur finale au bout de $t = \tau$ ;
+
+\item au bout de $5\tau$ : plus de \textbf{99\,\%}, on considère charge et décharge \textbf{complètes} ;
+
+\item au bout de $7\tau$ : plus de 99,9\,\%.
+
+\end{itemize}
+
+
+\begin{important}
+
+\textbf{En très simple : la phrase à retenir}
+
+\og Là où je suis = là où j'étais + (là où je vais $-$ là où j'étais) $\times$ le pourcentage de route déjà faite. \fg{}
+
+\vspace{3pt}
+
+Exemple : de 2\,V vers 12\,V avec $\tau = 2$\,ms. À $t = 2$\,ms ($= \tau$), on a fait 63\,\% des 10\,V : $2 + 6{,}3 = 8{,}3$\,V. À $t = 10$\,ms ($= 5\tau$), on est arrivé ($\approx 12$\,V).
+
+\end{important}
+
+
+
+%=========================================================
+\section{Application}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-17.png}
+
+\end{center}
+
+
+Ce circuit exploite le \textbf{théorème de superposition} : un signal continu $V_{CC} = 10$\,V et un signal variable $v_{IN}(t)$.
+
+\begin{itemize}
+
+\item Pour $V_{CC}$, seules les résistances jouent (\textbf{diviseur résistif}, C ouvert en continu).
+
+\item Pour $v_{IN}(t)$, le signal voit un \textbf{filtre passe-haut}, les deux résistances étant alors \textbf{en parallèle} ($V_{CC}$ éteinte = court-circuit).
+
+\end{itemize}
+
+
+\begin{example}
+
+\textbf{Solution proposée} (calculs ajoutés avec les méthodes du cours, pas dans les slides).
+
+\begin{itemize}
+
+\item DC : $V_{OUT} = 10\cdot\frac{15}{5 + 15} = 7{,}5$\,V.
+
+\item AC : $R_1 /\!/ R_2 = 3{,}75$\,k$\Omega$, $\tau = 375\,\mu$s, $f_0 \approx 424$\,Hz.
+
+\item Ex.~1 (sinus 5\,V, 1\,kHz) : $|\underline H| \approx 0{,}92$, avance $\approx 23°$ : sinus de $\approx 4{,}6$\,V centré sur 7,5\,V.
+
+\item Ex.~2 (carré 0/5\,V, paliers de 500\,$\mu$s) : $5\tau = 1{,}875$\,ms $>$ 500\,$\mu$s, charge incomplète. Au front montant, saut de $+5$\,V ($7{,}5 \to 12{,}5$\,V), puis retour vers 7,5\,V : après 500\,$\mu$s, $7{,}5 + 5e^{-500/375} \approx 8{,}8$\,V.
+
+\end{itemize}
+
+\end{example}
+
+
+
+%=========================================================
+\section{Recette de cuisine pour un signal carré}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-18.png}
+
+\end{center}
+
+
+On s'intéresse aux allures aux points A et B. Sans valeurs numériques, les expressions littérales donnent des résultats précis, car les résistances sont dans un rapport simple.
+
+\begin{formula}
+
+\[
+\tau = (R + 2R)\cdot C = 3RC
+\]
+
+\end{formula}
+
+$\tau$ s'obtient en \textbf{court-circuitant $V_{IN}$} et en regardant la résistance vue par la capacité : celle à travers laquelle elle se décharge pour retrouver son équilibre.
+
+L'allure générale vient de l'étude du circuit en \textbf{4 points} :
+
+\begin{itemize}
+
+\item $t_1$ juste après le saut positif ; $t_2$ juste avant le saut négatif ;
+
+\item $t_3$ juste après le saut négatif ; $t_4$ juste avant le saut positif.
+
+\end{itemize}
+
+
+\begin{warning}
+
+Avec des valeurs numériques, vérifier que $\tau$ est assez petit devant $T/2$ (en pratique $5\tau < T/2$) pour affirmer que charge et décharge sont complètes.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Calcul de $\tau$}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-19.png}
+
+\end{center}
+
+
+La constante de temps s'obtient soit en posant l'équation différentielle, soit à partir d'un schéma équivalent : un condensateur qui se \textbf{décharge} (pour retrouver son équilibre) à travers le réseau de résistances connecté à ses bornes. Comme c'est un retour à l'équilibre, il n'y a pas d'excitation : $V_{IN}$ est remplacé par un \textbf{court-circuit}. Ici, les deux résistances se retrouvent \textbf{en série} : le schéma ressemble au passe-bas du début du cours.
+
+
+\begin{important}
+
+\textbf{En très simple : la recette pour $\tau$}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item On remplace la source par un fil.
+
+\item On se met \og à la place du condensateur \fg{} et on regarde quelle résistance on voit (série, parallèle\ldots).
+
+\item $\tau$ = cette résistance $\times$ C.
+
+\end{enumerate}
+
+Exemple : $2R = 2$\,k$\Omega$ et $R = 1$\,k$\Omega$ en série, $C = 1\,\mu$F : $\tau = 3$\,ms.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Analyse pour quatre temps significatifs}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c06-20.png}
+
+\end{center}
+
+
+\begin{itemize}
+
+\item \textbf{En $t_1$ et $t_3$} (juste après un saut) : le saut a une fréquence infinie, la capacité est un \textbf{court-circuit}. On superpose en tout point la tension de repos qui précédait le saut (son effet est toujours là après 0\,s) et l'effet du saut à travers le circuit : $V_A = V_A(AC) + V_A(DC)$, $V_B = V_B(AC) + V_B(DC)$. Juste après le saut, la différence de potentiel entre A et B n'a pas évolué.
+
+\item \textbf{En $t_2$ et $t_4$} (juste avant un saut) : si le temps écoulé dépasse $5\tau$, les capacités ont retrouvé leur repos : ce sont des \textbf{circuits ouverts}, on analyse le nouveau circuit équivalent avec les rapports résistifs.
+
+\end{itemize}
+
+
+\begin{formula}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c}
+ & $V_A$ & $V_B$ \\ \hline
+avant $t_1$ & 0 & 0 \\
+$t_1$ & $\frac{V_{CC}}{3}$ & $\frac{V_{CC}}{3}$ \\
+$t_2$ & $V_{CC}$ & 0 \\
+$t_3$ & $\frac{2V_{CC}}{3}$ & $-\frac{V_{CC}}{3}$ \\
+$t_4$ & 0 & 0 \\
+\end{tabular}
+\end{center}
+
+\end{formula}
+
+
+\begin{important}
+
+\textbf{En très simple : la recette en 4 photos}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{Juste après un front} : C = fil pour le saut ; on calcule le saut avec un diviseur, on l'ajoute à ce qu'il y avait avant.
+
+\item \textbf{Juste avant le front suivant} : C = trou ; plus de courant, on lit les tensions directement.
+
+\item On relie les points par des exponentielles de constante $\tau$.
+
+\end{enumerate}
+
+Exemple avec $V_{CC} = 9$\,V : B saute à 3\,V, redescend à 0, saute à $-3$\,V, remonte à 0.
+
+\end{important}
+
+
+\begin{summary}
+
+\textbf{Récap pour l'examen}
+
+\begin{itemize}
+
+\item Réponse = \textbf{permanent} (où on va) + \textbf{transitoire} ($Ke^{-t/\tau}$, comment on y va).
+
+\item Passe-bas : $V_C = V_0(1 - e^{-t/RC})$ ; passe-haut : $V_B = V_0e^{-t/RC}$ (permanent 0).
+
+\item \textbf{Continuité} : la tension aux bornes de C ne saute pas ($\Delta V_A = \Delta V_B$) ; C = court-circuit pour un saut, circuit ouvert à l'équilibre.
+
+\item \textbf{Formule magique} : $V(t) = V(0) + (V(\infty) - V(0))(1 - e^{-t/\tau})$ ; 63\,\% en $\tau$, $>99\,\%$ en $5\tau$.
+
+\item $\tau$ = C $\times$ résistance vue par C, source éteinte.
+
+\item Signal carré : 4 instants ; après un saut = avant + saut (C fil) ; avant le saut suivant = C ouvert (si $> 5\tau$).
+
+\end{itemize}
+
+\end{summary}
+
+
+\end{multicols}
+
+\end{document}

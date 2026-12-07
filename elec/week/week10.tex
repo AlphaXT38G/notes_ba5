@@ -1,0 +1,906 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Electronique I}}
+\fancyhead[C]{\small Introduction au transistor bipolaire}
+\fancyhead[R]{\small Week 10 -- 09-15/11/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+%=========================================================
+% SEPARATOR
+%=========================================================
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% DEFINITION - blue
+
+\newtcolorbox{definition}{
+enhanced,
+breakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+
+% IMPORTANT - pink
+
+\newtcolorbox{important}{
+enhanced,
+breakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+
+% FORMULAS - green
+
+% optional argument: extra options, e.g. [unbreakable] for a box that multicols misplaces
+\newtcolorbox{formula}[1][]{
+enhanced,
+breakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries,
+#1
+}
+
+
+% WARNING - orange
+
+\newtcolorbox{warning}{
+enhanced,
+breakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+
+% EXAMPLE - purple
+
+\newtcolorbox{example}{
+enhanced,
+breakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+
+% SUMMARY - yellow
+
+\newtcolorbox{summary}{
+enhanced,
+breakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+% a box only breaks once it has a few lines on this column: no lone title at the bottom
+\tcbset{lines before break=8}
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+\thispagestyle{fancy}
+
+\footnotesize
+
+\begin{multicols}{2}
+
+%=========================================================
+\section{Introduction : où on en est}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-01.png}
+
+\end{center}
+
+
+Avec les transistors, on aborde la partie la plus intéressante de l'électronique : on pourrait dire que l'électronique \textbf{commence} avec ce chapitre. Les transistors ont évolué au rythme effréné de la technologie, ce qui a fait croître les fonctionnalités disponibles (analogiques ou logiques) et leurs performances.
+
+Après les grands domaines d'application, on présente les \textbf{deux principales familles} de transistors et ce qui les distingue. Ce chapitre est consacré au \textbf{bipolaire} (le MOS sera vu prochainement). Sans entrer dans les détails, on évoque sa structure physique, puis on met en évidence ses principaux phénomènes \textbf{macroscopiques} sans les expliquer : une vraie explication demanderait un cours de physique des semi-conducteurs.
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-02.png}
+
+\end{center}
+
+
+\begin{summary}
+
+\textbf{Que faudra-t-il retenir de ce chapitre ?}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{Le principe de l'amplification (bilan énergétique) :} contrairement aux composants passifs, le transistor est \textbf{actif}, capable d'amplifier. Rien ne se perd ni ne se crée : c'est une \textbf{valve intelligente} qui puise l'énergie d'une alimentation externe pour la sculpter à l'image du faible signal d'entrée ($P_{IN} + P_{SOURCE} = P_{OUT} + P_{PERTES}$).
+
+\item \textbf{Dompter la non-linéarité (méthodologie) :} comme la diode, le transistor obéit à des lois non linéaires ; même stratégie : observer ses réseaux de courbes pour en extraire des \textbf{modèles} simples qui prédisent le comportement des montages.
+
+\item \textbf{Un composant, deux mondes (analogique vs logique) :} composant clé de toute technologie moderne (télécoms, audio, informatique, robotique). En \textbf{analogique} : amplification de signaux faibles, fonctions linéaires, puissance. En \textbf{logique} : calcul combinatoire, automates séquentiels, mémoires.
+
+\end{enumerate}
+
+\end{summary}
+
+
+\begin{important}
+
+\textbf{En très simple : c'est quoi un transistor ?}
+
+Un \textbf{robinet commandé}. Un tout petit effort sur la poignée (un petit courant dans la \textbf{base}) contrôle un gros débit (un grand courant dans le \textbf{collecteur}).
+
+\vspace{3pt}
+
+L'eau ne vient pas de la poignée mais du réservoir (l'alimentation) : le transistor ne crée pas d'énergie, il la \textbf{dose} au rythme du petit signal. C'est ça, amplifier.
+
+\vspace{3pt}
+
+Et un robinet peut aussi être juste \textbf{fermé} ou \textbf{ouvert à fond} : ce sont le 0 et le 1 de la logique.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Deux familles de transistors}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-03.png}
+
+\end{center}
+
+
+On distingue deux grandes familles :
+
+\begin{itemize}
+
+\item le \textbf{MOS} ou \textbf{MOSFET} (transistor à effet de champ, \emph{Field Effect Transistor}) ;
+
+\item le \textbf{bipolaire} ou \textbf{BJT} (\emph{Bipolar Junction Transistor}), \og bipolaire \fg{} car on exploite les 2 polarités : le $+$ (porté par une particule virtuelle, le \textbf{trou}, absence d'électron) et le $-$ (porté par les \textbf{électrons}).
+
+\end{itemize}
+
+Il y a une génération, le bipolaire était le plus connu et le plus utilisé, alors que les deux familles étaient quasi contemporaines : le MOS était mal maîtrisé. Aujourd'hui le MOS a supplanté le bipolaire dans la majorité des domaines, malgré l'avantage du bipolaire pour certaines caractéristiques, en particulier la \textbf{transconductance} (vue plus tard).
+
+
+\begin{definition}
+
+\textbf{BiCMOS}
+
+La technologie qui intègre les deux types de transistors (Bi comme bipolaire, et CMOS) pour exploiter au mieux les performances des deux familles.
+
+\end{definition}
+
+
+
+%=========================================================
+\section{Le transistor bipolaire : description}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-04.png}
+
+\end{center}
+
+
+Le bipolaire a des avantages spécifiques :
+
+\begin{itemize}
+
+\item \textbf{des courants élevés} grâce à sa transconductance : étages de sortie qui pilotent des signaux rapides sur de longues lignes, ou génération de puissance (Hi-Fi) ;
+
+\item \textbf{aller plus vite} demande plus d'énergie, donc plus de courant (comme une voiture qui accélère en pompant plus d'essence) ; en logique, des circuits ultra-rapides (l'ECL) exploitent cette faculté ;
+
+\item \textbf{un gain en tension élevé}, nécessaire pour exploiter de faibles signaux ;
+
+\item \textbf{un faible bruit} : le bruit vient de la construction, de l'usage et de l'environnement ; le MOS a plus de sources de bruit ;
+
+\item \textbf{des fonctions linéaires} performantes (modulation\ldots) ;
+
+\item comme la diode au silicium, il fonctionne à partir de \textbf{$U_j \approx 0{,}7$\,V}, alors que le MOS a une dispersion de valeurs typiquement de $-2$ à $+2$\,V.
+
+\end{itemize}
+
+
+
+%=========================================================
+\section{Parenthèse : la diode vue de l'intérieur}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-05.png}
+
+\end{center}
+
+
+Sans entrer dans la physique des semi-conducteurs, une diode est l'association de deux zones \textbf{P} et \textbf{N}, fabriquées dans un même cristal de silicium par des procédés différents appelés \textbf{dopage}. L'association s'appelle une \textbf{jonction} et donne le comportement de la diode étudié avant. La connexion de la zone P est l'\textbf{anode}, celle de la zone N la \textbf{cathode}.
+
+
+\begin{definition}
+
+\textbf{Zones P et N}
+
+\begin{itemize}
+
+\item \textbf{Zone P} : les charges \textbf{positives} \og libres \fg{} sont majoritaires.
+
+\item \textbf{Zone N} : les charges \textbf{négatives} \og libres \fg{} sont majoritaires.
+
+\end{itemize}
+
+\end{definition}
+
+
+
+%=========================================================
+\section{Structure d'un bipolaire}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-06.png}
+
+\end{center}
+
+
+Comme la diode, le bipolaire est fait d'\textbf{un seul cristal de silicium}, transformé (dopé) localement en \textbf{trois zones}. C'est un \og sandwich \fg{} : les trois zones N, P et N sont reliées à l'extérieur par trois connexions aux rôles spécifiques, l'\textbf{émetteur}, la \textbf{base} et le \textbf{collecteur}.
+
+Chaque couple (N--P) et (P--N) est une \textbf{jonction}, la structure de base d'une diode : un NPN ressemble à \textbf{deux diodes tête-bêche}, $D_{BC}$ et $D_{BE}$.
+
+
+\begin{important}
+
+\textbf{En très simple : un sandwich}
+
+Deux tranches de pain \og N \fg{} (collecteur et émetteur) et une garniture \og P \fg{} très fine au milieu (la base). Chaque côté pain--garniture fait une diode.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Vision de deux diodes tête-bêche}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-07.png}
+
+\end{center}
+
+
+Ces explications ne traduisent qu'une partie du comportement, mais donnent une vision intuitive. Le transistor est connecté à un environnement (résistances, sources) sur la base, le collecteur et l'émetteur. Si on voit le bipolaire comme deux diodes tête-bêche (\textbf{c'est faux}), l'état de chaque diode dépend de la tension de sa branche : $D_{BE}$ de $V_{BE}$, $D_{BC}$ de $V_{BC}$. D'où 4 situations :
+
+\begin{itemize}
+
+\item $D_{BE}$ bloquée et $D_{BC}$ bloquée ;
+
+\item $D_{BE}$ conduit et $D_{BC}$ bloquée ;
+
+\item $D_{BE}$ bloquée et $D_{BC}$ conduit ;
+
+\item $D_{BE}$ conduit et $D_{BC}$ conduit.
+
+\end{itemize}
+
+
+
+%=========================================================
+\section{Observation des modes de fonctionnement}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-08.png}
+
+\end{center}
+
+
+L'image des deux diodes doit être nuancée : il y a bien 4 cas, mais le comportement n'est pas toujours celui de deux diodes, il est \textbf{spécifique au transistor}. Un transistor peut jouer le rôle de deux diodes, mais \textbf{avec deux diodes, il est impossible de faire un transistor}.
+
+\begin{itemize}
+
+\item \textbf{Cas 1} ($V_{BE} \approx U_j$, $D_{BC}$ bloquée) : un faible courant entre base et émetteur et, sous l'\textbf{effet transistor}, un courant \textbf{beaucoup plus élevé} entre C et E, contrairement à ce que donneraient deux diodes. En réalité la condition pour $D_{BC}$ est $V_{BC} < 0$.
+
+\item \textbf{Cas 2} ($V_{BC} \approx U_j$, $D_{BE}$ bloquée) : on attendrait le contraire du cas 1, mais le courant entre E et C est beaucoup plus faible : performances \textbf{dégradées}. En réalité, condition $V_{BE} < 0$.
+
+\item \textbf{Cas 3} (les deux conduisent) : chaque diode crée un courant C--E dans un sens ; le phénomène du cas 1 est bien plus fort que celui du cas 2, mais le courant CE reste moins important qu'au cas 1.
+
+\item \textbf{Cas 4} (les deux bloquées) : pas de courant entre C et E ; seulement de très faibles courants de \og porteurs minoritaires \fg{}, de $10^{-10}$ à $10^{-20}$\,A.
+
+\end{itemize}
+
+
+
+%=========================================================
+\section{Résumé des modes de fonctionnement}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-09.png}
+
+\end{center}
+
+
+\begin{formula}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|c|c|l}
+\textbf{Mode} & \textbf{EB} & \textbf{BC} & \textbf{Utilisation} \\ \hline
+actif direct (normal) & direct & inverse & linéaire \\
+actif inverse & inverse & direct & dégradé \\
+saturé & direct & direct & logique \\
+bloqué & inverse & inverse & logique \\
+\end{tabular}
+\end{center}
+
+\end{formula}
+
+\begin{itemize}
+
+\item le premier cas sert en \textbf{analogique} pour les circuits linéaires (amplification) : c'est le mode de toute la suite ;
+
+\item le second n'est quasiment jamais exploité ;
+
+\item les deux derniers servent en \textbf{logique} pour réaliser le \og 0 \fg{} et le \og 1 \fg{}.
+
+\end{itemize}
+
+
+\begin{important}
+
+\textbf{En très simple : deux portes}
+
+Une porte côté émetteur (BE), une côté collecteur (BC).
+
+\begin{itemize}
+
+\item BE ouverte, BC fermée : \textbf{mode normal}, le robinet se règle (amplification).
+
+\item Tout fermé : \textbf{bloqué}, robinet coupé.
+
+\item Tout ouvert : \textbf{saturé}, robinet à fond.
+
+\end{itemize}
+
+Test rapide pour un NPN : $V_{BE} \approx 0{,}7$\,V et \textbf{$V_C > V_B$} $\Rightarrow$ mode normal. Exemple : $V_B = 0{,}7$, $V_E = 0$, $V_C = 5$\,V : normal. Avec $V_C = 0{,}2$\,V : saturé.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Deux types de transistors bipolaires}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-10.png}
+
+\end{center}
+
+
+Deux \og sandwichs \fg{} sont réalisables : les \textbf{NPN} et les \textbf{PNP}. On travaille ensuite avec des symboles plus simples, qui se différencient par une \textbf{flèche} :
+
+\begin{itemize}
+
+\item pour le \textbf{PNP}, la flèche va de l'émetteur P vers la base N ;
+
+\item pour le \textbf{NPN}, la flèche va de la base P vers l'émetteur N ;
+
+\item le collecteur est la troisième connexion.
+
+\end{itemize}
+
+À construction identique, le NPN est plus performant (plus rapide) que le PNP, à cause de ses porteurs : majoritairement des \textbf{électrons} dans le NPN, des \textbf{trous} dans le PNP. La \og mobilité \fg{} des électrons est presque \textbf{2 fois} celle des trous.
+
+
+\begin{important}
+
+\textbf{En très simple : lire le symbole}
+
+La flèche est toujours sur l'\textbf{émetteur} et montre le sens du courant : elle \textbf{sort} pour un NPN, elle \textbf{entre} pour un PNP.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Remarques sur la structure réelle}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-11.png}
+
+\end{center}
+
+
+Les trois zones sont accessibles en surface et empilées en profondeur (trois couches intégrées). Chaque zone a ses caractéristiques :
+
+\begin{itemize}
+
+\item l'\textbf{émetteur} est beaucoup plus dopé que la base : le rapport des dopages détermine le \textbf{gain en courant} du transistor, appelé ensuite $\beta$ ;
+
+\item la \textbf{base} est une région extrêmement mince qui détermine les propriétés du transistor (génération--recombinaison, durée de vie des porteurs libres) ;
+
+\item le \textbf{collecteur} est faiblement dopé : le transistor supporte des tensions élevées (pas exploité dans ce cours).
+
+\end{itemize}
+
+Le bipolaire \textbf{n'est pas symétrique} : émetteur et collecteur n'ont pas des rôles réversibles, contrairement au MOS. Un bipolaire peut jouer le rôle de deux diodes tête-bêche (voir TTL en logique), mais deux diodes ne font jamais un transistor (la base très mince ne serait plus obtenue). Chaque jonction est cependant une excellente diode.
+
+
+
+%=========================================================
+\section{Modèle élémentaire du bipolaire}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-12.png}
+
+\end{center}
+
+
+On suppose toujours le transistor en mode normal.
+
+\begin{itemize}
+
+\item Pour la diode $D_{BE}$, le courant $I_B$ suit la loi exponentielle en $V_{BE}$.
+
+\item Le courant $I_C$ est \textbf{aussi} exponentiel en $V_{BE}$, mais beaucoup plus élevé. Entre $I_B$ et $I_C$ (pour un même $V_{BE}$), il y a un facteur qui semble constant en première approximation.
+
+\end{itemize}
+
+Le courant $I_C$ est donc \textbf{contrôlé par la diode $D_{BE}$}. Comme courant et tension d'une diode sont liés par l'exponentielle, $I_C$ est contrôlé soit en \textbf{tension} ($V_{BE}$), soit en \textbf{courant} ($I_B$) : le transistor est une \textbf{source de courant commandée}.
+
+
+\begin{formula}
+
+\[
+I_B = I_{SB}\,e^{\frac{V_{BE}}{U_T}} \qquad I_C = I_{SC}\,e^{\frac{V_{BE}}{U_T}} \qquad I_C = \beta\,I_B
+\]
+
+\end{formula}
+
+
+
+%=========================================================
+\section{Remarques sur la source de courant $I_C$}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-13.png}
+
+\end{center}
+
+
+Ce contrôle est utilisable en \textbf{mode normal} ($V_{BE} > 0$, $V_{BC} < 0$) : un faible courant injecté dans la base donne un courant $I_C$ beaucoup plus élevé, dans un rapport $\beta$, de quelques dizaines à plusieurs centaines. Ce facteur n'est malheureusement \textbf{pas stable} : le constructeur donne une valeur typique, qui peut beaucoup changer avec la température.
+
+
+\begin{formula}
+
+\[
+I_E = I_C + I_B \qquad I_C = \beta I_B \qquad I_C = I_S\,e^{\frac{V_{BE}}{U_T}}
+\]
+
+où :
+
+\begin{itemize}
+
+\item $I_B$, $I_C$, $I_E$ : courants de base, collecteur, émetteur [A] ;
+
+\item $\beta$ : gain en courant [sans unité] ;
+
+\item $I_S$ : courant inverse de saturation, du fA au pA [A] ;
+
+\item $V_{BE}$ : tension base--émetteur [V] ; $U_T = 26$\,mV.
+
+\end{itemize}
+
+\end{formula}
+
+\begin{itemize}
+
+\item le $\beta$ d'un PNP est inférieur à celui d'un NPN (mobilité des porteurs) ;
+
+\item dans les exercices, on prend souvent \textbf{$\beta$ infini}, non pas pour avoir $I_C$ infini, mais pour \textbf{négliger $I_B$} ;
+
+\item $I_E = I_C + I_B$ vient de la loi des n\oe uds (3 n\oe uds B, C, E) ; comme $I_B \ll I_C$, $I_E \approx I_C$ ;
+
+\item $I_S$ est très faible : $I_C$ devient significatif quand $V_{BE} \approx U_j = 0{,}7$\,V.
+
+\end{itemize}
+
+
+\begin{important}
+
+\textbf{En très simple : un multiplicateur}
+
+Le transistor multiplie le courant de base par $\beta$. Exemple : $\beta = 100$, $I_B = 20\,\mu$A, donc $I_C = 2$\,mA et $I_E = 2{,}02$\,mA $\approx I_C$.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Modèles de base (DC) en mode normal}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-14.png}
+
+\end{center}
+
+
+Les deux modèles montrent une \textbf{diode} entre base et émetteur et une \textbf{source de courant commandée} entre collecteur et émetteur. Ils ne sont pas vraiment exploités, car ils ne simplifient pas les calculs (les équations restent les mêmes).
+
+La jonction BC ne contrôle pas $I_C$, puisque la diode BC est bloquée (il faut imposer $V_{CB} > 0$). Un modèle mathématique, celui d'\textbf{Ebers et Moll}, utilise l'effet des deux jonctions et généralise le comportement aux 4 cas.
+
+
+\begin{warning}
+
+Comme pour la diode, \textbf{ne jamais introduire $V_{BE} \approx U_j = 0{,}7$\,V dans la relation exponentielle} entre $I_C$ et $V_{BE}$ : erreurs monstrueuses !
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Exercices : méthodologie}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-15.png}
+
+\end{center}
+
+
+Dans les exercices de base, le transistor est supposé en mode linéaire, ce qui permet d'utiliser le modèle de base. Recette en 5 étapes :
+
+\begin{formula}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{vérifier que le transistor n'est pas bloqué} : $V_{IN} > U_j$ ;
+
+\item \textbf{calculer $I_B$} : loi d'Ohm + modèle de la diode $D_{BE}$. Avec $R_E$, c'est moins trivial ($I_B$ et $I_C$ dépendent l'un de l'autre et traversent $R_E$) : les étapes 2 et 3 se font ensemble ;
+
+\item \textbf{calculer $I_C = \beta I_B$} ;
+
+\item \textbf{calculer $V_C = V_{CC} - R_C I_C$ et $V_E = R_E I_C$} (si $R_E$ existe) ;
+
+\item \textbf{vérifier le mode linéaire} : $V_{BC} < 0$, c'est-à-dire $V_B < V_C$. Sinon, le transistor est \textbf{saturé} et les calculs précédents sont faux.
+
+\end{enumerate}
+
+\end{formula}
+
+
+\begin{important}
+
+\textbf{En très simple : la recette sur un exemple}
+
+$V_{CC} = 10$\,V, $V_{IN} = 2{,}7$\,V, $R_B = 100$\,k$\Omega$, $R_C = 2$\,k$\Omega$, $\beta = 100$ :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item $2{,}7 > 0{,}7$ : pas bloqué ;
+
+\item $I_B = (2{,}7 - 0{,}7)/100\,000 = 20\,\mu$A ;
+
+\item $I_C = 100 \times 20\,\mu\text{A} = 2$\,mA ;
+
+\item $V_C = 10 - 2000 \times 0{,}002 = 6$\,V ;
+
+\item $6 > 0{,}7$ : mode normal, c'est juste.
+
+\end{enumerate}
+
+Avec $R_C = 10$\,k$\Omega$, on trouverait $V_C = -10$\,V : impossible, le transistor est saturé.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Exercices typiques}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-16.png}
+
+\end{center}
+
+
+Les cas sont innombrables et permettent d'exploiter la recette. L'état du transistor dépend :
+
+\begin{itemize}
+
+\item des valeurs des résistances ;
+
+\item des valeurs de $V_{IN}$ et $V_{CC}$ ;
+
+\item de la valeur du $\beta$.
+
+\end{itemize}
+
+Selon les montages, le transistor peut être \textbf{toujours linéaire} (montages a et d), ou \textbf{linéaire ou saturé} (b, c et f). Le montage e est particulier : sa résolution demande la \textbf{loi exponentielle}. Le cas où les transistors sont bloqués n'est pas analysé.
+
+
+
+%=========================================================
+\section{Exercice 1}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-17.png}
+
+\end{center}
+
+
+Ici la tension $V_{BE}$ est donnée \textbf{avec précision} : la loi exponentielle est utilisable. Une fois $I_C$ calculé, on en déduit $I_B = I_C/\beta$ et $V_C = V_{CC} - RI_C$. La loi suppose le mode normal, ce qu'on vérifie avec $V_C > V_B$.
+
+
+\begin{example}
+
+\textbf{Solution proposée} (calculs ajoutés, pas dans les slides) :
+
+\begin{itemize}
+
+\item $I_C = 10^{-14}\,e^{0{,}68/0{,}026} \approx 2{,}28$\,mA ; $I_B \approx 22{,}8\,\mu$A ; $I_E \approx 2{,}31$\,mA ;
+
+\item $V_C = 10 - 2000 \times 0{,}00228 \approx 5{,}43$\,V ;
+
+\item $V_{CB} = 5{,}43 - 0{,}68 \approx 4{,}75$\,V $> 0$ : mode normal.
+
+\end{itemize}
+
+\end{example}
+
+
+
+%=========================================================
+\section{Exercice 2}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c09-18.png}
+
+\end{center}
+
+
+On ne connaît pas $V_{BE}$ avec précision : on utilise le modèle $V_{BE} = U_j = 0{,}7$\,V avec la \textbf{loi d'Ohm} : $I_B = \frac{V_1 - U_j}{R}$, puis $I_C = \beta I_B$. Par simple observation du circuit, le transistor est en mode normal : $V_C = 10$\,V, $V_E = 0$\,V et $V_B = 0{,}7$\,V.
+
+
+\begin{example}
+
+\textbf{Solution proposée} (calculs ajoutés, pas dans les slides) :
+
+\begin{itemize}
+
+\item $I_B = (3 - 0{,}7)/10^6 = 2{,}3\,\mu$A ; $I_C = 230\,\mu$A ; $I_E \approx 232\,\mu$A ;
+
+\item $V_{BE}$ plus précis, maintenant que $I_C$ est connu : $U_T\ln(I_C/I_S) = 0{,}026\ln(2{,}3 \cdot 10^{10}) \approx 0{,}62$\,V ;
+
+\item $V_{CB} = 10 - 0{,}62 \approx 9{,}4$\,V $> 0$.
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{summary}
+
+\textbf{Récap pour l'examen}
+
+\begin{itemize}
+
+\item Transistor = composant \textbf{actif} ; MOS (dominant) et bipolaire BJT (courant, vitesse, gain, faible bruit, seuil 0,7\,V).
+
+\item NPN : collecteur--base--émetteur ; émetteur très dopé, base très mince, collecteur peu dopé ; pas symétrique.
+
+\item Modes : \textbf{normal} (BE directe, BC inverse) = linéaire ; saturé et bloqué = logique.
+
+\item $I_E = I_C + I_B$ ; en mode normal $I_C = \beta I_B$ et $I_C = I_S e^{V_{BE}/U_T}$.
+
+\item Jamais $U_j$ dans l'exponentielle ; $I_B$ par la loi d'Ohm.
+
+\item Recette : $V_{IN} > U_j$ ? $\to I_B \to I_C \to V_C, V_E \to$ vérifier $V_C > V_B$.
+
+\end{itemize}
+
+\end{summary}
+
+
+\end{multicols}
+
+\end{document}

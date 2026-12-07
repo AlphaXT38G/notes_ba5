@@ -1,0 +1,997 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Electronique I}}
+\fancyhead[C]{\small Diodes : redresseurs et petits signaux}
+\fancyhead[R]{\small Week 09 -- 02-08/11/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+%=========================================================
+% SEPARATOR
+%=========================================================
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% DEFINITION - blue
+
+\newtcolorbox{definition}{
+enhanced,
+breakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+
+% IMPORTANT - pink
+
+\newtcolorbox{important}{
+enhanced,
+breakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+
+% FORMULAS - green
+
+% optional argument: extra options, e.g. [unbreakable] for a box that multicols misplaces
+\newtcolorbox{formula}[1][]{
+enhanced,
+breakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries,
+#1
+}
+
+
+% WARNING - orange
+
+\newtcolorbox{warning}{
+enhanced,
+breakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+
+% EXAMPLE - purple
+
+\newtcolorbox{example}{
+enhanced,
+breakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+
+% SUMMARY - yellow
+
+\newtcolorbox{summary}{
+enhanced,
+breakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+% a box only breaks once it has a few lines on this column: no lone title at the bottom
+\tcbset{lines before break=8}
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+\thispagestyle{fancy}
+
+\footnotesize
+
+\begin{multicols}{2}
+
+%=========================================================
+\section{Introduction : où on en est}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-01.png}
+
+\end{center}
+
+
+Le chapitre sur les diodes est complété aujourd'hui avec deux familles de montages :
+
+\begin{itemize}
+
+\item \textbf{les redresseurs}, très utiles pour convertir facilement des signaux sinusoïdaux (qu'on trouve facilement sur le secteur électrique) en signaux \textbf{continus}. Beaucoup d'applications exigent des grandeurs continues, et de nombreux circuits électroniques doivent être conditionnés avec des signaux continus ;
+
+\item \textbf{l'analyse AC--DC} : elle n'a pas un intérêt applicatif essentiel avec les diodes. C'est plutôt le \textbf{prélude à une méthode utilisée systématiquement avec les transistors}. L'aborder avec les diodes permet d'acquérir facilement cette méthodologie.
+
+\end{itemize}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-02.png}
+
+\end{center}
+
+
+\begin{summary}
+
+\textbf{Que faudra-t-il retenir de ce chapitre ?}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{L'art du redressement (jusqu'au pont de Graetz) :} il faut souvent transformer une tension alternative en signal continu. La première étape récupère les alternances positives du sinus, voire sa \textbf{valeur absolue}. On passe en revue les montages de base jusqu'au célèbre \textbf{pont de Graetz}, qui récupère l'énergie des deux alternances.
+
+\item \textbf{De l'alternatif au continu stable :} l'un des exercices les plus complets du semestre, une chaîne diode de redressement + condensateur de filtrage + résistance + Zener qui transforme un sinus brut en une tension continue parfaitement stable.
+
+\item \textbf{La polarisation et le modèle petit signal :} si on superpose un sinus à une tension continue et que la diode reste constamment passante, la polarisation fixe son point de fonctionnement, et elle se comporte comme une simple \textbf{résistance dynamique} pour les variations. Peu utile avec une diode, mais c'est une recette de cuisine très efficace pour les transistors.
+
+\end{enumerate}
+
+\end{summary}
+
+
+\begin{important}
+
+\textbf{En très simple : de quoi parle ce chapitre ?}
+
+\textbf{Partie 1} : la prise électrique donne un sinus (qui va et vient), mais un téléphone veut du \textbf{continu} (toujours la même tension). On fabrique ce continu en trois étapes : des diodes \textbf{retournent} les bosses négatives, un condensateur \textbf{lisse} les bosses, une Zener \textbf{coupe} ce qui dépasse.
+
+\vspace{3pt}
+
+\textbf{Partie 2} : si on fait juste \og trembler \fg{} un peu la tension autour d'une valeur fixe, la diode se comporte comme une toute petite \textbf{résistance}. C'est l'astuce qu'on réutilisera pour les transistors.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Redressement [1] : simple alternance}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-03.png}
+
+\end{center}
+
+
+Le redressement est l'un des principaux domaines d'application des diodes. Beaucoup de dispositifs ont besoin de tensions continues, or la source d'énergie la plus courante (le secteur) distribue des tensions variables. Le redressement convertit des signaux alternatifs en signaux continus.
+
+On analyse d'abord le redressement \textbf{simple alternance}, où la partie négative est éliminée. Seul l'aspect qualitatif intéresse ici : on prend le modèle de diode \textbf{$U_j = 0$\,V}.
+
+\begin{itemize}
+
+\item Le redressement passe généralement par un \textbf{transformateur} : sa sortie est proportionnelle à son entrée (le rapport des nombres de spires donne le rapport des tensions) ; alternative à l'entrée, elle l'est aussi à la sortie.
+
+\item Une diode placée sur la boucle ne laisse passer le courant que \textbf{dans un sens}. La tension sur la résistance \textbf{suit la sortie quand la diode est passante}, et est \textbf{nulle quand elle est bloquée}.
+
+\item Pour simplifier, on remplace le transformateur par une source simple $u_1$.
+
+\end{itemize}
+
+
+\begin{definition}
+
+\textbf{Redressement}
+
+Transformer un signal alternatif en un signal de signe constant (première étape vers le continu). \textbf{Simple alternance} : on garde les alternances positives, les négatives deviennent 0.
+
+\end{definition}
+
+
+\begin{important}
+
+\textbf{En très simple : une bosse sur deux}
+
+Sinus de 10\,V à l'entrée. Pendant la moitié positive, la diode laisse passer : la sortie fait la même bosse jusqu'à 10\,V. Pendant la moitié négative, la diode bloque : la sortie reste à 0. On obtient \og bosse, plat, bosse, plat \fg{}.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Redressement [2] : double alternance}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-04.png}
+
+\end{center}
+
+
+Le transformateur a une sortie à 3 points A, B et C. $V_{AB}$ est proportionnelle à $u_1$, et $V_{AC} = V_{CB}$ vaut la moitié de $V_{AB}$ (en valeur absolue).
+
+\begin{itemize}
+
+\item \textbf{$u_1 > 0$} : $V_{AB} > 0$, le courant devrait aller de A vers B, mais \textbf{D2 est en inverse} sur ce chemin. Il peut en revanche circuler de A vers C, rien ne s'y oppose : $u_2$ (sur R) est proportionnelle à $u_1$, de même signe que le courant.
+
+\item \textbf{$u_1 < 0$} : le courant devrait aller de B vers A, mais \textbf{D1 est en inverse}. Il circule de B vers C : $u_2$ est proportionnelle à $u_1$.
+
+\end{itemize}
+
+
+\begin{warning}
+
+\textbf{Remarque fondamentale} : le courant I circule \textbf{toujours dans le même sens} dans R, donc $u_2$ garde le même signe : \textbf{$u_2$ est toujours positive}.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Redressement [3] : le pont de Graetz}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-05.png}
+
+\end{center}
+
+
+Le \textbf{pont de Graetz} réalise la double alternance avec un transformateur \og traditionnel \fg{} et \textbf{4 diodes}. Elles forment deux chemins selon que l'alternance est positive ou négative. La sortie est prise sur R et, comme avant, le courant traverse R \textbf{toujours dans le même sens}.
+
+\begin{itemize}
+
+\item si $u_1 > 0$, le courant passe par les \textbf{deux diodes vertes} ;
+
+\item si $u_1 < 0$, il passe par les \textbf{deux diodes rouges}.
+
+\end{itemize}
+
+Dans les deux cas, $u_2$ a le même signe.
+
+
+\begin{definition}
+
+\textbf{Pont de Graetz} (redresseur en pont monophasé)
+
+Quatre diodes en losange qui donnent à la sortie la \textbf{valeur absolue} de l'entrée : les deux alternances sont récupérées.
+
+\end{definition}
+
+
+\begin{important}
+
+\textbf{En très simple : un rond-point à sens unique}
+
+Quatre portillons placés de façon que, d'où que vienne le courant, il traverse \textbf{toujours} R dans le même sens. Le sinus a beau changer de sens, la sortie ne voit que des bosses vers le haut : \og bosse, bosse, bosse \fg{}, deux fois plus souvent qu'en simple alternance.
+
+\vspace{3pt}
+
+Détail (pas dans les slides) : à chaque alternance, le courant traverse \textbf{deux} diodes ; avec $U_j = 0{,}7$\,V, on perd $2 \times 0{,}7 = 1{,}4$\,V au sommet.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Redressement et filtrage}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-06.png}
+
+\end{center}
+
+
+Le redressement n'est qu'une étape de la conversion ; le \textbf{filtrage} est la seconde.
+
+\begin{itemize}
+
+\item Quand la diode conduit, le condensateur se \textbf{charge} au rythme de $u_{IN}$.
+
+\item Dès que $u_{IN}$ redescend après son sommet, il devrait se décharger. À travers la diode c'est impossible (elle conduirait en inverse) : il se \textbf{décharge à travers la résistance}, dont la valeur est choisie selon la décharge souhaitée.
+
+\item Quand $u_{IN}$ remonte au-dessus de la tension du condensateur, la charge reprend jusqu'au sommet, et ainsi de suite.
+
+\end{itemize}
+
+On n'obtient pas une tension continue mais une \textbf{ondulation}, dont l'amplitude dépend de la période du signal, de C et de R.
+
+
+\begin{formula}
+
+Deux approximations \og très osées \fg{} qui \textbf{maximisent} l'ondulation (dans la réalité elle sera moindre) :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item l'exponentielle de décharge est remplacée par un \textbf{segment de droite} (comme si le courant était constant, égal à sa valeur moyenne $I_{MOY}$) ;
+
+\item la durée de décharge $T_1$ est assimilée à la \textbf{période T}.
+
+\end{enumerate}
+
+\[
+I_{MOY} = C\frac{\Delta U}{\Delta T} \quad\text{et}\quad I_{MOY} = \frac{U_{MOY}}{R} \quad\Longrightarrow\quad \frac{\Delta U}{U_{MOY}} = \frac{T_1}{RC}
+\]
+
+où :
+
+\begin{itemize}
+
+\item $\Delta U$ : ondulation résiduelle [V] ; $U_{MOY}$ : tension moyenne [V] ;
+
+\item $T_1 \approx T$ : durée de décharge [s] ; $R$ [$\Omega$], $C$ [F].
+
+\end{itemize}
+
+\end{formula}
+
+L'erreur est \textbf{par excès} ($T_1 < T$ : le $\Delta U$ réel est plus petit que la valeur approchée).
+
+
+\begin{important}
+
+\textbf{En très simple : un réservoir}
+
+Le condensateur est un réservoir qu'on remplit à chaque bosse et qui se vide doucement dans R entre deux bosses. Gros réservoir (C grand), petite fuite (R grand) : le niveau baisse à peine.
+
+\vspace{3pt}
+
+Exemple : $U_{MOY} = 10$\,V, $R = 1$\,k$\Omega$, $C = 1000\,\mu$F ($RC = 1$\,s), $T = 20$\,ms : $\Delta U = 10 \times \frac{0{,}02}{1} = 0{,}2$\,V. La sortie oscille de 0,2\,V seulement.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Stabilisation de tension par diode Zener}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-07.png}
+
+\end{center}
+
+
+Avec ce montage, on peut éliminer les ondulations : la tension de sortie vaut $V_Z$ si deux conditions sont respectées.
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item La tension en amont (sur le condensateur) doit rester \textbf{supérieure à $V_Z$} : la décharge doit être assez lente pour que le condensateur se recharge avant d'atteindre $V_Z$.
+
+\item Pour fonctionner en mode Zener, la diode a besoin d'un \textbf{courant minimal} (donné par le constructeur). Le courant de décharge du condensateur se partage entre la Zener et la charge $R_L$ : si le courant maximal dans $R_L$ est connu, il faut qu'il reste assez pour la Zener. Ce courant dépend surtout de la résistance R placée entre le condensateur et la Zener.
+
+\end{enumerate}
+
+
+\begin{formula}
+
+\[
+V_0 = V_Z \qquad I_1 = I_Z + I_L \qquad R = \frac{V_{C,\min} - V_Z}{I_{Z\min} + I_{L,\max}}
+\]
+
+où :
+
+\begin{itemize}
+
+\item $V_Z$ : tension Zener [V] ; $V_{C,\min}$ : tension minimale sur le condensateur [V] ;
+
+\item $I_{Z\min}$ : courant minimal de la Zener [A] ; $I_{L,\max}$ : courant maximal de la charge (plus petite $R_L$) [A].
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{warning}
+
+R se calcule dans les conditions \textbf{les plus défavorables}, quand \textbf{simultanément} $V_C = V_{C,\min}$ et $I_L = I_{L,\max}$.
+
+\end{warning}
+
+
+\begin{important}
+
+\textbf{En très simple : un trop-plein}
+
+La Zener est un trop-plein : elle garde la sortie à $V_Z$ en avalant le courant en trop. Mais il faut toujours qu'un peu d'eau déborde ($I_{Z\min}$).
+
+\vspace{3pt}
+
+Exemple : $V_{C,\min} = 12$\,V, $V_Z = 5$\,V, $I_{Z\min} = 10$\,mA, charge jusqu'à 60\,mA : $R = \frac{12 - 5}{0{,}010 + 0{,}060} = \frac{7}{0{,}07} = 100\,\Omega$.
+
+\end{important}
+
+
+
+%=========================================================
+\section{L'exemple le plus complexe du semestre}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-08.png}
+
+\end{center}
+
+
+On peut calculer R connaissant $I_{Z\min}$ et $I_{L\max}$ : le courant de décharge doit valoir au minimum $I_{Z\min} + I_{L\max}$. Le cas le plus contraignant est obtenu quand la tension aux bornes de R est la plus petite : $v_{C\min} - V_Z = 14 - 10 = 4$\,V. On en déduit R, puis C pour garantir $v_{C\min} = 14$\,V.
+
+
+\begin{example}
+
+\textbf{Solution proposée} (pas dans les slides ; simple alternance, 50\,Hz, $U_j = 0{,}7$\,V) :
+
+\begin{itemize}
+
+\item 1. $v_1$ : sinus de $12\sqrt{2} \approx 17$\,V d'amplitude ; $v_C$ monte jusqu'à $\approx 16{,}3$\,V puis descend jusqu'à 14\,V ; $V_0$ : droite à 10\,V.
+
+\item 2. $R = \frac{14 - 10}{0{,}005 + 0{,}050} \approx 73\,\Omega$.
+
+\item 3. Courant au plus $(16{,}3 - 10)/73 \approx 87$\,mA, chute permise 2,3\,V en $T = 20$\,ms : $C \approx \frac{0{,}087 \times 0{,}02}{2{,}3} \approx 750\,\mu$F.
+
+\item 4. $I_{Z\max}$ quand $I_L = 0$ et $v_C$ maximal : $\approx 87$\,mA ; $P_Z \approx 10 \times 0{,}087 \approx 0{,}87$\,W ; $P_R \approx \frac{6{,}3^2}{73} \approx 0{,}54$\,W.
+
+\end{itemize}
+
+\end{example}
+
+
+
+%=========================================================
+\section{Étude dynamique de la diode}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-09.png}
+
+\end{center}
+
+
+Pour clore le chapitre, on étudie la diode en \textbf{dynamique}, ce qui suppose deux phénomènes :
+
+\begin{itemize}
+
+\item un phénomène \textbf{statique} (équivalent DC) qui place la diode dans un certain état (\textbf{conditionnement}) ;
+
+\item un phénomène \textbf{dynamique}, dont le comportement est lié à ce conditionnement.
+
+\end{itemize}
+
+Ces principes seront très utiles pour les transistors. Ailleurs aussi, cette superposition est courante : le son d'un instrument à corde dépend de la tension du fil (statique, qui conditionne le son) et de la force appliquée par le doigt (dynamique, le volume).
+
+
+\begin{warning}
+
+Le théorème de superposition sépare l'analyse AC et DC, \textbf{mais l'ordre de l'analyse n'est pas arbitraire} : d'abord le DC, qui conditionne, puis l'AC.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Observations avec les petits signaux}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-10.png}
+
+\end{center}
+
+
+Le montage doit garantir que la diode \textbf{conduise tout le temps} : $u_{E1}(t) + U_{E0}$ toujours supérieure à $U_j$. On observe alors à la sortie de \textbf{très faibles variations} centrées autour de $U_j \approx 0{,}7$\,V.
+
+\begin{itemize}
+
+\item $U_{E0}$ seul : $U_D = U_j$ ;
+
+\item avec $u_{E1}(t)$ en plus : $U_D = U_j + u_D(t)$ ;
+
+\item $u_{E1}(t)$ seul : la même chose que l'analyse grands signaux.
+
+\end{itemize}
+
+On peut séparer les composantes continues et alternatives. En DC, la sortie vaut toujours $\approx U_j$, quel que soit $U_{E0}$. En AC, $u_D(t)$ est \textbf{proportionnelle} à $u_{E1}(t)$ mais bien plus petite, comme un \textbf{diviseur résistif avec un rapport très faible}.
+
+
+
+%=========================================================
+\section{Comparaison avec le diviseur résistif}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-11.png}
+
+\end{center}
+
+
+\begin{itemize}
+
+\item Pour les composantes \textbf{DC}, pas vraiment de similitude : la diode donne toujours $U_j$ quand elle conduit.
+
+\item En revanche, la diode semble se comporter \textbf{comme une résistance pour l'AC} : $u_D(t)$ est proportionnelle à $u_{E1}(t)$.
+
+\end{itemize}
+
+
+\begin{formula}
+
+Diviseur résistif (DC et AC indépendants, ordre arbitraire) :
+
+\[
+U_{R20} = U_{E0}\frac{R_2}{R_1 + R_2} \qquad u_{R21}(t) = u_{E1}(t)\frac{R_2}{R_1 + R_2}
+\]
+
+\end{formula}
+
+
+
+%=========================================================
+\section{Vision analytique via les résistances}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-12.png}
+
+\end{center}
+
+
+L'analyse du diviseur résistif peut se faire directement avec les deux composantes ensemble, ou en deux étapes avec le \textbf{théorème de superposition}. C'est cette méthode qu'on va exploiter pour la diode.
+
+\begin{formula}
+
+\[
+U_S = (U_{E0} + U_{E1}\sin\omega t)\frac{R_2}{R_1 + R_2} = \underbrace{U_{E0}\frac{R_2}{R_1 + R_2}}_{U_{S0}} + \underbrace{U_{E1}\sin\omega t\,\frac{R_2}{R_1 + R_2}}_{U_{S1}}
+\]
+
+\end{formula}
+
+
+
+%=========================================================
+\section{Vision analytique avec la diode}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-13.png}
+
+\end{center}
+
+
+L'analyse directe est impossible : on obtient une équation combinant \textbf{exponentielle et sinus}, une équation transcendante.
+
+\begin{formula}
+
+\[
+U_D = U_E - R_1 I_S\,e^{\frac{U_D}{nU_T}}, \qquad U_E = U_{E0} + U_{E1}\sin\omega t
+\]
+
+\end{formula}
+
+Le modèle $U_j = 0{,}7$\,V est insuffisant : il ne fait pas apparaître les variations observées. Il faut donc un \textbf{nouveau modèle}, en fait une combinaison de deux : un pour le DC et un pour l'AC, bâtie sur le théorème de superposition mais \textbf{dans un ordre précis} (DC pour conditionner la diode, puis AC).
+
+
+
+%=========================================================
+\section{La résistance différentielle de la diode}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-14.png}
+
+\end{center}
+
+
+On exploite la droite de charge pour mettre en évidence un comportement \textbf{résistif} de la diode pour les variations.
+
+\begin{itemize}
+
+\item L'entrée balaie de $U_{E0} - U_{E1}$ à $U_{E0} + U_{E1}$, autour de la tension de repos $U_{E0}$.
+
+\item À ces trois tensions correspondent trois droites de charge \textbf{parallèles} (même résistance, même pente), qui coupent l'exponentielle : chaque intersection donne le courant commun et les tensions.
+
+\item La \textbf{tangente} au point de repos épouse l'exponentielle sur un petit intervalle de $U_D$. Sa dimension I/U est une \textbf{conductance}, l'inverse d'une résistance.
+
+\end{itemize}
+
+
+\begin{formula}
+
+\[
+\left.\frac{dI}{dU}\right|_{I_0} = \frac{I_S\,e^{U_D/nU_T}}{nU_T} = \frac{I_0}{nU_T} = \frac{1}{r_D} \qquad\Longrightarrow\qquad r_D = \frac{nU_T}{I_0}
+\]
+
+où :
+
+\begin{itemize}
+
+\item $r_D$ : résistance différentielle (dynamique) [$\Omega$] ;
+
+\item $I_0$ : courant de repos (polarisation) [A] ; $n$, $U_T$ comme au chapitre précédent.
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{important}
+
+\textbf{En très simple : vue de très près, une courbe est une droite}
+
+Comme la Terre paraît plate quand on est dessus : si on bouge \textbf{à peine} autour du point de repos, l'exponentielle ressemble à sa tangente, donc la diode ressemble à une résistance.
+
+\vspace{3pt}
+
+Plus il passe de courant, plus la courbe est raide, plus cette résistance est \textbf{petite}. Exemple : $I_0 = 2{,}6$\,mA, $n = 1$ : $r_D = 26\text{ mV}/2{,}6\text{ mA} = 10\,\Omega$.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Interprétations graphiques DC + AC}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-15.png}
+
+\end{center}
+
+
+On sépare le graphique en deux :
+
+\begin{itemize}
+
+\item le \textbf{graphique DC} : droite de charge + loi exponentielle, d'où le point de repos ($I_0$, $U_{D0}$). Comme $U_{D0} \approx U_j$, on peut s'en passer et prendre directement le modèle $U_j$ pour calculer $I_0$, qui conditionne la diode ;
+
+\item le \textbf{graphique AC} : toujours la droite de charge, mais la diode est remplacée par son modèle pour les variations ($r_D = nU_T/I_0$) ; on calcule l'amplitude des variations à ses bornes.
+
+\end{itemize}
+
+
+\begin{warning}
+
+La composante AC est \textbf{conditionnée} par la composante DC : $r_D$ dépend de $I_0$.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{La recette de cuisine}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-16.png}
+
+\end{center}
+
+
+Une recette basée sur le théorème de superposition, en trois calculs :
+
+\begin{formula}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item \textbf{Polarisation} (DC) : $U_{D0} = U_j = 0{,}7$\,V et $I_0 = \frac{U_{E0} - U_j}{R_1}$ ;
+
+\item \textbf{résistance différentielle} : $r_D = \frac{nU_T}{I_0}$ ;
+
+\item \textbf{variations} (AC) : $u_{S1}(t) = u_{E1}(t)\frac{r_D}{r_D + R_1}$.
+
+\end{enumerate}
+
+\end{formula}
+
+
+\begin{important}
+
+\textbf{En très simple : la recette sur un exemple}
+
+$U_E = 3{,}3 + 1\cdot\sin\omega t$, $R_1 = 1$\,k$\Omega$, $n = 1$ :
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+
+\item DC : on oublie le sinus ; $I_0 = (3{,}3 - 0{,}7)/1000 = 2{,}6$\,mA.
+
+\item $r_D = 0{,}026/0{,}0026 = 10\,\Omega$.
+
+\item AC : on oublie le continu, la diode devient $10\,\Omega$ : $\hat u_D = 1 \times \frac{10}{1010} \approx 10$\,mV.
+
+\end{enumerate}
+
+Résultat : 0,7\,V continu + un petit sinus de 10\,mV. L'entrée bougeait de 1\,V, la diode de 10\,mV : elle \textbf{atténue}.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Applications numériques}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-17.png}
+
+\end{center}
+
+
+\begin{example}
+
+$U_E = 4{,}6 + 3\sin\omega t$ [V], $n = 1{,}5$, $U_T = 26$\,mV, $R_1 = 1$\,k$\Omega$ :
+
+\begin{itemize}
+
+\item $I_0 = (4{,}6 - 0{,}7)/1000 = 3{,}9$\,mA ;
+
+\item $r_D = 1{,}5 \times 0{,}026/0{,}0039 = 10\,\Omega$ ;
+
+\item $u_{S1} = 3\sin\omega t \cdot \frac{10}{1010} \approx 30 \cdot 10^{-3}\sin\omega t$ : un sinus de \textbf{30\,mV}.
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-18.png}
+
+\end{center}
+
+
+\begin{example}
+
+$U_E = 15 + 3\sin\omega t$ [V], $R_1 = 1$\,k$\Omega$, donc $I_0 = 14{,}3$\,mA :
+
+\begin{itemize}
+
+\item $n = 1{,}5$ : $r_D = 2{,}73\,\Omega$, amplitude \textbf{8,2\,mV} ;
+
+\item $n = 1{,}2$ : $r_D = 2{,}2\,\Omega$, amplitude \textbf{6,6\,mV} ;
+
+\item $n = 1$ : $r_D = 1{,}81\,\Omega$, amplitude \textbf{5,4\,mV}.
+
+\end{itemize}
+
+\end{example}
+
+
+
+%=========================================================
+\section{Les limites des signaux de la source}
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-19.png}
+
+\end{center}
+
+
+Les variations doivent être \textbf{faibles} pour assimiler la diode à une résistance. Si elles deviennent trop importantes, la tangente au repos et la loi exponentielle ne se confondent plus : la résistance n'approxime plus correctement la diode.
+
+
+\begin{center}
+
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c08-20.png}
+
+\end{center}
+
+
+Plus grave : si l'amplitude de $u_{E1}(t)$ est trop grande, $U_E = u_{E1}(t) + U_{E0}$ peut devenir inférieure à $U_j$. À chaque fois, la diode \textbf{ne conduit pas}, et les calculs précédents (diviseur résistif pour les variations) ne s'appliquent plus du tout.
+
+
+\begin{warning}
+
+Toujours vérifier : $U_{E0} - \hat U_{E1} > U_j$, et des variations petites (quelques dizaines de mV sur la diode).
+
+\end{warning}
+
+
+\begin{summary}
+
+\textbf{Récap pour l'examen}
+
+\begin{itemize}
+
+\item Simple alternance : une bosse sur deux ; double alternance et \textbf{pont de Graetz} : $|u_1|$, courant toujours dans le même sens dans R.
+
+\item Filtrage : $\frac{\Delta U}{U_{MOY}} \approx \frac{T}{RC}$ (approximation par excès).
+
+\item Zener : $V_0 = V_Z$, $I_1 = I_Z + I_L$, $R = \frac{V_{C\min} - V_Z}{I_{Z\min} + I_{L\max}}$ (pire cas).
+
+\item Petits signaux : DC \textbf{puis} AC ; $I_0 = \frac{U_{E0} - U_j}{R_1}$, $r_D = \frac{nU_T}{I_0}$, $u_{S1} = u_{E1}\frac{r_D}{r_D + R_1}$.
+
+\item La diode \textbf{atténue} les variations ; valable si elle conduit toujours et si les variations sont petites.
+
+\end{itemize}
+
+\end{summary}
+
+
+\end{multicols}
+
+\end{document}
