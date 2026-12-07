@@ -12,9 +12,9 @@
 
 These notes cover the course by Elena Perazzi (EPFL, Fall 2026): how to model strategic
 interactions as games, and how to predict their outcome with solution concepts --- Nash
-equilibrium, dominance, subgame-perfect, Bayesian Nash and perfect Bayesian equilibria --- and
+equilibrium, dominance, subgame-perfect, Bayesian Nash and perfect Bayesian equilibria ---,
 auction theory (first-, second-price and other formats, revenue equivalence, eBay, Google's
-GSP and VCG ad auctions).
+GSP and VCG ad auctions), and repeated games (cooperation, the folk theorem).
 
 
 % =========================================================
@@ -3154,5 +3154,348 @@ GSP was chosen for Google auctions probably because it is a \textbf{simpler mech
 \end{keybox}
 
 
+% =========================================================
+\chapter{Lecture 11 : Repeated games and cooperation}
+% =========================================================
+
+\begin{rembox}[title=In a nutshell]
+\textbf{What is this lecture about?} The start of \textbf{part III} of the course, on two
+themes: how \textbf{cooperation} can arise in situations such as the Prisoner Dilemma, where
+defection is individually optimal but socially inefficient; and how cooperation arose among
+\textbf{animals}, where free riding would seem individually beneficial (if cooperation is not
+individually beneficial, how can it be an outcome of evolution?). Today: \textbf{repeated
+games}, a standard topic that opens a window on how cooperation can arise when the same
+(human) agents interact repeatedly. \\
+\textbf{Why is it useful?} The threat of \textbf{punishment in later rounds} can make
+cooperation an equilibrium. Game theory also applies to the animal world, where agents not
+only cannot compute complicated Nash equilibria, but are not even fully aware of why they do
+what they do (``inspirational video'': the strange case of the puffer fish).
+\end{rembox}
+
+
+\section{Repeated games}
+
+\begin{defnbox}[title=Stage game and supergame]
+Consider a simultaneous-move game $G$, and imagine that 2 players repeat it $T$ times at time
+intervals $\tau$.
+\begin{itemize}
+  \item The one-shot game $G$ is the \textbf{stage game}.
+  \item The entire game, $G$ repeated $T$ times, is the \textbf{supergame} $G^T$.
+\end{itemize}
+\end{defnbox}
+
+\begin{exbox}[title=The Prisoner Dilemma used in this lecture]
+\begin{center}
+\begin{tabular}{c|cc}
+ & C & D \\ \hline
+C & (2,2) & (0,3) \\
+D & (3,0) & (1,1)
+\end{tabular}
+\end{center}
+Defect is dominant; $(D,D)$ is the only NE, although $(C,C)$ gives more to both.
+\end{exbox}
+
+\begin{keybox}[title=Why repeated games matter]
+If players interact repeatedly, maybe they can be induced to \textbf{cooperate rather than
+defect}, by the \textbf{threat of punishment in later rounds} of the supergame.
+\end{keybox}
+
+
+\section{Discounting and present value}
+
+\begin{defnbox}[title=Discount factor]
+At the end of each stage game players receive the corresponding payout. At each stage game
+$t$, players \textbf{discount} the payout of future stage games: they value the payout of the
+current game more than that of future games. Why? Receiving \$1 today is better than
+receiving \$1 tomorrow:
+\begin{itemize}
+  \item people are in general impatient (tomorrow I could be dead!);
+  \item if I am patient, I can put the \$1 in the bank, and tomorrow I will have my initial
+        \$1 plus interest.
+\end{itemize}
+\textbf{Discount factor} $\delta$: if e.g.\ $\delta = 0.8$, then \$100 next period is
+equivalent to \$80 now; in general $x$ in $n$ periods is equivalent to $\delta^n x$ now.
+\end{defnbox}
+
+\begin{propbox}[title=Present value]
+Players maximize the \textbf{present value} of the payouts of all stage games:
+\[
+\mathcal{P}_1 + \delta \mathcal{P}_2 + \dots + \delta^{T-1}\mathcal{P}_T .
+\]
+If the payout of every stage game is $x$:
+\[
+\mathcal{P}_1 + \delta \mathcal{P}_2 + \dots + \delta^{T-1}\mathcal{P}_T
+= x\sum_{i=1}^{T}\delta^{i-1} = x\,\frac{1-\delta^T}{1-\delta}.
+\]
+With an infinite number of stage games, all with payout $x$, the sum of a geometric series:
+\[
+\sum_{i=1}^{\infty}\delta^{i-1}\mathcal{P}_i = x\sum_{i=1}^{\infty}\delta^{i-1}
+= \frac{x}{1-\delta}.
+\]
+\end{propbox}
+
+\begin{exbox}[title={Numbers (not on the slides)}]
+$\delta = 0.8$: getting 2 forever is worth $\frac{2}{1-0.8} = 10$ now; getting 2 for 3
+periods is worth $2 \times \frac{1 - 0.8^3}{0.2} = 2 \times 2.44 = 4.88$.
+\end{exbox}
+
+
+\section{Finitely repeated games}
+
+\begin{propbox}[title=The Prisoner Dilemma repeated twice]
+What is the SPE of the supergame $G^2$? Does the discount factor matter? Think
+\textbf{backward}:
+\begin{itemize}
+  \item in the second (last) stage game, the only NE is $(D,D)$;
+  \item there is only one possible outcome for the second game, so the outcome of the first
+        stage game cannot have any effect on it: the first stage game must also have only one
+        possible outcome, $(D,D)$.
+\end{itemize}
+Same for the $n$-stage game $G^n$: \textbf{everybody always defects}, and the discount
+factor doesn't matter.
+\end{propbox}
+
+\begin{thmbox}[title=Proposition (finitely repeated games)]
+Suppose the simultaneous-move game $G$ has a \textbf{unique NE} (the strategy profile
+$\sigma^*$). Then if $T < \infty$, the repeated game $G^T$ has a \textbf{unique SPE}, in
+which each player plays her strategy in $\sigma^*$ at each stage.
+\end{thmbox}
+
+\begin{rembox}[title=On the other hand\dots]
+If there are \textbf{more NE in the stage game}, players' SPE strategies in any given period
+(except the last) need not coincide with their strategy in any of the one-shot NE.
+\end{rembox}
+
+
+\section{A modified Prisoner Dilemma with punishment}
+
+\begin{defnbox}[title=Punishment]
+A \textbf{punishment} is an act that inflicts a cost on the opponent but also a (lower) cost
+on oneself.
+\begin{center}
+\begin{tabular}{c|ccc}
+ & C & D & P \\ \hline
+C & (2,2)  & (0,3)  & (-2,0) \\
+D & (3,0)  & (1,1)  & (-2,0) \\
+P & (0,-2) & (0,-2) & (-1,-1)
+\end{tabular}
+\end{center}
+Two NE: $(D,D)$ and $(P,P)$.
+\end{defnbox}
+
+\begin{rembox}[title={Checking the two NE (not on the slides)}]
+$(D,D)$: against $D$, player 1 gets 1 with $D$, 0 with $C$, $-2$ with $P$: $D$ is a best
+response. $(P,P)$: against $P$, player 1 gets $-1$ with $P$, $-2$ with $C$ or $D$: $P$ is a
+best response. $(C,C)$ is \textbf{not} a NE: against $C$, $D$ gives $3 > 2$.
+\end{rembox}
+
+\begin{keybox}[title=Cooperation can be supported]
+$(C,C)$ is not a NE of the stage game, but it \textbf{can be supported as part of a SPE} if
+the stage game is played (at least) twice and players are \textbf{patient enough}. ``Can be
+supported'' $=$ can be played in equilibrium.
+\end{keybox}
+
+
+\section{PDP: cooperation in the first round}
+
+\begin{propbox}[title={A SPE with cooperation, for $\delta \ge \frac{1}{2}$}]
+If $\delta$ is large enough, the following strategy profile, in which players cooperate in
+the first stage of the twice-repeated PDP, is a SPE:
+\[
+\text{for } i = 1,2: \quad s^{(i)}_1 = C, \qquad
+s^{(i)}_2 = \begin{cases} D & \text{if } a_1 = (C,C) \\ P & \text{otherwise} \end{cases}
+\]
+($a_1$: the actions played in round 1). \textbf{Backward induction}:
+\begin{itemize}
+  \item \textbf{Round 2}: if player $-i$ plays $D$, the best is $D$; if player $-i$ plays
+        $P$, the best is $P$. So the profile restricted to the subgame of round 2 is a NE.
+  \item \textbf{Round 1}, given the strategy of player $-i$ in rounds 1 and 2, the total
+        payout of the supergame (present value) is
+        \begin{itemize}
+          \item playing $C$: $2 + \delta$ (then $(D,D)$ in round 2);
+          \item playing $D$: $3 - \delta$ (then $(P,P)$ in round 2);
+          \item playing $P$: $0 - \delta = -\delta$.
+        \end{itemize}
+\end{itemize}
+Choosing $C$ in the first round is optimal if $2 + \delta \ge 3 - \delta$, i.e.\
+\[
+\delta \ge \frac{1}{2}.
+\]
+\end{propbox}
+
+\begin{rembox}[title=In plain words]
+``Let's cooperate today; tomorrow, if we both cooperated, we play the good NE $(D,D)$;
+otherwise we both punish.'' Defecting today earns 1 more ($3$ instead of $2$) but costs 2
+tomorrow ($-1$ instead of $1$), worth $2\delta$ today. It is not worth it as soon as
+$2\delta \ge 1$. The threat is \textbf{credible} because punishing is itself a NE of round 2.
+\end{rembox}
+
+\begin{propbox}[title=Other SPEs]
+The strategy profiles $(D,D)$ or $(P,P)$ in the first stage game and $(D,D)$ or $(P,P)$ in
+the second stage game (in any combination) are also SPEs of the two-stage modified PD.
+\textbf{Every strategy profile in which a NE (it doesn't matter which) is played in every
+stage game is always a SPE.}
+\end{propbox}
+
+
+\section{Infinitely repeated games}
+
+\begin{thmbox}[title=Proposition (infinitely repeated games)]
+An infinitely-repeated game has usually \textbf{more SPEs} than a finitely repeated game, and
+may have multiple SPEs \textbf{even if the stage game has only one NE}.
+\end{thmbox}
+
+\begin{rembox}[title=Still true]
+Playing the NE in every stage game is still a SPE of the infinitely repeated game. In the
+Prisoner Dilemma, playing $(D,D)$ in every stage game is a SPE; but there are other SPEs.
+\end{rembox}
+
+\begin{thmbox}[title=One-deviation principle]
+In a \textbf{finitely-repeated game} or in an \textbf{infinitely-repeated game with discount
+factor $< 1$}, a strategy profile is a SPE if and only if no player can increase her profit
+by changing \textbf{one single} of her moves in \textbf{any subgame}.
+\end{thmbox}
+
+
+\section{Infinitely-repeated Prisoner Dilemma: the grudger strategy}
+
+\begin{defnbox}[title=Grudger strategy]
+Call $s^{(i)}_t$ the strategy of player $i$ at period $t$. The following strategy profile is
+a SPE of the infinitely-repeated PD if $\delta \ge \frac{1}{2}$:
+\[
+s^{(i)}_1 = C, \qquad
+s^{(i)}_t = \begin{cases} C & \text{if } a_1 = (C,C),\ a_2 = (C,C), \ldots,
+a_{t-1} = (C,C) \\ D & \text{otherwise} \end{cases}
+\]
+One starts by playing $C$, but if any player (including herself) ever deviates and plays
+$D$, then \textbf{both switch to $D$ forever}.
+\end{defnbox}
+
+\begin{propbox}[title=Proof with the one-deviation principle: on the equilibrium path]
+If both players follow the strategy, the outcome is $(C,C)$ in every period. Suppose that,
+at the beginning of period $t$, player 1 decides to deviate: the outcome is $(D,C)$ in that
+period and $(D,D)$ in every following period. Payout for player 1: 3 in period $t$ and 1 in
+every following period, with total present value
+\[
+3 + \delta + \delta^2 + \delta^3 + \dots = 2 + \frac{1}{1-\delta}.
+\]
+If instead he sticks to $C$, he gets 2 in every period:
+\[
+2 + 2\delta + 2\delta^2 + 2\delta^3 + \dots = \frac{2}{1-\delta}.
+\]
+$\frac{2}{1-\delta} \ge 2 + \frac{1}{1-\delta} \iff \frac{1}{1-\delta} \ge 2 \iff
+\delta \ge \frac{1}{2}$: then \textbf{the deviation is not profitable}.
+\end{propbox}
+
+\begin{propbox}[title=Off the equilibrium path]
+The one-deviation principle asks that deviating once is not profitable \textbf{in any
+subgame}: we also need to check the subgames off the equilibrium path. The grudger strategy
+prescribes that in equilibrium everybody always cooperates, but also that everybody always
+defects after one defection by any player.
+\begin{itemize}
+  \item After a round with $(C,D)$, $(D,C)$ or $(D,D)$, both players are supposed to play $D$.
+        Can it be profitable for one player to deviate in one period?
+  \item If the player deviates by playing $C$ at time $t$, he gets 0 at time $t$ and 1
+        afterwards: present value of all payouts from that time
+        $0 + \delta + \delta^2 + \dots = \frac{\delta}{1-\delta}$.
+  \item By sticking to the strategy he gets 1 in every period:
+        $\frac{1}{1-\delta} > \frac{\delta}{1-\delta}$.
+\end{itemize}
+Again deviating once is not profitable $\Rightarrow$ \textbf{the grudger strategy
+constitutes a SPE}.
+\end{propbox}
+
+\begin{warnbox}[title=Classic slips]
+\begin{itemize}
+  \item Forgetting the subgames \textbf{off the path}: a SPE must also make the punishment
+        optimal, not only the cooperation.
+  \item Wrong geometric sum: $\delta + \delta^2 + \dots = \frac{\delta}{1-\delta}$, not
+        $\frac{1}{1-\delta}$ (the sum starts at $\delta$).
+  \item In a \emph{finite} PD the grudger strategy is \textbf{not} a SPE: in the last period
+        everybody defects, and backward induction unravels the cooperation.
+\end{itemize}
+\end{warnbox}
+
+
+\section{Other strategies: tit for tat}
+
+\begin{propbox}[title=Other SPEs that support cooperation]
+Always playing the NE $(D,D)$ is a SPE, and so is the grudger strategy. There are other SPEs
+that support cooperation: for example, after a defection players could play $D$ for a
+\textbf{finite number of periods}, and that would still be enough punishment to induce
+players to cooperate.
+\end{propbox}
+
+\begin{defnbox}[title=Tit for Tat]
+Start by playing $C$, and in every following period \textbf{copy what the other did in the
+last period}.
+\begin{itemize}
+  \item If everybody sticks to the strategy, everybody always cooperates.
+  \item If one makes a mistake one time and plays $D$: sequence $(C,D)$, $(D,C)$, $(C,D)$,
+        \dots\ forever!
+\end{itemize}
+\end{defnbox}
+
+\begin{warnbox}[title=Tit for Tat is in general not a SPE]
+After a deviation, the sequence $(C,D)$, $(D,C)$, \dots\ goes on forever. It could be better
+\textbf{not to punish} and stick to $(C,C)$ forever.
+\end{warnbox}
+
+\begin{exbox}[title={The computation (not on the slides)}]
+Player 2 played $D$ once; at $t$, Tit for Tat gives $(D,C)$, then $(C,D)$, $(D,C)$, \dots\
+Player 1 gets $3, 0, 3, 0, \dots$: present value $\frac{3}{1-\delta^2}$. If he deviates once
+and plays $C$ at $t$ (forgives), the outcome is $(C,C)$ forever: $\frac{2}{1-\delta}$.
+Forgiving is better iff $2(1+\delta) > 3$, i.e.\ $\delta > \frac{1}{2}$. On the path,
+deviating once gives $3, 0, 3, 0, \dots$ against $\frac{2}{1-\delta}$ for cooperating: no
+deviation iff $\delta \ge \frac{1}{2}$. Both conditions hold only for $\delta = \frac{1}{2}$.
+\end{exbox}
+
+
+\section{Folk theorem and conclusions}
+
+\begin{thmbox}[title=Folk theorem]
+In an infinitely repeated game, \textbf{any payout that is feasible and that Pareto
+dominates a NE} can be sustained as a SPE \textbf{if players are patient enough}.
+\end{thmbox}
+
+\begin{keybox}[title=Why it matters]
+A first window on obtaining \textbf{cooperation even in a game that seems to privilege
+selfishness}! In the PD, $(2,2)$ Pareto dominates the NE payout $(1,1)$: with $\delta$ high
+enough, it can be sustained (the grudger strategy does it for $\delta \ge \frac12$).
+\end{keybox}
+
+\begin{propbox}[title=The game does not need to be infinite]
+It is enough that \textbf{the end is not fixed}: the game could end with some probability in
+every period, but should not be over with probability one in any period. If the discount
+factor is $\beta$ and the probability that the game continues is $\psi$ in every period, the
+expected payout of the game is
+\[
+\mathcal{P}_1 + \beta\psi\mathcal{P}_2 + \beta^2\psi^2\mathcal{P}_3 + \dots
+\]
+$\Rightarrow$ we can reinterpret $\delta = \beta\psi$ as the product of the discount factor
+and the ``survival probability'' of the game from one period to the next.
+\end{propbox}
+
+\begin{keybox}[title=Exam recap]
+\begin{itemize}
+  \item Stage game $G$, supergame $G^T$; discount factor $\delta$: $x$ in $n$ periods is
+        worth $\delta^n x$ now. Present value $x\frac{1-\delta^T}{1-\delta}$, or
+        $\frac{x}{1-\delta}$ forever.
+  \item \textbf{Finite repetition, unique stage NE} $\Rightarrow$ unique SPE: play the NE at
+        every stage (repeated PD: always defect, whatever $\delta$).
+  \item \textbf{Several stage NE} (PD with punishment: $(D,D)$ and $(P,P)$): cooperate in
+        round 1, then $D$ if $(C,C)$ else $P$ is a SPE iff $2 + \delta \ge 3 - \delta$,
+        $\delta \ge \frac12$. Playing a NE at every stage is always a SPE.
+  \item \textbf{Infinite repetition}: more SPEs; \textbf{one-deviation principle} (check
+        every subgame, on and off the path). Grudger is a SPE iff $\delta \ge \frac12$:
+        $\frac{2}{1-\delta} \ge 2 + \frac{1}{1-\delta}$, and $\frac{1}{1-\delta} >
+        \frac{\delta}{1-\delta}$ off the path. Tit for Tat: in general not a SPE.
+  \item \textbf{Folk theorem}: any feasible payout that Pareto dominates a NE is a SPE if
+        players are patient enough; a random end works too, $\delta = \beta\psi$.
+  \item Builds on Lecture 1 (PD, NE, Pareto), Lecture 3 (SPE, backward induction, credible
+        threats: the punishment must be a NE) and Lecture 4 (centipede game: backward
+        induction kills cooperation when the end is known).
+\end{itemize}
+\end{keybox}
 
 \end{document}
