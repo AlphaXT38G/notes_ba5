@@ -1,0 +1,621 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Game Theory and Strategic Decisions}}
+\fancyhead[C]{\small Repeated Games and Cooperation}
+\fancyhead[R]{\small Week 11 --- 23-29/11/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+% separator
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% Boxes are kept whole (unbreakable): inside multicols, a box split by tcolorbox
+% leaves an empty column behind it.
+
+% DEFINITION - blue
+\newtcolorbox{definition}{
+enhanced,
+unbreakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+% IMPORTANT - pink
+\newtcolorbox{important}{
+enhanced,
+unbreakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+% FORMULAS - green
+\newtcolorbox{formula}{
+enhanced,
+unbreakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries
+}
+
+% WARNING - orange
+\newtcolorbox{warning}{
+enhanced,
+unbreakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+% EXAMPLE - purple
+\newtcolorbox{example}{
+enhanced,
+unbreakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+% SUMMARY - orange
+\newtcolorbox{summary}{
+enhanced,
+unbreakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+
+%=========================================================
+% FIGURE BOX
+%=========================================================
+
+\newtcolorbox{figurebox}{
+enhanced,
+colback=white,
+colframe=gray,
+boxrule=0.5pt,
+arc=0mm,
+center
+}
+
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+%\footnotesize   --> To reduce the size of the text
+
+\thispagestyle{fancy}
+
+
+
+\begin{multicols}{2}
+
+
+
+%=========================================================
+\section{Today's Agenda}
+
+
+\begin{itemize}
+
+\item Start of \textbf{part III} of the course, two themes:
+
+\begin{itemize}
+
+\item how \textbf{cooperation} can arise in situations such as the Prisoner Dilemma, where
+defection is individually optimal but socially inefficient;
+
+\item how cooperation arose among \textbf{animals}, where free riding would seem individually
+beneficial (how can it be an outcome of evolution?).
+
+\end{itemize}
+
+\item Game theory applies to the animal world too, where agents cannot compute NE and are not
+even fully aware of why they do what they do.
+
+\item Today: \textbf{repeated games}, a first window on cooperation among the same (human)
+agents.
+
+\item ``Inspirational video'': the strange case of the puffer fish.
+
+\end{itemize}
+
+
+
+%=========================================================
+\section{Repeated Games}
+
+
+\begin{definition}
+
+\textbf{STAGE GAME AND SUPERGAME}
+
+Two players repeat a simultaneous-move game $G$ $T$ times, at time intervals $\tau$.
+
+\begin{itemize}
+
+\item The one-shot game: the \textbf{stage game}.
+
+\item The entire game: the \textbf{supergame} $G^T$.
+
+\end{itemize}
+
+\end{definition}
+
+
+\begin{center}
+\begin{tabular}{c|cc}
+$1 \backslash 2$ & C & D \\
+\hline
+C & (2,2) & (0,3) \\
+D & (3,0) & \underline{(1,1)} \\
+\end{tabular}
+\end{center}
+
+
+\begin{important}
+
+If players interact repeatedly, maybe they can be induced to \textbf{cooperate} rather than
+defect, by the \textbf{threat of punishment in later rounds}.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Discounting}
+
+
+Players value the payout of the current game more than future ones: \$1 today $>$ \$1
+tomorrow (impatience: tomorrow I could be dead; or I put the \$1 in the bank and get
+interest).
+
+
+\begin{definition}
+
+\textbf{DISCOUNT FACTOR $\delta$}
+
+$\delta = 0.8$: \$100 next period $=$ \$80 now. In general $x$ in $n$ periods is worth
+$\delta^n x$ now.
+
+\end{definition}
+
+
+\begin{formula}
+
+Players maximize the \textbf{present value}
+$\mathcal{P}_1 + \delta\mathcal{P}_2 + \dots + \delta^{T-1}\mathcal{P}_T$. Payout $x$ in
+every stage:
+
+\[
+x\sum_{i=1}^{T}\delta^{i-1} = x\,\frac{1-\delta^T}{1-\delta}
+\qquad
+x\sum_{i=1}^{\infty}\delta^{i-1} = \frac{x}{1-\delta}
+\]
+
+\end{formula}
+
+
+
+%=========================================================
+\section{Finitely Repeated Games}
+
+
+\textbf{PD repeated twice}: think backward. In the last stage the only NE is $(D,D)$; the
+first stage cannot affect it, so the first stage is also $(D,D)$. Same for $G^n$:
+\textbf{everybody always defects}; $\delta$ doesn't matter.
+
+
+\begin{definition}
+
+\textbf{PROPOSITION}
+
+If $G$ has a \textbf{unique NE} $\sigma^*$ and $T < \infty$, then $G^T$ has a \textbf{unique
+SPE}: each player plays her strategy in $\sigma^*$ at each stage.
+
+\end{definition}
+
+
+\begin{warning}
+
+With \textbf{more NE in the stage game}, SPE strategies in any period (except the last) need
+not coincide with any one-shot NE.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{PD with Punishment (PDP)}
+
+
+A \textbf{punishment} inflicts a cost on the opponent but also a (lower) cost on oneself.
+
+
+\begin{center}
+\begin{tabular}{c|ccc}
+$1 \backslash 2$ & C & D & P \\
+\hline
+C & (2,2) & (0,3) & (-2,0) \\
+D & (3,0) & \underline{(1,1)} & (-2,0) \\
+P & (0,-2) & (0,-2) & \underline{(-1,-1)} \\
+\end{tabular}
+\end{center}
+
+
+Two NE: $(D,D)$ and $(P,P)$. $(C,C)$ is not a NE, but \textbf{can be supported} (played in
+equilibrium) as part of a SPE if the game is played at least twice and players are patient
+enough.
+
+
+
+%=========================================================
+\section{PDP: Cooperation}
+
+
+\begin{formula}
+
+For $i = 1,2$:
+
+\[
+s^{(i)}_1 = C, \quad
+s^{(i)}_2 = \begin{cases} D & \text{if } a_1 = (C,C) \\ P & \text{otherwise} \end{cases}
+\]
+
+\end{formula}
+
+
+\begin{itemize}
+
+\item \textbf{Round 2}: against $D$ best is $D$, against $P$ best is $P$: a NE.
+
+\item \textbf{Round 1}, total payout (present value):
+
+\begin{itemize}
+
+\item $C$: $2 + \delta$;
+
+\item $D$: $3 - \delta$;
+
+\item $P$: $-\delta$.
+
+\end{itemize}
+
+\end{itemize}
+
+
+\begin{important}
+
+$C$ optimal if $2 + \delta \ge 3 - \delta$, i.e.\ $\boldsymbol{\delta \ge \frac{1}{2}}$.
+Defecting gains 1 today but loses 2 tomorrow ($2\delta$ today). The threat is credible:
+$(P,P)$ is a NE.
+
+\end{important}
+
+
+\begin{important}
+
+\textbf{Every strategy profile in which a NE (any) is played in every stage game is always a
+SPE}: $(D,D)$ or $(P,P)$ in each stage, in any combination.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Infinitely Repeated Games}
+
+
+\begin{definition}
+
+\textbf{PROPOSITION}
+
+An infinitely-repeated game usually has \textbf{more SPEs} than a finitely repeated one, and
+may have multiple SPEs \textbf{even if the stage game has one NE}.
+
+\end{definition}
+
+
+Playing the NE in every stage is still a SPE (PD: $(D,D)$ forever), but there are others.
+
+
+\begin{definition}
+
+\textbf{ONE-DEVIATION PRINCIPLE}
+
+In a \textbf{finitely-repeated game} or an \textbf{infinitely-repeated game with $\delta < 1$},
+a profile is a SPE iff no player can increase her profit by changing \textbf{one single}
+move in \textbf{any subgame}.
+
+\end{definition}
+
+
+
+%=========================================================
+\section{Grudger Strategy}
+
+
+\begin{formula}
+
+SPE of the infinitely-repeated PD if $\delta \ge \frac{1}{2}$:
+
+\[
+s^{(i)}_1 = C, \quad
+s^{(i)}_t = \begin{cases} C & \text{if } a_1 = \dots = a_{t-1} = (C,C) \\ D &
+\text{otherwise} \end{cases}
+\]
+
+\end{formula}
+
+
+Start with $C$; if anyone (including herself) ever plays $D$, both play $D$ forever.
+
+
+\textbf{On the path}: deviating at $t$ gives $(D,C)$, then $(D,D)$ forever:
+
+\[
+3 + \delta + \delta^2 + \dots = 2 + \frac{1}{1-\delta}
+\]
+
+Sticking to $C$: $2 + 2\delta + \dots = \frac{2}{1-\delta}$. Not profitable iff
+$\frac{1}{1-\delta} \ge 2$, i.e.\ $\delta \ge \frac{1}{2}$.
+
+
+\textbf{Off the path} (after $(C,D)$, $(D,C)$ or $(D,D)$, both play $D$): deviating to $C$
+gives $0 + \delta + \delta^2 + \dots = \frac{\delta}{1-\delta}$; sticking gives
+$\frac{1}{1-\delta} > \frac{\delta}{1-\delta}$. Not profitable $\rightarrow$ \textbf{SPE}.
+
+
+\begin{warning}
+
+The one-deviation principle requires checking \textbf{every subgame}, also \textbf{off the
+equilibrium path}: the punishment must be optimal too.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Tit for Tat}
+
+
+Other SPEs support cooperation, e.g.\ punishing with $D$ for a \textbf{finite number of
+periods} only.
+
+
+\begin{definition}
+
+\textbf{TIT FOR TAT}
+
+Start with $C$; then \textbf{copy what the other did in the last period}.
+
+\end{definition}
+
+
+\begin{itemize}
+
+\item If everybody sticks to it: always cooperation.
+
+\item One mistake ($D$ once): $(C,D)$, $(D,C)$, $(C,D)$\dots\ forever!
+
+\end{itemize}
+
+
+\begin{warning}
+
+In general \textbf{not a SPE}: after a deviation, better not to punish and stick to $(C,C)$.
+
+\end{warning}
+
+
+(Not on the slides) Punishing gives $3, 0, 3, \dots = \frac{3}{1-\delta^2}$; forgiving gives
+$\frac{2}{1-\delta}$: better iff $\delta > \frac{1}{2}$. Cooperation on the path needs
+$\delta \ge \frac{1}{2}$: both only at $\delta = \frac{1}{2}$.
+
+
+
+%=========================================================
+\section{Folk Theorem}
+
+
+\begin{definition}
+
+\textbf{FOLK THEOREM}
+
+In an infinitely repeated game, \textbf{any payout that is feasible and Pareto dominates a NE}
+can be sustained as a SPE \textbf{if players are patient enough}.
+
+\end{definition}
+
+
+First window on \textbf{cooperation} in a game that seems to privilege selfishness (PD:
+$(2,2)$ Pareto dominates $(1,1)$).
+
+
+\begin{formula}
+
+The game need not be infinite: the \textbf{end must not be fixed} (it can end with some
+probability each period, never with probability one). Discount $\beta$, continuation
+probability $\psi$:
+
+\[
+\mathcal{P}_1 + \beta\psi\mathcal{P}_2 + \beta^2\psi^2\mathcal{P}_3 + \dots
+\]
+
+$\Rightarrow$ $\delta = \beta\psi$: discount factor $\times$ ``survival probability''.
+
+\end{formula}
+
+
+
+%=========================================================
+\section{Weekly Summary}
+
+
+\begin{summary}
+
+\begin{itemize}
+
+\item Stage game $G$, supergame $G^T$; present value $x\frac{1-\delta^T}{1-\delta}$, or
+$\frac{x}{1-\delta}$ forever.
+
+\item Finite, unique stage NE $\Rightarrow$ unique SPE: repeat the NE (PD: always defect).
+
+\item Several stage NE (PDP): cooperate in round 1, then $D$ or $P$; SPE iff
+$\delta \ge \frac12$.
+
+\item Infinite: more SPEs; one-deviation principle; grudger is a SPE iff
+$\delta \ge \frac12$; Tit for Tat in general not.
+
+\item Folk theorem: Pareto-dominating payouts sustainable with patient players; random end:
+$\delta = \beta\psi$.
+
+\end{itemize}
+
+\end{summary}
+
+
+
+\end{multicols}
+
+
+\end{document}
