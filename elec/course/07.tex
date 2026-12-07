@@ -19,6 +19,8 @@ pour les transistors. \\
 \end{enumerate}
 \end{rembox}
 
+\slide{c07-02}{Les trois choses à retenir.}
+
 \section{La diode normale}
 
 \slide{c07-03}{Symbole et caractéristique : sens direct, sens inverse, zone Zener.}
@@ -79,6 +81,14 @@ Une diode, c'est un portillon à sens unique avec un ressort : dans le mauvais s
 passe ; dans le bon sens, il faut pousser d'abord d'environ 0,7\,V pour vaincre le ressort,
 et ensuite tout passe d'un coup.
 \end{goatbox}
+
+\begin{easybox}
+\textbf{Énoncé.} Une diode est en série avec $R = 1$\,k$\Omega$ sous $U_E = 5{,}7$\,V. Avec le
+modèle $U_j = 0{,}7$\,V, que valent la tension sur la diode, celle sur R et le courant ? \
+\textbf{Solution.} La diode conduit ($5{,}7 > 0{,}7$) : $U_D = 0{,}7$\,V, donc
+$U_R = 5{,}7 - 0{,}7 = 5$\,V et, par la loi d'Ohm, $I = \frac{5}{1000} = 5$\,mA. Si on
+double $U_E$ (11,4\,V), $I$ passe à 10,7\,mA, mais $U_D$ reste $\approx0{,}7$\,V.
+\end{easybox}
 
 \section{Circuit de base : pourquoi c'est impossible à calculer}
 
@@ -295,6 +305,18 @@ Une diode normale est un portillon à sens unique ; une Zener est un portillon �
 dans un circuit, elle coupe le haut du sinus à 0,7\,V et le bas à $-V_Z$ (ou l'inverse si on
 la retourne).
 \end{goatbox}
+
+\begin{easybox}
+\textbf{Énoncé.} Un sinus d'amplitude 10\,V attaque R puis une Zener $V_Z = 5{,}3$\,V montée
+dans le sens normal (sortie aux bornes de la Zener). Dessiner la sortie. \
+\textbf{Solution.} Trois zones :
+\begin{itemize}
+  \item $u_E > 0{,}7$\,V : la Zener conduit en direct, sortie \textbf{bloquée à 0,7\,V} ;
+  \item $-5{,}3 < u_E < 0{,}7$\,V : bloquée, \textbf{sortie = entrée} ;
+  \item $u_E < -5{,}3$\,V : effet Zener, sortie \textbf{bloquée à $-5{,}3$\,V}.
+\end{itemize}
+On obtient un sinus coupé à plat en haut (0,7\,V) et en bas ($-5{,}3$\,V).
+\end{easybox}
 
 \section{Exemple : deux Zener tête-bêche}
 

@@ -1,225 +1,458 @@
 % =========================================================
-\chapter{Récapitulatif général pour l'examen}
+\chapter{C08 --- Diodes, partie 2 : redresseurs et petits signaux}
 % =========================================================
 
-\begin{rembox}[title=Comment utiliser ce chapitre]
-Ce chapitre rassemble \textbf{tout le cours} en quelques pages : le fil conducteur, le
-formulaire complet, les méthodes pas à pas et les pièges classiques. Il ne contient rien de
-nouveau : chaque ligne renvoie à un chapitre (Cxx). La veille de l'examen, lire d'abord la
-boîte \og chèvre\fg{}, puis le formulaire, puis les méthodes.
+\slide[0.7]{c08-01}{Où on en est : la semaine dernière DC $\to$ AC, aujourd'hui redresseurs et AC + DC.}
+
+\begin{rembox}[title=En bref]
+\textbf{De quoi parle ce chapitre ?} Le chapitre sur les diodes est complété avec deux
+familles de montages :
+\begin{itemize}
+  \item \textbf{les redresseurs}, qui convertissent facilement des signaux sinusoïdaux (ceux du
+        secteur électrique) en signaux \textbf{continus} : beaucoup d'applications exigent des
+        grandeurs continues, et de nombreux circuits électroniques doivent être conditionnés
+        avec des signaux continus ;
+  \item \textbf{l'analyse AC--DC} : peu utile en pratique avec les diodes, c'est surtout le
+        \textbf{prélude à la méthode utilisée systématiquement avec les transistors}. L'aborder
+        avec la diode permet d'acquérir facilement la méthodologie.
+\end{itemize}
 \end{rembox}
 
-\begin{goatbox}[title=Tout le cours expliqué à une chèvre]
-L'électricité, c'est de l'eau : la \textbf{tension} est la hauteur, le \textbf{courant} le
-débit (C01). Une \textbf{résistance} est un tuyau étroit, un \textbf{condensateur} un
-réservoir, une \textbf{inductance} une lourde roue à eau (C02). L'eau ne disparaît jamais aux
-carrefours, et faire le tour de la montagne ramène à la même altitude : ce sont les deux lois
-de \textbf{Kirchhoff} (C02). Vue de l'extérieur, toute machine compliquée faite de ces pièces
-ressemble à une seule pile avec un seul tuyau (\textbf{Thévenin}) ou une seule pompe avec une
-fuite (\textbf{Norton}), et on peut étudier chaque source séparément puis additionner
-(\textbf{superposition}, C03). Quand l'eau va et vient comme une vague (\textbf{sinus}), les
-réservoirs et les roues deviennent des \og tuyaux\fg{} dont l'étroitesse dépend de la vitesse
-de la vague : ce sont les \textbf{impédances}, et le rapport sortie/entrée est la
-\textbf{fonction de transfert} (C04). On la dessine avec des règles droites sur du papier
-logarithmique : \textbf{Bode} (C05). Quand on ouvre le robinet d'un coup (\textbf{créneau}),
-le réservoir se remplit en exponentielle, 63\,\% après $\tau$, presque tout après $5\tau$
-(C06). Enfin la \textbf{diode} est un portillon à sens unique qui demande 0,7\,V pour
-s'ouvrir, et la \textbf{Zener} cède aussi dans l'autre sens à $V_Z$ (C07).
+\slide{c08-02}{Les trois choses à retenir.}
+
+\begin{rembox}[title=Les trois objectifs]
+\begin{enumerate}
+  \item \textbf{L'art du redressement (jusqu'au pont de Graetz)} : récupérer les alternances
+        positives d'un sinus, voire sa \textbf{valeur absolue} ; on passe en revue les montages
+        de base jusqu'au pont de Graetz, qui récupère l'énergie des \textbf{deux} alternances.
+  \item \textbf{De l'alternatif au continu stable} : l'un des exercices les plus complets du
+        semestre, une chaîne diode de redressement + condensateur de filtrage + résistance +
+        Zener qui transforme un sinus brut en une tension continue parfaitement stable.
+  \item \textbf{La polarisation et le modèle petit signal} : si on superpose un sinus à une
+        tension continue et que la diode reste \textbf{toujours passante}, la polarisation fixe
+        son point de fonctionnement et elle se comporte comme une simple \textbf{résistance
+        dynamique} pour les variations. Peu utile avec une diode, mais c'est la recette de
+        cuisine des transistors.
+\end{enumerate}
+\end{rembox}
+
+\section{Redressement simple alternance}
+
+\slide{c08-03}{Transformateur + diode + R : seules les alternances positives passent ($U_j = 0$).}
+
+\begin{defnbox}[title=Redresser]
+Le \textbf{redressement} est l'un des principaux domaines d'application des diodes. La source
+d'énergie la plus courante (le secteur) distribue des tensions \textbf{variables}, alors que
+beaucoup de dispositifs ont besoin de tensions \textbf{continues} : redresser, c'est convertir
+un signal alternatif en signal continu (première étape).
+\end{defnbox}
+
+\begin{propbox}[title={Le montage simple alternance}]
+\begin{itemize}
+  \item Un \textbf{transformateur} donne en sortie une tension proportionnelle à l'entrée (le
+        rapport des nombres de spires donne le rapport des tensions) ; alternative à l'entrée,
+        elle l'est aussi à la sortie. Pour l'analyse, on le remplace par une \textbf{source
+        simple $u_1$}.
+  \item Une diode est placée dans la boucle : elle ne laisse passer le courant que
+        \textbf{dans un sens}.
+  \item Aux bornes de R : $u_2$ \textbf{suit $u_1$ quand la diode est passante}, et vaut
+        \textbf{0 quand elle est bloquée}. La partie négative est éliminée.
+\end{itemize}
+Seul l'aspect qualitatif intéresse ici : on prend le modèle de diode \textbf{$U_j = 0$\,V}
+(caractéristique verticale à l'origine).
+\end{propbox}
+
+\begin{goatbox}
+La diode est un portillon à sens unique. Le sinus pousse l'eau tantôt dans un sens, tantôt
+dans l'autre : quand il pousse dans le bon sens, l'eau passe et on retrouve la bosse du sinus
+sur R ; quand il pousse dans le mauvais sens, le portillon se ferme et R ne voit rien. On garde
+une bosse sur deux.
 \end{goatbox}
 
-\section{Le fil conducteur du cours}
+\section{Redressement double alternance}
 
-\begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{p{0.08\linewidth}p{0.3\linewidth}p{0.52\linewidth}}
-\textbf{Ch.} & \textbf{Thème} & \textbf{Ce qu'il apporte} \\ \hline
-C00 & Introduction & mesurer/décider/agir ; analogique vs numérique ; linéarisation \\
-C01 & Signaux et sources & $U$, $I$, conventions, sources réelles, moyenne, efficace \\
-C02 & R, L, C, Kirchhoff & lois des composants, mailles/n\oe uds, Millman, Kennelly, équivalences \\
-C03 & Méthodes d'analyse & dipôles, Thévenin, Norton, superposition \\
-C04 & Impédances & complexes, $\underline Z$, fonction de transfert, filtres \\
-C05 & Bode & forme canonique, dB, asymptotes \\
-C06 & Impulsions & saut indiciel, continuité de $V_C$, formule magique \\
-C07 & Diodes & non-linéaire, droite de charge, modèles, Zener \\
-\end{tabular}
-\end{center}
+\slide{c08-04}{Transformateur à point milieu C : D1 conduit sur l'alternance positive, D2 sur la négative.}
 
-\section{Formulaire complet}
-
-\begin{thmbox}[title={Signaux et puissance (C01)}]
+\begin{propbox}[title={Double alternance avec point milieu}]
+La sortie du transformateur a trois points A, B et C : $V_{AB}$ est proportionnelle à $u_1$ et
+$V_{AC} = V_{CB}$ vaut la moitié de $V_{AB}$ (en valeur absolue).
 \begin{itemize}
-  \item $U = RI$ ; $P = UI$ ($>0$ : récepteur, $<0$ : source ; $U$ et $I$ de même sens
-        $\Rightarrow$ même signe).
-  \item Moyenne : $\frac1T\int_0^T v(t)\,dt$. Sinus redressé : $V_{MOY} = \frac{2A}{\pi}\approx0{,}636A$.
-  \item Efficace : $P_{EFF} = \frac1T\int_0^T p(t)\,dt = U_{EFF}I_{EFF} = \frac{U_{EFF}^2}{R}$ ;
-        sinus : $U_{EFF} = \frac{A}{\sqrt2}\approx0{,}707A$, $P_{EFF} = \frac{A^2}{2R}$.
-  \item Source de tension réelle : $U_0$ + $r_i$ série, $U_R = U_0\frac{R}{R + r_i}$.
-        Source de courant réelle : $I_0$ + $r_i$ parallèle, $I_R = I_0\frac{r_i}{R + r_i}$.
+  \item \textbf{$u_1 > 0$} : le courant devrait aller de A vers B, mais \textbf{D2 est en
+        inverse} sur ce chemin. Il passe donc de A vers C, par D1 et R : $u_2$ est
+        proportionnelle à $u_1$.
+  \item \textbf{$u_1 < 0$} : le courant devrait aller de B vers A, mais \textbf{D1 est en
+        inverse}. Il passe de B vers C, par D2 et R.
 \end{itemize}
-\end{thmbox}
+\textbf{Remarque fondamentale} : le courant I traverse \textbf{toujours R dans le même sens},
+donc $u_2$ garde le même signe : \textbf{$u_2$ est toujours positive} (c'est la valeur
+absolue du sinus).
+\end{propbox}
 
-\begin{thmbox}[title={Composants (C02, C04)}]
-\begin{center}
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{c|c|c|c|c}
- & $u(i)$ & $i(u)$ & $\underline Z$ & en sinus \\ \hline
-R & $Ri$ & $u/R$ & $R$ & en phase \\
-C & $\frac1C\int i\,dt$ & $C\frac{du}{dt}$ & $\frac1{j\omega C}$ & $i$ en avance de $\pi/2$ \\
-L & $L\frac{di}{dt}$ & $\frac1L\int u\,dt$ & $j\omega L$ & $u$ en avance de $\pi/2$ \\
-\end{tabular}
-\end{center}
-$q = Cu$. C : ouvert en continu ($\omega = 0$), court-circuit pour un saut ($\omega\to\infty$).
-\end{thmbox}
+\section{Le pont de Graetz}
 
-\begin{thmbox}[title={Assemblages (C02)}]
+\slide{c08-05}{Pont de diodes : la paire verte conduit si $u_1 > 0$, la paire rouge si $u_1 < 0$.}
+
+\begin{thmbox}[title={Pont de Graetz (redresseur en pont monophasé)}]
+La double alternance avec un transformateur \og traditionnel\fg{} (sans point milieu) et
+\textbf{4 diodes}. Elles forment deux chemins pour le courant :
 \begin{itemize}
-  \item $R$, $L$ : série $R_1 + R_2$ ; parallèle $\frac{R_1R_2}{R_1 + R_2}$.
-        $C$ : parallèle $C_1 + C_2$ ; série $\frac{C_1C_2}{C_1 + C_2}$.
-  \item Mailles : $\sum U = 0$. N\oe uds : $\sum I_{entrants} = \sum I_{sortants}$.
-  \item Diviseur : $v_{R2} = v_{IN}\frac{R_2}{R_1 + R_2}$ (aussi avec $\underline Z$).
-  \item Millman : $V_X = \frac{\sum V_i/R_i + \sum I}{\sum 1/R_i}$.
-  \item Kennelly : $R_A = \frac{R_{AB}R_{AC}}{R_{AB} + R_{AC} + R_{BC}}$ ;
-        $R_{BC} = \frac{R_AR_B + R_AR_C + R_BR_C}{R_A}$.
-  \item RC : $v_{IN} = v + RC\frac{dv}{dt}$. RLC : $C\frac{dv_{IN}}{dt} = i + RC\frac{di}{dt} + LC\frac{d^2i}{dt^2}$.
+  \item si $u_1 > 0$, le courant passe par les \textbf{deux diodes vertes} ;
+  \item si $u_1 < 0$, il passe par les \textbf{deux diodes rouges}.
 \end{itemize}
+Dans les deux cas le courant traverse R \textbf{toujours dans le même sens} : $u_2$ a toujours
+le même signe. On récupère l'énergie des \textbf{deux alternances}.
 \end{thmbox}
 
-\begin{thmbox}[title={Thévenin / Norton (C03)}]
+\begin{goatbox}
+Le pont de Graetz, c'est un rond-point avec quatre portillons à sens unique, placés de façon
+que, d'où que vienne la voiture, elle traverse toujours le parking R dans le même sens. Le
+sinus a beau changer de sens, la sortie ne voit que des bosses vers le haut.
+\end{goatbox}
+
+\begin{easybox}
+\textbf{Énoncé.} Un sinus $u_1$ d'amplitude 10\,V (période 20\,ms) attaque un redresseur.
+Modèle $U_j = 0$. Dessiner $u_2$ et donner son maximum, (a) en simple alternance, (b) avec le
+pont de Graetz. \\
+\textbf{Solution.}
+(a) De 0 à 10\,ms, $u_1 > 0$ : la diode conduit, $u_2 = u_1$ (une bosse qui monte à
+\textbf{10\,V}). De 10 à 20\,ms, $u_1 < 0$ : la diode est bloquée, $u_2 = 0$. Une bosse toutes
+les 20\,ms. \\
+(b) De 0 à 10\,ms, la paire verte conduit : $u_2 = u_1$. De 10 à 20\,ms, la paire rouge conduit
+et le courant traverse R dans le même sens : $u_2 = -u_1 = |u_1|$. Une bosse de \textbf{10\,V}
+toutes les 10\,ms. \\
+\emph{Pour aller plus loin} (pas dans les slides) : avec $U_j = 0{,}7$\,V, le maximum vaut
+$10 - 0{,}7 = 9{,}3$\,V en simple alternance, et $10 - 2\times0{,}7 = 8{,}6$\,V avec le pont,
+car le courant traverse deux diodes à chaque alternance.
+\end{easybox}
+
+\section{Redressement et filtrage}
+
+\slide{c08-06}{Le condensateur se charge jusqu'au sommet, puis se décharge dans R : il reste une ondulation $\Delta U$.}
+
+\begin{propbox}[title={Le filtrage par un condensateur}]
+Le redressement n'est qu'une étape ; le \textbf{filtrage} est la seconde : pour extraire la
+composante continue, on ajoute une \textbf{capacité de filtrage C}.
 \begin{itemize}
-  \item $V_{TH}$ = tension à vide ; $I_{NO}$ = courant de court-circuit ;
-        $R_{IN}$ = résistance vue des bornes, sources éteintes ; $V_{TH} = R_{IN}I_{NO}$.
-  \item Éteindre : source de tension $\to$ fil ; source de courant $\to$ circuit ouvert.
-  \item Source linéaire : $U = U_0 - R_SI$ $\Leftrightarrow$ $U = R_PI_{CC} - R_PI$ ;
-        équivalentes si $R_S = R_P = R$ et $U_0 = RI_{CC}$.
+  \item Quand la diode conduit, C se \textbf{charge} au rythme de $u_{IN}$.
+  \item Dès que $u_{IN}$ redescend après son sommet, C devrait se décharger : à travers la
+        diode c'est impossible (elle conduirait en inverse), donc C se \textbf{décharge à
+        travers R} (R est choisie selon la décharge souhaitée).
+  \item Quand $u_{IN}$ remonte au-dessus de la tension de C, la charge reprend jusqu'au
+        sommet, et ainsi de suite.
 \end{itemize}
-\end{thmbox}
+On n'obtient pas un continu parfait mais une \textbf{ondulation} $\Delta U$, dont l'amplitude
+dépend de la période du signal, de C et de R.
+\end{propbox}
 
-\begin{thmbox}[title={Complexes et filtres (C04)}]
-\begin{itemize}
-  \item $M = x + jy = \rho e^{j\theta}$, $\rho = \sqrt{x^2 + y^2}$,
-        $\theta = \arctan\frac{y}{x}$ ($+\pi$ si $x<0$). $j^2 = -1$, $1/j = -j$.
-  \item Produit : $\rho_1\rho_2$, $\theta_1 + \theta_2$. Rapport : $\rho_1/\rho_2$,
-        $\theta_1 - \theta_2$.
-  \item Passe-bas : $\frac1{1 + j\omega RC}$, $|H| = \frac1{\sqrt{1 + (\omega RC)^2}}$,
-        $\varphi = -\arctan\omega RC$.
-  \item Passe-haut : $\frac{j\omega RC}{1 + j\omega RC}$, $|H| = \frac{\omega RC}{\sqrt{1 + (\omega RC)^2}}$,
-        $\varphi = \frac\pi2 - \arctan\omega RC$.
-\end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Bode (C05)}]
-\begin{itemize}
-  \item $|H|_{dB} = 20\log|H|$ ; $\times10\to+20$\,dB, $\times2\to+6$\,dB,
-        $1/\sqrt2\to-3$\,dB.
-  \item Forme canonique $K\cdot\frac{\prod(j\omega/\omega_Z)(1 + j\omega/\omega_Z)}{\prod(j\omega/\omega_P)(1 + j\omega/\omega_P)}$ ;
-        les dB et les phases s'additionnent.
-  \item Zéro $1 + j\omega/\omega_Z$ : $+20$\,dB/déc après $\omega_Z$ ; phase $0\to90\ensuremath{^\circ}$ de
-        $0{,}1\omega_Z$ à $10\omega_Z$. Pôle : $-20$\,dB/déc, $0\to-90\ensuremath{^\circ}$. Erreurs : 3\,dB,
-        $5{,}7\ensuremath{^\circ}$.
-  \item $j\omega/\omega_Z$ : $+20$\,dB/déc partout, $+90\ensuremath{^\circ}$. $K<0$ : phase $\pi$.
-\end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Impulsions (C06)}]
-\begin{itemize}
-  \item $V(t) = V(0) + (V(\infty) - V(0))\left(1 - e^{-t/\tau}\right)$, $\tau = RC$ ($R$ vue
-        par C, sources éteintes).
-  \item 63\,\% en $\tau$ ; $>99\,\%$ en $5\tau$ ; $>99{,}9\,\%$ en $7\tau$ ; pente initiale
-        $1/\tau$.
-  \item Continuité : $\Delta V_A = \Delta V_B$ aux bornes de C lors d'un saut.
-  \item Passe-bas : $V_C = V_0(1 - e^{-t/\tau})$ ; passe-haut : $V_B = V_0e^{-t/\tau}$.
-\end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Diodes (C07)}]
-\begin{itemize}
-  \item $I_D = I_S(e^{U_D/nU_T} - 1)$, $U_T = 26$\,mV (27\ensuremath{^\circ}C), $1<n<2$.
-  \item Droite de charge : $I = \frac{U_E - U_D}{R}$ ; point de repos = intersection.
-  \item Modèle : passante $\to$ $U_j = 0{,}7$\,V et $I = \frac{U_E - U_j}{R}$ ; bloquée
-        $\to$ circuit ouvert. Zener : conduit aussi en inverse à $-V_Z$.
-\end{itemize}
-\end{thmbox}
-
-\section{Les méthodes pas à pas}
-
-\begin{exbox}[title={Résoudre un circuit en continu (C02, C03)}]
+\begin{thmbox}[title={Calcul de l'ondulation résiduelle (ordre de grandeur)}]
+Deux approximations \og très osées\fg{}, qui \textbf{maximisent} l'ondulation (en réalité
+elle sera moindre) :
 \begin{enumerate}
-  \item Flécher courants et tensions (convention : même sens $\Rightarrow$ même signe).
-  \item Simplifier ce qui est en série/parallèle (\textbf{sans jamais avaler la charge
-        étudiée}) ; Kennelly si c'est bloqué.
-  \item Une seule tension de n\oe ud cherchée $\to$ \textbf{Millman}. Plusieurs sources
-        $\to$ \textbf{superposition} ou \textbf{Thévenin/Norton} en alternance (parallèle
-        $\to$ Norton, série $\to$ Thévenin).
-  \item Sinon, Kirchhoff : équations \textbf{indépendantes} (mailles sans source de
-        courant, n\oe uds sans source de tension).
+  \item on remplace l'exponentielle décroissante par un \textbf{segment de droite}
+        (tension linéaire, comme si $I$ était constant, égal à sa valeur moyenne $I_{MOY}$) ;
+  \item on assimile la durée de décharge $T_1$ à la \textbf{période T}.
 \end{enumerate}
+\[ I_{MOY} = C\frac{\Delta U}{\Delta T},\ \Delta T = T = T_1 \qquad\text{et}\qquad
+   I_{MOY} = \frac{U_{MOY}}{R} \qquad\Longrightarrow\qquad
+   \boxed{\frac{\Delta U}{U_{MOY}} = \frac{T_1}{RC}} \]
+L'erreur est \textbf{par excès} ($T_1 < T$ : le $\Delta U$ réel est plus petit que la valeur
+approchée).
+\end{thmbox}
+
+\begin{goatbox}
+Le condensateur est un réservoir qu'on remplit à chaque bosse et qui se vide doucement dans R
+entre deux bosses. Si le réservoir est gros (C grand) et le robinet de sortie étroit (R grand),
+le niveau baisse à peine : la sortie est presque continue. L'ondulation, c'est juste
+\og de combien le niveau baisse entre deux remplissages\fg{}.
+\end{goatbox}
+
+\begin{easybox}
+\textbf{Énoncé.} Après redressement simple alternance, la tension filtrée vaut environ
+$U_{MOY} = 10$\,V. $R = 1$\,k$\Omega$, $C = 1000\,\mu$F, $T = 20$\,ms. Ondulation ? \\
+\textbf{Solution.} $RC = 1000\times1000\cdot10^{-6} = 1$\,s. Avec $T_1\approx T$ :
+\[ \Delta U = U_{MOY}\frac{T}{RC} = 10\times\frac{0{,}02}{1} = 0{,}2\text{ V} \]
+La sortie oscille d'environ 0,2\,V autour de 10\,V : presque continue. Avec
+$C = 100\,\mu$F, $RC = 0{,}1$\,s et $\Delta U = 2$\,V : dix fois plus d'ondulation.
+\end{easybox}
+
+\section{Stabilisation de tension par diode Zener}
+
+\slide{c08-07}{Redresseur + C + R + Zener : $V_0 = V_Z$ et $I_1 = I_Z + I_L$.}
+
+\begin{thmbox}[title={Le principe}]
+On observe \textbf{$V_0 = V_Z$} et \textbf{$I_1 = I_Z + I_L$} (loi des n\oe uds). Les
+ondulations disparaissent à la sortie, à deux conditions :
+\begin{enumerate}
+  \item la tension en amont (aux bornes de C) doit rester \textbf{supérieure à $V_Z$} : la
+        décharge de C doit être assez lente pour qu'il se recharge avant d'atteindre $V_Z$ ;
+  \item pour fonctionner en mode Zener, la diode a besoin d'un \textbf{courant minimal
+        $I_{Z\min}$} (donné par le fabricant). Le courant de décharge de C se partage entre la
+        Zener et la charge $R_L$ : il faut qu'il en reste assez pour la Zener. C'est la
+        résistance R qui fixe ce courant.
+\end{enumerate}
+\textbf{Calcul de R} : $I_Z\ge I_{Z\min}$ dans le cas \textbf{le plus défavorable}, quand
+\textbf{simultanément} $V_C = V_{C,\min}$ et $I_L = I_{L,\max}$ (plus petite $R_L$) :
+\[ \boxed{R = \frac{V_{C,\min} - V_Z}{I_{Z\min} + I_{L,\max}}} \]
+\end{thmbox}
+
+\begin{goatbox}
+La Zener est un trop-plein : elle garde la sortie exactement à $V_Z$ en avalant le courant en
+trop. Mais un trop-plein ne marche que s'il y a toujours un peu d'eau qui déborde
+($I_{Z\min}$). Le pire moment, c'est quand l'entrée est au plus bas et que la charge boit le
+plus : il faut choisir R pour qu'à ce moment-là il reste encore $I_{Z\min}$ pour la Zener.
+\end{goatbox}
+
+\begin{easybox}
+\textbf{Énoncé.} $V_{C,\min} = 12$\,V, $V_Z = 5$\,V, $I_{Z\min} = 10$\,mA, la charge consomme
+de 0 à 60\,mA. Calculer R. \\
+\textbf{Solution.} Pire cas : $V_C = 12$\,V et $I_L = 60$\,mA. Il faut
+$I_1 = I_{Z\min} + I_{L,\max} = 70$\,mA à travers R, sous $12 - 5 = 7$\,V :
+\[ R = \frac{7}{0{,}070} = 100\ \Omega \]
+Vérification : si la charge consomme moins, il passe plus de courant dans la Zener (jamais
+moins de 10\,mA), et la sortie reste à 5\,V.
+\end{easybox}
+
+\section{L'exemple le plus complexe du semestre}
+
+\slide{c08-08}{$v_{IN}$ = 12\,V efficaces, $I_{Z\min} = 5$\,mA, $I_L = 0$ à 50\,mA, $V_0 = V_Z = 10$\,V, $v_C(t) > 14$\,V.}
+
+\begin{exbox}[title={Énoncé et ce que dit le cours}]
+On veut en permanence $v_C(t) > 14$\,V. (1) Dessiner $v_1(t)$, $v_C(t)$ et $V_0$ sur le même
+graphique. (2) Calculer R. (3) Calculer la capacité de filtrage. (4) Calculer $I_{Z\max}$, puis
+la puissance instantanée maximale dans la Zener et dans R. \\
+Le cours : le courant de décharge doit être au minimum $I_{Z\min} + I_{L\max}$ ; le cas le plus
+contraignant est la plus petite tension aux bornes de R :
+$v_{C\min} - V_Z = 14 - 10 = 4$\,V. On en déduit R, puis C pour garantir $v_{C\min} = 14$\,V.
 \end{exbox}
 
-\begin{exbox}[title={Trouver un modèle de Thévenin (C03)}]
-\begin{enumerate}
-  \item Retirer la charge. $V_{TH}$ = tension à vide entre les bornes.
-  \item Éteindre toutes les sources ; $R_{IN}$ = résistance vue des bornes.
-  \item (Ou $I_{NO}$ en court-circuit, puis $R_{IN} = V_{TH}/I_{NO}$.)
-  \item Remettre la charge : $V_L = V_{TH}\frac{R_L}{R_L + R_{IN}}$.
-\end{enumerate}
+\begin{exbox}[title={Solution proposée (calculs ajoutés avec les méthodes du cours, pas dans les slides)}]
+Hypothèses : redressement simple alternance, secteur à 50\,Hz ($T = 20$\,ms), modèle
+$U_j = 0{,}7$\,V. \\
+\textbf{1.} $v_1$ est un sinus d'amplitude $12\sqrt2\approx17$\,V. $v_C$ monte avec $v_1$
+jusqu'à $17 - 0{,}7\approx16{,}3$\,V, puis descend presque linéairement jusqu'à 14\,V au plus
+bas, avant la bosse suivante. $V_0$ est une droite horizontale à 10\,V. \\
+\textbf{2.} $R = \dfrac{14 - 10}{5 + 50\text{ mA}} = \dfrac{4}{0{,}055}\approx73\ \Omega$. \\
+\textbf{3.} C se décharge d'au plus $\Delta U = 16{,}3 - 14 = 2{,}3$\,V pendant $\approx T$. Le
+courant qui sort de C vaut $I_1 = (v_C - 10)/R$, au plus $(16{,}3 - 10)/73\approx87$\,mA ; en
+le prenant constant (cas défavorable) :
+$C = \dfrac{I\,T}{\Delta U} = \dfrac{0{,}087\times0{,}02}{2{,}3}\approx750\,\mu$F. \\
+\textbf{4.} $I_{Z\max}$ quand $v_C$ est maximale et que la charge ne consomme rien
+($I_L = 0$) : $I_{Z\max} = I_{1\max}\approx87$\,mA. Puissances instantanées maximales :
+$P_Z = V_Z I_{Z\max} = 10\times0{,}087\approx0{,}87$\,W ;
+$P_R = \dfrac{(16{,}3 - 10)^2}{73}\approx0{,}54$\,W.
 \end{exbox}
 
-\begin{exbox}[title={Fonction de transfert et Bode (C04, C05)}]
-\begin{enumerate}
-  \item Limites physiques : $\omega\to0$ (C ouvert, L fil), $\omega\to\infty$ (C fil, L
-        ouvert) : que vaut la sortie ? (passe-bas, passe-haut, passe-bande\ldots)
-  \item Remplacer par les impédances ; diviseur ou Millman $\to$ $\underline H(j\omega)$.
-  \item Mettre sous \textbf{forme canonique} ; repérer $K$, zéros, pôles ; trier les
-        pulsations.
-  \item Tracer chaque terme (module puis phase), additionner intervalle par intervalle.
-  \item Vérifier la cohérence avec l'étape 1.
-\end{enumerate}
-\end{exbox}
+\section{Étude dynamique de la diode : superposition DC + AC}
 
-\begin{exbox}[title={Signal carré sur un circuit RC (C06)}]
-\begin{enumerate}
-  \item $\tau$ : éteindre la source, résistance vue par C, $\tau = R_{vue}C$ ; comparer
-        $5\tau$ à la durée d'un palier.
-  \item Juste après un saut : état d'avant (DC) + effet du saut avec C en court-circuit
-        (AC) ; la tension aux bornes de C ne change pas.
-  \item Juste avant le saut suivant (si $>5\tau$) : C ouvert, diviseurs résistifs. Sinon
-        formule magique avec le temps réel.
-  \item Relier les points par des exponentielles de constante $\tau$.
-\end{enumerate}
-\end{exbox}
+\slide{c08-09}{Le théorème de superposition sépare DC et AC, mais l'ordre n'est pas arbitraire.}
 
-\begin{exbox}[title={Circuit à diodes (C07)}]
-\begin{enumerate}
-  \item Supposer chaque diode passante ($U_j$) ou bloquée (ouverte).
-  \item Calculer avec les lois linéaires ; le courant par la \textbf{loi d'Ohm}.
-  \item Vérifier les hypothèses (courant dans le bon sens / tension sous le seuil) ; sinon
-        changer d'hypothèse.
-  \item Pour un sinus en entrée : chercher les seuils d'entrée où chaque diode bascule,
-        dessiner la sortie zone par zone (écrêtage).
-\end{enumerate}
-\end{exbox}
-
-\section{Les pièges classiques}
-
-\begin{warnbox}[title=À ne pas oublier le jour de l'examen]
+\begin{propbox}[title={Deux phénomènes, dans un ordre précis}]
+L'étude dynamique de la diode superpose :
 \begin{itemize}
-  \item \textbf{Terre $\neq$ masse} ; un potentiel se donne toujours par rapport à une
-        référence.
-  \item \textbf{Amplitude $\neq$ valeur efficace} (facteur $\sqrt2$) ; moyenne du redressé
-        ($2A/\pi$) $\neq$ efficace ($A/\sqrt2$).
-  \item \textbf{C} se combine à l'envers de R (en parallèle, on additionne).
-  \item Ne pas fusionner la \textbf{charge} qu'on étudie.
-  \item Pas de source de courant dans une \textbf{maille}, pas de source de tension sur un
-        \textbf{n\oe ud} utilisé.
-  \item Millman : la résistance reliée à la masse reste au \textbf{dénominateur} ; celle en
-        série avec une source de courant \textbf{disparaît}.
-  \item Éteindre une source : tension $\to$ \textbf{fil}, courant $\to$ \textbf{trou}.
-  \item Argument : \textbf{$+\pi$ si la partie réelle est négative}.
-  \item Bode : la phase d'un terme du premier ordre s'étale sur \textbf{deux décades} ; un
-        $K$ négatif ajoute $\pi$.
-  \item Saut : la tension aux bornes de C \textbf{ne saute pas} ; $\tau$ = R \textbf{vue par
-        C} (pas forcément une seule résistance).
-  \item Diode : jamais $U_j$ dans l'\textbf{exponentielle} ; toujours vérifier l'état
-        supposé.
+  \item un phénomène \textbf{statique} (équivalent DC) qui place la diode dans un certain état
+        (son \textbf{conditionnement}) ;
+  \item un phénomène \textbf{dynamique} (AC) dont le comportement \textbf{dépend} de ce
+        conditionnement.
 \end{itemize}
+Le théorème de superposition sépare l'analyse AC et DC, \textbf{mais l'ordre de l'analyse
+n'est pas arbitraire}. Exemple de la corde de guitare : (1) la tension de la corde (DC) fixe la
+nature du son ; (2) le \og doigt\fg{} (AC) contrôle la puissance ; au final, on superpose les
+deux pour obtenir le son voulu.
+\end{propbox}
+
+\section{Observations avec les petits signaux}
+
+\slide{c08-10}{$U_{E0}$ seul : $U_D = U_j$. Avec $u_{E1}(t)$ : $U_D = U_j + u_D(t)$, de très faible amplitude.}
+
+\begin{propbox}[title={Ce qu'on observe}]
+On superpose un continu $U_{E0}$ et un sinus $u_{E1}(t)$, de façon que la diode \textbf{conduise
+tout le temps} : $U_{E0} + u_{E1}(t) > U_j$ en permanence (limite inférieure de $U_E > U_j$).
+\begin{itemize}
+  \item $U_{E0}$ seul : $U_D = U_j$ ;
+  \item avec $u_{E1}(t)$ : $U_D = U_j + u_D(t)$, de \textbf{très faibles variations} centrées
+        autour de $\approx0{,}7$\,V ;
+  \item $u_{E1}(t)$ seul : la même chose que l'analyse grands signaux (écrêtage, C07).
+\end{itemize}
+On peut séparer les composantes : en DC, la sortie vaut toujours $\approx U_j$ quel que soit
+$U_{E0}$ ; en AC, $u_D(t)$ est \textbf{proportionnelle} à $u_{E1}(t)$ mais bien plus petite,
+comme un \textbf{diviseur résistif de rapport très faible}. Pourquoi ces variations, et
+pourquoi si faibles ?
+\end{propbox}
+
+\slide{c08-11}{Diviseur résistif : l'ordre est arbitraire. Diode : le continu donne $U_j$, les variations sont divisées.}
+
+\begin{propbox}[title={Comparaison avec le diviseur résistif}]
+\begin{itemize}
+  \item Diviseur : en DC $U_{R20} = U_{E0}\frac{R_2}{R_1 + R_2}$, en AC
+        $u_{R21}(t) = u_{E1}(t)\frac{R_2}{R_1 + R_2}$ ; DC et AC sont indépendants, l'ordre de
+        l'analyse est arbitraire.
+  \item Diode : \textbf{pas de similitude en DC} (toujours $U_j$ quand elle conduit), mais elle
+        semble se comporter \textbf{comme une résistance pour l'AC} ($u_D$ proportionnelle à
+        $u_{E1}$).
+\end{itemize}
+\end{propbox}
+
+\slide{c08-12}{Le diviseur résistif, directement ou par superposition.}
+
+\begin{thmbox}[title={Vision analytique via les résistances}]
+\[ U_S = U_E\frac{R_2}{R_1 + R_2},\quad U_E = U_{E0} + U_{E1}\sin\omega t
+   \;\Rightarrow\; U_S = (U_{E0} + U_{E1}\sin\omega t)\frac{R_2}{R_1 + R_2} \]
+Ou, par superposition : $U_{S0} = U_{E0}\frac{R_2}{R_1 + R_2}$,
+$U_{S1} = U_{E1}\sin\omega t\,\frac{R_2}{R_1 + R_2}$ et $U_S = U_{S0} + U_{S1}$. C'est cette
+méthode en deux étapes qu'on va exploiter pour la diode.
+\end{thmbox}
+
+\slide{c08-13}{Avec l'exponentielle et un sinus : impossible à résoudre ; avec $U_j$ : les variations disparaissent.}
+
+\begin{warnbox}[title={Pourquoi il faut un nouveau modèle}]
+\[ U_D = U_E - R_1 I = U_E - R_1 I_S\,e^{\frac{U_D}{nU_T}},\qquad U_E = U_{E0} + U_{E1}\sin\omega t \]
+Exponentielle + sinus : équation \textbf{transcendante}, impossible à résoudre. Et avec le
+modèle $U_D = U_j$, les variations \textbf{n'apparaissent pas}. Il faut donc :
+\begin{enumerate}
+  \item un \textbf{nouveau modèle} pour les variations (basé sur l'observation) ;
+  \item le \textbf{théorème de superposition}, selon un \textbf{ordre systématique : DC puis
+        AC} (le DC conditionne la diode).
+\end{enumerate}
 \end{warnbox}
+
+\section{La résistance différentielle de la diode}
+
+\slide{c08-14}{Trois droites de charge parallèles ; la tangente au point de repos épouse l'exponentielle.}
+
+\begin{thmbox}[title={Résistance différentielle $r_D$}]
+L'entrée balaie $U_{EMIN} = U_{E0} - \hat U_{E1}$ à $U_{EMAX} = U_{E0} + \hat U_{E1}$, autour
+de la tension de repos $U_{E0}$. À ces trois tensions correspondent trois \textbf{droites de
+charge parallèles} (même résistance, même pente) qui coupent l'exponentielle : chaque
+intersection donne courant et tension. La \textbf{tangente} au point de repos épouse
+l'exponentielle sur un petit intervalle ; sa pente a la dimension I/U, une
+\textbf{conductance} :
+\[ \left.\frac{dI}{dU}\right|_{I_0} = \left.\frac{I_S\,e^{U_D/nU_T}}{nU_T}\right|_{I_0}
+   = \frac{I_0}{nU_T} = \frac1{r_D}
+   \qquad\Longrightarrow\qquad \boxed{r_D = \frac{nU_T}{I_0}} \]
+Pour de \textbf{faibles variations}, la diode se comporte comme une résistance $r_D$ :
+$\frac{\Delta I}{\Delta U} = \frac{i_D(t)}{u_D(t)}$.
+\end{thmbox}
+
+\begin{goatbox}
+Vue de très près, une courbe ressemble à une droite (comme la Terre paraît plate quand on est
+dessus). Si on bouge à peine autour du point de repos, la diode se comporte donc comme une
+résistance, dont la valeur est l'inverse de la pente à cet endroit. Et comme la courbe est très
+raide là où passe beaucoup de courant, cette résistance est toute petite : plus $I_0$ est grand,
+plus $r_D$ est petit.
+\end{goatbox}
+
+\slide{c08-15}{On sépare un graphe DC (point de repos) et un graphe AC (variations autour du point de polarisation).}
+
+\begin{propbox}[title={Interprétation graphique DC + AC}]
+\begin{itemize}
+  \item \textbf{Graphe DC} : droite de charge + exponentielle $\to$ point de repos
+        $(U_{D0}, I_0)$. Comme $U_{D0}\approx U_j$, on peut s'en passer et prendre directement
+        le modèle $U_j$ pour calculer $I_0$, qui conditionne la diode.
+  \item \textbf{Graphe AC} (changement de référentiel, idem superposition) : la diode est
+        remplacée par son modèle pour les variations ($r_D = nU_T/I_0$) ; on calcule
+        l'amplitude des variations à ses bornes.
+\end{itemize}
+\textbf{La composante AC est conditionnée par la composante DC.}
+\end{propbox}
+
+\section{La recette de cuisine}
+
+\slide{c08-16}{DC = polarisation (modèle $U_j$) ; AC = variations petits signaux (modèle $r_D$).}
+
+\begin{thmbox}[title={Recette : DC = polarisation, AC = variations petits signaux}]
+\begin{enumerate}
+  \item \textbf{Polarisation} (schéma DC, sources variables éteintes) : $U_{D0} = U_j = 0{,}7$\,V
+        et $I_0 = \dfrac{U_{E0} - U_j}{R_1}$ ;
+  \item \textbf{résistance différentielle} : $r_D = \dfrac{nU_T}{I_0}$ ;
+  \item \textbf{variations} (schéma AC, source continue éteinte, diode remplacée par $r_D$) :
+        \[ u_{S1}(t) = u_{E1}(t)\frac{r_D}{r_D + R_1} \]
+\end{enumerate}
+\end{thmbox}
+
+\begin{easybox}
+\textbf{Énoncé.} $U_E = 3{,}3 + 1\cdot\sin\omega t$ [V], $R_1 = 1$\,k$\Omega$, $n = 1$,
+$U_T = 26$\,mV, $U_j = 0{,}7$\,V. Amplitude des variations aux bornes de la diode ? \\
+\textbf{Solution.} La diode conduit toujours ($3{,}3 - 1 = 2{,}3$\,V $> 0{,}7$\,V).
+\begin{enumerate}
+  \item DC : $I_0 = \frac{3{,}3 - 0{,}7}{1000} = 2{,}6$\,mA.
+  \item $r_D = \frac{1\times0{,}026}{0{,}0026} = 10\ \Omega$.
+  \item AC : diviseur $r_D$ / $R_1$ : $\hat u_D = 1\times\frac{10}{10 + 1000}\approx0{,}0099$\,V,
+        soit \textbf{environ 10\,mV}.
+\end{enumerate}
+Sur la diode : $0{,}7$\,V continu $+$ un petit sinus de 10\,mV. L'entrée variait de 1\,V, la
+diode de 10\,mV : elle \textbf{atténue} fortement les variations.
+\end{easybox}
+
+\section{Applications numériques}
+
+\slide{c08-17}{$U_E = 4{,}6 + 3\sin\omega t$, $n = 1{,}5$, $R_1 = 1$\,k$\Omega$ : $r_D = 10\,\Omega$, 30\,mV.}
+
+\begin{exbox}[title={Application numérique du cours}]
+$U_E = 4{,}6 + 3\sin\omega t$ [V], $n = 1{,}5$, $U_T = 26$\,mV, $R_1 = 1$\,k$\Omega$ :
+\[ I_0 = \frac{4{,}6 - 0{,}7}{1000} = 3{,}9\text{ mA},\quad
+   r_D = \frac{1{,}5\times0{,}026}{0{,}0039} = 10\ \Omega,\quad
+   u_{S1} = 3\sin\omega t\,\frac{10}{1010}\approx30\cdot10^{-3}\sin\omega t \]
+Un sinus de \textbf{30\,mV} d'amplitude à la sortie.
+\end{exbox}
+
+\slide{c08-18}{$U_E = 15 + 3\sin\omega t$ : 8,2\,mV ($n = 1{,}5$), 6,6\,mV ($n = 1{,}2$), 5,4\,mV ($n = 1$).}
+
+\begin{exbox}[title={Avec plusieurs valeurs de $n$ ($U_E = 15 + 3\sin\omega t$, $R_1 = 1$\,k$\Omega$)}]
+$I_0 = (15 - 0{,}7)/1000 = 14{,}3$\,mA dans les trois cas.
+\begin{center}
+\begin{tabular}{c|c|c}
+$n$ & $r_D = nU_T/I_0$ & amplitude de $u_{S1}$ \\ \hline
+1,5 & 2,73\,$\Omega$ & 8,2\,mV \\
+1,2 & 2,2\,$\Omega$ & 6,6\,mV \\
+1 & 1,81\,$\Omega$ & 5,4\,mV \\
+\end{tabular}
+\end{center}
+Plus $I_0$ est grand, plus $r_D$ est petit et plus les variations sont écrasées.
+\end{exbox}
+
+\section{Les limites des signaux de la source}
+
+\slide{c08-19}{Grandes variations : la tangente ne colle plus à l'exponentielle.}
+
+\begin{warnbox}[title={Limite 1 : variations trop grandes}]
+Les variations doivent rester \textbf{faibles} pour assimiler la diode à une résistance. Si
+elles deviennent importantes, la tangente au repos et l'exponentielle ne se confondent plus : la
+résistance $r_D$ n'approxime plus correctement la diode.
+\end{warnbox}
+
+\slide{c08-20}{Amplitude trop grande : quand $U_E < U_j$, la diode ne conduit plus.}
+
+\begin{warnbox}[title={Limite 2 : amplitude beaucoup trop grande}]
+Plus grave : si $U_E = U_{E0} + u_{E1}(t)$ devient inférieure à $U_j$, la diode \textbf{ne
+conduit plus} pendant ces instants. Les calculs précédents (diviseur résistif pour les
+variations) ne s'appliquent plus du tout. \textbf{Toujours vérifier}
+$U_{E0} - \hat U_{E1} > U_j$.
+\end{warnbox}
+
+\begin{recapbox}[title={Récap pour l'examen --- C08 : redresseurs et petits signaux}]
+\begin{itemize}
+  \item \textbf{Redressement} (modèle $U_j = 0$ pour l'allure) : simple alternance = une
+        bosse sur deux ; double alternance (transformateur à point milieu, D1/D2) et
+        \textbf{pont de Graetz} (4 diodes, deux par alternance) = valeur absolue du sinus. Le
+        courant traverse R \textbf{toujours dans le même sens}.
+  \item \textbf{Filtrage} : C se charge au sommet, se décharge dans R ; ondulation
+        $\frac{\Delta U}{U_{MOY}} = \frac{T_1}{RC}\approx\frac{T}{RC}$ (approximation par excès).
+  \item \textbf{Zener stabilisatrice} : $V_0 = V_Z$, $I_1 = I_Z + I_L$ ; il faut $v_C > V_Z$ et
+        $I_Z\ge I_{Z\min}$ ; pire cas $V_{C\min}$ et $I_{L\max}$ :
+        $R = \frac{V_{C\min} - V_Z}{I_{Z\min} + I_{L\max}}$. $I_{Z\max}$ quand $I_L = 0$ et $v_C$
+        maximale.
+  \item \textbf{Petits signaux} : diode toujours passante ($U_{E0} - \hat U_{E1} > U_j$) ;
+        superposition dans l'ordre \textbf{DC puis AC}.
+  \item \textbf{Recette} : (1) $I_0 = \frac{U_{E0} - U_j}{R_1}$ ; (2)
+        $r_D = \frac{nU_T}{I_0}$ ; (3) $u_{S1} = u_{E1}\frac{r_D}{r_D + R_1}$ (la diode
+        \textbf{atténue}).
+  \item $r_D$ = inverse de la pente de la tangente au point de repos ; valable seulement pour
+        de \textbf{faibles} variations.
+\end{itemize}
+\textbf{Comment ça s'appuie sur le reste} : les redresseurs utilisent l'écrêtage et le modèle de
+la diode (C07) ; la valeur moyenne d'un signal redressé était annoncée au C01 ; la décharge de C
+dans R est l'exponentielle du C06 ($\tau = RC$) ; la Zener vient du C07 et la loi des n\oe uds
+du C02. Les petits signaux réutilisent la droite de charge (C07), la \textbf{linéarisation par
+la tangente} (C00), la superposition (C03) et le diviseur résistif (C02). La même recette en
+trois phases sert, telle quelle, aux transistors (C09, C10).
+\end{recapbox}

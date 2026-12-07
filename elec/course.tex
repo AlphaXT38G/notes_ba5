@@ -7,6 +7,7 @@
 % récapitulatif de fin de chapitre à relire la veille de l'examen (sécable : il est long).
 \definecolor{goatColor}{HTML}{8A5A1F}
 \definecolor{recapColor}{HTML}{5B3A8E}
+\definecolor{easyColor}{HTML}{1F7A6E}
 \newtcolorbox{goatbox}[1][]{
   enhanced, colback=goatColor!6, colframe=goatColor,
   boxrule=0.5pt, arc=3pt, left=5pt, right=5pt, top=4pt, bottom=4pt,
@@ -22,6 +23,16 @@
   fonttitle=\bfseries\large, coltitle=white,
   colbacktitle=recapColor,
   title=Récap pour l'examen, #1
+}
+
+% easybox : un exercice tout simple, avec des nombres ronds et la solution pas à pas, pour
+% vérifier qu'on a compris la notion avant d'attaquer les exercices du cours.
+\newtcolorbox{easybox}[1][]{
+  enhanced, breakable, colback=easyColor!5, colframe=easyColor,
+  boxrule=0.8pt, arc=3pt, left=6pt, right=6pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries\small, coltitle=white,
+  colbacktitle=easyColor,
+  title=Exercice tout simple, #1
 }
 
 % Capture d'une diapositive du cours : \slide[largeur]{cNN-PP}{légende}
@@ -44,7 +55,7 @@
 \addcontentsline{toc}{chapter}{Comment lire ces notes}
 
 Ces notes reprennent le cours \emph{Électronique I} (E.~Zysman et J.-M.~Sallese, EPFL,
-automne 2026), chapitre par chapitre, à partir des diapositives \textbf{et de leurs
+automne 2026), chapitre par chapitre (C00 à C10), à partir des diapositives \textbf{et de leurs
 commentaires}. Rien n'est inventé : chaque formule et chaque exemple vient du cours. Quand
 une phrase explique avec d'autres mots ce que dit le cours, elle reste fidèle à son contenu.
 
@@ -58,6 +69,10 @@ Chaque chapitre contient :
   \item \textbf{des boîtes brunes, \og Expliqué à une chèvre\fg{}} : l'idée de la section
         avec les mots les plus simples possibles, à lire d'abord quand une définition ne
         passe pas ;
+  \item \textbf{des boîtes vertes, \og Exercice tout simple\fg{}} : un petit exercice
+        avec des nombres ronds et sa solution pas à pas, pour vérifier qu'on a compris la
+        notion avant d'attaquer les exercices du cours (leurs nombres ne viennent pas des
+        diapositives) ;
   \item \textbf{une grande boîte violette à la fin, le \og Récap pour l'examen\fg{}} : tout ce
         qu'il faut savoir, assez court pour être relu la veille, assez complet pour être
         compris seul. Chaque récap dit aussi \textbf{comment le chapitre s'appuie sur les
@@ -75,5 +90,8 @@ formules, les méthodes pas à pas et les pièges classiques.
 \input{course/06}
 \input{course/07}
 \input{course/08}
+\input{course/09}
+\input{course/10}
+\input{course/11}
 
 \end{document}
