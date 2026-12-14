@@ -1,0 +1,584 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Game Theory and Strategic Decisions}}
+\fancyhead[C]{\small Cooperation in the Natural World}
+\fancyhead[R]{\small Week 14 --- 14-20/12/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+% separator
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% Boxes are kept whole (unbreakable): inside multicols, a box split by tcolorbox
+% leaves an empty column behind it.
+
+% DEFINITION - blue
+\newtcolorbox{definition}{
+enhanced,
+unbreakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+% IMPORTANT - pink
+\newtcolorbox{important}{
+enhanced,
+unbreakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+% FORMULAS - green
+\newtcolorbox{formula}{
+enhanced,
+unbreakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries
+}
+
+% WARNING - orange
+\newtcolorbox{warning}{
+enhanced,
+unbreakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+% EXAMPLE - purple
+\newtcolorbox{example}{
+enhanced,
+unbreakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+% SUMMARY - orange
+\newtcolorbox{summary}{
+enhanced,
+unbreakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+
+%=========================================================
+% FIGURE BOX
+%=========================================================
+
+\newtcolorbox{figurebox}{
+enhanced,
+colback=white,
+colframe=gray,
+boxrule=0.5pt,
+arc=0mm,
+center
+}
+
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+%\footnotesize   --> To reduce the size of the text
+
+\thispagestyle{fancy}
+
+
+
+\begin{multicols}{2}
+
+
+
+%=========================================================
+\section{Today's Agenda}
+
+
+Previous lectures: how cooperation can emerge in \textbf{Prisoner Dilemma} types of situations.
+
+
+\begin{important}
+
+\textbf{TWO MECHANISMS, BOTH BASED ON PUNISHMENT}
+
+\begin{itemize}
+
+\item \textbf{Repeated games} (week 11): the same two players meet many times; both stop
+cooperating after a defection.
+
+\item \textbf{One-stage games with many players} (week 13): \textbf{punishers} monitor the others
+and punish those who don't cooperate.
+
+\end{itemize}
+
+\end{important}
+
+
+Today, examples from the \textbf{natural world}:
+
+\begin{itemize}
+
+\item many situations, even among plants or bacteria, can be described by the PD;
+
+\item among more evolved animals, cooperation occurs through \textbf{both mechanisms}.
+
+\end{itemize}
+
+
+
+%=========================================================
+\section{PD in Nature: the Height of Trees}
+
+
+Falster and Westoby (\textit{Trends in Ecology and Evolution}, 2003): the height of trees is
+subject to a \textbf{Prisoner Dilemma}.
+
+
+\begin{itemize}
+
+\item Trees need \textbf{sunlight}: a tree needs to be as high as its neighbor, or higher.
+
+\item The neighbor too $\rightarrow$ only very high trees are selected, but they \textbf{share
+sunlight equally anyway}.
+
+\item Growing high is \textbf{costly}: if both had grown less, more resources for reproduction.
+
+\end{itemize}
+
+
+\begin{example}
+
+(Illustrative numbers, not on the slides) 6 units of sunlight; growing high costs 1; a high tree
+takes 5 from a low neighbor.
+
+\begin{center}
+\begin{tabular}{c|cc}
+$1 \backslash 2$ & Low & High \\
+\hline
+Low & (3,3) & (1,4) \\
+High & (4,1) & \underline{(2,2)} \\
+\end{tabular}
+\end{center}
+
+`High' is dominant, but (Low, Low) is better for both.
+
+\end{example}
+
+
+\textbf{Observed}: vegetation is taller on sites with a higher ``leaf area index'' (more shade
+for the neighbors), in agreement with the theory.
+
+
+
+%=========================================================
+\section{PD in Nature: the Phage Viruses}
+
+
+Nowak and Sigmund (\textit{Nature}, 1999). A virus exploits the resources of a host cell; a
+\textbf{phage} infects bacteria.
+
+
+\begin{itemize}
+
+\item \textbf{$\Phi 6$, cooperator}: manufactures a lot of the product useful for phage
+reproduction.
+
+\item \textbf{$\Phi H2$, defector} (mutation): produces much less, but uses a lot of the product
+of $\Phi 6$.
+
+\end{itemize}
+
+
+\begin{center}
+\begin{tabular}{l|cc}
+Reproduction rate of & $\Phi 6$ & $\Phi H2$ \\
+\hline
+in cells dominated by $\Phi 6$ & 1 & \textbf{1.99} \\
+in cells dominated by $\Phi H2$ & 0.65 & \textbf{0.83} \\
+\end{tabular}
+\end{center}
+
+
+\begin{important}
+
+Defecting is \textbf{dominant} ($1.99 > 1$ and $0.83 > 0.65$), but all defectors do worse than all
+cooperators ($0.83 < 1$): a \textbf{Prisoner Dilemma}.
+
+\end{important}
+
+
+\begin{warning}
+
+The model predicts that $\Phi 6$ disappears, but it \textbf{has not}: several hypotheses exist.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Repeated Interaction: Vampire Bats}
+
+
+They live in small communities and feed only on blood. A bat that has found none can only avoid
+starvation by eating the blood that another bat \textbf{regurgitates in its mouth}.
+
+
+\begin{center}
+
+\includegraphics[width=0.6\linewidth]{../images/week14_01.png}
+
+\end{center}
+
+
+\textbf{Carter and Wilkinson} (2012): bats \textbf{preferentially donate to bats that had
+previously donated to them}.
+
+
+\begin{important}
+
+\textbf{Reciprocity is favored by}:
+
+\begin{itemize}
+
+\item \textbf{small communities} (5 to 10 individuals);
+
+\item an \textbf{acute sense of smell}: recognition and memorization;
+
+\item \textbf{asymmetry between cost and benefits}: donating costs little to a well-fed bat, and
+saves a hungry one.
+
+\end{itemize}
+
+\end{important}
+
+
+\begin{example}
+
+(Illustrative numbers, not on the slides) Donating costs 1, receiving is worth 5; each night one of
+two bats, at random, is hungry. Grudger: after one refusal, no more donations.
+
+\begin{itemize}
+
+\item Refusing saves 1 tonight.
+
+\item Cooperation is worth $\frac12 \times 5 - \frac12 \times 1 = 2$ per future night.
+
+\end{itemize}
+
+Donate iff $2\,\frac{\delta}{1-\delta} \ge 1$, i.e.\ $\delta \ge \frac13$: a big benefit and a low
+cost need \textbf{little patience}.
+
+\end{example}
+
+
+
+%=========================================================
+\section{Repeated Interaction: the Cleaner Fish}
+
+
+Reported by R. Dawkins in \textit{The Selfish Gene}.
+
+
+\begin{itemize}
+
+\item \textbf{Cleaner fish} eat small parasites on the skin and teeth of large fish, such as sharks,
+even inside their mouth.
+
+\item The shark likes to be cleaned, but \textbf{could eat the small fish after the job}. Often it
+doesn't.
+
+\item \textbf{Stable relationship}: each cleaner group has its own territory, and the big fish
+return to it.
+
+\end{itemize}
+
+
+\begin{important}
+
+The benefit of \textbf{returning to the same group}, rather than constantly looking for a new one,
+must \textbf{outweigh the cost of not eating them}.
+
+\end{important}
+
+
+(Not on the slides) Meal $m$ today, against a gain $g$ at every later visit: refrain iff
+$g\,\frac{\delta}{1-\delta} \ge m$.
+
+
+Video: \href{https://www.youtube.com/watch?v=V5EszU8yuA8}{youtube.com/watch?v=V5EszU8yuA8}
+
+
+
+%=========================================================
+\section{Punishment Among Animals}
+
+
+\begin{itemize}
+
+\item Within a species, most clearly observed in \textbf{primates}.
+
+\item Usually an \textbf{immediate reaction}, not a conscious ``grudge'' kept over time.
+
+\item For a long time, \textbf{sparse evidence} in less developed animals, although cooperation is
+widespread among them (mice, insects): \textbf{a problem for the theory}.
+
+\end{itemize}
+
+
+\begin{important}
+
+\textbf{Possible answer}: there are punishers, but \textbf{the defectors have already been driven
+out}, so defection is difficult to observe. More evidence recently, especially in
+\textbf{experiments}.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Experiment 1: the Cichlid Fish}
+
+
+Very social fish: many ``\textbf{helpers}'' protect the territory and build barriers, especially to
+protect the female breeders. Experiment of 2012 by Swiss scientists (Fischer, Z\"ottl, Taborsky),
+in Zambia.
+
+
+\begin{itemize}
+
+\item Some individuals are \textbf{prevented from helping}, trapped in transparent plastic
+cylinders.
+
+\item Freed, they return to the group with a more \textbf{submissive} behavior\dots
+
+\item \dots but are still \textbf{attacked}, and often \textbf{evicted}.
+
+\end{itemize}
+
+
+\begin{definition}
+
+\textbf{``PAY-TO-STAY'' MODEL}
+
+If you don't contribute, you are evicted from the group. Hard to observe outside experiments,
+probably because nobody wants to be evicted.
+
+\end{definition}
+
+
+
+%=========================================================
+\section{Experiment 2: the Mole-rat}
+
+
+Subterranean rodents, in colonies similar to those of insects: a single breeder (the
+\textbf{queen}) and her one to three mates produce all the young, who help maintain and defend the
+colony.
+
+
+\begin{center}
+
+\includegraphics[width=0.65\linewidth]{../images/week14_02.png}
+
+\end{center}
+
+
+The queen is often \textbf{aggressive}: she pushes, and sometimes bites, the workers.
+
+
+\begin{important}
+
+\textbf{Reeve's experiment} (\textit{Nature}):
+
+\begin{itemize}
+
+\item more aggression when \textbf{food is scarce}, mostly directed at \textbf{lazier workers};
+
+\item queen \textbf{tied up} $\rightarrow$ effort \textbf{decreases}; queen released
+$\rightarrow$ effort \textbf{restarts}.
+
+\end{itemize}
+
+\end{important}
+
+
+
+%=========================================================
+\section{Weekly Summary}
+
+
+\begin{summary}
+
+\begin{center}
+\begin{tabular}{l|l|l}
+Example & Defect & Mechanism \\
+\hline
+Trees & grow high & none: PD \\
+Phages & $\Phi H2$ & none: PD \\
+Vampire bats & don't donate & repeated interaction \\
+Cleaner fish & eat the cleaner & repeated interaction \\
+Cichlid fish & don't help & punished: eviction \\
+Mole-rats & be lazy & punished: queen \\
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+
+\item PD even without any brain: defecting is dominant, everybody ends up worse off.
+
+\item Repeated interaction needs: same partners, recognition, low cost and high benefit.
+
+\item Punishment is hard to see when it works: experiments \textbf{create defectors} or
+\textbf{stop the punisher}.
+
+\end{itemize}
+
+\end{summary}
+
+
+
+\end{multicols}
+
+
+\end{document}

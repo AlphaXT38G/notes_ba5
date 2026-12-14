@@ -1,0 +1,777 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Game Theory and Strategic Decisions}}
+\fancyhead[C]{\small Evolutionary Game Theory}
+\fancyhead[R]{\small Week 13 --- 07-13/12/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+% separator
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% Boxes are kept whole (unbreakable): inside multicols, a box split by tcolorbox
+% leaves an empty column behind it.
+
+% DEFINITION - blue
+\newtcolorbox{definition}{
+enhanced,
+unbreakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+% IMPORTANT - pink
+\newtcolorbox{important}{
+enhanced,
+unbreakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+% FORMULAS - green
+\newtcolorbox{formula}{
+enhanced,
+unbreakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries
+}
+
+% WARNING - orange
+\newtcolorbox{warning}{
+enhanced,
+unbreakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+% EXAMPLE - purple
+\newtcolorbox{example}{
+enhanced,
+unbreakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+% SUMMARY - orange
+\newtcolorbox{summary}{
+enhanced,
+unbreakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+
+%=========================================================
+% FIGURE BOX
+%=========================================================
+
+\newtcolorbox{figurebox}{
+enhanced,
+colback=white,
+colframe=gray,
+boxrule=0.5pt,
+arc=0mm,
+center
+}
+
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+%\footnotesize   --> To reduce the size of the text
+
+\thispagestyle{fancy}
+
+
+
+\begin{multicols}{2}
+
+
+
+%=========================================================
+\section{Today's Agenda}
+
+
+\begin{itemize}
+
+\item Last topic of the course: \textbf{evolutionary game theory}, a relatively recent area of
+research at the intersection of \textbf{game theory and biology}.
+
+\item Goal: a \textbf{qualitative} idea of this field.
+
+\item Two questions: do animals, who make no choice, reach a NE? How can \textbf{cooperation}
+be an outcome of evolution?
+
+\end{itemize}
+
+
+
+%=========================================================
+\section{Population Model}
+
+
+\begin{definition}
+
+\textbf{REPLICATORS}
+
+$N$ individuals who reproduce by splitting, in two groups $A$ and $B$: $N_A + N_B = N$.
+
+\begin{itemize}
+
+\item $f_A$, $f_B$: \textbf{reproduction rates}; $\dot N_A = N_A f_A$, $\dot N_B = N_B f_B$.
+
+\item $x_A = \frac{N_A}{N}$, $x_B = \frac{N_B}{N}$: \textbf{proportions}, $x_A + x_B = 1$.
+
+\end{itemize}
+
+\end{definition}
+
+
+\begin{formula}
+
+Average reproduction rate: $\dot N = N(x_A f_A + x_B f_B) \equiv N f$.
+
+\textbf{Replicator equations}:
+
+\[
+\dot x_A = x_A (f_A - f) \qquad \dot x_B = x_B (f_B - f)
+\]
+
+\end{formula}
+
+
+If $f_A >$ the average rate $f$, group $A$ reproduces faster than $B$: $x_A$ \textbf{grows}.
+
+
+(Not on the slides) Derivative of $\frac{N_A}{N}$:
+$\dot x_A = \frac{\dot N_A}{N} - \frac{N_A}{N}\frac{\dot N}{N} = x_A f_A - x_A f$. With two
+groups: $\dot x_A = x_A(1-x_A)(f_A - f_B)$.
+
+
+\begin{center}
+
+\includegraphics[width=0.9\linewidth]{../images/week13_01.png}
+
+\end{center}
+
+
+\begin{warning}
+
+$x_A$ is a \textbf{proportion}: $x_A$ can shrink while $N_A$ grows, if $B$ grows faster.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{How Do Animals Play 2x2 Games?}
+
+
+\begin{definition}
+
+\textbf{DOMINANT MODEL}
+
+\begin{itemize}
+
+\item The replicators are also the \textbf{players}.
+
+\item Each period, a player is \textbf{randomly matched} with another one; they play a 2x2
+symmetric game.
+
+\item The strategy is \textbf{written in their genes, they cannot choose it}: group $A$ plays
+$A$, group $B$ plays $B$.
+
+\item \textbf{Payout} (``fitness'') $=$ \textbf{reproduction rate}; the offspring belongs to the
+same group.
+
+\end{itemize}
+
+\end{definition}
+
+
+\begin{important}
+
+A group with a high average payout becomes larger (relative to the population).
+\textbf{Rationality and consciousness don't enter the picture.}
+
+\end{important}
+
+
+\begin{formula}
+
+The opponent is an $A$ with probability $x_A$, a $B$ with probability $x_B$:
+
+\[
+f_A = x_A\,u(A,A) + x_B\,u(A,B)
+\]
+\[
+f_B = x_A\,u(B,A) + x_B\,u(B,B)
+\]
+
+\end{formula}
+
+
+
+%=========================================================
+\section{Example: a Coordination Game}
+
+
+Advantage (e.g.\ protection) in \textbf{doing the same as the other}, but no ability to
+``imitate'' or ``communicate''.
+
+
+\begin{center}
+\begin{tabular}{c|cc}
+$1 \backslash 2$ & A & B \\
+\hline
+A & \underline{(1,1)} & (0.5,0.5) \\
+B & (0.5,0.5) & \underline{(2,2)} \\
+\end{tabular}
+\end{center}
+
+
+\begin{example}
+
+\begin{itemize}
+
+\item $f_A = x_A \times 1 + (1-x_A) \times 0.5$
+
+\item $f_B = x_A \times 0.5 + (1-x_A) \times 2$
+
+\item $f_A = f_B \iff 0.5 + 0.5x_A = 2 - 1.5x_A \iff x_A = 0.75$
+
+\end{itemize}
+
+$x_A > 0.75$: $f_A > f_B$; $x_A < 0.75$: $f_B > f_A$.
+
+\end{example}
+
+
+\begin{center}
+
+\includegraphics[width=0.8\linewidth]{../images/week13_02.png}
+
+\end{center}
+
+
+\begin{center}
+
+\includegraphics[width=0.9\linewidth]{../images/week13_03.png}
+
+\end{center}
+
+
+\begin{itemize}
+
+\item Three \textbf{steady states} $(x_A,x_B)$: $(1,0)$, $(0,1)$, $(0.75,0.25)$.
+
+\item Start with $0.75 < x_A < 1$: $x_A$ grows until 1.
+
+\item Start with $0 < x_A < 0.75$: $x_A$ decreases until 0 (the slide says 0.25: a slip).
+
+\end{itemize}
+
+
+\begin{important}
+
+The NE are $(A,A)$, $(B,B)$ and $((0.75A, 0.25B),(0.75A, 0.25B))$: \textbf{the same as the
+steady states}. In the long run we end up in one of them, even if the replicators don't make
+any choice!
+
+\end{important}
+
+
+
+%=========================================================
+\section{Evolutionary Stable Strategies (ESS)}
+
+
+\begin{definition}
+
+\textbf{ESS}
+
+If almost all the population is assigned to this strategy, the remaining population, which plays
+another strategy, \textbf{shrinks and eventually disappears}: a \textbf{mutant cannot ``invade the
+population''}.
+
+\end{definition}
+
+
+\begin{formula}
+
+\textbf{Condition}: if a small enough new group (size $< \epsilon$) playing any $Y \neq X$ invades,
+
+\[
+\text{payout(original population)} \boldsymbol{>} \text{payout(new group)}
+\]
+
+\end{formula}
+
+
+\begin{important}
+
+ESS is a \textbf{refinement} of NE: \textbf{ESS $\Rightarrow$ NE}, not the reverse. Coordination
+game: the two pure NE are ESS, the mixed NE is \textbf{not} (a few more $A$: $x_A > 0.75$, and $A$
+keeps growing).
+
+\end{important}
+
+
+
+%=========================================================
+\section{Rock-Paper-Scissors}
+
+
+Three groups, $x_R + x_P + x_S = 1$. The ``\textbf{phase space}'' is a triangle: corner $=$
+everybody plays this strategy, side $=$ one strategy is absent, centre $=$
+$(\frac13,\frac13,\frac13)$.
+
+
+\begin{center}
+
+\includegraphics[width=0.45\linewidth]{../images/week13_04.png}
+
+\end{center}
+
+
+\textbf{Version 1} (usual game) and \textbf{Version 2} (winning pays 2):
+
+
+\begin{center}
+\begin{tabular}{c|ccc}
+V1 & R & P & S \\
+\hline
+R & (0,0) & (-1,1) & (1,-1) \\
+P & (1,-1) & (0,0) & (-1,1) \\
+S & (-1,1) & (1,-1) & (0,0) \\
+\end{tabular}
+\end{center}
+
+
+\begin{center}
+\begin{tabular}{c|ccc}
+V2 & R & P & S \\
+\hline
+R & (0,0) & (-1,2) & (2,-1) \\
+P & (2,-1) & (0,0) & (-1,2) \\
+S & (-1,2) & (2,-1) & (0,0) \\
+\end{tabular}
+\end{center}
+
+
+Same unique NE $(\frac13,\frac13,\frac13)$. Is it an ESS? A group playing $R$ invades:
+$(\frac13+\epsilon, \frac13-\frac{\epsilon}{2}, \frac13-\frac{\epsilon}{2})$.
+
+
+\begin{example}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|cc}
+Average payout & V1 & V2 \\
+\hline
+$R$ group $=$ \textbf{invaders} & $0$ & $\frac13 - \frac{\epsilon}{2}$ \\
+$P$ group & $\frac{3\epsilon}{2}$ & $\frac13 + \frac{5\epsilon}{2}$ \\
+$S$ group & $-\frac{3\epsilon}{2}$ & $\frac13 - 2\epsilon$ \\
+\hline
+\textbf{Original} (mean of the 3) & $0$ & $\frac13$ \\
+\end{tabular}
+\end{center}
+
+\textbf{V1}: $0 = 0$, not strictly higher $\rightarrow$ \textbf{not an ESS}.
+
+\textbf{V2}: $\frac13 > \frac13 - \frac{\epsilon}{2}$ $\rightarrow$ \textbf{ESS}.
+
+\end{example}
+
+
+\textbf{Intuition for V2}: if $R$ is larger, against $R$ the others get $2$ ($P$) and $-1$ ($S$),
+more on average than $R$ (0): the groups tend to \textbf{equalize}.
+
+
+\begin{center}
+
+\includegraphics[width=0.48\linewidth]{../images/week13_05.png}
+\hfill
+\includegraphics[width=0.48\linewidth]{../images/week13_06.png}
+
+\end{center}
+
+
+Left, V1: the population \textbf{cycles} around the NE. Right, V2: it \textbf{spirals} to the NE.
+
+
+
+%=========================================================
+\section{A Public Good Game}
+
+
+Each member of society (e.g.\ of a colony of ants) contributes or not to a common work.
+Contributing costs $c$ and produces $b$ for the whole group.
+
+
+\begin{formula}
+
+\[
+C\text{ (contribute)}: x_C b - c \qquad D\text{ (defect)}: x_C b
+\]
+
+\end{formula}
+
+
+\begin{center}
+
+\includegraphics[width=0.85\linewidth]{../images/week13_07.png}
+
+\end{center}
+
+
+\begin{important}
+
+\textbf{Group $D$ dominates society.} Total production gets smaller and everybody poorer, but
+defectors are still better off than contributors.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Adding Non-participants}
+
+
+\begin{definition}
+
+\textbf{NON-PARTICIPANT}
+
+Works alone: doesn't contribute, doesn't share the common output. Constant payout $\sigma$, with
+$0 < \sigma < b - c$.
+
+\end{definition}
+
+
+\begin{formula}
+
+\[
+C: \frac{x_C}{x_C + x_D}\,b - c \qquad D: \frac{x_C}{x_C + x_D}\,b \qquad N: \sigma
+\]
+
+\end{formula}
+
+
+\begin{itemize}
+
+\item Without $D$: $C$ dominates $N$ ($b - c > \sigma$).
+
+\item Without $C$: $N$ dominates $D$ ($\sigma > 0$).
+
+\item Without $N$: $D$ dominates $C$ (saves $c$).
+
+\end{itemize}
+
+
+\begin{center}
+
+\includegraphics[width=0.5\linewidth]{../images/week13_08.png}
+
+\end{center}
+
+
+\begin{important}
+
+It's like a \textbf{rock-paper-scissors} game: $C \to D \to N \to C$\dots\ Cooperation doesn't
+dominate, but \textbf{is not erased either}.
+
+\end{important}
+
+
+
+%=========================================================
+\section{Adding Punishers}
+
+
+\begin{definition}
+
+\textbf{COOPERATOR/PUNISHER}
+
+Contributes, and each period \textbf{observes one other member}, randomly chosen:
+
+\begin{itemize}
+
+\item punisher or non-participant: nothing;
+
+\item \textbf{defector}: gets a punishment $p$, at a cost $k$ for the punisher;
+
+\item \textbf{cooperator}: gets $ap$ ($a$ may be $\ll 1$), at a cost $ak$.
+
+\end{itemize}
+
+\end{definition}
+
+
+\begin{formula}
+
+With $\mathcal{B} = \dfrac{x_C + x_P}{x_C + x_D + x_P}\,b$:
+
+\begin{itemize}
+
+\item Cooperators: $\mathcal{B} - c - x_P\,ap$
+
+\item Punishers: $\mathcal{B} - c - kx_D - kax_C$
+
+\item Defectors: $\mathcal{B} - x_P\,p$
+
+\item Non-participants: $\sigma$
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{itemize}
+
+\item Without $D$: $C$ and $P$ dominate $N$.
+
+\item Without $C$ and $P$: $N$ dominates $D$.
+
+\item Without $N$: $C$ and $P$ dominate $D$ \textbf{if there are enough punishers and the
+punishment is significant enough}.
+
+\end{itemize}
+
+
+(Not on the slides) $C$ beats $D$ iff $x_P\,p\,(1-a) > c$; $P$ beats $D$ iff
+$x_P\,p > c + kx_D + kax_C$.
+
+
+\begin{example}
+
+(Not on the slides) $b=3$, $c=1$, $p=4$, $k=0.5$, $a=0.1$:
+
+\begin{center}
+\begin{tabular}{c|ccc}
+$(x_C,x_P,x_D)$ & $C$ & $P$ & $D$ \\
+\hline
+$(0.2,0.5,0.3)$ & 0.90 & 0.94 & \textbf{0.10} \\
+$(0.4,0.1,0.5)$ & 0.46 & 0.23 & \textbf{1.10} \\
+\end{tabular}
+\end{center}
+
+Many punishers: $D$ shrinks. Few punishers: $D$ expands.
+
+\end{example}
+
+
+\begin{warning}
+
+Why punish cooperators too? To avoid that \textbf{cooperators dominate punishers}: without $ap$,
+they free ride on the punishment.
+
+\end{warning}
+
+
+\begin{center}
+
+\includegraphics[width=0.55\linewidth]{../images/week13_09.png}
+
+\end{center}
+
+
+Close to $C+P$, defectors are eliminated: \textbf{cooperation can win for good}. Elsewhere,
+defection rises, then non-participation, and the population comes back close to $N$.
+
+
+
+%=========================================================
+\section{Conclusions}
+
+
+\begin{itemize}
+
+\item Strategic behavior of (even simple) animals is a \textbf{product of evolution}: a better
+strategy collects more resources and reproduces more. Darwin: more focused on ``adaptation to the
+environment''.
+
+\item The dynamics tends to \textbf{(a refinement of) NE}.
+
+\item Progress on questions such as the \textbf{evolution of cooperation}.
+
+\item Very \textbf{computational} field (simulations); no ``standard model'' yet.
+
+\end{itemize}
+
+
+
+%=========================================================
+\section{Weekly Summary}
+
+
+\begin{summary}
+
+\begin{itemize}
+
+\item Replicators: $\dot x_A = x_A(f_A - f)$; payout $=$ fitness $=$ reproduction rate, strategy
+in the genes.
+
+\item 2x2 game: compute $f_A$, $f_B$, solve $f_A = f_B$, draw the arrows. Steady states of the
+coordination game $=$ its NE (0, 0.75, 1).
+
+\item ESS: mutants cannot invade, \textbf{strict} inequality. ESS $\Rightarrow$ NE.
+
+\item RPS: V1 not an ESS (cycles), V2 ESS (spiral).
+
+\item Public good: defectors win; with non-participants, cycles; with enough punishers,
+cooperation can win.
+
+\end{itemize}
+
+\end{summary}
+
+
+
+\end{multicols}
+
+
+\end{document}

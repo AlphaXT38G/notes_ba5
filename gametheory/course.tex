@@ -14,7 +14,9 @@ These notes cover the course by Elena Perazzi (EPFL, Fall 2026): how to model st
 interactions as games, and how to predict their outcome with solution concepts --- Nash
 equilibrium, dominance, subgame-perfect, Bayesian Nash and perfect Bayesian equilibria ---,
 auction theory (first-, second-price and other formats, revenue equivalence, eBay, Google's
-GSP and VCG ad auctions), and repeated games (cooperation, the folk theorem).
+GSP and VCG ad auctions), repeated games (cooperation, the folk theorem), and evolutionary
+game theory (replicators, evolutionary stable strategies, punishment, cooperation in the
+natural world).
 
 
 % =========================================================
@@ -3495,6 +3497,902 @@ and the ``survival probability'' of the game from one period to the next.
   \item Builds on Lecture 1 (PD, NE, Pareto), Lecture 3 (SPE, backward induction, credible
         threats: the punishment must be a NE) and Lecture 4 (centipede game: backward
         induction kills cooperation when the end is known).
+\end{itemize}
+\end{keybox}
+
+
+% =========================================================
+\chapter{Lecture 13 : Evolutionary game theory}
+% =========================================================
+
+\begin{rembox}[title=In a nutshell]
+\textbf{What is this lecture about?} The last topic of the course, \textbf{evolutionary game
+theory}: a relatively recent area of research at the intersection of game theory and biology.
+Players no longer \emph{choose} a strategy: it is written in their genes, and the strategies
+that earn more reproduce faster. The lecture gives a \textbf{qualitative idea} of the field. \\
+\textbf{Why is it useful?} It shows that a population of animals that make no choice at all
+still ends up in (a special kind of) \textbf{Nash equilibrium}, and it gives a second
+explanation of \textbf{cooperation}, after the repeated games of Lecture 11: some members of
+the group \textbf{punish} the others.
+\end{rembox}
+
+
+\section{Population model and replicator equations}
+
+\begin{defnbox}[title=Replicators]
+A population of $N$ \textbf{replicators} (individuals who reproduce by splitting) is made of
+two groups, $A$ and $B$, with $N_A + N_B = N$. The \textbf{reproduction rate} of the
+individuals is $f_A$ in group $A$ and $f_B$ in group $B$:
+\[
+\dot N_A = N_A f_A, \qquad \dot N_B = N_B f_B
+\]
+(the dot is the derivative with respect to time: how fast the group grows). \\
+$x_A = \frac{N_A}{N}$ and $x_B = \frac{N_B}{N}$ are the \textbf{proportions} of the two groups
+in the population: $x_A \ge 0$, $x_B \ge 0$, $x_A + x_B = 1$.
+\end{defnbox}
+
+\begin{propbox}[title=Average reproduction rate]
+\[
+\dot N = \dot N_A + \dot N_B = N(x_A f_A + x_B f_B) \equiv N f,
+\qquad f = x_A f_A + x_B f_B .
+\]
+$f$ is the average of $f_A$ and $f_B$, weighted by the size of the groups.
+\end{propbox}
+
+\begin{thmbox}[title=Replicator equations]
+\[
+\dot x_A = x_A (f_A - f), \qquad \dot x_B = x_B (f_B - f)
+\]
+If for example $f_A$ is bigger than the ``average rate'' $f$, group $A$ reproduces faster than
+group $B$, and its proportion $x_A$ \textbf{grows}.
+\end{thmbox}
+
+\begin{proofbox}[title={Where they come from (not on the slides)}]
+Derivative of the quotient $x_A = N_A / N$:
+\[
+\dot x_A = \frac{\dot N_A N - N_A \dot N}{N^2}
+= \frac{N_A f_A}{N} - \frac{N_A}{N}\cdot\frac{N f}{N} = x_A f_A - x_A f = x_A(f_A - f).
+\]
+With two groups, $f_A - f = (1 - x_A)(f_A - f_B)$, hence a handy form:
+\[
+\dot x_A = x_A (1 - x_A)(f_A - f_B).
+\]
+As long as both groups exist, the sign of $\dot x_A$ is simply the sign of $f_A - f_B$.
+\end{proofbox}
+
+\begin{exbox}[title=Reading the dynamics on a line]
+The state of the population is one number, $x_A$, between 0 (everybody in $B$) and 1 (everybody
+in $A$). If always $f_B > f_A$, it moves to the left until $A$ disappears; if always
+$f_A > f_B$, it moves to the right until $B$ disappears.
+\begin{center}
+\includegraphics[width=0.65\linewidth]{images/week13_01.png}
+\end{center}
+\end{exbox}
+
+\begin{warnbox}[title=Number or proportion?]
+$\dot x_A < 0$ does not mean that group $A$ gets smaller in \textbf{number}: $N_A$ grows as
+soon as $f_A > 0$. It only grows \textbf{more slowly than the rest}, so its \textbf{share} of
+the population shrinks.
+\end{warnbox}
+
+
+\section{How do animals play 2x2 games?}
+
+\begin{defnbox}[title=The dominant model]
+\begin{itemize}
+  \item The $N$ replicators are also the \textbf{players} of the game.
+  \item Each period, a player is \textbf{randomly matched} with another player, and they play a
+        2x2 (symmetric) game.
+  \item Each player is \textbf{assigned} to a strategy: it is \textbf{written in their genes,
+        they cannot choose it}. Groups $A$ and $B$ are now the groups which play strategy $A$
+        and strategy $B$.
+  \item The \textbf{payout} of a player (a measure of its ``\textbf{fitness}'') \textbf{is its
+        reproduction rate}. The offspring of a player of group $A$ belongs to group $A$, etc.
+\end{itemize}
+A group with a high average payout tends to become larger, relative to the population.
+\end{defnbox}
+
+\begin{keybox}[title=No rationality needed]
+\textbf{Rationality and consciousness don't enter the picture.} In the previous lectures a
+player compares the payouts and picks the best strategy; here nobody compares anything,
+\textbf{selection} does the job.
+\begin{center}
+\begin{tabular}{l|l}
+Classical game theory & Evolutionary game theory \\ \hline
+a player \textbf{chooses} a strategy & a player \textbf{is born with} a strategy \\
+payout $=$ what she wants to maximize & payout $=$ reproduction rate (fitness) \\
+mixed strategy $=$ probabilities & proportions of the groups in the population \\
+Nash equilibrium & steady state of the population
+\end{tabular}
+\end{center}
+\end{keybox}
+
+\begin{propbox}[title=From the payout matrix to the reproduction rates]
+Since the opponent is chosen at random in the population, a player meets an $A$ with
+probability $x_A$ and a $B$ with probability $x_B$. Her \textbf{expected payout} depends only on
+the \textbf{payout matrix} and on the \textbf{proportion of each strategy}; it is also the
+average payout, so the reproduction rate, of her whole group:
+\[
+f_A = x_A\, u(A,A) + x_B\, u(A,B), \qquad f_B = x_A\, u(B,A) + x_B\, u(B,B)
+\]
+where $u(X,Y)$ is the payout of a player using $X$ against $Y$.
+\end{propbox}
+
+
+\section{Example: a coordination game}
+
+\begin{exbox}[title=The game]
+It applies to any situation in which there is an advantage (e.g.\ protection) in \textbf{doing
+the same as what the other does}, but the individual lacks the ability to ``imitate'' or
+``communicate''.
+\begin{center}
+\begin{tabular}{c|cc}
+ & A & B \\ \hline
+A & (1,1) & (0.5,0.5) \\
+B & (0.5,0.5) & (2,2)
+\end{tabular}
+\end{center}
+\end{exbox}
+
+\begin{propbox}[title=Step 1: the reproduction rates]
+\[
+f_A = x_A \times 1 + (1 - x_A) \times 0.5, \qquad
+f_B = x_A \times 0.5 + (1 - x_A) \times 2 .
+\]
+They are equal when $0.5 + 0.5x_A = 2 - 1.5x_A$, i.e.\ $x_A = 0.75$. So
+\textbf{$f_A > f_B$ for $x_A > 0.75$, and $f_B > f_A$ for $x_A < 0.75$}.
+\begin{center}
+\includegraphics[width=0.58\linewidth]{images/week13_02.png}
+\end{center}
+The average rate $f$ (green) is always between $f_A$ and $f_B$: next to $f_B$ when almost
+everybody plays $B$ ($x_A = 0$), next to $f_A$ when almost everybody plays $A$ ($x_A = 1$).
+\end{propbox}
+
+\begin{propbox}[title=Step 2: the evolution of the population]
+\[
+\dot x_A = x_A\big(f_A(x_A) - f(x_A)\big), \qquad \dot x_B = x_B\big(f_B(x_A) - f(x_A)\big)
+\]
+\begin{center}
+\includegraphics[width=0.65\linewidth]{images/week13_03.png}
+\end{center}
+\begin{itemize}
+  \item The composition of the population does not change if $(x_A(0), x_B(0))$ is one of the
+        three \textbf{steady states}: $(1,0)$, $(0,1)$ or $(0.75, 0.25)$.
+  \item If it starts with $0.75 < x_A < 1$, $x_A$ \textbf{grows until it reaches 1}.
+  \item If it starts with $0 < x_A < 0.75$, $x_A$ \textbf{decreases until it reaches 0}.
+\end{itemize}
+\end{propbox}
+
+\begin{exbox}[title={Numbers (not on the slides)}]
+\begin{itemize}
+  \item Start at $x_A = 0.9$: $f_A = 0.95$, $f_B = 0.65$,
+        $f = 0.9 \times 0.95 + 0.1 \times 0.65 = 0.92$, so
+        $\dot x_A = 0.9 \times (0.95 - 0.92) = +0.027$: $A$ spreads.
+  \item Start at $x_A = 0.5$: $f_A = 0.75$, $f_B = 1.25$, $f = 1$, so
+        $\dot x_A = 0.5 \times (0.75 - 1) = -0.125$: $A$ shrinks.
+\end{itemize}
+\end{exbox}
+
+\begin{warnbox}[title=A slip on the slide]
+The slide says that $x_A$ decreases to 0 when it starts with $0 < x_A < 0.25$. The threshold is
+\textbf{0.75}, as on its own drawing and in the computation above.
+\end{warnbox}
+
+\begin{keybox}[title=Steady states and Nash equilibria]
+The Nash equilibria of this coordination game are $(A,A)$, $(B,B)$ and the mixed one
+$\big((0.75A, 0.25B), (0.75A, 0.25B)\big)$: \textbf{exactly the three steady states}. In the
+long run, we end up in one of these points for sure, \textbf{even if the replicators don't make
+any choice and may not even understand the game!}
+\end{keybox}
+
+\begin{rembox}[title={In plain words (not on the slides)}]
+At $x_A = 0.75$ both groups earn the same (0.875), so neither grows faster: this is the same
+indifference condition as for a mixed-strategy NE. But it is like a ball on top of a hill: a few
+more $A$ and the population rolls to $x_A = 1$, a few more $B$ and it rolls to $x_A = 0$. Note
+also that evolution does \textbf{not} always select the best equilibrium: starting from
+$x_A = 0.8$, the population ends at $(A,A)$, where everybody gets 1 instead of 2.
+\end{rembox}
+
+
+\section{Evolutionary stable strategies (ESS)}
+
+\begin{defnbox}[title=Evolutionary stable strategy]
+A strategy such that, \textbf{if almost all the population is assigned to it, the remaining
+population, which plays another strategy, tends to shrink and eventually disappears}. \\
+Sometimes expressed as: if the whole population is assigned to this strategy, \textbf{a mutant
+playing a different strategy cannot ``invade the population''}.
+\end{defnbox}
+
+\begin{thmbox}[title=ESS and Nash equilibrium]
+ESS is a \textbf{refinement} of Nash equilibrium: \textbf{ESS $\Rightarrow$ NE}, but a NE is not
+always an ESS. \\
+In the coordination game, the two pure-strategy NE are ESS; the mixed-strategy NE is
+\textbf{not} an ESS.
+\end{thmbox}
+
+\begin{defnbox}[title=The condition to check]
+A strategy $X$ is an ESS iff there is a threshold $\epsilon < 1$ such that, if a new group of
+size smaller than $\epsilon$ (relative to the initial population) invades the population and
+plays any other strategy $Y$, \textbf{the payout of the original population is strictly higher
+than the payout of the new group}.
+\end{defnbox}
+
+\begin{exbox}[title={Applied to the coordination game (not on the slides)}]
+\begin{itemize}
+  \item \textbf{Everybody plays $A$}, a small group $\epsilon$ of mutants plays $B$:
+        $x_A = 1 - \epsilon$. As long as $x_A > 0.75$, i.e.\ $\epsilon < 0.25$, $f_A > f_B$: the
+        mutants disappear. $A$ is an ESS.
+  \item \textbf{Everybody plays $B$}, mutants play $A$: $x_A = \epsilon < 0.75$, so $f_B > f_A$:
+        $B$ is an ESS.
+  \item \textbf{Mixed NE} $(0.75, 0.25)$, a few mutants playing $A$ arrive: now $x_A > 0.75$, so
+        $f_A > f_B$ and the $A$ group keeps growing. The mutants succeed: not an ESS.
+\end{itemize}
+\end{exbox}
+
+\begin{rembox}[title={A shortcut for the exercises (not on the slides)}]
+For a small invading group, the condition is equivalent to: for every $Y \neq X$,
+\[
+u(X,X) > u(Y,X), \quad \text{or} \quad u(X,X) = u(Y,X) \ \text{and}\ u(X,Y) > u(Y,Y).
+\]
+First against the original population, which is almost everybody; in case of a tie, against the
+mutants. The first part says that $X$ is a best response to itself: this is why ESS
+$\Rightarrow$ NE, and why every \textbf{strict} symmetric NE is an ESS.
+\end{rembox}
+
+
+\clearpage
+\section{Rock-Paper-Scissors}
+
+\begin{exbox}[title=A game with 3 strategies]
+General payout matrix, for the strategies $R$, $P$, $S$:
+\begin{center}
+\begin{tabular}{c|ccc}
+ & R & P & S \\ \hline
+R & (0,0) & $(-a,c)$ & $(b,-e)$ \\
+P & $(c,-a)$ & (0,0) & $(-d,f)$ \\
+S & $(-e,b)$ & $(f,-d)$ & (0,0)
+\end{tabular}
+\end{center}
+The population is now $(x_R, x_P, x_S)$, with $x_R + x_P + x_S = 1$. Its ``\textbf{phase
+space}'' (the set of all its possible states) can be represented as a \textbf{triangle}:
+\begin{center}
+\includegraphics[width=0.36\linewidth]{images/week13_04.png}
+\end{center}
+\end{exbox}
+
+\begin{rembox}[title={How to read the triangle (not on the slides)}]
+Each point is a population. At a \textbf{corner}, everybody plays that strategy; on a
+\textbf{side}, the strategy of the opposite corner is absent; inside, the three are present.
+For the point $D$, the share of a strategy is the \textbf{distance to the opposite side}
+(for a triangle of height 1): $x_P = DA$, $x_R = DB$, $x_S = DC$. The centre is
+$(1/3, 1/3, 1/3)$.
+\end{rembox}
+
+\subsection{Version 1: the usual game}
+
+\begin{exbox}[title=Most common case]
+\begin{center}
+\begin{tabular}{c|ccc}
+ & R & P & S \\ \hline
+R & (0,0) & (-1,1) & (1,-1) \\
+P & (1,-1) & (0,0) & (-1,1) \\
+S & (-1,1) & (1,-1) & (0,0)
+\end{tabular}
+\end{center}
+One NE: $(1/3, 1/3, 1/3)$. Is it an ESS? \textbf{No!}
+\end{exbox}
+
+\begin{propbox}[title=Why the NE is not an ESS]
+Suppose a new group playing $R$ invades the population, so that after the invasion the fractions
+playing $(R,P,S)$ are $\left(\frac13 + \epsilon, \frac13 - \frac{\epsilon}{2}, \frac13 -
+\frac{\epsilon}{2}\right)$. Average payouts in the new population:
+\begin{itemize}
+  \item $R$ group: $\left(\frac13 - \frac{\epsilon}{2}\right)(-1) + \left(\frac13 -
+        \frac{\epsilon}{2}\right)(1) = 0$;
+  \item $P$ group: $\left(\frac13 + \epsilon\right)(1) + \left(\frac13 -
+        \frac{\epsilon}{2}\right)(-1) = \frac{3\epsilon}{2}$;
+  \item $S$ group: $\left(\frac13 + \epsilon\right)(-1) + \left(\frac13 -
+        \frac{\epsilon}{2}\right)(1) = -\frac{3\epsilon}{2}$.
+\end{itemize}
+The \textbf{original population}, equally distributed among the three groups, gets on average
+$\frac13\left(0 + \frac{3\epsilon}{2} - \frac{3\epsilon}{2}\right) = 0$. The
+\textbf{invaders}, playing $R$, also get \textbf{0}. The payout of the original population is not
+\emph{strictly} higher $\Rightarrow$ the condition for an ESS is \textbf{not satisfied}.
+\end{propbox}
+
+\begin{propbox}[title=Replicator dynamics: cycles]
+\begin{center}
+\includegraphics[width=0.42\linewidth]{images/week13_05.png}
+\end{center}
+\[
+\dot x_R = f_R\, x_R, \qquad \dot x_P = f_P\, x_P, \qquad \dot x_S = f_S\, x_S
+\]
+The population \textbf{turns around} the NE forever, without getting closer: many $R$ make $P$
+grow, many $P$ make $S$ grow, many $S$ make $R$ grow, and so on.
+\end{propbox}
+
+\begin{rembox}[title={Where did $f$ go? (not on the slides)}]
+The general equation is $\dot x_R = x_R(f_R - f)$. But this game is \textbf{zero-sum}: what one
+player wins, the other loses, so the average payout of the whole population is $f = 0$. In
+Version 2 this is no longer true, and $f$ must be kept.
+\end{rembox}
+
+\subsection{Version 2: winning pays more than losing costs}
+
+\begin{exbox}[title=A different version of the game]
+\begin{center}
+\begin{tabular}{c|ccc}
+ & R & P & S \\ \hline
+R & (0,0) & (-1,2) & (2,-1) \\
+P & (2,-1) & (0,0) & (-1,2) \\
+S & (-1,2) & (2,-1) & (0,0)
+\end{tabular}
+\end{center}
+One NE: $(1/3, 1/3, 1/3)$. Is it an ESS? \textbf{Yes!}
+\end{exbox}
+
+\begin{rembox}[title=Intuition]
+Suppose one of the three groups is larger, e.g.\ the group playing $R$. Does it pay more to be in
+this group, or in one of the others? Of course it pays more to be in $P$ and less to be in $S$,
+but \textbf{on average it pays more to be in a different group than $R$}: against $R$, the payout
+is 2 for $P$ and $-1$ for $S$, 0.5 on average, while $R$ against $R$ gets 0. Hence the sizes of
+the groups tend to \textbf{equalize}.
+\end{rembox}
+
+\begin{propbox}[title=Why the NE is an ESS]
+Same invasion by a group playing $R$: $\left(\frac13 + \epsilon, \frac13 - \frac{\epsilon}{2},
+\frac13 - \frac{\epsilon}{2}\right)$.
+\begin{itemize}
+  \item $R$ group: $\left(\frac13 - \frac{\epsilon}{2}\right)(-1) + \left(\frac13 -
+        \frac{\epsilon}{2}\right)(2) = \frac13 - \frac{\epsilon}{2}$;
+  \item $P$ group: $\left(\frac13 + \epsilon\right)(2) + \left(\frac13 -
+        \frac{\epsilon}{2}\right)(-1) = \frac13 + \frac{5\epsilon}{2}$;
+  \item $S$ group: $\left(\frac13 + \epsilon\right)(-1) + \left(\frac13 -
+        \frac{\epsilon}{2}\right)(2) = \frac13 - 2\epsilon$.
+\end{itemize}
+The original population gets on average $\frac13 + \frac13\left(-\frac{\epsilon}{2} +
+\frac{5\epsilon}{2} - 2\epsilon\right) = \frac13$; the invaders get $\frac13 -
+\frac{\epsilon}{2} < \frac13$ $\Rightarrow$ the condition for an ESS \textbf{is satisfied}.
+\end{propbox}
+
+\begin{propbox}[title=Replicator dynamics: a spiral towards the NE]
+\begin{center}
+\includegraphics[width=0.42\linewidth]{images/week13_06.png}
+\end{center}
+The population still turns in the same direction, but each turn brings it \textbf{closer to the
+centre}: in the long run, one third of the population plays each strategy.
+\end{propbox}
+
+\begin{warnbox}[title=Same NE but not the same stability]
+Both versions have the same unique NE $(1/3, 1/3, 1/3)$. Looking for the NE is not enough to know
+where the population goes: you must check the \textbf{ESS condition}, with a \textbf{strict}
+inequality. A tie (Version 1) means \textbf{no ESS}.
+\end{warnbox}
+
+
+\section{A public good game}
+
+\begin{defnbox}[title=The game]
+\begin{itemize}
+  \item $N$ players: each member of society is a player (e.g.\ each member of a colony of ants).
+  \item Each member can \textbf{contribute or not} to a common work (a 0 vs 1 decision).
+  \item Contributing \textbf{costs $c$} to the player and produces an output \textbf{$b$ for the
+        whole group}.
+  \item Two strategies to start with: $C$ (contribute) and $D$ (defect), in proportions $x_C$ and
+        $x_D$.
+\end{itemize}
+\end{defnbox}
+
+\begin{propbox}[title=Defectors take over]
+\begin{center}
+payout of a member of group $C$: $x_C b - c$ \qquad payout of a member of group $D$: $x_C b$
+\end{center}
+Whatever $x_C$, a defector gets $c$ more than a contributor: \textbf{group $D$ expands and gets to
+dominate society}.
+\begin{center}
+\includegraphics[width=0.6\linewidth]{images/week13_07.png}
+\end{center}
+As defectors expand, total production is smaller and smaller, so each member of society is
+\textbf{poorer and poorer}; but still, defectors are better off than contributors.
+\end{propbox}
+
+\begin{exbox}[title={Numbers (not on the slides)}]
+$b = 3$, $c = 1$. With $x_C = 0.9$: contributors get $2.7 - 1 = 1.7$, defectors 2.7. With
+$x_C = 0.2$: contributors get $0.6 - 1 = -0.4$, defectors 0.6. At the end ($x_C = 0$) everybody
+gets 0, although a society of contributors only would give $3 - 1 = 2$ to everybody. It is the
+\textbf{Prisoner Dilemma} with many players (and the free riding of Lecture 4).
+\end{exbox}
+
+
+\section{Adding non-participants}
+
+\begin{defnbox}[title=The non-participant strategy]
+How can cooperation arise when defecting seems to give a better payout? First step: a third
+strategy. The \textbf{non-participant} $N$ works alone: it does not contribute to society, nor
+share the common output; it only consumes what it produces with its own work. Its payout (output
+minus effort) is a constant $\sigma$, with
+\[
+0 < \sigma < b - c .
+\]
+Three groups: $x_C + x_D + x_N = 1$.
+\end{defnbox}
+
+\begin{propbox}[title=Payouts]
+The common output is now shared among the \textbf{participants} only, $x_C + x_D$:
+\begin{center}
+\begin{tabular}{l|l}
+Cooperators & $\dfrac{x_C}{x_C + x_D}\,b - c$ \\[10pt]
+Defectors & $\dfrac{x_C}{x_C + x_D}\,b$ \\[8pt]
+Non-participants & $\sigma$
+\end{tabular}
+\end{center}
+\end{propbox}
+
+\begin{propbox}[title=It's like a rock-paper-scissors game!]
+Remove one group at a time:
+\begin{itemize}
+  \item without defectors, \textbf{cooperators dominate non-participants}: $b - c > \sigma$;
+  \item without cooperators, \textbf{non-participants dominate defectors}: $\sigma > 0$;
+  \item without non-participants, \textbf{defectors dominate cooperators}: they save $c$.
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.42\linewidth]{images/week13_08.png}
+\end{center}
+The population cycles: $C \to D \to N \to C \to \dots$ \textbf{Cooperation doesn't dominate, but
+is not erased either.}
+\end{propbox}
+
+\begin{rembox}[title={The cycle as a story (not on the slides)}]
+Everybody cooperates, so it is tempting to defect; defectors multiply and there is nothing left to
+share; it is then better to live alone; but once most individuals live alone, a small group of
+cooperators with almost no defectors does better than the loners, and cooperation starts again.
+Being able to \textbf{leave the game} is what saves cooperation.
+\end{rembox}
+
+
+\section{Adding punishers}
+
+\begin{defnbox}[title={The cooperator/punishers}]
+A fourth group, the \textbf{cooperator/punishers} (for brevity, \textbf{punishers} $P$). They
+contribute to the public work, and at the same time, at each period, they \textbf{observe one
+other member of society}, randomly chosen:
+\begin{itemize}
+  \item a punisher or a non-participant: nothing happens;
+  \item a \textbf{defector}: he gets a punishment $p$, but inflicting it costs $k$ to the punisher;
+  \item a (non-punishing) \textbf{cooperator}: he gets a punishment $ap$ (where $a$ may be
+        $\ll 1$), and the cost to the punisher is $ak$.
+\end{itemize}
+\end{defnbox}
+
+\begin{propbox}[title=Payouts with 4 groups]
+Call $\mathcal{B} = \dfrac{x_C + x_P}{x_C + x_D + x_P}\,b$ the share of the common output (both
+$C$ and $P$ contribute).
+\begin{center}
+\begin{tabular}{l|l|l}
+Cooperators & $\mathcal{B} - c - x_P\,ap$ & contributes, mildly punished \\
+Punishers & $\mathcal{B} - c - k x_D - ka x_C$ & contributes, pays to punish $D$ and $C$ \\
+Defectors & $\mathcal{B} - x_P\,p$ & doesn't contribute, punished \\
+Non-participants & $\sigma$ & alone
+\end{tabular}
+\end{center}
+Why $x_P\,p$? On average a defector is observed by $x_P$ punishers per period, so the expected
+punishment is $x_P \times p$. In the same way, a punisher observes a defector with probability
+$x_D$.
+\end{propbox}
+
+\begin{propbox}[title=Who dominates whom?]
+\begin{itemize}
+  \item Without defectors, cooperators and punishers dominate non-participants.
+  \item Without cooperators and punishers, non-participants dominate defectors.
+  \item Without non-participants, \textbf{if there are enough punishers relative to the rest of the
+        population, and if the punishment is significant enough}, cooperators and punishers
+        dominate defectors.
+\end{itemize}
+\end{propbox}
+
+\begin{proofbox}[title={``Enough punishers'', computed (not on the slides)}]
+Compare with the defectors ($\mathcal{B}$ cancels out):
+\begin{itemize}
+  \item cooperators do better iff $x_P\,p - x_P\,ap > c$, i.e.\ $x_P\,p\,(1 - a) > c$;
+  \item punishers do better iff $x_P\,p > c + k x_D + ka x_C$.
+\end{itemize}
+Both need $x_P$ (many punishers) and $p$ (a strong punishment) to be large.
+\end{proofbox}
+
+\begin{exbox}[title={Numbers (not on the slides)}]
+$b = 3$, $c = 1$, $p = 4$, $k = 0.5$, $a = 0.1$, no non-participants.
+\begin{center}
+\begin{tabular}{l|ccc|l}
+$(x_C, x_P, x_D)$ & Cooperators & Punishers & Defectors & \\ \hline
+$(0.2, 0.5, 0.3)$: many punishers & 0.90 & 0.94 & \textbf{0.10} & $D$ shrinks \\
+$(0.4, 0.1, 0.5)$: few punishers & 0.46 & 0.23 & \textbf{1.10} & $D$ expands
+\end{tabular}
+\end{center}
+First line: $\mathcal{B} = 0.7 \times 3 = 2.1$; cooperators $2.1 - 1 - 0.5 \times 0.4 = 0.9$;
+punishers $2.1 - 1 - 0.5 \times 0.3 - 0.05 \times 0.2 = 0.94$; defectors
+$2.1 - 0.5 \times 4 = 0.1$.
+\end{exbox}
+
+\begin{keybox}[title=Why punish cooperators too?]
+The mild punishment $ap$ is there \textbf{to avoid that cooperators dominate punishers}. Without
+it ($a = 0$), a cooperator gets $\mathcal{B} - c$ and a punisher $\mathcal{B} - c - kx_D$: the
+cooperators \textbf{free ride on the punishment}, which is itself a public good. The punishers
+would shrink, and then the defectors could come back.
+\end{keybox}
+
+\begin{propbox}[title=Dynamics of the population]
+Cooperators and punishers are drawn together in one corner, $C+P$:
+\begin{center}
+\includegraphics[width=0.44\linewidth]{images/week13_09.png}
+\end{center}
+\begin{itemize}
+  \item Side $D$ -- $N$: defectors lose to non-participants. Side $N$ -- $(C{+}P)$: cooperation
+        wins.
+  \item Side $(C{+}P)$ -- $D$: \textbf{two directions}. Close to $C+P$, defectors are eliminated;
+        with too many defectors, they win.
+  \item Inside: some paths go straight to $C+P$ and stay there. On the others defection rises, then
+        non-participation, and the population comes back close to $N$, from where cooperation can
+        start again.
+\end{itemize}
+Compared with the previous triangle (endless cycles), \textbf{cooperation can now win for good}.
+\end{propbox}
+
+
+\section{Conclusions on evolutionary game theory}
+
+\begin{keybox}[title=What to remember]
+\begin{itemize}
+  \item Evolutionary game theory explains \textbf{strategic behavior in (even simple) animals as a
+        product of evolution}: individuals with a better strategy collect more resources and
+        reproduce more. It is a slightly different version of Darwinian evolution, which was more
+        focused on ``adaptation to the environment''.
+  \item A nice result: the evolutionary dynamics tends to \textbf{(a refinement of) Nash
+        equilibria}.
+  \item Some versions of these models made progress on questions, such as the \textbf{evolution of
+        cooperation}, that were not easy to explain within Darwinian theory.
+  \item A very \textbf{computational} field, which makes heavy use of simulations to describe
+        population dynamics.
+  \item Lots of progress still to be done: at the moment there is \textbf{no ``standard model''},
+        but many competing models with different assumptions.
+\end{itemize}
+\end{keybox}
+
+\begin{warnbox}[title=Classic slips]
+\begin{itemize}
+  \item Saying that the animals \emph{choose} the best strategy: they are \textbf{assigned} to it,
+        only the proportions change.
+  \item Believing that every steady state is stable: $x_A = 0.75$ is steady, but the smallest
+        change makes the population leave it.
+  \item NE $\Rightarrow$ ESS is \textbf{false}; ESS $\Rightarrow$ NE is true.
+  \item In the public good game with non-participants, forgetting to divide by the participants
+        $x_C + x_D$: non-participants do not share the output.
+\end{itemize}
+\end{warnbox}
+
+\begin{keybox}[title=Exam recap]
+\begin{itemize}
+  \item \textbf{Replicator equations}: $\dot x_A = x_A(f_A - f)$ with $f = x_A f_A + x_B f_B$. A
+        group grows (in proportion) iff its rate is above the average.
+  \item \textbf{Model}: random matching, strategy in the genes, payout $=$ fitness $=$
+        reproduction rate. No rationality.
+  \item \textbf{Method for a 2x2 game}: write $f_A(x_A)$ and $f_B(x_A)$ from the matrix, solve
+        $f_A = f_B$, draw the arrows on $[0,1]$, read the steady states and which ones are stable.
+        Coordination game: steady states 0, 0.75, 1 $=$ the three NE.
+  \item \textbf{ESS}: mutants cannot invade; the original population must get \textbf{strictly}
+        more than the invaders. ESS $\Rightarrow$ NE. Coordination game: pure NE yes, mixed NE no.
+  \item \textbf{Rock-Paper-Scissors}: same NE $(1/3,1/3,1/3)$; with payouts $\pm 1$ not an ESS
+        (tie $0 = 0$, cycles), with $2/{-1}$ an ESS ($\frac13 > \frac13 - \frac{\epsilon}{2}$,
+        spiral to the centre).
+  \item \textbf{Public good}: $C$ gets $x_C b - c$, $D$ gets $x_C b$ $\Rightarrow$ defectors
+        dominate. With \textbf{non-participants} ($0 < \sigma < b - c$): rock-paper-scissors,
+        cooperation survives. With \textbf{punishers}: cooperation can win, if they are numerous
+        enough and $p$ is large enough; $ap$ keeps cooperators from dominating punishers.
+  \item Builds on Lecture 1 (NE, mixed strategies, Prisoner Dilemma), Lecture 4 (public good and
+        free riding) and Lecture 11 (cooperation thanks to punishment).
+\end{itemize}
+\end{keybox}
+
+
+% =========================================================
+\chapter{Lecture 14 : Cooperation in the natural world}
+% =========================================================
+
+\begin{rembox}[title=In a nutshell]
+\textbf{What is this lecture about?} The previous lectures explored how cooperation can emerge in
+Prisoner-Dilemma types of situations, through two mechanisms, both based on
+\textbf{punishment}. This last lecture shows \textbf{examples from the natural world}: many
+situations, even among plants or entities as simple as bacteria, can be described by the Prisoner
+Dilemma model; and among more evolved animals, cooperation is observed to occur through
+\textbf{both mechanisms}. \\
+\textbf{Why is it useful?} It confronts the models with observations: for each example, ask
+yourself \textbf{who cooperates, who defects, and what prevents defection}.
+\end{rembox}
+
+\begin{keybox}[title=The two mechanisms of cooperation]
+\begin{enumerate}
+  \item \textbf{Repeated games} (Lecture 11): the \textbf{same two players} meet many times, and
+        both stop cooperating after a defection of one of them.
+  \item \textbf{One-stage games with many players} (Lecture 13): some players, the
+        \textbf{punishers}, monitor the behavior of the others and punish those who they see as not
+        cooperating.
+\end{enumerate}
+\end{keybox}
+
+
+\section{Prisoner Dilemma in nature: the height of trees}
+
+\begin{exbox}[title={Falster and Westoby (Trends in Ecology and Evolution, 2003)}]
+These biologists have argued that the height of trees is subject to a \textbf{Prisoner Dilemma}.
+\begin{itemize}
+  \item Trees need \textbf{sunlight}, and higher trees are more likely to get more of it: a tree
+        needs to be as high as its neighbor, or higher.
+  \item The neighbor also needs to be at least as high as the first tree, in order not to be
+        overshadowed $\rightarrow$ only very high trees are selected, but \textbf{the two trees end
+        up sharing sunlight equally anyway}.
+  \item Growing high is \textbf{costly} in terms of resources. If they had both grown less, they
+        would have had more resources available for reproduction.
+\end{itemize}
+\textbf{In agreement with the theory}, it is empirically observed that vegetation is taller on sites
+with a higher ``leaf area index'', i.e.\ in which trees create more shade, which disturbs the
+neighboring trees.
+\end{exbox}
+
+\begin{exbox}[title={As a payout matrix (illustrative numbers, not on the slides)}]
+There are 6 units of sunlight to share; growing high costs 1. Two trees of the same height get 3
+each; a high tree next to a low one gets 5, and leaves 1.
+\begin{center}
+\begin{tabular}{c|cc}
+ & Low & High \\ \hline
+Low & (3,3) & (1,4) \\
+High & (4,1) & \underline{(2,2)}
+\end{tabular}
+\end{center}
+`High' is dominant ($4 > 3$ and $2 > 1$): the only NE is (High, High), although (Low, Low) is
+better for both. `Low' is the cooperation, `High' the defection.
+\end{exbox}
+
+
+\section{Prisoner Dilemma in nature: the phage viruses}
+
+\begin{exbox}[title={Nowak and Sigmund (Nature, 1999)}]
+A virus lives by exploiting the vital resources of a host cell; a \textbf{phage} is a virus that
+infects bacteria. Different mutations of phages engage in a Prisoner Dilemma game:
+\begin{itemize}
+  \item the phage $\Phi 6$ is a \textbf{cooperator}: it manufactures a lot of the product, inside
+        the cell, that is useful for phage reproduction;
+  \item the mutation $\Phi H2$ is a \textbf{defector}: it produces much less, but uses a lot of the
+        product manufactured by $\Phi 6$.
+\end{itemize}
+Scientists were able to detect the reproduction rate of the two types, in cells in which one or the
+other type dominates (in some units):
+\begin{center}
+\begin{tabular}{l|cc}
+ & rate of $\Phi 6$ & rate of $\Phi H2$ \\ \hline
+cells dominated by $\Phi 6$ & 1 & 1.99 \\
+cells dominated by $\Phi H2$ & 0.65 & 0.83
+\end{tabular}
+\end{center}
+\end{exbox}
+
+\begin{propbox}[title={Why it is a Prisoner Dilemma (not detailed on the slides)}]
+Read the rates as payouts against the dominating type:
+\begin{center}
+\begin{tabular}{c|cc}
+ & $\Phi 6$ (C) & $\Phi H2$ (D) \\ \hline
+$\Phi 6$ (C) & (1,1) & (0.65,1.99) \\
+$\Phi H2$ (D) & (1.99,0.65) & \underline{(0.83,0.83)}
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item The defector reproduces faster in \textbf{both} kinds of cells: $1.99 > 1$ and
+        $0.83 > 0.65$. $D$ is dominant.
+  \item Yet a population of defectors does worse than a population of cooperators: $0.83 < 1$.
+\end{itemize}
+With the replicator equation of Lecture 13, $f_{\Phi H2} > f_{\Phi 6}$ for any proportion: the model
+predicts that $\Phi 6$ should \textbf{disappear}.
+\end{propbox}
+
+\begin{rembox}[title=An open question]
+In reality, $\Phi 6$ has \textbf{not} disappeared. Several hypotheses exist to explain why.
+\end{rembox}
+
+
+\clearpage
+\section{Cooperation through repeated interaction: vampire bats}
+
+\begin{exbox}[title=Sharing blood]
+Vampire bats live in small communities and feed exclusively on blood. If some bats return to the
+shelter without having found any blood, their only chance against starvation is to eat the blood that
+another bat \textbf{regurgitates in their mouth}.
+\begin{center}
+\includegraphics[width=0.45\linewidth]{images/week14_01.png}
+\end{center}
+\textbf{Carter and Wilkinson} (study published in 2012) report evidence that individual bats
+\textbf{preferentially donated blood to bats that had previously donated to them}.
+\end{exbox}
+
+\begin{propbox}[title=What favors reciprocity]
+\begin{itemize}
+  \item \textbf{Small communities} (5 to 10 individuals): the same bats meet again and again.
+  \item An \textbf{acute sense of smell}, that allows recognition and memorization: a bat knows who
+        helped and who did not.
+  \item \textbf{Asymmetry between cost and benefits}: once a bat is well-fed, it is not a big cost to
+        donate extra blood, which is necessary for the survival of a bat that has not eaten.
+\end{itemize}
+\end{propbox}
+
+\begin{exbox}[title={Link with Lecture 11 (illustrative numbers, not on the slides)}]
+Donating costs 1, receiving is worth 5. Two bats meet every night; each night one of them, at
+random, is hungry, and the other can donate. They use a grudger strategy: after one refusal, nobody
+donates any more.
+\begin{itemize}
+  \item Refusing tonight saves 1.
+  \item Cooperating is worth, for each future night, $\frac12 \times 5 - \frac12 \times 1 = 2$, so
+        $2\,\frac{\delta}{1-\delta}$ in present value.
+\end{itemize}
+Donating is optimal iff $2\,\frac{\delta}{1-\delta} \ge 1$, i.e.\ $\delta \ge \frac13$. The larger
+the benefit compared with the cost, the \textbf{less patience is needed}: this is the role of the
+asymmetry.
+\end{exbox}
+
+
+\clearpage
+\section{Cooperation through repeated interaction: the cleaner fish}
+
+\begin{exbox}[title={The shark and the cleaner fish (R. Dawkins, ``The Selfish Gene'')}]
+\begin{itemize}
+  \item Several species of small fish, sometimes collectively denoted as ``\textbf{cleaner fish}'',
+        eat mostly small parasites that live on the skin and teeth of large fish, such as sharks.
+        Often the big fish open their mouth and let the cleaner fish go through their teeth.
+  \item The shark likes to have its skin and teeth ``cleaned'', but \textbf{could eat the small fish
+        after the cleaning job is completed}. However, often they do not do that.
+  \item The relationship is often \textbf{quite stable}: each cleaner-fish group usually has its own
+        territory, and big fish have been seen returning to the site of a cleaner group and looking
+        for attention.
+\end{itemize}
+Video: \url{https://www.youtube.com/watch?v=V5EszU8yuA8}
+\end{exbox}
+
+\begin{keybox}[title=Why doesn't the shark defect?]
+The benefit for a large fish to \textbf{return to the same territory and group}, rather than
+constantly look for a new one, must \textbf{outweigh the cost of refraining from eating them}.
+\end{keybox}
+
+\begin{rembox}[title={In the language of repeated games (not on the slides)}]
+Let $m$ be the value of the meal, and $g$ the value, at each visit, of having a known cleaner instead
+of searching for a new one. Eating gives $m$ today, but loses $g$ at every later visit. Refraining is
+optimal iff
+\[
+g\,\frac{\delta}{1 - \delta} \ge m .
+\]
+The fixed territory matters: it makes it possible to \textbf{meet again}, like the ``survival
+probability'' of the game in Lecture 11.
+\end{rembox}
+
+
+\section{Punishment among animals}
+
+\begin{propbox}[title=What is observed]
+\begin{itemize}
+  \item Punishment within a species has been most clearly observed in \textbf{primates}.
+  \item Punishment is usually an \textbf{immediate reaction}, rather than a conscious ``grudge'' kept
+        over time.
+  \item For a long time, evidence of punishment was \textbf{sparse} in groups of animals less
+        developed than primates. However, cooperation is clearly very widespread among simpler
+        animals such as mice or insects. \textbf{This posed a problem to the theory.}
+\end{itemize}
+\end{propbox}
+
+\begin{keybox}[title=A possible answer]
+In groups of animals where cooperation prevails, there \textbf{are} punishers, but \textbf{the
+defectors have already been driven out}: hence defection is difficult to observe. More evidence for
+punishment has emerged recently, especially in \textbf{experimental settings}.
+\end{keybox}
+
+\begin{rembox}[title={Link with Lecture 13 (not on the slides)}]
+This is the corner $C+P$ of the triangle: once the population is there, $x_D = 0$, so there is no
+defector left to punish. The \textbf{threat} keeps cooperation going, even if we never see it carried
+out, just as in a SPE the punishment is not played on the equilibrium path. To see it, one must
+\textbf{create defectors artificially}, or stop the punisher: this is what the next two experiments
+do.
+\end{rembox}
+
+
+\section{Punishment in experiments: the cichlid fish}
+
+\begin{exbox}[title={Fischer, Z\"ottl and Taborsky (experiment conducted in 2012)}]
+The cichlid fish is a very \textbf{social} animal: many ``\textbf{helpers}'' participate in
+activities such as protecting the territory and building barriers, especially to protect the female
+breeders. Swiss scientists observed these fish in Zambia.
+\begin{enumerate}
+  \item \textbf{Manipulation}: some individuals were prevented from helping, by being trapped in
+        transparent plastic cylinders (artificial defectors).
+  \item \textbf{Return}: when they were freed and returned to the group, they had a more
+        \textbf{submissive} behavior.
+  \item \textbf{Punishment}: they were still \textbf{attacked}, and often \textbf{evicted} from the
+        group.
+\end{enumerate}
+\end{exbox}
+
+\begin{defnbox}[title={``Pay-to-stay'' model}]
+\textbf{If you don't contribute, you are evicted from the group.} It is not easy to observe outside
+the experimental setting, probably because nobody wants to be evicted.
+\end{defnbox}
+
+
+\section{Punishment in experiments: the mole-rat}
+
+\begin{exbox}[title=The queen and her workers]
+Mole-rats are subterranean rodents that live in \textbf{colonies similar to those of insects}: a
+single breeder (the \textbf{queen}) and her one to three mates produce all the young, who help
+maintain and defend the colony.
+\begin{center}
+\includegraphics[width=0.5\linewidth]{images/week14_02.png}
+\end{center}
+\textbf{Aggressive behavior by the queen} is often observed, especially in the form of pushing, and
+sometimes biting, the worker.
+\end{exbox}
+
+\begin{propbox}[title={Reeve's experiment (published in Nature)}]
+An experiment to observe and manipulate the behavior of these animals. Among other findings:
+\begin{itemize}
+  \item aggressive behavior \textbf{increased when food was scarce}, and was mostly directed at
+        \textbf{lazier workers};
+  \item when the queen was \textbf{tied up} and prevented from attacking the workers, \textbf{effort
+        decreased}; it \textbf{restarted when the queen was released}.
+\end{itemize}
+The second finding suggests that the punishment is what \textbf{causes} the effort: remove the
+punisher, and cooperation falls.
+\end{propbox}
+
+
+\section{Summary of the examples}
+
+\begin{propbox}[title={Who defects, and what prevents it?}]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X}
+Example & Cooperate & Defect & Mechanism \\ \hline
+Trees & stay low & grow high, shade the neighbor & none: Prisoner Dilemma \\
+Phages & $\Phi 6$: manufactures the product & $\Phi H2$: uses that of the others & none: Prisoner
+Dilemma (but $\Phi 6$ survives) \\
+Vampire bats & donate blood & keep it & repeated interaction \\
+Cleaner fish & the shark lets them go & the shark eats them & repeated interaction \\
+Cichlid fish & help the group & don't help & punishment: attack, eviction \\
+Mole-rats & work & be lazy & punishment by the queen
+\end{tabularx}
+\end{center}
+\end{propbox}
+
+\begin{warnbox}[title=Classic slips]
+\begin{itemize}
+  \item Mixing up the two mechanisms: in a \textbf{repeated game}, the victim itself stops
+        cooperating with the one who defected; with \textbf{punishers}, members of the group pay a
+        cost to punish somebody who harms the \textbf{whole group}.
+  \item ``We see no punishment, so there are no punishers'': not necessarily. If the threat works,
+        there is nobody left to punish.
+  \item In the phage example, comparing the rates \textbf{between} the cells ($1 > 0.83$) to say that
+        cooperating is better: the dominant strategy is read \textbf{within} each kind of cell
+        ($1.99 > 1$, $0.83 > 0.65$).
+\end{itemize}
+\end{warnbox}
+
+\begin{keybox}[title=Exam recap]
+\begin{itemize}
+  \item Two mechanisms of cooperation, both based on \textbf{punishment}: \textbf{repeated games}
+        (same two players) and \textbf{punishers} (many players, one stage).
+  \item \textbf{Prisoner Dilemma in nature}: \textbf{trees} (all grow high, same sunlight, wasted
+        resources; taller vegetation where there is more shade) and \textbf{phages} ($\Phi 6$
+        cooperator, $\Phi H2$ defector; rates 1 vs 1.99 and 0.65 vs 0.83).
+  \item \textbf{Repeated interaction}: \textbf{vampire bats} (donate to those who donated; small
+        groups, smell, low cost and high benefit) and \textbf{shark and cleaner fish} (returning to a
+        known group is worth more than one meal).
+  \item \textbf{Punishment}: clear in primates, an immediate reaction; hard to see elsewhere, maybe
+        because the defectors have already been driven out. Experiments: \textbf{cichlid fish}
+        (``pay-to-stay'': attacked and evicted) and \textbf{mole-rats} (queen tied up $\Rightarrow$
+        effort decreases).
+  \item Builds on Lecture 1 (Prisoner Dilemma), Lecture 11 (repeated games, grudger, patience) and
+        Lecture 13 (replicators, public good game with punishers).
 \end{itemize}
 \end{keybox}
 
