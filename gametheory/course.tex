@@ -15,7 +15,8 @@ interactions as games, and how to predict their outcome with solution concepts -
 equilibrium, dominance, subgame-perfect, Bayesian Nash and perfect Bayesian equilibria ---,
 auction theory (first-, second-price and other formats, revenue equivalence, eBay, Google's
 GSP and VCG ad auctions), repeated games (cooperation, the folk theorem), and evolutionary
-game theory (replicators, evolutionary stable strategies, punishment).
+game theory (replicators, evolutionary stable strategies, punishment, cooperation in the
+natural world).
 
 
 % =========================================================
@@ -4088,6 +4089,310 @@ Compared with the previous triangle (endless cycles), \textbf{cooperation can no
         enough and $p$ is large enough; $ap$ keeps cooperators from dominating punishers.
   \item Builds on Lecture 1 (NE, mixed strategies, Prisoner Dilemma), Lecture 4 (public good and
         free riding) and Lecture 11 (cooperation thanks to punishment).
+\end{itemize}
+\end{keybox}
+
+
+% =========================================================
+\chapter{Lecture 14 : Cooperation in the natural world}
+% =========================================================
+
+\begin{rembox}[title=In a nutshell]
+\textbf{What is this lecture about?} The previous lectures explored how cooperation can emerge in
+Prisoner-Dilemma types of situations, through two mechanisms, both based on
+\textbf{punishment}. This last lecture shows \textbf{examples from the natural world}: many
+situations, even among plants or entities as simple as bacteria, can be described by the Prisoner
+Dilemma model; and among more evolved animals, cooperation is observed to occur through
+\textbf{both mechanisms}. \\
+\textbf{Why is it useful?} It confronts the models with observations: for each example, ask
+yourself \textbf{who cooperates, who defects, and what prevents defection}.
+\end{rembox}
+
+\begin{keybox}[title=The two mechanisms of cooperation]
+\begin{enumerate}
+  \item \textbf{Repeated games} (Lecture 11): the \textbf{same two players} meet many times, and
+        both stop cooperating after a defection of one of them.
+  \item \textbf{One-stage games with many players} (Lecture 13): some players, the
+        \textbf{punishers}, monitor the behavior of the others and punish those who they see as not
+        cooperating.
+\end{enumerate}
+\end{keybox}
+
+
+\section{Prisoner Dilemma in nature: the height of trees}
+
+\begin{exbox}[title={Falster and Westoby (Trends in Ecology and Evolution, 2003)}]
+These biologists have argued that the height of trees is subject to a \textbf{Prisoner Dilemma}.
+\begin{itemize}
+  \item Trees need \textbf{sunlight}, and higher trees are more likely to get more of it: a tree
+        needs to be as high as its neighbor, or higher.
+  \item The neighbor also needs to be at least as high as the first tree, in order not to be
+        overshadowed $\rightarrow$ only very high trees are selected, but \textbf{the two trees end
+        up sharing sunlight equally anyway}.
+  \item Growing high is \textbf{costly} in terms of resources. If they had both grown less, they
+        would have had more resources available for reproduction.
+\end{itemize}
+\textbf{In agreement with the theory}, it is empirically observed that vegetation is taller on sites
+with a higher ``leaf area index'', i.e.\ in which trees create more shade, which disturbs the
+neighboring trees.
+\end{exbox}
+
+\begin{exbox}[title={As a payout matrix (illustrative numbers, not on the slides)}]
+There are 6 units of sunlight to share; growing high costs 1. Two trees of the same height get 3
+each; a high tree next to a low one gets 5, and leaves 1.
+\begin{center}
+\begin{tabular}{c|cc}
+ & Low & High \\ \hline
+Low & (3,3) & (1,4) \\
+High & (4,1) & \underline{(2,2)}
+\end{tabular}
+\end{center}
+`High' is dominant ($4 > 3$ and $2 > 1$): the only NE is (High, High), although (Low, Low) is
+better for both. `Low' is the cooperation, `High' the defection.
+\end{exbox}
+
+
+\section{Prisoner Dilemma in nature: the phage viruses}
+
+\begin{exbox}[title={Nowak and Sigmund (Nature, 1999)}]
+A virus lives by exploiting the vital resources of a host cell; a \textbf{phage} is a virus that
+infects bacteria. Different mutations of phages engage in a Prisoner Dilemma game:
+\begin{itemize}
+  \item the phage $\Phi 6$ is a \textbf{cooperator}: it manufactures a lot of the product, inside
+        the cell, that is useful for phage reproduction;
+  \item the mutation $\Phi H2$ is a \textbf{defector}: it produces much less, but uses a lot of the
+        product manufactured by $\Phi 6$.
+\end{itemize}
+Scientists were able to detect the reproduction rate of the two types, in cells in which one or the
+other type dominates (in some units):
+\begin{center}
+\begin{tabular}{l|cc}
+ & rate of $\Phi 6$ & rate of $\Phi H2$ \\ \hline
+cells dominated by $\Phi 6$ & 1 & 1.99 \\
+cells dominated by $\Phi H2$ & 0.65 & 0.83
+\end{tabular}
+\end{center}
+\end{exbox}
+
+\begin{propbox}[title={Why it is a Prisoner Dilemma (not detailed on the slides)}]
+Read the rates as payouts against the dominating type:
+\begin{center}
+\begin{tabular}{c|cc}
+ & $\Phi 6$ (C) & $\Phi H2$ (D) \\ \hline
+$\Phi 6$ (C) & (1,1) & (0.65,1.99) \\
+$\Phi H2$ (D) & (1.99,0.65) & \underline{(0.83,0.83)}
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item The defector reproduces faster in \textbf{both} kinds of cells: $1.99 > 1$ and
+        $0.83 > 0.65$. $D$ is dominant.
+  \item Yet a population of defectors does worse than a population of cooperators: $0.83 < 1$.
+\end{itemize}
+With the replicator equation of Lecture 13, $f_{\Phi H2} > f_{\Phi 6}$ for any proportion: the model
+predicts that $\Phi 6$ should \textbf{disappear}.
+\end{propbox}
+
+\begin{rembox}[title=An open question]
+In reality, $\Phi 6$ has \textbf{not} disappeared. Several hypotheses exist to explain why.
+\end{rembox}
+
+
+\clearpage
+\section{Cooperation through repeated interaction: vampire bats}
+
+\begin{exbox}[title=Sharing blood]
+Vampire bats live in small communities and feed exclusively on blood. If some bats return to the
+shelter without having found any blood, their only chance against starvation is to eat the blood that
+another bat \textbf{regurgitates in their mouth}.
+\begin{center}
+\includegraphics[width=0.45\linewidth]{images/week14_01.png}
+\end{center}
+\textbf{Carter and Wilkinson} (study published in 2012) report evidence that individual bats
+\textbf{preferentially donated blood to bats that had previously donated to them}.
+\end{exbox}
+
+\begin{propbox}[title=What favors reciprocity]
+\begin{itemize}
+  \item \textbf{Small communities} (5 to 10 individuals): the same bats meet again and again.
+  \item An \textbf{acute sense of smell}, that allows recognition and memorization: a bat knows who
+        helped and who did not.
+  \item \textbf{Asymmetry between cost and benefits}: once a bat is well-fed, it is not a big cost to
+        donate extra blood, which is necessary for the survival of a bat that has not eaten.
+\end{itemize}
+\end{propbox}
+
+\begin{exbox}[title={Link with Lecture 11 (illustrative numbers, not on the slides)}]
+Donating costs 1, receiving is worth 5. Two bats meet every night; each night one of them, at
+random, is hungry, and the other can donate. They use a grudger strategy: after one refusal, nobody
+donates any more.
+\begin{itemize}
+  \item Refusing tonight saves 1.
+  \item Cooperating is worth, for each future night, $\frac12 \times 5 - \frac12 \times 1 = 2$, so
+        $2\,\frac{\delta}{1-\delta}$ in present value.
+\end{itemize}
+Donating is optimal iff $2\,\frac{\delta}{1-\delta} \ge 1$, i.e.\ $\delta \ge \frac13$. The larger
+the benefit compared with the cost, the \textbf{less patience is needed}: this is the role of the
+asymmetry.
+\end{exbox}
+
+
+\clearpage
+\section{Cooperation through repeated interaction: the cleaner fish}
+
+\begin{exbox}[title={The shark and the cleaner fish (R. Dawkins, ``The Selfish Gene'')}]
+\begin{itemize}
+  \item Several species of small fish, sometimes collectively denoted as ``\textbf{cleaner fish}'',
+        eat mostly small parasites that live on the skin and teeth of large fish, such as sharks.
+        Often the big fish open their mouth and let the cleaner fish go through their teeth.
+  \item The shark likes to have its skin and teeth ``cleaned'', but \textbf{could eat the small fish
+        after the cleaning job is completed}. However, often they do not do that.
+  \item The relationship is often \textbf{quite stable}: each cleaner-fish group usually has its own
+        territory, and big fish have been seen returning to the site of a cleaner group and looking
+        for attention.
+\end{itemize}
+Video: \url{https://www.youtube.com/watch?v=V5EszU8yuA8}
+\end{exbox}
+
+\begin{keybox}[title=Why doesn't the shark defect?]
+The benefit for a large fish to \textbf{return to the same territory and group}, rather than
+constantly look for a new one, must \textbf{outweigh the cost of refraining from eating them}.
+\end{keybox}
+
+\begin{rembox}[title={In the language of repeated games (not on the slides)}]
+Let $m$ be the value of the meal, and $g$ the value, at each visit, of having a known cleaner instead
+of searching for a new one. Eating gives $m$ today, but loses $g$ at every later visit. Refraining is
+optimal iff
+\[
+g\,\frac{\delta}{1 - \delta} \ge m .
+\]
+The fixed territory matters: it makes it possible to \textbf{meet again}, like the ``survival
+probability'' of the game in Lecture 11.
+\end{rembox}
+
+
+\section{Punishment among animals}
+
+\begin{propbox}[title=What is observed]
+\begin{itemize}
+  \item Punishment within a species has been most clearly observed in \textbf{primates}.
+  \item Punishment is usually an \textbf{immediate reaction}, rather than a conscious ``grudge'' kept
+        over time.
+  \item For a long time, evidence of punishment was \textbf{sparse} in groups of animals less
+        developed than primates. However, cooperation is clearly very widespread among simpler
+        animals such as mice or insects. \textbf{This posed a problem to the theory.}
+\end{itemize}
+\end{propbox}
+
+\begin{keybox}[title=A possible answer]
+In groups of animals where cooperation prevails, there \textbf{are} punishers, but \textbf{the
+defectors have already been driven out}: hence defection is difficult to observe. More evidence for
+punishment has emerged recently, especially in \textbf{experimental settings}.
+\end{keybox}
+
+\begin{rembox}[title={Link with Lecture 13 (not on the slides)}]
+This is the corner $C+P$ of the triangle: once the population is there, $x_D = 0$, so there is no
+defector left to punish. The \textbf{threat} keeps cooperation going, even if we never see it carried
+out, just as in a SPE the punishment is not played on the equilibrium path. To see it, one must
+\textbf{create defectors artificially}, or stop the punisher: this is what the next two experiments
+do.
+\end{rembox}
+
+
+\section{Punishment in experiments: the cichlid fish}
+
+\begin{exbox}[title={Fischer, Z\"ottl and Taborsky (experiment conducted in 2012)}]
+The cichlid fish is a very \textbf{social} animal: many ``\textbf{helpers}'' participate in
+activities such as protecting the territory and building barriers, especially to protect the female
+breeders. Swiss scientists observed these fish in Zambia.
+\begin{enumerate}
+  \item \textbf{Manipulation}: some individuals were prevented from helping, by being trapped in
+        transparent plastic cylinders (artificial defectors).
+  \item \textbf{Return}: when they were freed and returned to the group, they had a more
+        \textbf{submissive} behavior.
+  \item \textbf{Punishment}: they were still \textbf{attacked}, and often \textbf{evicted} from the
+        group.
+\end{enumerate}
+\end{exbox}
+
+\begin{defnbox}[title={``Pay-to-stay'' model}]
+\textbf{If you don't contribute, you are evicted from the group.} It is not easy to observe outside
+the experimental setting, probably because nobody wants to be evicted.
+\end{defnbox}
+
+
+\section{Punishment in experiments: the mole-rat}
+
+\begin{exbox}[title=The queen and her workers]
+Mole-rats are subterranean rodents that live in \textbf{colonies similar to those of insects}: a
+single breeder (the \textbf{queen}) and her one to three mates produce all the young, who help
+maintain and defend the colony.
+\begin{center}
+\includegraphics[width=0.5\linewidth]{images/week14_02.png}
+\end{center}
+\textbf{Aggressive behavior by the queen} is often observed, especially in the form of pushing, and
+sometimes biting, the worker.
+\end{exbox}
+
+\begin{propbox}[title={Reeve's experiment (published in Nature)}]
+An experiment to observe and manipulate the behavior of these animals. Among other findings:
+\begin{itemize}
+  \item aggressive behavior \textbf{increased when food was scarce}, and was mostly directed at
+        \textbf{lazier workers};
+  \item when the queen was \textbf{tied up} and prevented from attacking the workers, \textbf{effort
+        decreased}; it \textbf{restarted when the queen was released}.
+\end{itemize}
+The second finding suggests that the punishment is what \textbf{causes} the effort: remove the
+punisher, and cooperation falls.
+\end{propbox}
+
+
+\section{Summary of the examples}
+
+\begin{propbox}[title={Who defects, and what prevents it?}]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X}
+Example & Cooperate & Defect & Mechanism \\ \hline
+Trees & stay low & grow high, shade the neighbor & none: Prisoner Dilemma \\
+Phages & $\Phi 6$: manufactures the product & $\Phi H2$: uses that of the others & none: Prisoner
+Dilemma (but $\Phi 6$ survives) \\
+Vampire bats & donate blood & keep it & repeated interaction \\
+Cleaner fish & the shark lets them go & the shark eats them & repeated interaction \\
+Cichlid fish & help the group & don't help & punishment: attack, eviction \\
+Mole-rats & work & be lazy & punishment by the queen
+\end{tabularx}
+\end{center}
+\end{propbox}
+
+\begin{warnbox}[title=Classic slips]
+\begin{itemize}
+  \item Mixing up the two mechanisms: in a \textbf{repeated game}, the victim itself stops
+        cooperating with the one who defected; with \textbf{punishers}, members of the group pay a
+        cost to punish somebody who harms the \textbf{whole group}.
+  \item ``We see no punishment, so there are no punishers'': not necessarily. If the threat works,
+        there is nobody left to punish.
+  \item In the phage example, comparing the rates \textbf{between} the cells ($1 > 0.83$) to say that
+        cooperating is better: the dominant strategy is read \textbf{within} each kind of cell
+        ($1.99 > 1$, $0.83 > 0.65$).
+\end{itemize}
+\end{warnbox}
+
+\begin{keybox}[title=Exam recap]
+\begin{itemize}
+  \item Two mechanisms of cooperation, both based on \textbf{punishment}: \textbf{repeated games}
+        (same two players) and \textbf{punishers} (many players, one stage).
+  \item \textbf{Prisoner Dilemma in nature}: \textbf{trees} (all grow high, same sunlight, wasted
+        resources; taller vegetation where there is more shade) and \textbf{phages} ($\Phi 6$
+        cooperator, $\Phi H2$ defector; rates 1 vs 1.99 and 0.65 vs 0.83).
+  \item \textbf{Repeated interaction}: \textbf{vampire bats} (donate to those who donated; small
+        groups, smell, low cost and high benefit) and \textbf{shark and cleaner fish} (returning to a
+        known group is worth more than one meal).
+  \item \textbf{Punishment}: clear in primates, an immediate reaction; hard to see elsewhere, maybe
+        because the defectors have already been driven out. Experiments: \textbf{cichlid fish}
+        (``pay-to-stay'': attacked and evicted) and \textbf{mole-rats} (queen tied up $\Rightarrow$
+        effort decreases).
+  \item Builds on Lecture 1 (Prisoner Dilemma), Lecture 11 (repeated games, grudger, patience) and
+        Lecture 13 (replicators, public good game with punishers).
 \end{itemize}
 \end{keybox}
 
