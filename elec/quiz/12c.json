@@ -1,0 +1,249 @@
+{
+  "title": "Midterm 2 · Nouveaux exercices dans le même style",
+  "questions": [
+    {
+      "type": "num",
+      "question": "Quelle est la constante de temps de ce circuit, en ms ?",
+      "answer": 8,
+      "tolerance": 0.05,
+      "unit": "ms",
+      "img": "img/e12c-saut1.svg",
+      "explanation": "C voit R₁ + R₂ = 4 kΩ : τ = 4 kΩ × 2 µF = **8 ms** (Exercice ajouté, style midterm 2 ; sauts indiciels, C06.)"
+    },
+    {
+      "type": "num",
+      "question": "Ce signal est appliqué à R₁ = 1 kΩ, C = 2 µF, R₂ = 3 kΩ, en série dans cet ordre, A étant entre R₁ et C. Que vaut V_A juste après la montée t₁ ?",
+      "answer": 8,
+      "tolerance": 0.04,
+      "unit": "V",
+      "img": "img/e12c-carre.svg",
+      "explanation": "Avant : pas de courant, V_A = 2 V. Saut de 8 V, avec C en fil : 8 × 3/4 = 6 V. V_A = 2 + 6 = **8 V**. Oublier la valeur d'avant donne 6 V (Exercice ajouté, style midterm 2 ; sauts indiciels, C06.)"
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 10 V depuis longtemps, puis tombe à 2 V. Que vaut V_B (entre C et R₂) juste après ?",
+      "answer": -6,
+      "tolerance": 0.04,
+      "unit": "V",
+      "img": "img/e12c-saut1.svg",
+      "explanation": "Avant : V_B = 0 (pas de courant dans R₂). Saut de −8 V × 3/4 = −6 V : V_B = **−6 V** (Exercice ajouté, style midterm 2 ; sauts indiciels, C06.)"
+    },
+    {
+      "type": "plot",
+      "question": "V_IN saute de 2 à 10 V à t = 0, après un long palier. Trace V_B (en V) en fonction de t (en ms).",
+      "fn": "6*exp(-x/8)",
+      "x": [0, 50],
+      "y": [0, 8],
+      "img": "img/e12c-saut1.svg",
+      "explanation": "V_B saute à 6 V, puis revient à 0 avec τ = 8 ms, parce que le courant s'annule quand C est chargé. Après 40 ms (5τ), c'est fini (Exercice ajouté, style midterm 2 ; sauts indiciels, C06.)"
+    },
+    {
+      "type": "num",
+      "question": "Le signal d'entrée est un carré symétrique. Quelle est sa fréquence maximale pour que chaque palier atteigne le régime établi (5τ) ?",
+      "answer": 12.5,
+      "tolerance": 0.1,
+      "unit": "Hz",
+      "img": "img/e12c-saut1.svg",
+      "explanation": "T/2 = 5τ = 40 ms, donc T = 80 ms et f = **12,5 Hz**. Prendre T = 40 ms donne 25 Hz : il faut 5τ par **demi**-période (Exercice ajouté, style midterm 2 ; sauts indiciels, C06.)"
+    },
+    {
+      "type": "scq",
+      "question": "V_IN = 0 depuis longtemps, puis saute à 9 V. Que vaut V_A **juste après** le saut ?",
+      "options": ["0 V", "6 V", "9 V", "3 V"],
+      "answer": 0,
+      "img": "img/e12c-parallele.svg",
+      "explanation": "C relie directement A à la masse : sa tension ne peut pas sauter, donc V_A reste à **0 V**. Les 6 V du diviseur 9 × 6/9 ne sont atteints qu'**après 5τ**, avec τ = (3 // 6) kΩ × 1 µF = 2 ms (Exercice ajouté, style midterm 2 ; sauts indiciels, C06.)"
+    },
+    {
+      "type": "flow",
+      "question": "Une diode Zener est branchée dans un circuit. Complète : la tension qu'elle prend, ou son état.",
+      "nodes": {
+        "a": {
+          "text": "Le courant voudrait aller dans le sens de la flèche ?",
+          "shape": "diamond"
+        },
+        "b": {
+          "blank": ["Uj", "U_j", "0,7 V", "0.7 V", "0,7", "0.7"]
+        },
+        "c": {
+          "text": "Tension disponible > V_Z ?",
+          "shape": "diamond"
+        },
+        "d": {
+          "blank": ["VZ", "V_Z", "tension Zener", "la tension Zener"]
+        },
+        "e": {
+          "blank": ["bloquée", "bloquee", "elle est bloquée", "pas de courant"]
+        }
+      },
+      "rows": [
+        ["a"],
+        ["b", "c"],
+        ["d", "e"]
+      ],
+      "edges": [
+        ["a", "b", "oui"],
+        ["a", "c", "non"],
+        ["c", "d", "oui"],
+        ["c", "e", "non"]
+      ],
+      "explanation": "Sens normal : **U_j** (si on dispose d'au moins 0,7 V). Contresens : **V_Z** si la tension suffit, sinon elle est **bloquée** (Exercice ajouté, style midterm 2 ; diodes, C07.)"
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 10 V, U_j = 0,7 V. Quel courant traverse R, en mA ?",
+      "answer": 4,
+      "tolerance": 0.03,
+      "unit": "mA",
+      "img": "img/e12c-d1.svg",
+      "explanation": "Vers le bas : Zener en sens Zener (5,3 V), diode en sens normal (0,7 V), donc V_OUT = 6 V. I = (10 − 6)/1 kΩ = **4 mA** (Exercice ajouté, style midterm 2 ; diodes, C07.)"
+    },
+    {
+      "type": "num",
+      "question": "V_IN = −10 V, U_j = 0,7 V. Que vaut V_OUT ?",
+      "answer": -10,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12c-d1.svg",
+      "explanation": "Le courant voudrait remonter : la diode normale est à contresens et **bloque**. Une seule diode bloquée suffit à couper la branche : V_OUT = V_IN = **−10 V** (Exercice ajouté, style midterm 2 ; diodes, C07.)"
+    },
+    {
+      "type": "num",
+      "question": "V_IN = −10 V, U_j = 0,7 V. Que vaut V_OUT ?",
+      "answer": -4,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12c-d2.svg",
+      "explanation": "Le courant va de droite à gauche : celle de droite (3,3 V) est en sens normal (0,7 V), celle de gauche en sens Zener (5,3 V). Il reste 10 − 6 = 4 V sur R, au signe près : **−4 V** (Exercice ajouté, style midterm 2 ; diodes, C07.)"
+    },
+    {
+      "type": "plot",
+      "question": "V_IN est un sinus de 10 V d'amplitude et de période 2 ms (U_j = 0,7 V). Trace V_OUT (en V) en fonction de t (en ms).",
+      "fn": "(10*sin(pi*x)-4+(0)+abs(10*sin(pi*x)-4-(0)))/2+(10*sin(pi*x)+6+(0)-abs(10*sin(pi*x)+6-(0)))/2",
+      "x": [0, 2],
+      "y": [-10, 10],
+      "img": "img/e12c-d2.svg",
+      "explanation": "Courant positif : 0,7 + 3,3 = 4 V perdus, pic à 6 V. Courant négatif : 5,3 + 0,7 = 6 V perdus, creux à −4 V. Entre −6 et 4 V d'entrée : tout est bloqué, 0 V (Exercice ajouté, style midterm 2 ; diodes, C07.)"
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 8 V, U_j = 0,7 V. Que vaut V_OUT ?",
+      "answer": 1.4,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12c-d3.svg",
+      "explanation": "Deux branches en parallèle : c'est la **plus petite** tension qui gagne. Les deux diodes conduisent à 1,4 V, et la Zener, qui n'a que 1,4 V à ses bornes, reste bloquée (Exercice ajouté, style midterm 2 ; diodes, C07.)"
+    },
+    {
+      "type": "plot",
+      "question": "Trace V_OUT en fonction de V_IN (en V), avec U_j = 0,7 V.",
+      "fn": "(abs(x+0.7)-abs(x-1.4)+0.7)/2",
+      "x": [-6, 6],
+      "y": [-4, 4],
+      "img": "img/e12c-d3.svg",
+      "explanation": "En positif, les deux diodes limitent à 1,4 V ; en négatif, la Zener conduit en sens normal et limite à −0,7 V ; entre les deux, V_OUT = V_IN (Exercice ajouté, style midterm 2 ; diodes, C07.)"
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 12 V. Quelle puissance la Zener dissipe-t-elle, en mW ?",
+      "answer": 35,
+      "tolerance": 0.3,
+      "unit": "mW",
+      "img": "img/e12c-d4.svg",
+      "explanation": "V_OUT = 5 V, I = 7/1 kΩ = 7 mA, P = 5 V × 7 mA = **35 mW**. R en dissipe 7 × 7 = 49 mW (Exercice ajouté, style midterm 2 ; diodes, C07.)"
+    },
+    {
+      "type": "scq",
+      "question": "Quelle fonction logique ce circuit réalise-t-il (entrées à 0 ou 5 V) ?",
+      "options": ["NON-ET (NAND)", "ET (AND)", "NON-OU (NOR)", "OU (OR)"],
+      "answer": 0,
+      "img": "img/e12c-nand.svg",
+      "explanation": "Une entrée à 0 V tire X vers le bas : la partie gauche est un **ET**. Le transistor **inverse** : NAND. Un OU aurait les diodes dans l'autre sens et sa résistance à la masse (Exercice ajouté, style midterm 2 ; circuits hybrides, C07 et C09.)"
+    },
+    {
+      "type": "num",
+      "question": "A = 0 V et B = 5 V, U_j = 0,7 V. Que vaut V_OUT ?",
+      "answer": 5,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12c-nand.svg",
+      "explanation": "La diode de A conduit : V_X = 0,7 V. Pour conduire, le transistor demande 1,4 V en X (D₃ + base-émetteur) : il est **bloqué**, V_OUT = **5 V** (Exercice ajouté, style midterm 2 ; circuits hybrides, C07 et C09.)"
+    },
+    {
+      "type": "num",
+      "question": "A = B = 5 V, U_j = 0,7 V. Que vaut I_B, en µA ?",
+      "answer": 200,
+      "tolerance": 2,
+      "unit": "µA",
+      "img": "img/e12c-nand.svg",
+      "explanation": "Les diodes d'entrée sont bloquées. I_B va de V_CC à la masse par R, D₃, R_B et la jonction : (5 − 1,4)/(1 + 17 kΩ) = **200 µA** (Exercice ajouté, style midterm 2 ; circuits hybrides, C07 et C09.)"
+    },
+    {
+      "type": "num",
+      "question": "Dans ce montage, I_B = 200 µA quand A = B = 5 V. À partir de quel β le transistor est-il en saturation franche (V_OUT = 0) ?",
+      "answer": 25,
+      "tolerance": 0.3,
+      "img": "img/e12c-nand.svg",
+      "explanation": "La saturation demande I_C = 5 V/1 kΩ = 5 mA. β ≥ 5 mA/0,2 mA = **25** : presque tous les transistors conviennent, d'où un 0 bien net (Exercice ajouté, style midterm 2 ; circuits hybrides, C09.)"
+    },
+    {
+      "type": "plot",
+      "question": "β = 100, U_j = 0,7 V, saturation à V_OUT = 0. Trace V_OUT (en V) en fonction de R_C (en kΩ).",
+      "fn": "(10.7-2*x+(0)+abs(10.7-2*x-(0)))/2",
+      "x": [0, 10],
+      "y": [0, 12],
+      "img": "img/e12c-rb.svg",
+      "explanation": "I_B = 10 V/500 kΩ = 20 µA, I_C = 2 mA : V_OUT = 10,7 − 2·R_C, une droite qui atteint 0 à R_C = **5,35 kΩ**. Ensuite, le transistor est saturé et V_OUT reste à 0 (Exercice ajouté, style midterm 2 ; R_C variable, C09.)"
+    },
+    {
+      "type": "scq",
+      "question": "Pour un même montage, β passe de 100 à 200 (échauffement). Quelle polarisation garde presque le **même** courant de collecteur ?",
+      "options": [
+        "Un pont de base et une résistance d'émetteur",
+        "Une résistance R_B entre V_CC et la base, émetteur à la masse",
+        "Une résistance R_B entre une source et la base, émetteur à la masse",
+        "Aucune : I_C est toujours proportionnel à β"
+      ],
+      "answer": 0,
+      "explanation": "Le pont fixe V_B, donc V_E et I_E = V_E/R_E, **sans β**. Avec R_B seule, c'est I_B qui est fixé, et I_C = β·I_B double (Exercice ajouté, style midterm 2 ; polarisation, C09 et C10.)"
+    },
+    {
+      "type": "num",
+      "question": "U_j = 0,7 V, courant de base négligé. Que vaut la tension de repos du collecteur ?",
+      "answer": 7.4,
+      "tolerance": 0.04,
+      "unit": "V",
+      "img": "img/e12c-ampli.svg",
+      "explanation": "V_B = 12 × 3/12 = 3 V ; V_E = 2,3 V ; I_C ≈ 2,3 mA ; V_C = 12 − 4,6 = **7,4 V** > 3 V : mode normal. R_L ne compte pas : C_OUT bloque le continu (Exercice ajouté, style midterm 2 ; amplificateur, C10.)"
+    },
+    {
+      "type": "num",
+      "question": "U_j = 0,7 V, U_T = 26 mV, condensateurs très grands. Que vaut le gain v_OUT/v₁, avec la charge et avec son signe ?",
+      "answer": -88.5,
+      "tolerance": 1,
+      "img": "img/e12c-ampli.svg",
+      "explanation": "I_C = 2,3 mA, g_m = 2,3/26 = 0,0885 A/V. Le collecteur voit R_C // R_L = 1 kΩ : A_v = **−88,5**. Sans charge, ce serait −177 (Exercice ajouté, style midterm 2 ; amplificateur, C10.)"
+    },
+    {
+      "type": "num",
+      "question": "On enlève la charge : le gain vaut −177, V_C = 7,4 V au repos, V_CC = 12 V et V_B = 3 V. Quelle est l'amplitude maximale de v₁ sans que le collecteur sorte de la plage V_B à V_CC, en mV ?",
+      "answer": 24.9,
+      "tolerance": 0.4,
+      "unit": "mV",
+      "explanation": "Vers le haut : 12 − 7,4 = 4,6 V ; vers le bas : 7,4 − 3 = 4,4 V. Le plus **petit** limite : 4,4/177 = **24,9 mV** (Exercice ajouté, style midterm 2 ; amplificateur, C10 et midterm 2 de 2023.)"
+    },
+    {
+      "type": "scq",
+      "question": "Avec I_S = 2,6 mA, le gain vaut −300. On double I_S pour doubler le gain. Que se passe-t-il ?",
+      "options": [
+        "Le transistor se sature : il n'amplifie plus correctement",
+        "Le gain passe à −600",
+        "Le gain ne change pas",
+        "Le gain passe à −150"
+      ],
+      "answer": 0,
+      "img": "img/e12c-is.svg",
+      "explanation": "g_m doublerait bien, mais V_C = 15 − 3 kΩ × 5,2 mA = −0,6 V : impossible (V_B = 5 V). Avec I_S = 2,6 mA, V_C = 7,2 V convenait. Toujours **revérifier** le mode après un changement (Exercice ajouté, style midterm 2 ; amplificateur, C09 et C10.)"
+    }
+  ]
+}

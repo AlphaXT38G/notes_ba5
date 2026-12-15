@@ -1,0 +1,246 @@
+{
+  "title": "Annales · Midterm 2 (2022 à 2025)",
+  "questions": [
+    {
+      "type": "num",
+      "question": "V_IN = 10 V, U_j = 0,7 V. Que vaut V_OUT ?",
+      "answer": 8.6,
+      "tolerance": 0.03,
+      "unit": "V",
+      "img": "img/e12b-25m1.svg",
+      "explanation": "Les deux diodes conduisent en sens normal et prennent 1,4 V. V_OUT = 10 − 1,4 = **8,6 V** (et I_D = 8,6 mA) (midterm 2 de 2025, ex. 1)."
+    },
+    {
+      "type": "plot",
+      "question": "V_IN est un sinus de 12 V d'amplitude et de période 2 ms (U_j = 0,7 V). Trace V_OUT (en V) en fonction de t (en ms).",
+      "fn": "(12*sin(pi*x)-1.4+(0)+abs(12*sin(pi*x)-1.4-(0)))/2",
+      "x": [0, 2],
+      "y": [-14, 14],
+      "img": "img/e12b-25m1.svg",
+      "explanation": "Les diodes ne conduisent que pour V_IN > 1,4 V, et V_OUT reste alors 1,4 V **sous** l'entrée : pic à 10,6 V. Ailleurs, pas de courant : 0 V. La sortie est sur R, donc rien n'est écrêté à plat (midterm 2 de 2025, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 10 V, U_j = 0,7 V. Que vaut le courant dans R, en mA ?",
+      "answer": 3,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "img": "img/e12b-25m2.svg",
+      "explanation": "La Zener du haut est en sens Zener (6,3 V), celle du bas en sens normal (0,7 V) : V_OUT = 7 V et I = (10 − 7)/1 kΩ = **3 mA** (midterm 2 de 2025, ex. 1)."
+    },
+    {
+      "type": "plot",
+      "question": "V_IN est un sinus de 12 V d'amplitude et de période 2 ms (U_j = 0,7 V). Trace V_OUT (en V) en fonction de t (en ms).",
+      "fn": "(abs(12*sin(pi*x)+7)-abs(12*sin(pi*x)-7))/2",
+      "x": [0, 2],
+      "y": [-14, 14],
+      "img": "img/e12b-25m2.svg",
+      "explanation": "Tant que |V_IN| < 7 V, tout est bloqué et V_OUT = V_IN. Au-delà, V_OUT est **écrêtée** à +7 V et −7 V (midterm 2 de 2025, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "V_Z = 6,3 V, U_j = 0,7 V et V_IN = −10 V. Que vaut V_OUT ?",
+      "answer": -3,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12b-25m3.svg",
+      "explanation": "Le courant remonte, de droite à gauche : D_N conduit en normal (0,7 V), D_Z en sens Zener (6,3 V). Il reste 3 V sur R, la masse étant au plus haut : **−3 V** (midterm 2 de 2025, ex. 1)."
+    },
+    {
+      "type": "plot",
+      "question": "V_Z = 6,3 V, U_j = 0,7 V. V_IN est un sinus de 12 V d'amplitude et de période 2 ms. Trace V_OUT (en V) en fonction de t (en ms).",
+      "fn": "(12*sin(pi*x)+7+(0)-abs(12*sin(pi*x)+7-(0)))/2",
+      "x": [0, 2],
+      "y": [-14, 14],
+      "img": "img/e12b-25m3.svg",
+      "explanation": "Alternance positive : D_N bloque, 0 V. Négative : il faut dépasser 7 V avant que le courant passe, puis V_OUT = V_IN + 7 : creux à **−5 V** (midterm 2 de 2025, ex. 1)."
+    },
+    {
+      "type": "scq",
+      "question": "V_Z = 6,3 V, U_j = 0,7 V et V_IN = 10 V. Que vaut V_OUT ?",
+      "options": ["10 V", "7 V", "1,4 V", "6,3 V"],
+      "answer": 0,
+      "img": "img/e12b-25m4.svg",
+      "explanation": "Le courant voudrait descendre, mais D_N est à contresens : elle **bloque** toute la branche, même si la Zener pourrait conduire. I = 0, donc V_OUT = V_IN (midterm 2 de 2025, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN est un carré entre 1 V et 7 V, avec T/2 = 20 ms. Combien vaut la constante de temps, en ms ?",
+      "answer": 3,
+      "tolerance": 0.03,
+      "unit": "ms",
+      "img": "img/e12b-25saut.svg",
+      "explanation": "C voit R₁ + R₂ = 6 kΩ : τ = 6 kΩ × 0,5 µF = **3 ms**. 5τ = 15 ms < 20 ms : chaque palier arrive au régime établi (midterm 2 de 2025, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 1 V depuis longtemps, puis saute à 7 V. Que vaut V_A juste après le saut ?",
+      "answer": 3,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12b-25saut.svg",
+      "explanation": "Avant : C ouvert, pas de courant, V_A = 1 V, V_B = 0. Le saut vaut **+6 V**, C est un fil : il se divise en 6 × 2/(4 + 2) = 2 V, en A comme en B. V_A = 1 + 2 = **3 V** (midterm 2 de 2025, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 7 V depuis longtemps, puis retombe à 1 V. Que vaut V_B juste après le saut ?",
+      "answer": -2,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12b-25saut.svg",
+      "explanation": "Avant : V_A = 7 V, V_B = 0. Saut de −6 V, divisé en −2 V : V_B = **−2 V** (et V_A = 5 V). Une tension négative est normale : C garde sa charge (midterm 2 de 2025, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "β = 200, U_j = 0,7 V, mode normal. Que vaut I_B, en µA ?",
+      "answer": 14.3,
+      "tolerance": 0.15,
+      "unit": "µA",
+      "img": "img/e12b-25rc.svg",
+      "explanation": "R_E voit I_E ≈ β·I_B : 15 = R_B·I_B + U_j + β·R_E·I_B, donc I_B = 14,3/(800 k + 200 k) = **14,3 µA**. Oublier R_E donne 17,9 µA (midterm 2 de 2025, ex. 3)."
+    },
+    {
+      "type": "scq",
+      "question": "En mode normal, I_C = 2,86 mA. Avec R_C = 10 kΩ, que se passe-t-il ?",
+      "options": ["Le transistor est saturé", "V_OUT = −13,6 V", "Le transistor se bloque", "V_OUT = 15 V"],
+      "answer": 0,
+      "img": "img/e12b-25rc.svg",
+      "explanation": "15 − 28,6 = −13,6 V : **impossible** avec une alimentation de 0 à 15 V. Le transistor est saturé, V_C ≈ V_E = 15 × 1/(1 + 10) = 1,36 V (midterm 2 de 2025, ex. 3)."
+    },
+    {
+      "type": "num",
+      "question": "β = 200, U_j = 0,7 V, et on admet que la saturation commence quand V_C = V_E. À partir de quelle R_C le transistor sature-t-il, en kΩ ?",
+      "answer": 4.245,
+      "tolerance": 0.06,
+      "unit": "kΩ",
+      "img": "img/e12b-25rc.svg",
+      "explanation": "I_C = 2,86 mA et V_E = 2,86 V. Limite : 15 − R_C·2,86 mA = 2,86 V, donc R_C = **4,245 kΩ** (midterm 2 de 2025, ex. 3)."
+    },
+    {
+      "type": "num",
+      "question": "I_S = 2,6 mA, U_j = 0,7 V, courant de base négligé. Que vaut la tension de repos V_C ?",
+      "answer": 9.8,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e12b-25ampli.svg",
+      "explanation": "La source impose I_E = 2,6 mA ≈ I_C : V_C = 15 − 5,2 = **9,8 V**, au-dessus de V_B = 5,7 V : mode normal. Le pont ne fixe que V_B, pas le courant (midterm 2 de 2025, ex. 4)."
+    },
+    {
+      "type": "num",
+      "question": "I_S = 2,6 mA, U_T = 26 mV, condensateurs très grands. Que vaut le gain v_C/v₁ (avec son signe) ?",
+      "answer": -200,
+      "tolerance": 2,
+      "img": "img/e12b-25ampli.svg",
+      "explanation": "g_m = 2,6/26 = 0,1 A/V ; A_v = −0,1 × 2000 = **−200** (midterm 2 de 2025, ex. 4)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = −8 V, U_j = 0,7 V. Que vaut le courant dans R, compté de gauche à droite, en mA ?",
+      "answer": -3,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "img": "img/e12b-24m1.svg",
+      "explanation": "Le courant remonte : Zener en sens Zener (4,3 V), diode en sens normal (0,7 V), donc V_OUT = −5 V. I = (−8 + 5)/1 kΩ = **−3 mA** (midterm 2 de 2024, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 6 V, U_j = 0,7 V. Que vaut V_OUT ?",
+      "answer": 1,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12b-24m2.svg",
+      "explanation": "La Zener de gauche est en sens Zener (4,3 V), celle de droite en sens normal (0,7 V) : il reste 6 − 5 = **1 V** sur R (midterm 2 de 2024, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "A = 0 V, B = 5 V, β = 100, U_j = 0,7 V. Que vaut S_Z ?",
+      "answer": 1.4,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12b-24nor.svg",
+      "explanation": "4,3 V après la diode ; I_B = (4,3 − 0,7)/100 kΩ = 36 µA ; I_C = 3,6 mA ; S_Z = 5 − 3,6 = **1,4 V**. C'est un NOR, mais son niveau 0 est **dégradé** (midterm 2 de 2024, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la constante de temps de ce circuit, en ms ?",
+      "answer": 2,
+      "tolerance": 0.02,
+      "unit": "ms",
+      "img": "img/e12b-24saut.svg",
+      "explanation": "Source éteinte, C voit R₂ en parallèle avec (R₁ + R₃) : 4 // 4 = 2 kΩ, donc τ = **2 ms** (midterm 2 de 2024, ex. 3)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 8 V depuis longtemps, puis tombe à 2 V. Que vaut V_B juste après le saut ?",
+      "answer": -1,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e12b-24saut.svg",
+      "explanation": "Avant, C est ouvert : V_B = 8 × 2/8 = 2 V (et V_A = 6 V). Saut de −6 V avec C en fil, R₂ est court-circuitée : −6 × 2/4 = −3 V. V_B = 2 − 3 = **−1 V** (midterm 2 de 2024, ex. 3)."
+    },
+    {
+      "type": "num",
+      "question": "U_j = 0,7 V, U_T = 26 mV, condensateurs très grands. Que vaut le gain v_OUT/v₁ avec ce haut-parleur de 8 Ω (avec son signe) ?",
+      "answer": -2.08,
+      "tolerance": 0.06,
+      "img": "img/e12b-24ampli.svg",
+      "explanation": "V_E = 6,8 V, I_C = 6,8 mA, g_m = 0,2615 A/V. La charge vue est 1 kΩ // 8 Ω = 7,94 Ω : A_v = **−2,08**, contre −261,5 à vide. (La correction officielle imprime −2,75, mais 0,2615 × 7,94 donne bien 2,08.) (midterm 2 de 2024, ex. 4)."
+    },
+    {
+      "type": "scq",
+      "question": "En théorie, quelle fonction logique ce circuit réalise-t-il ?",
+      "options": ["S₃ = (A + B)·(C + D)", "S₃ = A·B + C·D", "S₃ = A + B + C + D", "S₃ = A·B·C·D"],
+      "answer": 0,
+      "img": "img/e12b-23portes.svg",
+      "explanation": "À gauche, diodes vers la sortie et résistance à la masse : deux **OU**. À droite, diodes à contresens et résistance vers V_CC : un **ET** (une entrée à 0 tire la sortie vers le bas) (midterm 2 de 2023, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "A = B = C = D = 0 V, U_j = 0,7 V. Que vaut S₃ ?",
+      "answer": 2.13,
+      "tolerance": 0.03,
+      "unit": "V",
+      "img": "img/e12b-23portes.svg",
+      "explanation": "Le courant descend par R₂, puis se partage entre les deux diodes du ET, R₁₁ et R₁₂ : I = (5 − 0,7)/(1 k + 0,5 k) = 2,87 mA. S₃ = 5 − 2,87 = **2,13 V** : un très mauvais 0 (midterm 2 de 2023, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "Le collecteur doit rester entre V_B et V_CC. Quelle tension de repos V_C permettrait la plus grande amplitude (courant de base négligé) ?",
+      "answer": 9.8,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e12b-23ampli.svg",
+      "explanation": "V_B = 15 × 4,6/15 = 4,6 V. Le mieux est le **milieu** de la plage : (15 + 4,6)/2 = **9,8 V**, pour une amplitude de 5,2 V. Avec R_C = 2 kΩ, V_C vaut en réalité 7,2 V : il ne reste que 2,6 V vers le bas (midterm 2 de 2023, ex. 3)."
+    },
+    {
+      "type": "plot",
+      "question": "V_IN est un sinus de 8 V d'amplitude et de période 2 ms (U_j = 0,7 V). Trace V_OUT (en V) en fonction de t (en ms).",
+      "fn": "(8*sin(pi*x)-6+abs(8*sin(pi*x)-6))/2+(8*sin(pi*x)+0.7-abs(8*sin(pi*x)+0.7))/2",
+      "x": [0, 2],
+      "y": [-10, 10],
+      "img": "img/e12b-22cas1.svg",
+      "explanation": "Au-dessus de 6 V, sens Zener : V_OUT = V_IN − 6 (pic à 2 V). Entre −0,7 et 6 V : bloquée, 0 V. En dessous : sens normal, V_OUT = V_IN + 0,7 (creux à −7,3 V) (midterm 2 de 2022, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "β = 200, U_j = 0,7 V. Pour quelle tension V_IN le transistor arrive-t-il en saturation franche (V_C = 0) ?",
+      "answer": 1.325,
+      "tolerance": 0.01,
+      "unit": "V",
+      "img": "img/e12b-22inv.svg",
+      "explanation": "I_C = 5/2 kΩ = 2,5 mA, donc I_B = 12,5 µA et V_IN = 0,7 + 50 kΩ × 12,5 µA = **1,325 V**. La pente de V_OUT(V_IN) vaut −β·R_C/R_B = −8 (midterm 2 de 2022, ex. 2)."
+    },
+    {
+      "type": "mcq",
+      "question": "Un amplificateur a un gain à vide de −200 avec R_C = 1 kΩ, mais une charge de 50 Ω le fait tomber à −9,5. Quelles solutions sont efficaces ?",
+      "options": [
+        "Ajouter un étage suiveur entre l'amplificateur et la charge",
+        "Réduire R_C en augmentant le courant de repos, donc g_m",
+        "Augmenter R_C",
+        "Augmenter la capacité de liaison, déjà très grande"
+      ],
+      "answer": [0, 1],
+      "explanation": "La charge vue est R_C // 50 Ω ≈ 48 Ω : c'est elle qui domine. Augmenter R_C n'y change rien. Il faut un g_m plus grand ou un étage qui présente une grande résistance d'entrée (midterm 2 de 2022, ex. 3 ; même question en 2023)."
+    }
+  ]
+}
