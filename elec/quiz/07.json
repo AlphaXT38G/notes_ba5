@@ -1,0 +1,220 @@
+{
+  "title": "C06 · Sauts indiciels dans les circuits RC",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Pourquoi la tension aux bornes d'un condensateur ne peut-elle pas **sauter** ?",
+      "options": [
+        "En un temps nul, aucune charge n'a le temps de bouger, et V = Q/C",
+        "Parce qu'un condensateur est un circuit ouvert",
+        "Parce que le courant y est toujours nul",
+        "Parce qu'elle est toujours égale à la tension d'entrée"
+      ],
+      "answer": 0,
+      "explanation": "ΔQ = 0 en Δt = 0, donc ΔV = 0. Le **courant**, lui, peut sauter. Et C n'est « ouvert » qu'à l'équilibre (C06)."
+    },
+    {
+      "type": "num",
+      "question": "Juste avant un saut, V_A = 3 V et V_B = −1 V. Le potentiel de A passe brusquement à 10 V. Que vaut V_B **juste après** ?",
+      "answer": 6,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e07-ab.svg",
+      "explanation": "A saute de +7 V, donc B aussi : −1 + 7 = **6 V**. Contrôle : V_A − V_B valait 4 V et vaut toujours 4 V. Répondre 7 V, c'est oublier l'état d'avant (C06)."
+    },
+    {
+      "type": "num",
+      "question": "Juste avant un saut, V_A = 8 V et V_B = 2 V. A tombe brusquement à 1 V. Que vaut V_B juste après ?",
+      "answer": -5,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e07-ab.svg",
+      "explanation": "A saute de −7 V, B aussi : 2 − 7 = **−5 V**. B passe sous la masse alors qu'aucune source n'est négative : c'est le condensateur qui fournit l'écart (C06)."
+    },
+    {
+      "type": "mcq",
+      "question": "Par quoi peut-on remplacer un condensateur ?",
+      "options": [
+        "Pour calculer l'effet d'un saut instantané : un court-circuit",
+        "À l'équilibre, longtemps après : un circuit ouvert",
+        "Pour calculer l'effet d'un saut instantané : un circuit ouvert",
+        "À l'équilibre, longtemps après : un court-circuit"
+      ],
+      "answer": [0, 1],
+      "explanation": "Z_C = 1/(jωC) : un saut contient des fréquences « infinies » (Z_C → 0), l'équilibre est du continu (Z_C → ∞) (C04, C06)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle est la formule générale du premier ordre ?",
+      "options": [
+        "V(t) = V(0) + (V(∞) − V(0))·(1 − e^(−t/τ))",
+        "V(t) = V(0) + (V(∞) − V(0))·e^(−t/τ)",
+        "V(t) = V(∞)·(1 − e^(−t/τ))",
+        "V(t) = V(0) + V(∞)·(1 − e^(−t/τ))"
+      ],
+      "answer": 0,
+      "explanation": "Départ + chemin à parcourir × part parcourue. Contrôle en t = 0 : V(0) ; en t → ∞ : V(∞). La deuxième échange les deux ; la troisième n'est vraie que si V(0) = 0 ; la dernière arrive à V(0) + V(∞) (C06)."
+    },
+    {
+      "type": "num",
+      "question": "Une tension part de 2 V et va vers 12 V avec τ = 2 ms. Que vaut-elle à t = 2 ms ?",
+      "answer": 8.32,
+      "tolerance": 0.1,
+      "unit": "V",
+      "explanation": "t = τ : 63 % du **chemin** (10 V), donc 2 + 6,3 = **8,3 V**. 63 % de 12 V (7,6 V) oublie qu'on part de 2 V (C06)."
+    },
+    {
+      "type": "scq",
+      "question": "Au bout de combien de temps considère-t-on la charge comme **terminée** ?",
+      "options": ["5τ", "τ", "2τ", "0,63τ"],
+      "answer": 0,
+      "explanation": "À 5τ, plus de 99 % du chemin est fait. À τ, 63 % seulement ; à 2τ, environ 86 % (C06)."
+    },
+    {
+      "type": "plot",
+      "question": "Un passe-bas RC (τ = 1 ms), condensateur vide, reçoit un échelon de 5 V à t = 0. Trace la tension du condensateur (en V) en fonction de t (en ms).",
+      "fn": "5*(1-exp(-x))",
+      "x": [0, 6],
+      "y": [0, 6],
+      "explanation": "V_C = 5(1 − e^(−t/τ)) : 0 V au départ (**pas de saut**), 3,2 V à 1 ms, 4,97 V à 5 ms (C06)."
+    },
+    {
+      "type": "plot",
+      "question": "Un passe-haut CR (τ = 1 ms), condensateur vide, reçoit un échelon de 5 V à t = 0. Trace la tension sur **R** (en V) en fonction de t (en ms).",
+      "fn": "5*exp(-x)",
+      "x": [0, 6],
+      "y": [0, 6],
+      "explanation": "V_R = 5·e^(−t/τ) : elle saute à 5 V, tombe à 1,84 V à 1 ms, puis à 0. Avec la tension du condensateur, la somme fait toujours 5 V (C06)."
+    },
+    {
+      "type": "num",
+      "question": "Passe-bas R = 1 kΩ, condensateur vide, échelon de 5 V. Quel est le courant juste après le saut, en mA ?",
+      "answer": 5,
+      "tolerance": 0.05,
+      "unit": "mA",
+      "explanation": "V_C = 0, donc toute la tension est sur R : i = 5/1 kΩ = **5 mA**, son maximum. Il tombe ensuite à 0, quand C est chargé (C06)."
+    },
+    {
+      "type": "scq",
+      "question": "Comment trouver τ dans un circuit avec un condensateur et plusieurs résistances ?",
+      "options": [
+        "τ = C × résistance vue par C, sources éteintes",
+        "τ = C × somme de toutes les résistances",
+        "τ = C × la plus grande résistance",
+        "τ = C × résistance vue par la source"
+      ],
+      "answer": 0,
+      "explanation": "On remplace la source de tension par un fil et on regarde depuis les bornes **du condensateur**, comme pour R_IN de Thévenin. La somme n'est juste que si tout est en série (C03, C06)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la constante de temps de ce circuit, en ms ?",
+      "answer": 3,
+      "tolerance": 0.02,
+      "unit": "ms",
+      "img": "img/e07-2r-c-r.svg",
+      "explanation": "v_IN éteinte (un fil) : C voit 2R et R **en série** : 3 kΩ × 1 µF = **3 ms** (C06)."
+    },
+    {
+      "type": "num",
+      "question": "Ce circuit est au repos (tout à 0 V). v_IN saute de 0 à 9 V. Que vaut V_A juste après ?",
+      "answer": 3,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e07-2r-c-r.svg",
+      "explanation": "C est un fil pour le saut : diviseur 9 × R/(2R + R) = **3 V**, et V_B = 3 V aussi. Répondre 9 V, c'est oublier la chute dans 2R (C06)."
+    },
+    {
+      "type": "num",
+      "question": "v_IN est resté à 9 V très longtemps, puis **tombe à 0 V**. Que vaut V_A juste après ?",
+      "answer": 6,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e07-2r-c-r.svg",
+      "explanation": "Avant : C ouvert, pas de courant, V_A = 9 V. Effet du saut : −9 × 1/3 = −3 V. Après : 9 − 3 = **6 V**. −3 V est la valeur de V_B (0 − 3) (C06)."
+    },
+    {
+      "type": "order",
+      "question": "v_IN passe de 0 à 9 V, y reste très longtemps, puis retombe à 0. Classe les valeurs de **V_B**, de la plus **basse** à la plus **haute**.",
+      "items": [
+        "Juste après la chute de v_IN",
+        "À la fin du palier, juste avant la chute",
+        "Un temps τ après le premier saut",
+        "Juste après le premier saut"
+      ],
+      "img": "img/e07-2r-c-r.svg",
+      "explanation": "−3 V ; 0 V ; 3·e⁻¹ = 1,1 V ; 3 V. B ne garde rien à l'équilibre : sans courant dans R, V_B = 0 (C06)."
+    },
+    {
+      "type": "scq",
+      "question": "Quel circuit, attaqué par le créneau en pointillés, donne cette sortie en trait plein ?",
+      "options": [
+        "Un passe-haut CR",
+        "Un passe-bas RC",
+        "Un diviseur résistif",
+        "Un circuit RC très lent (5τ bien plus long que le palier)"
+      ],
+      "answer": 0,
+      "img": "img/e07-creneau.svg",
+      "explanation": "La sortie **saute** à chaque front, puis revient à 0 : le continu ne passe pas. Un passe-bas ne saute jamais. Un diviseur garderait la forme du créneau ; si τ était très long, la sortie n'aurait pas le temps de revenir à 0 (C06)."
+    },
+    {
+      "type": "tf",
+      "question": "Un passe-bas RC parasite sur un fil d'horloge ralentit les fronts et limite la fréquence de fonctionnement.",
+      "answer": true,
+      "explanation": "La sortie monte en exponentielle. Si la période devient plus courte que quelques τ, elle n'atteint plus ses niveaux. Un couplage **passe-haut** parasite, lui, ajoute des pics à chaque front (C06)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la tension de repos de v_OUT quand v_IN est constante depuis longtemps ?",
+      "answer": 7.5,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e07-vcc.svg",
+      "explanation": "C est ouvert en continu : diviseur 10 × 15/(5 + 15) = **7,5 V**, quelle que soit la valeur constante de v_IN (C06)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la constante de temps de ce circuit, en µs ?",
+      "answer": 375,
+      "tolerance": 3,
+      "unit": "µs",
+      "img": "img/e07-vcc.svg",
+      "explanation": "Les deux sources sont éteintes, V_CC devient la masse : R₁ et R₂ sont **en parallèle** vues de C. 3,75 kΩ × 100 nF = **375 µs**. La somme (20 kΩ) donnerait 2 ms (C06)."
+    },
+    {
+      "type": "num",
+      "question": "v_OUT est au repos, puis v_IN saute de 0 à +5 V. Que vaut v_OUT juste après ?",
+      "answer": 12.5,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e07-vcc.svg",
+      "explanation": "7,5 V (avant) + 5 V (saut entier, transmis par C) = **12,5 V**, plus que V_CC ! Répondre 5 V, c'est oublier l'état d'avant (C06)."
+    },
+    {
+      "type": "num",
+      "question": "v_OUT est au repos, puis v_IN saute de 0 à +5 V et y reste. Que vaut v_OUT 375 µs après le saut ?",
+      "answer": 9.34,
+      "tolerance": 0.1,
+      "unit": "V",
+      "img": "img/e07-vcc.svg",
+      "explanation": "375 µs = τ. Départ 12,5 V, arrivée 7,5 V : il reste 37 % de l'écart de 5 V, donc 7,5 + 1,84 = **9,34 V** (C06)."
+    },
+    {
+      "type": "num",
+      "question": "Un créneau a une demi-période de 10 ms. Avec R = 2 kΩ, quelle est la **plus grande** capacité qui laisse les charges se terminer (critère 5τ), en µF ?",
+      "answer": 1,
+      "tolerance": 0.01,
+      "unit": "µF",
+      "explanation": "5RC ≤ 10 ms, donc RC ≤ 2 ms et C ≤ 2 ms/2 kΩ = **1 µF** (C06)."
+    },
+    {
+      "type": "num",
+      "question": "Un passe-bas RC a une coupure ω₀ = 500 rad/s. Combien de temps faut-il pour que sa réponse à un échelon soit pratiquement terminée, en ms ?",
+      "answer": 10,
+      "tolerance": 0.05,
+      "unit": "ms",
+      "explanation": "τ = 1/ω₀ = 2 ms, et 5τ = **10 ms**. Un filtre qui coupe bas est un filtre **lent** (C05, C06)."
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "title": "C05 · Diagrammes de Bode",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Pourquoi écrit-on |H| en dB avec un facteur **20** et non 10 ?",
+      "options": [
+        "Le dB compare des puissances, et la puissance est proportionnelle au carré de la tension",
+        "Parce qu'un diagramme de Bode a deux axes",
+        "Parce qu'on trace le module et la phase",
+        "Parce que le logarithme est en base 10"
+      ],
+      "answer": 0,
+      "explanation": "10·log(U₂²/U₁²) = 20·log(U₂/U₁) : le carré sorti du log donne le facteur 2. La base 10 explique le 10, pas le 2 (C05)."
+    },
+    {
+      "type": "num",
+      "question": "Une amplitude est multipliée par 100. Combien cela fait-il en dB ?",
+      "answer": 40,
+      "tolerance": 0.1,
+      "unit": "dB",
+      "explanation": "20·log(100) = 20 × 2 = **40 dB**. Avec 10 au lieu de 20 : 20 dB, la valeur pour une **puissance** (C05)."
+    },
+    {
+      "type": "num",
+      "question": "Un gain vaut −6 dB. Par combien l'amplitude est-elle **multipliée** ?",
+      "answer": 0.5,
+      "tolerance": 0.01,
+      "explanation": "10^(−6/20) = **0,5** : diviser par 2, c'est −6 dB. Un gain négatif en dB n'est pas une amplitude négative, c'est une atténuation (C05)."
+    },
+    {
+      "type": "num",
+      "question": "Un étage amplifie d'un facteur 20. Quel est son gain, en dB ?",
+      "answer": 26,
+      "tolerance": 0.2,
+      "unit": "dB",
+      "explanation": "20 = 10 × 2, donc 20 dB + 6 dB = **26 dB** : les facteurs se multiplient, les dB s'additionnent (C05)."
+    },
+    {
+      "type": "scq",
+      "question": "Quels axes utilise-t-on pour le diagramme de Bode du **module** ?",
+      "options": [
+        "Pulsation en échelle logarithmique, dB en échelle linéaire",
+        "Pulsation en échelle linéaire, dB en échelle logarithmique",
+        "Les deux en échelle linéaire",
+        "Les deux en échelle logarithmique"
+      ],
+      "answer": 0,
+      "explanation": "Le dB contient **déjà** un logarithme : on le gradue linéairement. C'est ce papier semi-logarithmique qui transforme les termes élémentaires en droites (C05)."
+    },
+    {
+      "type": "scq",
+      "question": "Dans la **forme canonique**, comment s'appellent les pulsations du dénominateur ?",
+      "options": ["Les pôles", "Les zéros", "Les décades", "Les gains"],
+      "answer": 0,
+      "explanation": "Zéros au numérateur (ils annulent H), **pôles** au dénominateur. Une décade est un rapport 10 entre deux pulsations (C05)."
+    },
+    {
+      "type": "scq",
+      "question": "Comment mettre 1/(R₁ + jωL) sous forme canonique ?",
+      "options": [
+        "(1/R₁) · 1/(1 + jω/ω_P), avec ω_P = R₁/L",
+        "1/(1 + jω/ω_P), avec ω_P = R₁/L",
+        "(1/R₁) · 1/(1 + jω/ω_P), avec ω_P = L/R₁",
+        "R₁ · 1/(1 + jω/ω_P), avec ω_P = R₁/L"
+      ],
+      "answer": 0,
+      "explanation": "On met R₁ en facteur pour faire apparaître un **1** : R₁(1 + jωL/R₁). Oublier la constante 1/R₁ décale toute la courbe ; L/R₁ est un temps, pas une pulsation (C05)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la pulsation de coupure d'un passe-bas R = 10 kΩ, C = 10 nF ?",
+      "answer": 10000.0,
+      "tolerance": 50,
+      "unit": "rad/s",
+      "explanation": "ω₀ = 1/(RC) = 1/(10⁴ × 10⁻⁸) = **10 000 rad/s**. En fréquence, f₀ = ω₀/2π ≈ 1592 Hz : ne pas confondre les deux (C05)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle fonction de transfert correspond à ces asymptotes ?",
+      "options": ["1/(1 + jω/1000)", "1 + jω/1000", "(jω/1000)/(1 + jω/1000)", "1/(jω/1000)"],
+      "answer": 0,
+      "img": "img/e06-passe-bas.svg",
+      "explanation": "0 dB, puis −20 dB/décade à partir de 1000 rad/s : un seul pôle. 1 + jω/1000 **monterait**, la troisième est un passe-haut, la dernière descendrait dès le début (C05)."
+    },
+    {
+      "type": "scq",
+      "question": "Quel type de filtre a ces asymptotes ?",
+      "options": ["Un passe-bande", "Un passe-bas", "Un passe-haut", "Un filtre qui laisse tout passer"],
+      "answer": 0,
+      "img": "img/e06-passe-bande.svg",
+      "explanation": "Les basses **et** les hautes fréquences sont atténuées ; entre 100 et 1000 rad/s, on reste à 0 dB (C05)."
+    },
+    {
+      "type": "mcq",
+      "question": "Ces asymptotes montent de 20 dB/décade jusqu'à 100 rad/s, restent à 0 dB jusqu'à 1000, puis descendent de 20 dB/décade. Quels termes contient H ?",
+      "options": [
+        "jω/100 au numérateur",
+        "1 + jω/100 au dénominateur",
+        "1 + jω/1000 au dénominateur",
+        "1 + jω/1000 au numérateur",
+        "Une constante K = 100"
+      ],
+      "answer": [0, 1, 2],
+      "img": "img/e06-passe-bande.svg",
+      "explanation": "jω/100 donne +20 dB/décade partout et 0 dB en 100. Chaque pôle retire 20 dB/décade **à partir** de sa pulsation : +20, puis 0, puis −20 (C05)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle fonction de transfert correspond à ces asymptotes ?",
+      "options": [
+        "(1 + jω/10⁴)/(1 + jω/10³)",
+        "(1 + jω/10³)/(1 + jω/10⁴)",
+        "1/((1 + jω/10³)(1 + jω/10⁴))",
+        "0,1/(1 + jω/10³)"
+      ],
+      "answer": 0,
+      "img": "img/e06-etage.svg",
+      "explanation": "Le pôle (10³) fait descendre, le zéro (10⁴) arrête la descente : palier à −20 dB. Échanger les deux donnerait une **montée** ; deux pôles descendraient à −40 dB/décade ; 0,1 au numérateur partirait de −20 dB (C05)."
+    },
+    {
+      "type": "scq",
+      "question": "Un pôle simple est en ω_P. Quel écart y a-t-il, **en ω_P**, entre le module réel et les asymptotes ?",
+      "options": [
+        "Le module réel est 3 dB plus bas",
+        "Il n'y a aucun écart",
+        "Le module réel est 6 dB plus bas",
+        "Le module réel est 3 dB plus haut"
+      ],
+      "answer": 0,
+      "explanation": "|H| = 1/√2, soit −3 dB, alors que les asymptotes donnent 0 dB. C'est là que l'erreur est la plus grande. +3 dB serait le cas d'un **zéro** (C05)."
+    },
+    {
+      "type": "scq",
+      "question": "Sur quelle plage dessine-t-on la transition de la **phase** d'un terme 1 + jω/ω₀ ?",
+      "options": ["De 0,1·ω₀ à 10·ω₀", "Exactement en ω₀, d'un seul coup", "De ω₀ à 10·ω₀", "De 0,1·ω₀ à ω₀"],
+      "answer": 0,
+      "explanation": "Deux **décades**, 45° par décade, avec 45° pile en ω₀. Le coude unique en ω₀, c'est pour le module (C05)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la phase d'un terme **jω/ω_Z** au numérateur, en degrés, quelle que soit la pulsation ?",
+      "answer": 90,
+      "tolerance": 0.1,
+      "unit": "°",
+      "explanation": "C'est un imaginaire pur positif : toujours **+90°**. Au dénominateur, ce serait −90° (C05)."
+    },
+    {
+      "type": "num",
+      "question": "Une constante K = −10 multiplie H. De combien de degrés décale-t-elle la phase (valeur positive) ?",
+      "answer": 180,
+      "tolerance": 0.1,
+      "unit": "°",
+      "explanation": "Multiplier par un nombre négatif, c'est tourner de π = **180°**. Pour le module, seul |K| compte : +20 dB (C05)."
+    },
+    {
+      "type": "scq",
+      "question": "Quel filtre du premier ordre a cette phase ?",
+      "options": [
+        "Un passe-haut de coupure 100 rad/s",
+        "Un passe-bas de coupure 100 rad/s",
+        "Un passe-haut de coupure 10 rad/s",
+        "Un passe-haut de coupure 1000 rad/s"
+      ],
+      "answer": 0,
+      "img": "img/e06-phase.svg",
+      "explanation": "De +90° à 0° : jω/ω₀ (+90°) et un pôle (0 → −90°). La transition va de 0,1·ω₀ à 10·ω₀, avec **45° en ω₀ = 100** : le milieu, pas le début ni la fin. Un passe-bas irait de 0 à −90° (C05)."
+    },
+    {
+      "type": "order",
+      "question": "Remets dans l'ordre la méthode pour tracer un diagramme de Bode.",
+      "items": [
+        "Étudier les limites ω → 0 et ω → ∞ sur le schéma",
+        "Calculer H avec les impédances",
+        "Mettre H sous forme canonique",
+        "Ranger les pulsations par ordre croissant",
+        "Tracer chaque terme seul",
+        "Additionner les pentes, intervalle par intervalle"
+      ],
+      "explanation": "Les limites physiques, faites en premier, servent aussi à **vérifier** le résultat à la fin (C05)."
+    },
+    {
+      "type": "num",
+      "question": "H = 10·(jω/100)/(1 + jω/100). Que vaut le gain à très haute fréquence, en dB ?",
+      "answer": 20,
+      "tolerance": 0.1,
+      "unit": "dB",
+      "explanation": "Quand ω ≫ 100, (jω/100)/(1 + jω/100) → 1 : il reste K = 10, soit **20 dB**. Oublier K donnerait 0 dB (C05)."
+    },
+    {
+      "type": "num",
+      "question": "H = 1/(1 + jω/100). Que donne l'asymptote du module à ω = 10 000 rad/s, en dB ?",
+      "answer": -40,
+      "tolerance": 0.1,
+      "unit": "dB",
+      "explanation": "10 000 est à **deux décades** de 100 : −20 × 2 = **−40 dB** (C05)."
+    },
+    {
+      "type": "plot",
+      "question": "H = 1/(1 + jω/ω₀). Trace les **asymptotes** du module (en dB) en fonction de x = log₁₀(ω/ω₀) : x = −1 est une décade avant ω₀, x = 1 une décade après.",
+      "fn": "-10*(x+abs(x))",
+      "x": [-2, 2],
+      "y": [-50, 10],
+      "explanation": "0 dB jusqu'à x = 0 (ω = ω₀), puis −20 dB par décade : −20 en x = 1, −40 en x = 2 (C05)."
+    },
+    {
+      "type": "plot",
+      "question": "H = 1/(1 + jω/ω₀). Trace les **asymptotes** de la phase (en degrés) en fonction de x = log₁₀(ω/ω₀).",
+      "fn": "-22.5*(abs(x+1)-abs(x-1)+2)",
+      "x": [-3, 3],
+      "y": [-100, 20],
+      "explanation": "0° jusqu'à x = −1 (0,1·ω₀), puis −45° par décade, en passant par −45° en x = 0, et −90° à partir de x = 1 (10·ω₀) (C05)."
+    },
+    {
+      "type": "num",
+      "question": "Un passe-haut R = 1 kΩ, C = 100 nF reçoit un sinus de 5 V à ω = 100 rad/s. Estime l'amplitude de sortie avec les **asymptotes**, en mV.",
+      "answer": 50.0,
+      "tolerance": 2,
+      "unit": "mV",
+      "explanation": "ω₀ = 1/(RC) = 10 000 rad/s. ω = 100 est deux décades en dessous : −40 dB, soit un facteur 0,01 : 5 V × 0,01 = **50 mV** (C04, C05)."
+    },
+    {
+      "type": "num",
+      "question": "Un passe-bas de ω₀ = 1000 rad/s est suivi d'une atténuation constante K = 0,1. À quelle pulsation l'asymptote du gain total atteint-elle −60 dB ?",
+      "answer": 100000.0,
+      "tolerance": 500,
+      "unit": "rad/s",
+      "explanation": "K = 0,1 vaut −20 dB. Il reste −40 dB à perdre à −20 dB/décade : **deux décades** après 1000, soit 100 000 rad/s. Oublier K donnerait 10⁶ (C05)."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "title": "C04 · Impédances et fonction de transfert",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Pourquoi passe-t-on par les **nombres complexes** pour étudier un circuit RC alimenté par un sinus ?",
+      "options": [
+        "Pour remplacer l'équation différentielle par un calcul algébrique",
+        "Parce que la tension d'un condensateur est imaginaire",
+        "Pour étudier le transitoire au démarrage",
+        "Parce que la loi des mailles n'est plus valable en sinus"
+      ],
+      "answer": 0,
+      "explanation": "Dériver devient multiplier par jω, et un seul complexe porte **l'amplitude et la phase**. La loi des mailles reste vraie ; le transitoire, lui, n'est justement pas décrit : on ne garde que le régime permanent (C04)."
+    },
+    {
+      "type": "scq",
+      "question": "Aux bornes d'un **condensateur** alimenté par un sinus, comment se placent courant et tension ?",
+      "options": [
+        "Le courant est en avance de π/2 sur la tension",
+        "La tension est en avance de π/2 sur le courant",
+        "Ils sont en phase",
+        "Le courant est en avance de π sur la tension"
+      ],
+      "answer": 0,
+      "explanation": "i = C·du/dt : la dérivée d'un sinus est un cosinus, en avance de π/2. Tension en avance de π/2 : c'est l'**inductance**. En phase : la **résistance** (C04)."
+    },
+    {
+      "type": "scq",
+      "question": "Voici u(t) en trait plein et i(t) en pointillés pour un composant seul. Lequel est-ce ?",
+      "options": ["Un condensateur", "Une inductance", "Une résistance", "Une résistance en série avec une inductance"],
+      "answer": 0,
+      "img": "img/e05-dephasage.svg",
+      "explanation": "Le courant atteint son maximum **avant** la tension (un quart de période plus tôt, à t = 0) : i est en avance de π/2, c'est un condensateur. Pour une inductance, le courant serait en retard (C04)."
+    },
+    {
+      "type": "mcq",
+      "question": "Quelles impédances sont exactes ?",
+      "options": [
+        "Résistance : Z = R",
+        "Condensateur : Z = 1/(jωC)",
+        "Inductance : Z = jωL",
+        "Condensateur : Z = jωC",
+        "Inductance : Z = 1/(jωL)"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "jωC et 1/(jωL) sont les **admittances** (i en fonction de v), pas les impédances (C04)."
+    },
+    {
+      "type": "num",
+      "question": "Que vaut le **module** de l'impédance d'un condensateur de 1 µF à ω = 1000 rad/s, en Ω ?",
+      "answer": 1000,
+      "tolerance": 5,
+      "unit": "Ω",
+      "explanation": "|Z_C| = 1/(ωC) = 1/(1000 × 10⁻⁶) = **1000 Ω**. Elle diminue quand ω augmente (C04)."
+    },
+    {
+      "type": "scq",
+      "question": "Un signal dont la pulsation tend vers l'**infini** arrive sur un condensateur. Comment se comporte-t-il ?",
+      "options": [
+        "Comme un fil (court-circuit)",
+        "Comme un circuit ouvert",
+        "Comme une résistance R",
+        "Comme une source de tension"
+      ],
+      "answer": 0,
+      "explanation": "|Z_C| = 1/(ωC) → 0. C'est en **continu** (ω = 0) qu'il est ouvert. L'inductance fait exactement l'inverse (C04)."
+    },
+    {
+      "type": "num",
+      "question": "Quel est le module du nombre complexe 3 + 4j ?",
+      "answer": 5,
+      "tolerance": 0.01,
+      "explanation": "ρ = √(3² + 4²) = **5**. On n'additionne pas 3 et 4 : les deux parties sont perpendiculaires (C04)."
+    },
+    {
+      "type": "num",
+      "question": "Quel est l'**argument** de −1 + j, en degrés (entre 0 et 360) ?",
+      "answer": 135,
+      "tolerance": 0.5,
+      "unit": "°",
+      "explanation": "La partie réelle est négative (2ᵉ quadrant) : θ = arctan(−1) + 180° = −45° + 180° = **135°**. La calculatrice seule donne −45°, le point opposé (C04)."
+    },
+    {
+      "type": "mcq",
+      "question": "Quelles égalités sont vraies ?",
+      "options": ["j² = −1", "1/j = −j", "j³ = −j", "1/j = j", "j⁴ = −1"],
+      "answer": [0, 1, 2],
+      "explanation": "Multiplier par j, c'est tourner de π/2 : après 4 quarts de tour on revient au départ, donc j⁴ = 1. Et 1/j = j³ = −j : trois quarts de tour, ou un quart en arrière (C04)."
+    },
+    {
+      "type": "scq",
+      "question": "Deux complexes ont pour modules 6 et 2, et pour arguments 70° et 30°. Que valent le module et l'argument de leur **rapport** ?",
+      "options": ["3 et 40°", "3 et 100°", "4 et 40°", "12 et 100°"],
+      "answer": 0,
+      "explanation": "Rapport : on **divise** les modules et on **soustrait** les arguments. 12 et 100° est le résultat du produit ; 4 vient d'une soustraction des modules (C04)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle est la fonction de transfert de ce circuit ?",
+      "options": ["H = 1/(1 + jωRC)", "H = jωRC/(1 + jωRC)", "H = 1/(1 + jωC/R)", "H = 1 + jωRC"],
+      "answer": 0,
+      "img": "img/e05-rc.svg",
+      "explanation": "Diviseur d'impédances : Z_C/(R + Z_C) = (1/jωC)/(R + 1/jωC), puis on multiplie en haut et en bas par jωC. La deuxième est celle du passe-haut (sortie sur R) (C04)."
+    },
+    {
+      "type": "scq",
+      "question": "Sans calcul, quel filtre est-ce ?",
+      "options": ["Un passe-haut", "Un passe-bas", "Un passe-bande", "Un circuit qui laisse tout passer"],
+      "answer": 0,
+      "img": "img/e05-cr.svg",
+      "explanation": "En continu, C est ouvert : aucun courant dans R, u_S = 0. À très haute fréquence, C est un fil : u_S = u. Seules les hautes fréquences passent (C04)."
+    },
+    {
+      "type": "scq",
+      "question": "Ce circuit a une **inductance**, et la sortie est prise sur L. Quel filtre est-ce ?",
+      "options": ["Un passe-haut", "Un passe-bas", "Un passe-bande", "Un coupe-bande"],
+      "answer": 0,
+      "img": "img/e05-rl.svg",
+      "explanation": "En continu, Z_L = jωL = 0 : L est un fil, u_S = 0. À haute fréquence, L est ouverte : u_S = u. C'est aussi un passe-haut que l'on obtient avec C en série et la sortie sur R : L et C jouent des rôles **inverses** (C04)."
+    },
+    {
+      "type": "num",
+      "question": "Un passe-bas RC a R = 1 kΩ et C = 1 µF. Que vaut le module de H à ω = 1000 rad/s ?",
+      "answer": 0.707,
+      "tolerance": 0.01,
+      "explanation": "ωRC = 1000 × 10⁻³ = 1, donc |H| = 1/√(1 + 1) = **0,707**. Répondre 0,5, c'est écrire 1/(1 + ωRC) en oubliant le j : on additionne les **carrés** (C04)."
+    },
+    {
+      "type": "num",
+      "question": "Dans un passe-bas RC à ωRC = 1, quel est le déphasage de la sortie par rapport à l'entrée, en degrés ?",
+      "answer": -45,
+      "tolerance": 0.5,
+      "unit": "°",
+      "explanation": "φ = −arctan(ωRC) = −arctan(1) = **−45°** : la sortie est en **retard**. Le passe-haut donnerait +45° (C04)."
+    },
+    {
+      "type": "num",
+      "question": "Un sinus de 10 V d'amplitude entre dans un passe-haut CR à ωRC = 0,75. Quelle est l'amplitude de la sortie ?",
+      "answer": 6,
+      "tolerance": 0.05,
+      "unit": "V",
+      "explanation": "|H| = ωRC/√(1 + (ωRC)²) = 0,75/√1,5625 = 0,75/1,25 = 0,6, donc **6 V**. Avec la formule du passe-bas, on trouverait 8 V ; remarque que 6² + 8² = 10² (C04)."
+    },
+    {
+      "type": "plot",
+      "question": "Trace le **module** de H pour un passe-bas, en fonction de x = ωRC.",
+      "fn": "1/sqrt(1+x^2)",
+      "x": [0, 5],
+      "y": [0, 1.2],
+      "explanation": "|H| = 1/√(1 + x²) : 1 en x = 0, 0,707 en x = 1, 0,45 en x = 2, puis environ 1/x. Le module ne passe jamais sous 0 (C04)."
+    },
+    {
+      "type": "plot",
+      "question": "Trace le **module** de H pour un passe-haut, en fonction de x = ωRC.",
+      "fn": "x/sqrt(1+x^2)",
+      "x": [0, 5],
+      "y": [0, 1.2],
+      "explanation": "|H| = x/√(1 + x²) : 0 en x = 0, 0,707 en x = 1, puis la courbe s'approche de 1 sans l'atteindre (C04)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle est l'impédance de R₁ en parallèle avec C ?",
+      "options": ["R₁/(1 + jωR₁C)", "R₁ + 1/(jωC)", "(1 + jωR₁C)/R₁", "jωR₁C/(1 + jωR₁C)"],
+      "answer": 0,
+      "explanation": "Produit sur somme : R₁·Z_C/(R₁ + Z_C), puis × jωC. La première réponse est la mise en série ; la deuxième est l'admittance ; la dernière n'a pas d'unité, donc ce n'est pas une impédance (C04)."
+    },
+    {
+      "type": "tf",
+      "question": "Les théorèmes de Thévenin, de Millman et le diviseur de tension restent valables avec des impédances.",
+      "answer": true,
+      "explanation": "Les équations ont la même forme, Z remplace R. C'est tout l'intérêt de la notation complexe (C02, C03, C04)."
+    },
+    {
+      "type": "scq",
+      "question": "Que vaut u_S/u **en continu** (ω = 0) ?",
+      "options": ["1", "0,1", "0", "0,9"],
+      "answer": 0,
+      "img": "img/e05-limites.svg",
+      "explanation": "C est ouvert : aucun courant, donc aucune chute dans R₁, et u_S = u. 0,1 est la limite à **haute** fréquence, quand C est un fil : R₂/(R₁ + R₂) = 1/10 (C04)."
+    },
+    {
+      "type": "num",
+      "question": "Vers quelle valeur tend |u_S/u| quand ω tend vers l'infini ?",
+      "answer": 0.1,
+      "tolerance": 0.002,
+      "img": "img/e05-limites.svg",
+      "explanation": "C devient un fil : diviseur résistif R₂/(R₁ + R₂) = 1/10 = **0,1**. Le circuit atténue les hautes fréquences, mais pas jusqu'à 0 : R₂ reste sur le chemin (C04)."
+    },
+    {
+      "type": "num",
+      "question": "Un condensateur inconnu, traversé par un sinus de 2 mA d'amplitude à ω = 5000 rad/s, a une tension de 4 V d'amplitude. Quelle est sa capacité, en nF ?",
+      "answer": 100.0,
+      "tolerance": 1,
+      "unit": "nF",
+      "explanation": "|Z_C| = 4/0,002 = 2000 Ω = 1/(ωC), donc C = 1/(5000 × 2000) = 10⁻⁷ F = **100 nF** (C04)."
+    }
+  ]
+}
