@@ -1,0 +1,246 @@
+{
+  "title": "C01 · Signaux et sources",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Quelle phrase distingue correctement la **tension** et le **courant** ?",
+      "options": [
+        "La tension est une répartition de charges (statique), le courant un déplacement de charges (dynamique)",
+        "La tension est un déplacement de charges, le courant une réserve de charges",
+        "Les deux sont des déplacements de charges, dans des sens opposés",
+        "La tension n'existe que s'il y a un courant"
+      ],
+      "answer": 0,
+      "explanation": "U : notion **statique**, une quantité disponible ; I : notion **dynamique**, des charges en mouvement. Une pile débranchée a une tension et aucun courant : la dernière réponse est donc fausse (C01)."
+    },
+    {
+      "type": "scq",
+      "question": "Quand dit-on qu'un signal est **périodique** ?",
+      "options": [
+        "Quand il reproduit la même évolution après une durée T",
+        "Quand ses valeurs sont centrées autour de 0 V",
+        "Quand c'est un sinus",
+        "Quand il ne varie pas au cours du temps"
+      ],
+      "answer": 0,
+      "explanation": "Être centré autour d'une référence, c'est être **alternatif**. Un carré ou un triangle est périodique sans être un sinus. Un signal qui ne varie pas est **continu** (C01)."
+    },
+    {
+      "type": "scq",
+      "question": "Que dit la série de **Fourier** ?",
+      "options": [
+        "Tout signal périodique est une somme de sinus et de cosinus",
+        "Tout signal périodique est un sinus",
+        "Tout signal est la somme d'un carré et d'un triangle",
+        "Tout signal a une moyenne nulle"
+      ],
+      "answer": 0,
+      "explanation": "C'est pour cela qu'on caractérise les circuits avec des sinus purs : savoir traiter chaque sinus, c'est savoir traiter la somme (C01, et C04 pour les impédances)."
+    },
+    {
+      "type": "num",
+      "question": "Un sinus centré sur 0 V a une amplitude de 3 V. Que vaut sa valeur **crête-crête** ?",
+      "answer": 6,
+      "tolerance": 0.01,
+      "unit": "V",
+      "explanation": "Du creux au sommet : 2A = 6 V. L'amplitude (ou valeur crête) est 3 V, la valeur efficace 3/√2 = 2,12 V (C01)."
+    },
+    {
+      "type": "tf",
+      "question": "Le courant électrique circule dans le même sens que les électrons.",
+      "answer": false,
+      "explanation": "Par convention, il est de sens **inverse** au déplacement des électrons, qui vont du « − » vers le « + » (C01)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle est la définition d'une **équipotentielle** ?",
+      "options": [
+        "Un ensemble de points reliés entre eux par un conducteur parfait",
+        "Deux points qui ne sont reliés par rien",
+        "Un point dont le potentiel vaut 0 V",
+        "L'écart de potentiel entre deux points"
+      ],
+      "answer": 0,
+      "explanation": "Deux points non reliés : circuit ouvert. Un point à 0 V : la Terre ou la masse. Un écart de potentiel : une tension (C01)."
+    },
+    {
+      "type": "num",
+      "question": "Par rapport à la **Terre**, trois lignes sont à A = 12 V, B = 9 V et C = 2 V. On choisit B comme **masse**. Que vaut le potentiel de C par rapport à cette masse ?",
+      "answer": -7,
+      "tolerance": 0.01,
+      "unit": "V",
+      "explanation": "V_C = 2 − 9 = **−7 V**. Les tensions entre lignes ne changent pas (U_BC = 7 V dans les deux cas), seuls les potentiels dépendent de la référence (C01)."
+    },
+    {
+      "type": "tf",
+      "question": "La masse d'un appareil est toujours au potentiel de la Terre.",
+      "answer": false,
+      "explanation": "La masse est un 0 V **relatif** au système ; elle peut se trouver à plusieurs volts de la Terre. Les confondre crée des problèmes quand on relie des appareils (C01)."
+    },
+    {
+      "type": "mcq",
+      "question": "Que faut-il pour qu'un courant circule ?",
+      "options": ["Une source d'énergie", "Un circuit fermé", "Une liaison à la Terre", "Au moins deux résistances"],
+      "answer": [0, 1],
+      "explanation": "Source + chemin fermé. Une lampe de poche fonctionne sans aucune liaison à la Terre, et une seule résistance suffit (C01)."
+    },
+    {
+      "type": "num",
+      "question": "Le courant i vaut +3 mA dans le sens de sa flèche. Que vaut u ?",
+      "answer": -6,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e02-fleches.svg",
+      "explanation": "Les flèches de u et de i sont **opposées** : u = −R·i = −2000 × 0,003 = **−6 V**. Même sens ⇒ même signe ; sens opposés ⇒ signe moins (C01)."
+    },
+    {
+      "type": "scq",
+      "question": "Avec la convention suisse, P = U·I vaut −50 mW pour un dipôle. Que fait-il ?",
+      "options": [
+        "Il fournit de la puissance : c'est une source",
+        "Il absorbe de la puissance : c'est un récepteur",
+        "Il est en panne : une puissance est toujours positive",
+        "Il chauffe, comme une résistance"
+      ],
+      "answer": 0,
+      "explanation": "P < 0 : le dipôle **donne**. P > 0 : il **absorbe** ; c'est toujours le cas d'une résistance. Le signe ne dit rien d'une panne (C01)."
+    },
+    {
+      "type": "num",
+      "question": "Quel courant (en valeur absolue) circule dans R ?",
+      "answer": 3,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "img": "img/e02-deux-sources.svg",
+      "explanation": "La maille voit l'écart des deux sources : (12 − 3)/3 kΩ = **3 mA**. Additionner les tensions (15 V, 5 mA) est faux : les deux sources sont face à face (C01)."
+    },
+    {
+      "type": "scq",
+      "question": "Dans ce circuit, quel est le rôle de U₁ ?",
+      "options": [
+        "Elle est réceptrice : elle absorbe 9 mW",
+        "Elle est source : elle fournit 9 mW",
+        "Elle est réceptrice : elle absorbe 36 mW",
+        "Elle ne joue aucun rôle, car la plus forte l'emporte"
+      ],
+      "answer": 0,
+      "img": "img/e02-deux-sources.svg",
+      "explanation": "U₂, la plus forte, impose le courant de 3 mA. Dans U₁, courant et tension ont le même sens : P = 3 V × 3 mA = **+9 mW**, absorbés, comme une batterie qu'on recharge. 36 mW est la puissance fournie par U₂ ; les 27 mW restants chauffent R (C01)."
+    },
+    {
+      "type": "scq",
+      "question": "Où place-t-on la résistance interne dans une source **réelle** ?",
+      "options": [
+        "En série pour une source de tension, en parallèle pour une source de courant",
+        "En parallèle pour une source de tension, en série pour une source de courant",
+        "En série dans les deux cas",
+        "En parallèle dans les deux cas"
+      ],
+      "answer": 0,
+      "explanation": "En parallèle sur une source de tension idéale, r_i ne changerait pas la tension de sortie ; en série avec une source de courant idéale, elle ne changerait pas le courant. Il faut que le défaut se voie (C01)."
+    },
+    {
+      "type": "num",
+      "question": "U₀ = 12 V, r_i = 50 Ω, R = 550 Ω. Que vaut U_R ?",
+      "answer": 11.0,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e02-source-tension.svg",
+      "explanation": "Diviseur : U_R = U₀·R/(R + r_i) = 12 × 550/600 = **11 V**. 1 V est perdu dans r_i (C01)."
+    },
+    {
+      "type": "num",
+      "question": "I₀ = 10 mA, r_i = 9 kΩ, R = 1 kΩ. Que vaut I_R ?",
+      "answer": 9.0,
+      "tolerance": 0.05,
+      "unit": "mA",
+      "img": "img/e02-source-courant.svg",
+      "explanation": "I_R = I₀·r_i/(R + r_i) = 10 × 9/10 = **9 mA**. C'est la résistance **d'en face** qui est au numérateur ; mettre R donnerait 1 mA, le courant perdu dans r_i (C01)."
+    },
+    {
+      "type": "plot",
+      "question": "Source de tension réelle : U₀ = 10 V, r_i = 1 kΩ. Trace U_R (en V) en fonction de la charge R (en kΩ).",
+      "fn": "10*x/(x+1)",
+      "x": [0, 9],
+      "y": [0, 11],
+      "explanation": "U_R = U₀·R/(R + r_i) : 0 V en court-circuit, 5 V pour R = r_i = 1 kΩ, 9 V pour 9 kΩ. La courbe tend vers 10 V sans l'atteindre ; une source **idéale** donnerait une droite horizontale à 10 V (C01)."
+    },
+    {
+      "type": "scq",
+      "question": "Qu'est-ce qu'une **bonne** source de courant ?",
+      "options": [
+        "Une source dont la résistance interne est très grande",
+        "Une source dont la résistance interne est très petite",
+        "Une source sans résistance, donc avec r_i = 0",
+        "Une source dont la tension ne change jamais"
+      ],
+      "answer": 0,
+      "explanation": "r_i est en parallèle : plus elle est grande, moins il y a de fuite. r_i très petite, c'est une bonne source de **tension**. Une source de courant laisse justement la tension s'adapter à la charge (C01)."
+    },
+    {
+      "type": "tf",
+      "question": "La valeur moyenne d'un sinus centré est nulle, donc il ne dépose aucune énergie dans une résistance.",
+      "answer": false,
+      "explanation": "La moyenne est bien nulle, mais « le retour ne compense pas l'aller » : la puissance u²/R est toujours positive. C'est la valeur **efficace** qui mesure cet effet (C01)."
+    },
+    {
+      "type": "num",
+      "question": "Un sinus d'amplitude 10 V est **redressé** (double alternance). Que vaut sa valeur moyenne ?",
+      "answer": 6.37,
+      "tolerance": 0.05,
+      "unit": "V",
+      "explanation": "V_MOY = 2A/π = 20/π ≈ **6,37 V**. 7,07 V serait la valeur efficace (A/√2), 0 V la moyenne du sinus non redressé (C01)."
+    },
+    {
+      "type": "scq",
+      "question": "Que représente la **valeur efficace** d'une tension variable ?",
+      "options": [
+        "La tension continue qui donnerait la même puissance moyenne dans une résistance",
+        "La moyenne de la tension sur une période",
+        "La moyenne de la valeur absolue de la tension",
+        "La valeur maximale de la tension"
+      ],
+      "answer": 0,
+      "explanation": "L'efficace vient de la **puissance**, donc du carré. La moyenne de la valeur absolue est celle du signal redressé (0,636A), le maximum est la valeur crête (C01)."
+    },
+    {
+      "type": "scq",
+      "question": "Une prise délivre un sinus de 230 V **efficaces**. Quelle est son amplitude ?",
+      "options": ["Environ 325 V", "Environ 163 V", "230 V", "Environ 361 V"],
+      "answer": 0,
+      "explanation": "A = U_EFF·√2 = 230 × 1,414 ≈ 325 V. Diviser au lieu de multiplier donne 163 V ; 361 V vient de 230·π/2, la formule de la moyenne redressée (C01)."
+    },
+    {
+      "type": "num",
+      "question": "Un sinus d'amplitude 20 V alimente une résistance de 100 Ω. Quelle puissance moyenne y est dissipée ?",
+      "answer": 2,
+      "tolerance": 0.02,
+      "unit": "W",
+      "explanation": "P = A²/(2R) = 400/200 = **2 W**. Oublier le 2 donne 4 W, la puissance **au sommet** du sinus (C01)."
+    },
+    {
+      "type": "num",
+      "question": "Une tension vaut 6 V pendant un quart de la période et 0 V le reste du temps. Que vaut sa valeur **efficace** ?",
+      "answer": 3,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "Moyenne de u² : 36 × 1/4 = 9, donc U_EFF = √9 = **3 V**. La valeur **moyenne** vaut 1,5 V. La formule A/√2 (4,24 V) ne vaut que pour un sinus. (Exemple ajouté, même définition que dans C01.)"
+    },
+    {
+      "type": "num",
+      "question": "Une tension 10 V + 1·sin(ωt) V est appliquée à un diviseur R₁ = 1 kΩ, R₂ = 4 kΩ (sortie sur R₂). Quelle est l'**amplitude de la variation** en sortie ?",
+      "answer": 0.8,
+      "tolerance": 0.005,
+      "unit": "V",
+      "explanation": "Par superposition, chaque composante subit le même diviseur 4/5 : 8 V continus et **0,8 V** d'amplitude. La partie continue ne s'ajoute pas à l'amplitude (C01, C03)."
+    },
+    {
+      "type": "num",
+      "question": "Un sinus d'amplitude 12 V, de résistance interne 50 Ω, alimente une charge de 100 Ω. Quelle puissance moyenne la **charge** reçoit-elle, en mW ?",
+      "answer": 320.0,
+      "tolerance": 2,
+      "unit": "mW",
+      "explanation": "1) Diviseur : amplitude sur la charge = 12 × 100/150 = 8 V. 2) P = A²/(2R) = 64/200 = **320 mW**. Avec 12 V au lieu de 8 V on trouve 720 mW ; sans le 2, 640 mW (C01)."
+    }
+  ]
+}

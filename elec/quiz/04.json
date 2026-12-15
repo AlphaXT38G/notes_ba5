@@ -1,0 +1,268 @@
+{
+  "title": "C03 · Thévenin, Norton, superposition",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Quand dit-on qu'un dipôle est **passif** ?",
+      "options": [
+        "Quand il ne contient aucune source capable de fournir de l'énergie",
+        "Quand il ne contient aucune résistance",
+        "Quand il n'a que deux bornes",
+        "Quand on ne connaît pas son contenu"
+      ],
+      "answer": 0,
+      "explanation": "Deux bornes, c'est la définition de tout dipôle ; contenu inconnu, celle d'une « boîte noire ». Un dipôle passif est typiquement fait de résistances : sa tension à vide et son courant de court-circuit sont **nuls** (C03)."
+    },
+    {
+      "type": "scq",
+      "question": "À quoi sert un **quadripôle** ?",
+      "options": [
+        "À transformer un signal d'entrée (tension ou courant) en un signal de sortie",
+        "À remplacer quatre résistances par une seule",
+        "À mesurer une résistance sans danger",
+        "À fournir quatre tensions différentes"
+      ],
+      "answer": 0,
+      "explanation": "Deux bornes d'entrée, deux de sortie : filtre (atténuation) ou amplificateur. Un transistor, qui est un tripôle, se modélise bien ainsi (C03, C10)."
+    },
+    {
+      "type": "num",
+      "question": "Une source linéaire a U₀ = 9 V et R_S = 100 Ω. Quelle tension délivre-t-elle quand elle débite 20 mA ?",
+      "answer": 7,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "U = U₀ − R_S·I = 9 − 100 × 0,02 = **7 V**. 9 V n'est que la tension **à vide** (C03)."
+    },
+    {
+      "type": "plot",
+      "question": "Source linéaire de tension : U₀ = 6 V, R_S = 2 kΩ. Trace sa tension U (en V) en fonction du courant I débité (en mA).",
+      "fn": "6-2*x",
+      "x": [0, 3],
+      "y": [0, 7],
+      "explanation": "U = 6 − 2·I : droite de pente −R_S, de (0 mA ; 6 V) à vide jusqu'à (3 mA ; 0 V) en court-circuit, car I_CC = U₀/R_S (C03)."
+    },
+    {
+      "type": "num",
+      "question": "On transforme une source de tension U₀ = 12 V avec R = 3 kΩ en série en une source de courant. Que vaut I_CC ?",
+      "answer": 4,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "explanation": "I_CC = U₀/R = 12/3 kΩ = **4 mA**, avec la **même** résistance de 3 kΩ, cette fois en parallèle (C03)."
+    },
+    {
+      "type": "scq",
+      "question": "Une source de courant de 2 mA a 5 kΩ en parallèle. Quelle source de tension est équivalente ?",
+      "options": [
+        "10 V en série avec 5 kΩ",
+        "10 V en parallèle avec 5 kΩ",
+        "2,5 V en série avec 5 kΩ",
+        "10 V en série avec 0,2 kΩ"
+      ],
+      "answer": 0,
+      "explanation": "U₀ = R·I_CC = 10 V et la résistance ne change pas, elle passe seulement **en série**. 2,5 vient de 5/2 au lieu de 5 × 2 ; 0,2 est la conductance 1/5 (C03)."
+    },
+    {
+      "type": "tf",
+      "question": "Après une transformation Thévenin → Norton, chaque composant du circuit d'origine garde la même tension et le même courant.",
+      "answer": false,
+      "explanation": "Seul le comportement **vu des bornes** est conservé. L'intérieur n'est plus le circuit d'origine : des composants ont disparu (C03)."
+    },
+    {
+      "type": "scq",
+      "question": "Pour trouver R_IN, il faut éteindre les sources. Par quoi remplace-t-on chacune d'elles ?",
+      "options": [
+        "Source de tension : un fil. Source de courant : un circuit ouvert",
+        "Source de tension : un circuit ouvert. Source de courant : un fil",
+        "Les deux : un fil",
+        "Les deux : un circuit ouvert"
+      ],
+      "answer": 0,
+      "explanation": "Tension nulle = deux points au même potentiel = un **fil**. Courant nul = rien ne passe = un **trou** (C03)."
+    },
+    {
+      "type": "scq",
+      "question": "Comment se calcule la tension de Thévenin d'un dipôle ?",
+      "options": [
+        "C'est la tension à ses bornes, sans charge",
+        "C'est la tension à ses bornes, une fois la charge branchée",
+        "C'est la tension de la plus grande source interne",
+        "C'est la tension à ses bornes, sources éteintes"
+      ],
+      "answer": 0,
+      "explanation": "V_TH = tension **à vide**. Avec la charge, la tension baisse. Sources éteintes, elle serait nulle : c'est pour R_IN qu'on les éteint (C03)."
+    },
+    {
+      "type": "num",
+      "question": "Vu des bornes A et B, que vaut la **tension de Thévenin** ?",
+      "answer": 4,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e04-thevenin.svg",
+      "explanation": "À vide, R₁ et R₂ forment un diviseur : 12 × 3/(6 + 3) = **4 V** (C03)."
+    },
+    {
+      "type": "num",
+      "question": "Vu des bornes A et B, que vaut la **résistance** R_IN ?",
+      "answer": 2,
+      "tolerance": 0.02,
+      "unit": "kΩ",
+      "img": "img/e04-thevenin.svg",
+      "explanation": "U éteinte = un fil : R₁ et R₂ sont alors toutes deux entre A et B, donc **en parallèle** : 6 // 3 = **2 kΩ**. Répondre 9 kΩ, c'est les croire en série (C03)."
+    },
+    {
+      "type": "num",
+      "question": "On branche une charge R_L = 2 kΩ entre A et B. Quelle tension reçoit-elle ?",
+      "answer": 2,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e04-thevenin.svg",
+      "explanation": "Modèle de Thévenin 4 V et 2 kΩ, puis diviseur : 4 × 2/(2 + 2) = **2 V**. Changer de charge ne demande que cette dernière ligne : c'est l'intérêt du modèle (C03)."
+    },
+    {
+      "type": "scq",
+      "question": "Quel est le lien entre les deux modèles d'un même dipôle ?",
+      "options": [
+        "V_TH = R_IN · I_NO",
+        "I_NO = R_IN · V_TH",
+        "V_TH = I_NO / R_IN",
+        "V_TH = I_NO, et les deux résistances sont différentes"
+      ],
+      "answer": 0,
+      "explanation": "C'est la loi d'Ohm, avec la **même** R_IN dans les deux modèles. Les unités suffisent à éliminer les autres (C03)."
+    },
+    {
+      "type": "mcq",
+      "question": "Quels réflexes permettent de réduire un circuit à une seule source ?",
+      "options": [
+        "Deux dipôles en parallèle : les mettre en Norton",
+        "Deux dipôles en série : les mettre en Thévenin",
+        "Deux dipôles en parallèle : les mettre en Thévenin",
+        "Deux dipôles en série : les mettre en Norton"
+      ],
+      "answer": [0, 1],
+      "explanation": "Les sources de **courant** s'additionnent en parallèle, les sources de **tension** en série. Deux sources de tension différentes en parallèle ne s'additionnent pas (C03)."
+    },
+    {
+      "type": "flow",
+      "question": "Réduis un « Thévenin local » (U, R₁) branché en parallèle avec un « Norton local » (I, R₂), puis en série avec R₃. Quel modèle faut-il à chaque étape ?",
+      "nodes": {
+        "a": "U + R₁ en série",
+        "b": {
+          "blank": ["Norton", "modèle de Norton"]
+        },
+        "c": "Fusion en parallèle : I + U/R₁ et R₁ // R₂",
+        "d": {
+          "blank": ["Thévenin", "Thevenin", "modèle de Thévenin"]
+        },
+        "e": "Fusion en série avec R₃"
+      },
+      "rows": [
+        ["a"],
+        ["b"],
+        ["c"],
+        ["d"],
+        ["e"]
+      ],
+      "edges": [
+        ["a", "b"],
+        ["b", "c"],
+        ["c", "d"],
+        ["d", "e"]
+      ],
+      "explanation": "En parallèle on fusionne des **Norton** (les courants s'ajoutent), en série des **Thévenin** (les résistances et les tensions s'ajoutent). On alterne jusqu'à une source et une résistance (C03)."
+    },
+    {
+      "type": "num",
+      "question": "Par superposition, quelle est la part de la tension à vide U_AB due à **U₁ seule** ?",
+      "answer": 5,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e04-superposition.svg",
+      "explanation": "I₂ éteinte = circuit ouvert. À vide, aucun courant dans R₃, donc pas de chute : diviseur 10 × 1/(1 + 1) = **5 V** (C03)."
+    },
+    {
+      "type": "num",
+      "question": "Par superposition, quelle est la part de la tension à vide U_AB due à **I₂ seule** ?",
+      "answer": 1,
+      "tolerance": 0.01,
+      "unit": "V",
+      "img": "img/e04-superposition.svg",
+      "explanation": "U₁ éteinte = un fil : R₁ et R₂ sont en parallèle, soit 0,5 kΩ. 2 mA × 0,5 kΩ = **1 V**. Laisser R₁ en l'air donnerait 2 V (C03)."
+    },
+    {
+      "type": "num",
+      "question": "Quel est le courant de **Norton** de ce dipôle, vu de A et B ?",
+      "answer": 4,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "img": "img/e04-superposition.svg",
+      "explanation": "V_TH = 5 + 1 = 6 V. R_IN, sources éteintes : R₁ // R₂ + R₃ = 0,5 + 1 = 1,5 kΩ. I_NO = 6/1,5 = **4 mA**. R₃ ne compte pas pour V_TH (aucun courant à vide), mais elle compte pour R_IN (C03)."
+    },
+    {
+      "type": "tf",
+      "question": "On peut appliquer la superposition pour trouver la tension aux bornes d'une **diode** alimentée par deux sources.",
+      "answer": false,
+      "explanation": "La superposition n'est valable que pour un circuit **linéaire**, et la diode ne l'est pas. En petits signaux, elle redevient utilisable, car on a linéarisé autour d'un point de repos (C03, C08)."
+    },
+    {
+      "type": "scq",
+      "question": "On veut mesurer la résistance interne d'un dipôle inconnu **sans risque**. Comment faire ?",
+      "options": [
+        "Mesurer la tension à vide, puis régler une résistance externe jusqu'à lire la moitié de cette tension",
+        "Court-circuiter ses bornes et mesurer le courant",
+        "Brancher directement un ohmmètre sur le dipôle alimenté",
+        "Mesurer la tension à vide, puis la diviser par deux"
+      ],
+      "answer": 0,
+      "explanation": "À la moitié, R externe = R_IN. Le court-circuit marche sur le papier, mais il est **dangereux** ; l'ohmmètre suppose d'éteindre les sources internes, en pratique impossible (C03)."
+    },
+    {
+      "type": "num",
+      "question": "À vide, un dipôle délivre 10 V ; avec une charge de 1 kΩ, on lit 8 V. Que vaut R_IN, en Ω ?",
+      "answer": 250,
+      "tolerance": 2,
+      "unit": "Ω",
+      "explanation": "Courant : 8 V/1 kΩ = 8 mA. Les 2 V manquants sont perdus dans R_IN : 2/0,008 = **250 Ω**. La méthode de la « demi-tension » n'est que le cas particulier où R_IN = R (C03)."
+    },
+    {
+      "type": "scq",
+      "question": "On cherche le courant dans R_L. Peut-on d'abord fusionner R_L avec la résistance R qui lui est parallèle ?",
+      "options": [
+        "Non : R_L disparaîtrait, et avec elle le courant cherché",
+        "Oui : deux résistances en parallèle peuvent toujours être fusionnées sans rien perdre",
+        "Non : elles sont en série",
+        "Oui, si R_L = R"
+      ],
+      "answer": 0,
+      "img": "img/e04-charge.svg",
+      "explanation": "La fusion est juste pour la tension, mais toute réduction **perd de l'information** : on ne fusionne jamais la charge qu'on étudie. On remplace plutôt tout le reste par son modèle de Thévenin (C03)."
+    },
+    {
+      "type": "num",
+      "question": "Ici, R = R_L = 1 kΩ. Combien vaut la tension sur R_L ?",
+      "answer": 2,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e04-charge.svg",
+      "explanation": "Thévenin sans R_L : V_TH = 14/4 = 3,5 V, R_IN = R // 3R = 0,75 kΩ. Puis 3,5 × 1/(1 + 0,75) = **2 V**. 3,5 V serait la tension à vide (C03)."
+    },
+    {
+      "type": "num",
+      "question": "Pont non chargé : que vaut la **tension de Thévenin** U_AB = V_A − V_B ?",
+      "answer": 6,
+      "tolerance": 0.03,
+      "unit": "V",
+      "img": "img/e04-pont.svg",
+      "explanation": "Deux diviseurs indépendants : V_A = 12 × 3/4 = 9 V ; V_B = 12 × 1/4 = 3 V ; U_AB = **6 V** (C02, C03)."
+    },
+    {
+      "type": "num",
+      "question": "Que vaut la **résistance de Thévenin** de ce pont, vue de A et B ?",
+      "answer": 1.5,
+      "tolerance": 0.01,
+      "unit": "kΩ",
+      "img": "img/e04-pont.svg",
+      "explanation": "Source éteinte = un fil, donc le haut rejoint la masse : R₁ // R₂ = 0,75 kΩ côté A et R₃ // R₄ = 0,75 kΩ côté B, **en série** entre A et B : **1,5 kΩ** (C03)."
+    }
+  ]
+}

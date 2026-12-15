@@ -1,0 +1,223 @@
+{
+  "title": "C02 · Composants R, L, C et lois de Kirchhoff",
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Quelles relations sont exactes ?",
+      "options": [
+        "Résistance : u = R·i",
+        "Condensateur : i = C·du/dt",
+        "Inductance : u = L·di/dt",
+        "Condensateur : q = C·u",
+        "Condensateur : u = C·di/dt",
+        "Inductance : i = L·du/dt"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "Pour C, le **courant** suit la variation de tension ; pour L, la **tension** suit la variation de courant. Les deux formules fausses échangent les rôles (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Un condensateur de 10 µF est chargé par un courant constant de 2 mA pendant 20 ms. De combien sa tension augmente-t-elle ?",
+      "answer": 4.0,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "ΔU = I·Δt/C = 0,002 × 0,020/10⁻⁵ = **4 V**. Un courant constant fait monter la tension **en rampe** (C02)."
+    },
+    {
+      "type": "num",
+      "question": "On applique 5 V constants à une inductance de 50 mH pendant 2 ms. De combien son courant augmente-t-il, en mA ?",
+      "answer": 200.0,
+      "tolerance": 1,
+      "unit": "mA",
+      "explanation": "ΔI = U·Δt/L = 5 × 0,002/0,050 = 0,2 A = **200 mA**. Une tension constante fait monter le courant en rampe (C02)."
+    },
+    {
+      "type": "plot",
+      "question": "Un condensateur de 1 µF, vide au départ, reçoit 1 mA pendant 3 ms, puis plus aucun courant. Trace sa tension (en V) en fonction du temps (en ms).",
+      "fn": "(x+3-abs(x-3))/2",
+      "x": [0, 6],
+      "y": [0, 5],
+      "explanation": "Pente I/C = 10⁻³/10⁻⁶ = 1000 V/s = 1 V/ms : la tension monte à 3 V en 3 ms. Ensuite i = 0, donc du/dt = 0 : elle **reste** à 3 V, elle ne retombe pas (C02)."
+    },
+    {
+      "type": "tf",
+      "question": "Un condensateur traversé par un courant nul a forcément une tension nulle à ses bornes.",
+      "answer": false,
+      "explanation": "i = C·du/dt = 0 dit seulement que la tension **ne varie plus**. Un condensateur chargé et débranché garde sa tension (C02)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle est la définition d'une **maille** ?",
+      "options": [
+        "Un parcours fermé qui ne passe qu'une fois par chaque nœud",
+        "Une succession de segments connectés deux par deux",
+        "La connexion d'au moins deux segments",
+        "Un ensemble de points au même potentiel"
+      ],
+      "answer": 0,
+      "explanation": "Les autres définitions sont celles d'une **branche**, d'un **nœud** et d'une **équipotentielle** (C02)."
+    },
+    {
+      "type": "tf",
+      "question": "Trois points de soudure reliés entre eux par de simples fils comptent pour trois nœuds.",
+      "answer": false,
+      "explanation": "Un fil sans composant est une équipotentielle : les trois points forment **un seul** nœud (C02)."
+    },
+    {
+      "type": "scq",
+      "question": "Pourquoi évite-t-on d'écrire la loi des mailles à travers une **source de courant** ?",
+      "options": [
+        "On ne connaît pas la tension à ses bornes",
+        "Sa tension est toujours nulle",
+        "Le courant de la maille serait nul",
+        "La somme des tensions n'y est pas nulle"
+      ],
+      "answer": 0,
+      "explanation": "La loi reste vraie, mais elle ajoute une inconnue : la tension d'une source de courant dépend du reste du circuit. De même, on évite la loi des nœuds sur un nœud relié à une source de tension, dont le courant est inconnu (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Dans un nœud entrent 5 mA et 2 mA ; il en sort 3 mA par un fil. Quel courant **sort** par le quatrième et dernier fil ?",
+      "answer": 4,
+      "tolerance": 0.01,
+      "unit": "mA",
+      "explanation": "Entrants = sortants : 5 + 2 = 3 + I, donc I = **4 mA** (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Avec V₁ = 10 V et V₂ = 4 V, que vaut le potentiel du nœud X ?",
+      "answer": 6.0,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e03-millman.svg",
+      "explanation": "Millman (en kΩ et mA) : V_X = (10/1 + 4/2)/(1/1 + 1/2 + 1/2) = 12/2 = **6 V**. Oublier R₃ au dénominateur donne 8 V : une résistance à la masse n'apporte rien au numérateur, mais elle **reste au dénominateur** (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Que vaut le potentiel du nœud X ?",
+      "answer": 4.800000000000001,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e03-millman-courant.svg",
+      "explanation": "Millman : V_X = (6/2 + 1)/(1/2 + 1/3) = 4/0,833 = **4,8 V**. R₅ n'apparaît pas : en série avec une source de courant, elle ne change pas le courant de la branche. L'ajouter au dénominateur donnerait 2,18 V (C02)."
+    },
+    {
+      "type": "scq",
+      "question": "Dans la formule de Millman, par quoi le potentiel de chaque voisin est-il **pondéré** ?",
+      "options": [
+        "Par la conductance 1/Rᵢ de la résistance qui le relie",
+        "Par la résistance Rᵢ",
+        "Par le courant de la branche",
+        "Par rien : c'est une moyenne simple"
+      ],
+      "answer": 0,
+      "explanation": "V_X est un barycentre : une **petite** résistance tire plus fort le nœud vers son voisin. Pondérer par Rᵢ ferait l'inverse (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Que vaut une résistance de 6 kΩ en parallèle avec une de 3 kΩ ?",
+      "answer": 2,
+      "tolerance": 0.01,
+      "unit": "kΩ",
+      "explanation": "6 × 3/(6 + 3) = **2 kΩ**, moins que la plus petite des deux. En série, on aurait 9 kΩ (C02)."
+    },
+    {
+      "type": "mcq",
+      "question": "Quelles combinaisons donnent une valeur **égale à la somme** des deux ?",
+      "options": [
+        "Deux résistances en série",
+        "Deux inductances en série",
+        "Deux condensateurs en parallèle",
+        "Deux résistances en parallèle",
+        "Deux inductances en parallèle",
+        "Deux condensateurs en série"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "R et L : on additionne en série. **C, c'est l'inverse** : on additionne en parallèle (un réservoir plus large). Les trois autres additionnent les inverses (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la capacité équivalente vue des deux bornes de gauche ?",
+      "answer": 2.0,
+      "tolerance": 0.01,
+      "unit": "µF",
+      "img": "img/e03-capacites.svg",
+      "explanation": "C₂ et C₃ sont en parallèle : 2 + 1 = 3 µF. Puis en série avec C₁ : 6 × 3/(6 + 3) = **2 µF**. Appliquer les règles des résistances donnerait 6 + 2/3 = 6,67 µF (C02)."
+    },
+    {
+      "type": "scq",
+      "question": "Deux condensateurs différents sont **en série** et se chargent ensemble depuis 0. Qu'ont-ils forcément en commun ?",
+      "options": ["La même charge", "La même tension", "La même énergie", "La même capacité équivalente"],
+      "answer": 0,
+      "explanation": "Le même courant les traverse, donc ils stockent la **même charge** q. La tension q/C est alors plus grande sur le plus petit condensateur. C'est en parallèle qu'ils ont la même tension (C02)."
+    },
+    {
+      "type": "num",
+      "question": "On transforme ce triangle en étoile. Que vaut R_A, la branche reliée au sommet A ?",
+      "answer": 6.0,
+      "tolerance": 0.02,
+      "unit": "kΩ",
+      "img": "img/e03-triangle.svg",
+      "explanation": "Produit des deux côtés **qui touchent A**, divisé par la somme des trois : 20 × 30/(20 + 30 + 50) = **6 kΩ**. Prendre R_AB × R_BC donne 10 kΩ, la valeur de R_B (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Une étoile a trois branches de 1 kΩ. Que vaut chaque côté du triangle équivalent ?",
+      "answer": 3,
+      "tolerance": 0.01,
+      "unit": "kΩ",
+      "explanation": "Somme des produits deux à deux / branche opposée : (1 + 1 + 1)/1 = **3 kΩ**. Pour trois résistances égales : R_triangle = 3·R_étoile, et non l'inverse (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la résistance équivalente entre A et D ?",
+      "answer": 3.0,
+      "tolerance": 0.02,
+      "unit": "kΩ",
+      "img": "img/e03-pont.svg",
+      "explanation": "Ni série ni parallèle : on débloque avec **Kennelly**. Le triangle ABC (3 × 3 kΩ) devient une étoile de branches 3·3/9 = 1 kΩ. Côté C : 1 + 2 = 3 kΩ ; côté B : 1 + 5 = 6 kΩ ; 3 // 6 = 2 kΩ ; plus la branche de A : 1 + 2 = **3 kΩ** (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Un diviseur R₁ = 3 kΩ (en haut), R₂ = 1 kΩ (à la masse) est alimenté par 12 V. Que vaut la tension sur R₂ ?",
+      "answer": 3,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "12 × 1/(3 + 1) = **3 V**. Mettre R₁ au numérateur donne 9 V, la tension sur R₁ (C02)."
+    },
+    {
+      "type": "num",
+      "question": "Que vaut la tension aux bornes de R_L ?",
+      "answer": 3.33,
+      "tolerance": 0.03,
+      "unit": "V",
+      "img": "img/e03-diviseur.svg",
+      "explanation": "R₂ // R_L = 1 kΩ, puis diviseur : 10 × 1/(2 + 1) = **3,33 V**. Sans charge, on aurait 5 V : brancher R_L fait **baisser** la tension du diviseur (C02)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle équation relie v_IN à la tension v du condensateur dans un circuit RC série ?",
+      "options": ["v_IN = v + RC·dv/dt", "v_IN = RC·v + dv/dt", "v_IN = v + (R/C)·dv/dt", "v_IN = v + LC·d²v/dt²"],
+      "answer": 0,
+      "explanation": "Maille : v_IN = R·i + v avec i = C·dv/dt. RC est un **temps** (RC·dv/dt est bien une tension), ce que les deux premières erreurs ne respectent pas. Une dérivée seconde demande une inductance (C02)."
+    },
+    {
+      "type": "scq",
+      "question": "Pourquoi un circuit RLC donne-t-il une équation différentielle du **second ordre** ?",
+      "options": [
+        "Il contient deux composants à mémoire, C et L",
+        "Il contient trois composants",
+        "Il contient une résistance",
+        "Il est toujours alimenté par un sinus"
+      ],
+      "answer": 0,
+      "explanation": "L'un introduit une intégrale, l'autre une dérivée : en dérivant une fois, on obtient d²i/dt². Trois résistances ne donneraient aucune dérivée ; un seul C ou L donne le **premier** ordre (C02)."
+    },
+    {
+      "type": "order",
+      "question": "Classe ces quatre associations de résistances, de la plus **petite** à la plus **grande** résistance équivalente.",
+      "items": ["1 kΩ // 1 kΩ", "2 kΩ // 2 kΩ // 2 kΩ", "1 kΩ // 9 kΩ", "1 kΩ + 1 kΩ"],
+      "explanation": "0,5 kΩ ; 2/3 = 0,67 kΩ ; 9/10 = 0,9 kΩ ; 2 kΩ. Une résistance en parallèle fait toujours descendre sous la plus petite ; une grande en parallèle (9 kΩ) ne change presque rien (C02)."
+    }
+  ]
+}

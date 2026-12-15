@@ -5,47 +5,251 @@
       "type": "flow",
       "question": "Complète la chaîne d'un système électronique, de la mesure à l'action.",
       "nodes": {
-        "capteurs": {"blank": ["capteurs", "capteur"]},
+        "capteurs": {
+          "blank": ["capteurs", "capteur"]
+        },
         "cond": "Conditionnement",
-        "can": {"blank": ["CAN", "convertisseur analogique-numérique", "convertisseur analogique numerique"]},
+        "can": {
+          "blank": ["CAN", "convertisseur analogique-numérique", "convertisseur analogique numerique"]
+        },
         "trait": "Traitement numérique",
-        "cna": "CNA",
-        "act": {"blank": ["actuateurs", "actuateur", "actionneurs", "actionneur"]}
+        "cna": {
+          "blank": ["CNA", "convertisseur numérique-analogique"]
+        },
+        "act": {
+          "blank": ["actuateurs", "actuateur", "actionneurs", "actionneur"]
+        }
       },
-      "rows": [["capteurs", "cond"], ["trait", "can"], ["cna", "act"]],
-      "edges": [["capteurs", "cond"], ["cond", "can"], ["can", "trait"], ["trait", "cna"], ["cna", "act"]],
-      "explanation": "Capteurs → conditionnement → CAN → traitement → CNA → (conditionnement) → actuateurs, le tout alimenté."
+      "rows": [
+        ["capteurs", "cond"],
+        ["trait", "can"],
+        ["cna", "act"]
+      ],
+      "edges": [
+        ["capteurs", "cond"],
+        ["cond", "can"],
+        ["can", "trait"],
+        ["trait", "cna"],
+        ["cna", "act"]
+      ],
+      "explanation": "Capteurs → conditionnement → CAN → traitement → CNA → (conditionnement) → actuateurs, le tout alimenté (C00). Piège : intervertir CAN et CNA. Le **CAN** entre dans le monde numérique, le **CNA** en sort."
     },
     {
       "type": "order",
-      "question": "Remets dans l'ordre les trois étapes de la régulation de l'aquarium.",
+      "question": "Remets dans l'ordre les trois étapes de la régulation d'un aquarium.",
       "items": ["Mesurer et observer", "Décider", "Agir sur l'environnement"],
-      "explanation": "A : mesurer et observer, B : décider, C : agir. Un système électronique fait la même chose (A', B', C')."
+      "explanation": "A : mesurer et observer, B : décider, C : agir. Un système électronique fait la même chose (A', B', C'), seul ou sous supervision (C00)."
+    },
+    {
+      "type": "scq",
+      "question": "À quoi sert le **conditionnement** d'un signal ?",
+      "options": [
+        "Le mettre en forme : amplifier, filtrer, adapter l'impédance, changer de gamme",
+        "Transformer une grandeur physique en signal électrique",
+        "Transformer un signal analogique en nombres",
+        "Agir sur l'environnement à partir d'une décision"
+      ],
+      "answer": 0,
+      "explanation": "Le conditionnement prépare le signal sans changer sa nature. Les trois autres réponses décrivent le **capteur**, le **CAN** et l'**actuateur** (C00)."
+    },
+    {
+      "type": "scq",
+      "question": "Dans un aquarium automatique, quel élément est un **actuateur** ?",
+      "options": [
+        "La pompe à oxygène",
+        "La sonde de pH",
+        "Le filtre qui nettoie le signal de température",
+        "L'algorithme qui compare la température à la consigne"
+      ],
+      "answer": 0,
+      "explanation": "Un actuateur **agit** sur l'environnement. La sonde est un capteur, le filtre du signal fait partie du conditionnement, l'algorithme est le traitement (C00)."
     },
     {
       "type": "mcq",
       "question": "Quels sont des **avantages du numérique** ?",
-      "options": ["Grande immunité au bruit", "Transformation complexe avec peu de matériel", "Vitesse", "Amplification du signal"],
+      "options": [
+        "Grande immunité au bruit",
+        "Transformation complexe avec peu de matériel",
+        "Vitesse",
+        "Amplification du signal",
+        "Respect du phénomène"
+      ],
       "answer": [0, 1],
-      "explanation": "Vitesse, respect du phénomène et amplification sont des avantages de l'analogique ; chaque avantage d'un côté est un inconvénient de l'autre."
+      "explanation": "Vitesse, respect du phénomène (si le système est linéaire) et amplification sont des avantages de l'**analogique** ; chaque avantage d'un côté est un inconvénient de l'autre (C00)."
+    },
+    {
+      "type": "mcq",
+      "question": "Quels sont des **inconvénients du numérique** ?",
+      "options": [
+        "Fréquences limitées",
+        "Déformation du phénomène",
+        "Pas d'amplification du signal",
+        "Aucune immunité au bruit",
+        "Beaucoup de matériel pour une transformation complexe"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Les deux dernières réponses sont les inconvénients de l'**analogique**. Le numérique échantillonne : il déforme un peu et ne peut pas suivre des fréquences trop élevées (C00)."
     },
     {
       "type": "tf",
       "question": "Le numérique n'a aucune immunité au bruit.",
       "answer": false,
-      "explanation": "C'est l'inverse : l'analogique n'a aucune immunité au bruit, le numérique en a une grande."
+      "explanation": "C'est l'inverse : l'analogique n'a aucune immunité au bruit, le numérique en a une grande, car un petit parasite ne transforme pas un 0 en 1 (C00)."
+    },
+    {
+      "type": "mcq",
+      "question": "Lesquelles de ces opérations sont faites directement par des **opérateurs analogiques** ?",
+      "options": [
+        "Intégrale",
+        "Logarithme",
+        "Filtrage",
+        "Multiplication de deux tensions",
+        "Mémorisation d'un état dans un automate",
+        "Porte NAND"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "Analyse (intégrale, dérivée), arithmétique (±, ×, sin, log, exp, racine) et mise en forme (amplifier, filtrer) se font en analogique. La porte NAND et l'automate sont des opérateurs **numériques** (C00)."
+    },
+    {
+      "type": "order",
+      "question": "Classe ces briques numériques, de la plus simple à la plus élaborée.",
+      "items": [
+        "Portes logiques : logique combinatoire",
+        "On ajoute de la mémoire : logique séquentielle",
+        "On mélange les deux : machine d'états finis",
+        "L'automate interprète un langage : algorithmes"
+      ],
+      "explanation": "Chaque étage utilise le précédent : sans mémoire, pas de séquentiel ; sans séquentiel, pas d'automate ; sans automate, pas de programme (C00)."
     },
     {
       "type": "scq",
-      "question": "Pourquoi le thermostat « valeur pondérée » est-il meilleur que le « tout ou rien » ?",
+      "question": "Quelle formule donne la moyenne **analogique** d'un signal V(t) sur une durée T ?",
+      "options": [
+        "Z = (1/T) · ∫ V(t) dt, de 0 à T",
+        "Z = ∫ V(t) dt, de 0 à T",
+        "Z = (1/T) · dV/dt",
+        "Z = (V(0) + V(T)) / 2"
+      ],
+      "answer": 0,
+      "explanation": "Surface sous la courbe divisée par la durée. Sans le 1/T on a une surface (en V·s), pas une tension. La dérivée mesure une vitesse de variation. La moyenne des deux extrémités n'est juste que pour une droite (C00)."
+    },
+    {
+      "type": "num",
+      "question": "Un système numérique lit cinq échantillons : 2 V, 4 V, 7 V, 5 V, 2 V. Que vaut la moyenne calculée ?",
+      "answer": 4.0,
+      "tolerance": 0.01,
+      "unit": "V",
+      "explanation": "Somme = 2 + 4 + 7 + 5 + 2 = 20, divisée par **5 échantillons** : 4 V. L'équivalent analogique est l'intégrale divisée par la durée (C00)."
+    },
+    {
+      "type": "scq",
+      "question": "Cette boucle doit calculer la moyenne de nbSamples mesures. Quel est son défaut ?",
+      "options": [
+        "La division est faite à chaque tour, donc la somme est fausse",
+        "La somme n'est pas remise à zéro avant la boucle",
+        "Il manque un échantillon : il faut i <= nbSamples",
+        "Il faudrait multiplier par nbSamples à la fin"
+      ],
+      "answer": 0,
+      "code": "Somme = 0;\nfor (i = 0; i < nbSamples; i++) {\n    lire(data);\n    Somme = (Somme + data) / nbSamples;\n}\necrire(Somme);",
+      "explanation": "On accumule **toutes** les mesures, puis on divise **une seule fois**, après la boucle. La somme est bien initialisée à 0, et i va de 0 à nbSamples − 1, soit nbSamples mesures (C00)."
+    },
+    {
+      "type": "scq",
+      "question": "En analogique, comment obtenir une tension **à l'image du temps** écoulé ?",
+      "options": [
+        "En intégrant une constante : on obtient une rampe a·t",
+        "En dérivant une constante : on obtient une rampe a·t",
+        "En intégrant le signal mesuré",
+        "En comparant le signal mesuré à une constante"
+      ],
+      "answer": 0,
+      "explanation": "∫ a dt = a·t : la rampe monte proportionnellement au temps, et un comparateur arrête tout quand elle atteint V(T_MAX). La dérivée d'une constante vaut 0. Intégrer le signal donne sa surface, pas le temps (C00)."
+    },
+    {
+      "type": "scq",
+      "question": "Pourquoi un thermostat à « valeur pondérée » est-il meilleur qu'un « tout ou rien » ?",
       "options": [
         "Il consomme moins d'énergie",
-        "Il est plus rapide",
+        "Il se passe de capteur de température",
         "Il ne fonctionne qu'en numérique",
         "Il n'a pas besoin de consigne"
       ],
       "answer": 0,
-      "explanation": "La puissance dépend de l'écart à la consigne et de sa vitesse d'évolution : même résultat, moins d'énergie. Les deux se font en analogique comme en numérique."
+      "explanation": "La puissance dépend de l'écart à la consigne **et** de sa vitesse d'évolution : même résultat, moins d'énergie. Les deux versions ont besoin d'une mesure et d'une consigne, et se font en analogique comme en numérique (C00)."
+    },
+    {
+      "type": "tf",
+      "question": "Dans une régulation « tout ou rien », la puissance est proportionnelle à l'écart entre la mesure et la consigne.",
+      "answer": false,
+      "explanation": "Elle ne prend que **deux valeurs**, 0 ou P_MAX. C'est la version pondérée, P = P_MAX · f(écart, dV_IN/dt), qui tient compte de la taille de l'écart (C00)."
+    },
+    {
+      "type": "scq",
+      "question": "Pourquoi remplace-t-on souvent un composant réel par un **modèle linéaire** ?",
+      "options": [
+        "Parce qu'on sait bien résoudre un système d'équations linéaires",
+        "Parce que la plupart des composants sont exactement linéaires",
+        "Parce qu'un modèle linéaire ne fait aucune erreur",
+        "Parce qu'un composant non linéaire ne peut pas être simulé"
+      ],
+      "answer": 0,
+      "explanation": "Beaucoup de composants ne sont pas linéaires : le modèle fait une **erreur**, acceptée parce que le calcul devient faisable. Les simulateurs traitent le non linéaire par petits segments (C00)."
+    },
+    {
+      "type": "scq",
+      "question": "Quel est le principe de l'approximation **par tangentes**, utilisée par les simulateurs ?",
+      "options": [
+        "Autour d'un point, on remplace la courbe par sa pente, puis on recommence plus loin",
+        "On remplace toute la courbe par une seule droite, la meilleure en moyenne",
+        "On relie le début et la fin de la courbe par une droite",
+        "On garde la courbe exacte mais on arrondit les valeurs"
+      ],
+      "answer": 0,
+      "explanation": "Pente dy/dx en X₀, répétée avec un certain pas : c'est la **segmentation**. Une seule droite « la meilleure en moyenne », c'est l'approximation aux moindres carrés (C00)."
+    },
+    {
+      "type": "num",
+      "question": "On remplace y = x² par sa tangente en x₀ = 3. Quelle valeur de y ce modèle linéaire donne-t-il en x = 3,1 ?",
+      "answer": 9.6,
+      "tolerance": 0.005,
+      "explanation": "Pente 2·x₀ = 6, donc y ≈ 9 + 6 × 0,1 = **9,6**. La vraie valeur est 9,61 : l'erreur est petite parce qu'on reste tout près de x₀. (Nombres ajoutés ; c'est l'idée qui servira pour la diode en petits signaux, C08.)"
+    },
+    {
+      "type": "scq",
+      "question": "Une courbe est modélisée par deux droites qui se rejoignent en X_C. Où l'erreur du modèle est-elle la plus grande ?",
+      "options": [
+        "Au coude, en X_C",
+        "Très loin de X_C, des deux côtés",
+        "Nulle part : elle est constante",
+        "Au début de la courbe seulement"
+      ],
+      "answer": 0,
+      "explanation": "Loin du coude, la courbe réelle rejoint ses droites (asymptotes) ; c'est au coude qu'elle s'en écarte le plus. On retrouve exactement cela dans un diagramme de Bode : 3 dB d'erreur à la cassure (C00, C05)."
+    },
+    {
+      "type": "scq",
+      "question": "On veut simplement amplifier, sans le déformer, un signal de très haute fréquence, dans un milieu peu bruité. Que choisir ?",
+      "options": [
+        "Une solution analogique",
+        "Une solution numérique, car elle déforme moins",
+        "Une solution numérique, car elle amplifie mieux",
+        "Aucune des deux : il faut un automate"
+      ],
+      "answer": 0,
+      "explanation": "Vitesse, fidélité et amplification : ce sont les trois atouts de l'analogique. Le numérique a des fréquences limitées, déforme le phénomène et n'amplifie pas (C00)."
+    },
+    {
+      "type": "scq",
+      "question": "Un capteur est loin, dans un atelier très bruité, et il faut appliquer un algorithme compliqué à ses mesures. Quelle architecture est la plus adaptée ?",
+      "options": [
+        "Conditionner puis convertir près du capteur, et traiter en numérique",
+        "Tout traiter en analogique, plus rapide",
+        "Transmettre le signal analogique brut, puis le convertir à l'arrivée",
+        "Amplifier en numérique, puis traiter en analogique"
+      ],
+      "answer": 0,
+      "explanation": "Après le CAN, le signal a une grande **immunité au bruit**, et l'algorithme demande peu de matériel. Transmettre l'analogique brut laisserait le bruit s'ajouter avant la conversion ; le numérique n'amplifie pas (C00)."
     }
   ]
 }
