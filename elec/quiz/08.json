@@ -1,0 +1,241 @@
+{
+  "title": "C07 · Diodes",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Quelles sont les trois zones de fonctionnement d'une diode, de la tension la plus négative à la plus positive ?",
+      "options": [
+        "Claquage (Zener) à −V_Z, bloquée, passante vers 0,7 V",
+        "Passante, bloquée, claquage (Zener) à +V_Z",
+        "Bloquée, claquage (Zener), passante vers 0,7 V",
+        "Passante à −0,7 V, bloquée, passante à +0,7 V"
+      ],
+      "answer": 0,
+      "explanation": "Entre −V_Z et 0,7 V, presque aucun courant ne passe ; au-delà, dans chaque sens, il grimpe très vite. Le claquage est prévu et **réversible** dans une diode Zener, souvent destructeur dans une diode ordinaire (C07)."
+    },
+    {
+      "type": "scq",
+      "question": "Dans quel sens une diode conduit-elle **normalement** ?",
+      "options": [
+        "De l'anode vers la cathode, dans le sens de la flèche",
+        "De la cathode vers l'anode, à l'opposé de la flèche",
+        "Dans les deux sens, avec la même tension",
+        "Toujours vers la masse"
+      ],
+      "answer": 0,
+      "explanation": "Le symbole est une flèche : anode → cathode (la barre). À l'envers, elle bloque, jusqu'à −V_Z (C07)."
+    },
+    {
+      "type": "scq",
+      "question": "Pourquoi ne peut-on pas trouver **à la main** le courant exact dans une diode en série avec une résistance ?",
+      "options": [
+        "L'inconnue est à la fois dans une exponentielle et en dehors",
+        "Le courant n'est pas le même dans la diode et dans la résistance",
+        "Une diode n'obéit pas à la loi des mailles",
+        "La résistance n'est plus linéaire à côté d'une diode"
+      ],
+      "answer": 0,
+      "explanation": "U_D = U_E − R·I_S·e^(U_D/nU_T) est une équation **transcendante**. Le courant est bien le même (en série), la loi des mailles est toujours valable et R reste linéaire. On passe par un graphique ou par un modèle (C07)."
+    },
+    {
+      "type": "scq",
+      "question": "Sur ce graphique (exponentielle de la diode et deux droites de charge), qu'est-ce qui a changé entre la droite 1 et la droite 2 ?",
+      "options": [
+        "La résistance a doublé",
+        "La tension d'entrée a été divisée par deux",
+        "La diode a été remplacée",
+        "La résistance a été divisée par deux"
+      ],
+      "answer": 0,
+      "img": "img/e08-charge.svg",
+      "explanation": "Les deux droites passent par U_D = 5 V : U_E n'a pas changé. Sur l'axe vertical, U_E/R passe de 5 à 2,5 mA : R est passée de 1 à 2 kΩ. Changer U_E aurait **décalé** la droite sans changer sa pente (C07)."
+    },
+    {
+      "type": "scq",
+      "question": "Que représente l'intersection de la droite de charge et de la caractéristique de la diode ?",
+      "options": [
+        "Le point de repos : le courant et la tension réels du circuit",
+        "Le courant maximal que supporte la diode",
+        "La tension à partir de laquelle la diode est détruite",
+        "Le courant quand la diode est court-circuitée"
+      ],
+      "answer": 0,
+      "explanation": "Le même courant traverse R et la diode : la solution doit être sur **les deux** courbes. U_E/R, sur l'axe vertical, est le courant quand la diode est court-circuitée (C07)."
+    },
+    {
+      "type": "num",
+      "question": "U_E = 5,7 V, R = 1 kΩ, une diode passante (U_j = 0,7 V) en série. Quel est le courant ?",
+      "answer": 5,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "explanation": "I = (U_E − U_j)/R = 5/1 kΩ = **5 mA**. Oublier U_j donne 5,7 mA (C07)."
+    },
+    {
+      "type": "scq",
+      "question": "On connaît U_E = 3 V et R = 1 kΩ, et on utilise le modèle U_j = 0,7 V. Comment calculer le courant ?",
+      "options": [
+        "Avec la loi d'Ohm sur la résistance : (3 − 0,7)/1 kΩ",
+        "Avec la loi de la diode : I_S·e^(0,7/nU_T)",
+        "Avec l'une ou l'autre : les deux donnent le même courant",
+        "Avec la loi d'Ohm sur la diode : 0,7/1 kΩ"
+      ],
+      "answer": 0,
+      "explanation": "Une petite erreur sur U_D (26 mV) change le courant d'environ 1 % avec la loi d'Ohm, mais le multiplie par **e ≈ 2,7** dans l'exponentielle. Et 0,7 V n'est pas la tension de R (C07)."
+    },
+    {
+      "type": "num",
+      "question": "La tension d'une diode (n = 1, U_T = 26 mV) augmente de 26 mV. Par combien son courant est-il multiplié ?",
+      "answer": 2.72,
+      "tolerance": 0.05,
+      "explanation": "e^(26/26) = **e ≈ 2,72**. C'est pour cela que la tension reste presque toujours autour de 0,7 V, alors que le courant change énormément (C07)."
+    },
+    {
+      "type": "mcq",
+      "question": "Lesquels sont des **modèles** utilisés pour une diode passante ?",
+      "options": [
+        "Un fil (diode idéale)",
+        "Une source de 0,7 V",
+        "Une source de 0,7 V en série avec une petite résistance",
+        "Une résistance de 0,7 Ω",
+        "Une source de courant constante"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Idéale pour l'allure, U_j pour le continu, U_j + résistance quand on superpose de petites variations (C08). Le courant est fixé par **le reste du circuit**, pas par la diode (C07)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 9 V. Que vaut V_OUT (U_j = 0,7 V) ?",
+      "answer": 0.7,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e08-normale.svg",
+      "explanation": "Le courant descend dans le sens de la flèche : la diode conduit et **fixe** V_OUT à 0,7 V. Les 8,3 V restants sont sur R (C07)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = −4 V. Que vaut V_OUT (U_j = 0,7 V) ?",
+      "answer": -4,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e08-normale.svg",
+      "explanation": "Le courant voudrait remonter, à contresens : diode **bloquée**, courant nul, aucune chute dans R, donc V_OUT = V_IN = **−4 V**. Bloquée ne veut pas dire 0 V (C07)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = −6 V : que vaut V_OUT (U_j = 0,7 V) ?",
+      "answer": -0.7,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e08-inverse.svg",
+      "explanation": "Le courant monte de la masse vers la sortie, dans le sens de la flèche : la diode conduit et la sortie est 0,7 V **sous** la masse : −0,7 V (C07)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN = 8 V. Quel courant circule dans R, en mA ?",
+      "answer": 3,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "img": "img/e08-zener.svg",
+      "explanation": "Le courant descend à contresens de la flèche et 8 V > V_Z : la Zener conduit en sens Zener, V_OUT = 5 V. I = (8 − 5)/1 kΩ = **3 mA** (C07)."
+    },
+    {
+      "type": "scq",
+      "question": "V_IN = 4 V. Que vaut V_OUT (U_j = 0,7 V) ?",
+      "options": ["4 V", "5 V", "0,7 V", "0 V"],
+      "answer": 0,
+      "img": "img/e08-zener.svg",
+      "explanation": "4 V < V_Z = 5 V : la Zener est **bloquée**, aucun courant, donc V_OUT = V_IN. 5 V est impossible : une diode n'ajoute pas de tension. 0,7 V serait le sens normal, flèche vers le bas (C07)."
+    },
+    {
+      "type": "plot",
+      "question": "Trace V_OUT en fonction de V_IN (en V) pour ce circuit (V_Z = 5 V, U_j = 0,7 V).",
+      "fn": "(abs(x+0.7)-abs(x-5)+4.3)/2",
+      "x": [-10, 10],
+      "y": [-6, 8],
+      "img": "img/e08-zener.svg",
+      "explanation": "Trois zones : V_OUT = −0,7 V pour V_IN < −0,7 V (sens normal), V_OUT = V_IN entre −0,7 et 5 V (bloquée), V_OUT = 5 V au-dessus (sens Zener) (C07)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN est un sinus de 12 V d'amplitude (U_j = 0,7 V). Quelle est la tension de sortie **maximale** ?",
+      "answer": 5,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e08-tete-beche.svg",
+      "explanation": "Courant vers le bas : la première (flèche vers le haut) est en sens **Zener**, 4,3 V ; la seconde en sens **normal**, 0,7 V. Total **5 V**. On n'additionne jamais les deux V_Z : elles ne sont pas en Zener en même temps (C07)."
+    },
+    {
+      "type": "num",
+      "question": "V_IN est un sinus de 12 V d'amplitude (U_j = 0,7 V). Quelle est la tension de sortie **minimale** ?",
+      "answer": -7,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e08-tete-beche.svg",
+      "explanation": "Courant vers le haut : la seconde est en sens Zener (6,3 V), la première en sens normal (0,7 V) : **−7 V** (C07)."
+    },
+    {
+      "type": "num",
+      "question": "Trois diodes relient V₁, V₂ et V₃ à la sortie. Que vaut V_S (U_j = 0,7 V) ?",
+      "answer": 5.3,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e08-max.svg",
+      "explanation": "La plus haute tension gagne : D₂ conduit, V_S = 6 − 0,7 = **5,3 V**. Les deux autres sont alors bloquées (leur cathode est plus haute que leur anode). Par l'absurde : si D₁ conduisait, V_S = 1,3 V et D₂ aurait 4,7 V à ses bornes, impossible (C07)."
+    },
+    {
+      "type": "num",
+      "question": "Dans ce limiteur, u₁ = 8 V et on prend U_j = 0,7 V. Que vaut u₂ ?",
+      "answer": 3.7,
+      "tolerance": 0.02,
+      "unit": "V",
+      "img": "img/e08-limiteur.svg",
+      "explanation": "La diode conduit dès que u₁ > u_P + U_j : u₂ = 3 + 0,7 = **3,7 V**. C'est l'écrêtage habituel, décalé de u_P (avec U_j = 0, on aurait 3 V) (C07)."
+    },
+    {
+      "type": "tf",
+      "question": "Une diode bloquée impose une tension nulle à ses bornes.",
+      "answer": false,
+      "explanation": "Bloquée : c'est le **courant** qui est nul. La tension à ses bornes est fixée par le reste du circuit, et peut atteindre plusieurs volts en inverse (C07)."
+    },
+    {
+      "type": "order",
+      "question": "Remets dans l'ordre la méthode pour résoudre un circuit à diodes.",
+      "items": [
+        "Choisir un modèle",
+        "Supposer un état pour chaque diode",
+        "Calculer avec les lois linéaires",
+        "Vérifier chaque hypothèse",
+        "Si une hypothèse est fausse, en changer et recommencer"
+      ],
+      "explanation": "Une fois l'état supposé, la diode devient une source ou un trou : tout est linéaire (C02, C03). La **vérification** est indispensable (C07)."
+    },
+    {
+      "type": "scq",
+      "question": "On suppose qu'une diode ordinaire est passante, et on trouve un courant de −2 mA dans le sens de sa flèche. Que conclure ?",
+      "options": [
+        "L'hypothèse est fausse : la diode est bloquée",
+        "La diode conduit 2 mA dans l'autre sens",
+        "Il faut recommencer avec U_j = −0,7 V",
+        "Le résultat est juste, une diode laisse passer les courants négatifs"
+      ],
+      "answer": 0,
+      "explanation": "Une diode passante ne conduit que dans le sens de sa flèche. Un courant négatif contredit l'hypothèse : on la remplace par un circuit ouvert et on recommence (pour une Zener, on teste aussi le sens Zener) (C07)."
+    },
+    {
+      "type": "num",
+      "question": "Un sinus de 12 V d'amplitude attaque R puis deux Zener qui écrêtent à 5 V. Quelle valeur minimale de R limite le courant de pointe à 50 mA, en Ω ?",
+      "answer": 140,
+      "tolerance": 1,
+      "unit": "Ω",
+      "explanation": "Au sommet, R voit 12 − 5 = 7 V : R ≥ 7/0,050 = **140 Ω**. Avec 12 V au lieu de 7, on trouverait 240 Ω (C07)."
+    },
+    {
+      "type": "num",
+      "question": "Un pont diviseur a pour modèle de Thévenin V_TH = 6,7 V et R_IN = 2 kΩ. On branche à ses bornes une diode passante (U_j = 0,7 V). Quel courant la traverse ?",
+      "answer": 3,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "explanation": "I = (6,7 − 0,7)/2 kΩ = **3 mA**. Thévenin s'applique à la partie **linéaire** (le pont) ; la diode reste à l'extérieur du modèle (C03, C07)."
+    }
+  ]
+}

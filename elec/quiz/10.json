@@ -1,0 +1,260 @@
+{
+  "title": "C09 · Le transistor bipolaire",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Quel transistor ce symbole représente-t-il ?",
+      "options": ["Un bipolaire NPN", "Un bipolaire PNP", "Un MOS", "Deux diodes en série"],
+      "answer": 0,
+      "img": "img/e10-npn.svg",
+      "explanation": "La flèche est sur l'émetteur et **sort** du transistor : NPN. Elle entrerait pour un PNP (C09)."
+    },
+    {
+      "type": "scq",
+      "question": "Pourquoi dit-on que le transistor est un composant **actif** ?",
+      "options": [
+        "Il module l'énergie d'une alimentation à l'image d'un petit signal",
+        "Il crée de l'énergie",
+        "Il contient une source de tension",
+        "Il conduit dans les deux sens"
+      ],
+      "answer": 0,
+      "explanation": "P_IN + P_SOURCE = P_OUT + P_PERTES : rien ne se crée. La puissance en plus à la sortie vient de l'**alimentation** (C09)."
+    },
+    {
+      "type": "scq",
+      "question": "Comment sont dopées et dimensionnées les zones d'un bipolaire ?",
+      "options": [
+        "Émetteur très dopé, base très mince, collecteur peu dopé",
+        "Émetteur peu dopé, base très épaisse, collecteur très dopé",
+        "Les trois zones sont identiques",
+        "Émetteur et collecteur identiques, base très mince"
+      ],
+      "answer": 0,
+      "explanation": "Le rapport des dopages émetteur/base détermine β, la base mince permet l'effet transistor, et le collecteur peu dopé supporte des tensions élevées. Le transistor n'est donc **pas symétrique** (C09)."
+    },
+    {
+      "type": "tf",
+      "question": "On peut fabriquer un transistor en soudant deux diodes tête-bêche.",
+      "answer": false,
+      "explanation": "Un NPN **ressemble** à deux diodes tête-bêche, mais il faut une base commune extrêmement mince, dans un seul cristal. Deux diodes soudées ne font circuler aucun grand courant de C vers E (C09)."
+    },
+    {
+      "type": "mcq",
+      "question": "Quelles conditions définissent le **mode normal** d'un NPN ?",
+      "options": [
+        "Jonction base-émetteur en direct",
+        "Jonction base-collecteur en inverse",
+        "Jonction base-émetteur en inverse",
+        "Jonction base-collecteur en direct"
+      ],
+      "answer": [0, 1],
+      "explanation": "BE conduit (V_BE ≈ 0,7 V) et BC est bloquée (V_C > V_B). Les deux en direct : saturé. Les deux en inverse : bloqué (C09)."
+    },
+    {
+      "type": "scq",
+      "question": "V_B = 2,7 V, V_E = 2 V, V_C = 2,2 V. Dans quel mode est ce NPN ?",
+      "options": ["Saturé", "Normal", "Bloqué", "Actif inverse"],
+      "answer": 0,
+      "explanation": "V_BE = 0,7 V : BE conduit. Mais V_C < V_B : la jonction BC n'est plus en inverse. Comparer V_C à V_E au lieu de V_B ferait croire au mode normal (C09)."
+    },
+    {
+      "type": "flow",
+      "question": "Dans quel mode est un NPN ?",
+      "nodes": {
+        "t1": {
+          "text": "V_BE ≈ 0,7 V ?",
+          "shape": "diamond"
+        },
+        "b": {
+          "blank": ["bloqué", "bloque", "blocage"]
+        },
+        "t2": {
+          "text": "V_C > V_B ?",
+          "shape": "diamond"
+        },
+        "n": {
+          "blank": ["normal", "mode normal", "linéaire", "actif direct"]
+        },
+        "s": {
+          "blank": ["saturé", "sature", "saturation"]
+        }
+      },
+      "rows": [
+        ["t1"],
+        ["b", "t2"],
+        ["n", "s"]
+      ],
+      "edges": [
+        ["t1", "b", "non"],
+        ["t1", "t2", "oui"],
+        ["t2", "n", "oui"],
+        ["t2", "s", "non"]
+      ],
+      "explanation": "Bloqué et saturé servent en **logique** (sortie à 1 et à 0 pour un inverseur), le mode normal en **amplification** (C09)."
+    },
+    {
+      "type": "scq",
+      "question": "Laquelle de ces relations est vraie dans **tous** les modes ?",
+      "options": ["I_E = I_C + I_B", "I_C = β·I_B", "I_C = I_S·e^(V_BE/U_T)", "V_C > V_B"],
+      "answer": 0,
+      "explanation": "I_E = I_C + I_B est la loi des **nœuds**. Les trois autres ne valent qu'en mode normal ; en saturation, I_C < β·I_B (C09)."
+    },
+    {
+      "type": "num",
+      "question": "En mode normal, β = 100 et I_B = 20 µA. Que vaut **exactement** I_E, en mA ?",
+      "answer": 2.02,
+      "tolerance": 0.005,
+      "unit": "mA",
+      "explanation": "I_C = 100 × 20 µA = 2 mA, et I_E = I_C + I_B = **2,02 mA**. On écrit souvent I_E ≈ I_C (C09)."
+    },
+    {
+      "type": "scq",
+      "question": "Dans un exercice, on prend « β infini ». Qu'est-ce que cela veut dire ?",
+      "options": [
+        "On néglige le courant de base",
+        "Le courant de collecteur est infini",
+        "Le transistor est saturé",
+        "Le gain de l'amplificateur est infini"
+      ],
+      "answer": 0,
+      "explanation": "I_B = I_C/β → 0, avec un I_C tout à fait fini, fixé par le circuit (C09)."
+    },
+    {
+      "type": "num",
+      "question": "V_CC = 10 V, V_IN = 2,7 V, R_B = 100 kΩ, R_C = 2 kΩ, β = 100, U_j = 0,7 V. Que vaut V_OUT ?",
+      "answer": 6,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e10-simple.svg",
+      "explanation": "I_B = (2,7 − 0,7)/100 kΩ = 20 µA ; I_C = 2 mA ; V_OUT = 10 − 2 kΩ × 2 mA = **6 V** > 0,7 V : mode normal confirmé (C09)."
+    },
+    {
+      "type": "scq",
+      "question": "V_CC = 10 V, V_IN = 2,7 V, R_B = 100 kΩ, R_C = 10 kΩ, β = 100, U_j = 0,7 V. Que vaut V_OUT ?",
+      "options": [
+        "Environ 0 V : le transistor est saturé",
+        "−10 V",
+        "10 V : le transistor est bloqué",
+        "0,7 V : V_OUT suit la base"
+      ],
+      "answer": 0,
+      "img": "img/e10-simple.svg",
+      "explanation": "En mode normal, on trouverait 10 − 10 kΩ × 2 mA = −10 V : impossible, l'hypothèse est **fausse**. R_C limite le courant à environ 1 mA. Bloqué est exclu, puisque V_IN > U_j (C09)."
+    },
+    {
+      "type": "num",
+      "question": "V_CC = 10 V, R_B = 100 kΩ, β = 100, V_IN = 2,7 V, U_j = 0,7 V. Jusqu'à quelle valeur de R_C (en kΩ) le transistor reste-t-il en mode normal, si la limite est V_C = V_B = 0,7 V ?",
+      "answer": 4.65,
+      "tolerance": 0.03,
+      "unit": "kΩ",
+      "img": "img/e10-simple.svg",
+      "explanation": "I_C = 2 mA tant qu'il est en mode normal. Limite : 10 − R_C × 2 mA = 0,7, donc R_C = 9,3/2 = **4,65 kΩ** (C09)."
+    },
+    {
+      "type": "scq",
+      "question": "V_IN = 0,4 V, V_CC = 10 V, U_j = 0,7 V. Que vaut V_OUT ?",
+      "options": ["10 V", "0 V", "0,4 V", "9,3 V"],
+      "answer": 0,
+      "img": "img/e10-simple.svg",
+      "explanation": "V_IN < U_j : transistor **bloqué**, I_C = 0, aucune chute dans R_C. Répondre 0 V confond bloqué et saturé. 9,3 V retranche un U_j qui n'est pas sur le chemin (C09)."
+    },
+    {
+      "type": "num",
+      "question": "V_CC = 10 V, V_IN = 2,7 V, R_E = 1 kΩ, R_C = 2 kΩ, U_j = 0,7 V, β très grand. Que vaut la tension de collecteur V_OUT ?",
+      "answer": 6,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e10-re.svg",
+      "explanation": "V_E = 2,7 − 0,7 = 2 V ; I_E = 2 mA ≈ I_C ; V_OUT = 10 − 4 = **6 V**, au-dessus de V_B = 2,7 V : mode normal (C09)."
+    },
+    {
+      "type": "num",
+      "question": "V_CC = 10 V, V_IN = 2,7 V, R_E = 1 kΩ, U_j = 0,7 V, β très grand. Quelle R_C faut-il pour que V_OUT = 5 V, en kΩ ?",
+      "answer": 2.5,
+      "tolerance": 0.02,
+      "unit": "kΩ",
+      "img": "img/e10-re.svg",
+      "explanation": "I_C ≈ I_E = 2 V/1 kΩ = 2 mA, donc R_C = (10 − 5)/2 mA = **2,5 kΩ**. Contrôle : V_C = 5 V > V_B = 2,7 V (C09)."
+    },
+    {
+      "type": "order",
+      "question": "Remets dans l'ordre la recette du transistor en continu.",
+      "items": [
+        "Vérifier que V_IN dépasse U_j",
+        "Calculer I_B avec U_j et la loi d'Ohm",
+        "Calculer I_C = β·I_B",
+        "Calculer V_C et V_E",
+        "Vérifier que V_C > V_B"
+      ],
+      "explanation": "On **suppose** le mode normal, et la dernière étape le confirme ou l'infirme. Avec une résistance d'émetteur, I_B et I_C se calculent ensemble (C09)."
+    },
+    {
+      "type": "scq",
+      "question": "Sur quel paramètre ne faut-il **pas** compter pour fixer précisément un courant de collecteur ?",
+      "options": ["β", "La résistance d'émetteur", "La tension d'alimentation", "Le pont de résistances de la base"],
+      "answer": 0,
+      "explanation": "β change d'un exemplaire à l'autre et avec la température. Avec un pont de base et R_E, I_C ≈ V_E/R_E est presque **indépendant** de β (C09, préparation au midterm 2)."
+    },
+    {
+      "type": "scq",
+      "question": "On connaît V_BE ≈ 0,7 V par le modèle U_j. Comment trouver I_C en mode normal ?",
+      "options": [
+        "I_B par la loi d'Ohm dans la maille de base, puis I_C = β·I_B",
+        "I_C = I_S·e^(0,7/U_T)",
+        "I_C = 0,7/R_C",
+        "I_C = V_CC/R_C"
+      ],
+      "answer": 0,
+      "explanation": "Mettre U_j dans l'exponentielle donne une erreur énorme, comme pour la diode. V_CC/R_C est le courant de **saturation** (émetteur à la masse) (C07, C09)."
+    },
+    {
+      "type": "num",
+      "question": "V_BE = 0,68 V est connue avec précision, I_S = 10⁻¹⁴ A, U_T = 26 mV. Que vaut I_C en mode normal, en mA ?",
+      "answer": 2.28,
+      "tolerance": 0.06,
+      "unit": "mA",
+      "explanation": "I_C = I_S·e^(V_BE/U_T) = 10⁻¹⁴ × e^26,15 ≈ **2,28 mA**. Ici l'exponentielle est permise, car V_BE est une valeur **précise**, pas le modèle U_j (C09)."
+    },
+    {
+      "type": "plot",
+      "question": "V_CC = 5 V, R_C = 1 kΩ, R_B = 100 kΩ, β = 100, U_j = 0,7 V, saturation à 0 V. Trace V_OUT en fonction de V_IN (en V).",
+      "fn": "(abs(x-5.7)-abs(x-0.7)+5)/2",
+      "x": [0, 8],
+      "y": [-1, 6],
+      "img": "img/e10-simple.svg",
+      "explanation": "Trois zones : bloqué (5 V) jusqu'à 0,7 V ; normal, pente −β·R_C/R_B = **−1** ; saturé (0 V) à partir de 5,7 V (C09)."
+    },
+    {
+      "type": "mcq",
+      "question": "Quels avantages garde le **bipolaire** face au MOS ?",
+      "options": [
+        "Une transconductance élevée, donc des courants élevés",
+        "Un faible bruit",
+        "Une tension de seuil bien connue, autour de 0,7 V",
+        "Il domine la majorité des domaines actuels",
+        "Son gain en courant β est très stable"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "C'est le MOS qui a supplanté le bipolaire dans la plupart des domaines, et β est justement **instable**. Le BiCMOS réunit les deux (C09)."
+    },
+    {
+      "type": "num",
+      "question": "Un transistor est saturé (V_C ≈ V_E = 0). V_CC = 5 V, R_C = 1 kΩ, I_B = 0,2 mA, β = 100. Que vaut **vraiment** I_C, en mA ?",
+      "answer": 5,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "img": "img/e10-simple.svg",
+      "explanation": "R_C limite : I_C = (5 − 0)/1 kΩ = **5 mA**. β·I_B = 20 mA est impossible ici : en saturation, la relation I_C = β·I_B ne tient plus (C09)."
+    },
+    {
+      "type": "num",
+      "question": "R_E = 650 Ω, U_j = 0,7 V, et le courant de base est négligé. Que vaut la tension de collecteur V_OUT ?",
+      "answer": 6,
+      "tolerance": 0.03,
+      "unit": "V",
+      "img": "img/e10-pont.svg",
+      "explanation": "Diviseur : V_B = 10 × 2/10 = 2 V ; V_E = 1,3 V ; I_E = 1,3/650 = 2 mA ≈ I_C ; V_C = 10 − 4 = **6 V** > 2 V : mode normal. On combine le diviseur (C02) et le transistor (C09)."
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "title": "C08 · Redresseurs, stabilisation et petits signaux",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Que veut dire **redresser** un signal ?",
+      "options": [
+        "Le rendre de signe constant, première étape vers le continu",
+        "Supprimer ses petites ondulations",
+        "Augmenter son amplitude",
+        "Lui ajouter une tension continue"
+      ],
+      "answer": 0,
+      "explanation": "Supprimer l'ondulation, c'est le **filtrage** (condensateur), qui vient après. Un transformateur change l'amplitude ; ajouter du continu, c'est polariser (C08)."
+    },
+    {
+      "type": "scq",
+      "question": "Quel montage donne cette tension u₂ (modèle U_j = 0) ?",
+      "options": [
+        "Une seule diode en série avec R",
+        "Un pont de Graetz",
+        "Deux diodes et un transformateur à point milieu",
+        "Une diode suivie d'un condensateur de filtrage"
+      ],
+      "answer": 0,
+      "img": "img/e09-simple.svg",
+      "explanation": "Une bosse sur deux : **simple alternance**. Le pont et le point milieu redressent les deux alternances. Avec un condensateur, la tension ne reviendrait pas à 0 (C08)."
+    },
+    {
+      "type": "mcq",
+      "question": "Quels montages peuvent donner cette tension u₂ (modèle U_j = 0) ?",
+      "options": [
+        "Un pont de Graetz",
+        "Deux diodes et un transformateur à point milieu",
+        "Une seule diode en série avec R",
+        "Un condensateur en série avec R"
+      ],
+      "answer": [0, 1],
+      "img": "img/e09-double.svg",
+      "explanation": "u₂ = |u₁| : **double alternance**. Une diode seule perd une bosse sur deux, et un condensateur en série laisse passer le sinus sans le redresser (C08)."
+    },
+    {
+      "type": "scq",
+      "question": "Dans ce pont, u₁ > 0 : le nœud de **gauche** est au potentiel le plus élevé, celui de droite au plus bas. Quelles diodes conduisent ?",
+      "options": ["D₁ et D₄", "D₂ et D₃", "D₁ et D₂", "D₃ et D₄"],
+      "answer": 0,
+      "img": "img/e09-graetz.svg",
+      "explanation": "Le courant arrive à gauche, monte par **D₁**, traverse R de haut en bas et rejoint la droite par **D₄**. Pour l'autre alternance : D₂ et D₃. Dans les deux cas, R est traversée dans le même sens (C08)."
+    },
+    {
+      "type": "num",
+      "question": "Un sinus de 10 V d'amplitude entre dans un pont de Graetz (U_j = 0,7 V). Quel est le maximum de la tension sur R ?",
+      "answer": 8.6,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "Le courant traverse **deux** diodes à chaque alternance : 10 − 1,4 = **8,6 V**. Une seule diode (simple alternance) donnerait 9,3 V (C08)."
+    },
+    {
+      "type": "num",
+      "question": "Un sinus de 50 Hz passe dans un pont de Graetz. Quelle est la durée entre deux bosses, en ms ?",
+      "answer": 10,
+      "tolerance": 0.05,
+      "unit": "ms",
+      "explanation": "T = 20 ms ; le pont donne une bosse par **demi-période** : 10 ms. En simple alternance, ce serait 20 ms (C08)."
+    },
+    {
+      "type": "scq",
+      "question": "Après une diode de redressement, on ajoute un condensateur C en parallèle avec R. Pourquoi C ne se décharge-t-il pas dans la source quand elle redescend ?",
+      "options": [
+        "La diode serait traversée en sens inverse : elle bloque",
+        "Le condensateur est déjà vide",
+        "La source a une résistance interne infinie",
+        "La tension d'un condensateur ne peut jamais diminuer"
+      ],
+      "answer": 0,
+      "explanation": "C reste chargé plus haut que la source : la diode se bloque, et la décharge passe **par R**. La tension de C peut baisser, mais pas sauter (C06, C08)."
+    },
+    {
+      "type": "num",
+      "question": "Une tension redressée en simple alternance et filtrée vaut environ 10 V, avec R = 1 kΩ, C = 1000 µF et T = 20 ms. Estime l'ondulation ΔU.",
+      "answer": 0.2,
+      "tolerance": 0.005,
+      "unit": "V",
+      "explanation": "ΔU = U_MOY·T/(RC) = 10 × 0,02/1 = **0,2 V**. C'est une estimation **par excès** : la décharge dure un peu moins que T (C08)."
+    },
+    {
+      "type": "mcq",
+      "question": "Comment **réduire** l'ondulation ΔU d'un redresseur filtré ?",
+      "options": [
+        "Augmenter C",
+        "Augmenter la résistance de charge R",
+        "Passer de la simple à la double alternance",
+        "Diminuer la fréquence du secteur",
+        "Remplacer la diode par un fil"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "ΔU/U = T₁/(RC) : C ou R plus grands, ou une décharge deux fois plus courte. Une fréquence plus basse allonge la décharge ; un fil laisserait C se décharger dans la source (C08)."
+    },
+    {
+      "type": "scq",
+      "question": "Dans ce stabilisateur, à quoi sert la résistance R ?",
+      "options": [
+        "Elle encaisse l'écart entre la tension de C et V_Z, et fixe le courant",
+        "Elle protège le condensateur contre la décharge",
+        "Elle augmente la tension de sortie",
+        "Elle fait conduire la Zener en sens normal"
+      ],
+      "answer": 0,
+      "img": "img/e09-stabilisation.svg",
+      "explanation": "La gauche de R suit les ondulations, la droite reste à V_Z = 5 V. Sans R, la Zener serait directement sur C et le courant serait énorme (C08)."
+    },
+    {
+      "type": "num",
+      "question": "La tension de C ne descend jamais sous 12 V, I_Zmin = 10 mA, et la charge consomme de 0 à 60 mA. Quelle valeur de R choisir, en Ω ?",
+      "answer": 100,
+      "tolerance": 0.5,
+      "unit": "Ω",
+      "img": "img/e09-stabilisation.svg",
+      "explanation": "Pire cas : V_C minimale **et** courant de charge maximal. R = (12 − 5)/(10 + 60 mA) = **100 Ω**. Oublier I_Zmin donne 117 Ω, et la Zener décrocherait (C08)."
+    },
+    {
+      "type": "scq",
+      "question": "Quand le courant dans la Zener est-il **maximal** ?",
+      "options": [
+        "Quand la tension de C est maximale et que la charge ne consomme rien",
+        "Quand la tension de C est maximale et que la charge consomme le plus",
+        "Quand la tension de C est minimale et que la charge ne consomme rien",
+        "Il est constant, puisque la tension l'est"
+      ],
+      "answer": 0,
+      "img": "img/e09-stabilisation.svg",
+      "explanation": "I_Z = I₁ − I_L : il faut I₁ maximal (V_C haute) et I_L nul. C'est l'inverse exact du pire cas qui sert à choisir R. La tension est constante, pas le courant (C08)."
+    },
+    {
+      "type": "num",
+      "question": "R = 100 Ω, la tension de C monte jusqu'à 15 V et la charge est débranchée. Quelle puissance la Zener dissipe-t-elle au maximum, en mW ?",
+      "answer": 500,
+      "tolerance": 3,
+      "unit": "mW",
+      "img": "img/e09-stabilisation.svg",
+      "explanation": "I_Z = (15 − 5)/100 = 100 mA, P = V_Z·I_Z = 5 × 0,1 = **500 mW**. R, elle, dissipe 10 V × 0,1 A = 1 W (C08)."
+    },
+    {
+      "type": "scq",
+      "question": "Une diode est polarisée par un continu auquel on superpose un petit sinus. Pourquoi faut-il faire l'analyse **continue en premier** ?",
+      "options": [
+        "Le courant de repos fixe la valeur de r_D",
+        "Parce que le continu est toujours plus grand",
+        "C'est une habitude : l'ordre n'a pas d'importance",
+        "Parce que r_D fixe le courant de repos"
+      ],
+      "answer": 0,
+      "explanation": "r_D = nU_T/I₀ : sans I₀, on ne connaît pas r_D. Pour un diviseur **résistif**, l'ordre serait en effet sans importance (C08)."
+    },
+    {
+      "type": "num",
+      "question": "Une diode (n = 1, U_T = 26 mV) est traversée par un courant de repos de 2,6 mA. Que vaut r_D, en Ω ?",
+      "answer": 10,
+      "tolerance": 0.05,
+      "unit": "Ω",
+      "explanation": "r_D = nU_T/I₀ = 26 mV/2,6 mA = **10 Ω**. Diviser 0,7 V par 2,6 mA (269 Ω) est faux : r_D vient de la pente de la **tangente**, pas du rapport U/I (C08)."
+    },
+    {
+      "type": "num",
+      "question": "U_E0 = 3,3 V, et u_E1 est un sinus de 1 V d'amplitude (n = 1, U_T = 26 mV, U_j = 0,7 V). Quelle est l'amplitude des variations de U_D, en mV ?",
+      "answer": 9.9,
+      "tolerance": 0.2,
+      "unit": "mV",
+      "img": "img/e09-petits-signaux.svg",
+      "explanation": "1) I₀ = (3,3 − 0,7)/1 kΩ = 2,6 mA. 2) r_D = 10 Ω. 3) Diviseur : 1 V × 10/1010 = **9,9 mV**. La diode atténue énormément (C08)."
+    },
+    {
+      "type": "scq",
+      "question": "On augmente U_E0, sans toucher au sinus. Que devient l'amplitude des variations aux bornes de la diode ?",
+      "options": ["Elle diminue", "Elle augmente", "Elle ne change pas", "Elle devient exactement nulle"],
+      "answer": 0,
+      "img": "img/e09-petits-signaux.svg",
+      "explanation": "U_E0 plus grand ⇒ I₀ plus grand ⇒ r_D = nU_T/I₀ plus petit ⇒ le diviseur atténue davantage. Elle ne s'annulerait que pour I₀ infini (C08)."
+    },
+    {
+      "type": "scq",
+      "question": "U_E0 = 2 V et le sinus a 1,8 V d'amplitude (U_j = 0,7 V). Peut-on utiliser le modèle r_D ?",
+      "options": [
+        "Non : l'entrée descend à 0,2 V et la diode se bloque par moments",
+        "Oui : 2 V est bien au-dessus de 0,7 V",
+        "Oui : le sinus est plus petit que le continu",
+        "Non : l'entrée monte trop haut et détruit la diode"
+      ],
+      "answer": 0,
+      "img": "img/e09-petits-signaux.svg",
+      "explanation": "Il faut U_E0 − amplitude > U_j à **tout instant** : 2 − 1,8 = 0,2 V < 0,7 V. Comparer seulement U_E0 à 0,7 V est l'erreur classique (C08)."
+    },
+    {
+      "type": "tf",
+      "question": "En petits signaux, dans le schéma des variations, une source de tension continue est remplacée par un fil.",
+      "answer": true,
+      "explanation": "Elle ne varie pas : sa **variation** est nulle, donc un fil. C'est la règle d'extinction des sources (C03, C08)."
+    },
+    {
+      "type": "plot",
+      "question": "U_D = 0,7 V + un sinus de 10 mV d'amplitude et de période 2 ms. Trace la **variation** u_D(t) (en mV) en fonction de t (en ms).",
+      "fn": "10*sin(pi*x)",
+      "x": [0, 4],
+      "y": [-15, 15],
+      "explanation": "On change de référentiel : la variation est centrée sur 0, le 0,7 V a disparu. 10 mV·sin(2πt/T) avec T = 2 ms (C08)."
+    },
+    {
+      "type": "flow",
+      "question": "Complète la recette d'une diode en petits signaux : quelle grandeur calcule-t-on à chaque étape ?",
+      "nodes": {
+        "a": "Vérifier que la diode conduit toujours",
+        "b": {
+          "blank": ["I0", "I₀", "I_0", "courant de repos", "le courant de repos"]
+        },
+        "c": {
+          "blank": ["rD", "r_D", "résistance différentielle", "la résistance différentielle"]
+        },
+        "d": "Diviseur résistif avec R₁",
+        "e": "Résultat = continu + variations"
+      },
+      "rows": [
+        ["a"],
+        ["b"],
+        ["c"],
+        ["d"],
+        ["e"]
+      ],
+      "edges": [
+        ["a", "b"],
+        ["b", "c", "n·U_T divisé par…"],
+        ["c", "d"],
+        ["d", "e"]
+      ],
+      "explanation": "Continu : **I₀** = (U_E0 − U_j)/R₁. Puis **r_D** = nU_T/I₀. Puis les variations, continu éteint : u_E1·r_D/(r_D + R₁) (C08)."
+    },
+    {
+      "type": "num",
+      "question": "La tension d'un condensateur de filtrage (simple alternance, 50 Hz) descend de 16 V à 14 V entre deux recharges, avec un courant de décharge supposé constant de 100 mA. Quelle est sa capacité, en µF (décharge ≈ une période) ?",
+      "answer": 1000,
+      "tolerance": 5,
+      "unit": "µF",
+      "explanation": "C = I·Δt/ΔU = 0,1 × 0,02/2 = 10⁻³ F = **1000 µF**. Même loi i = C·du/dt que pour une rampe (C02, C08)."
+    },
+    {
+      "type": "num",
+      "question": "Une charge reçoit un sinus redressé double alternance de 10 V d'amplitude (U_j = 0), **sans** condensateur. Que vaut sa tension **efficace** ?",
+      "answer": 7.07,
+      "tolerance": 0.03,
+      "unit": "V",
+      "explanation": "Redresser ne change pas u² : même valeur efficace que le sinus, 10/√2 = **7,07 V**. La valeur **moyenne**, elle, passe de 0 à 6,37 V (C01, C08)."
+    }
+  ]
+}

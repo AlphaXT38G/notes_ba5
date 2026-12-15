@@ -1,0 +1,229 @@
+{
+  "title": "C10 · L'amplificateur à transistor bipolaire",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "On applique une petite variation à une diode, puis la même à la base d'un transistor. Quelle est la différence essentielle à la sortie ?",
+      "options": [
+        "La diode atténue la variation, le transistor peut l'amplifier",
+        "Les deux l'atténuent, mais le transistor moins",
+        "La diode l'amplifie, le transistor l'atténue",
+        "La diode l'inverse, le transistor non"
+      ],
+      "answer": 0,
+      "explanation": "La diode n'est qu'une petite résistance r_D dans un diviseur. Le transistor transforme v_BE en un courant g_m·v_BE, qui traverse R_C (C08, C10)."
+    },
+    {
+      "type": "mcq",
+      "question": "Quelles **trois** relations décrivent le point de repos d'un bipolaire en mode normal ?",
+      "options": [
+        "I_B en fonction de V_BE : une exponentielle",
+        "I_C en fonction de I_B : une droite de pente β",
+        "I_C en fonction de V_CE : un plateau horizontal",
+        "V_CE en fonction de V_CC : une exponentielle"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Trois courbes, qu'on dessine en trois cadrans, et deux droites de charge : 1/R_B côté base, 1/R_C côté collecteur (C10)."
+    },
+    {
+      "type": "scq",
+      "question": "Pourquoi décrit-on le transistor comme un **quadripôle** en petits signaux ?",
+      "options": [
+        "Une entrée (i_B, v_BE) commande une sortie (i_C, v_CE)",
+        "Il a quatre bornes",
+        "Il faut quatre résistances pour le polariser",
+        "Il a quatre modes de fonctionnement"
+      ],
+      "answer": 0,
+      "explanation": "Il n'a que trois bornes, l'émetteur étant commun à l'entrée et à la sortie. Quatre grandeurs sont liées par trois relations ; la diode, un dipôle, n'en a qu'une (C03, C10)."
+    },
+    {
+      "type": "scq",
+      "question": "Que met-on dans la boîte « ? » du modèle petits signaux ?",
+      "options": ["Une résistance 1/g_BE = U_T/I_B", "Une source de 0,7 V", "Une résistance 1/g_m = U_T/I_C", "Un fil"],
+      "answer": 0,
+      "img": "img/e11-modele.svg",
+      "explanation": "Côté base, la jonction BE est une **diode** en petits signaux : c'est r_D, avec I_B comme courant de repos. 0,7 V est le modèle continu. U_T/I_C serait β fois trop petit. Avec un fil, v_BE serait nulle (C08, C10)."
+    },
+    {
+      "type": "num",
+      "question": "I_C = 2,6 mA au repos, U_T = 26 mV. Que vaut la transconductance g_m, en A/V ?",
+      "answer": 0.1,
+      "tolerance": 0.001,
+      "unit": "A/V",
+      "explanation": "g_m = I_C/U_T = 2,6/26 = **0,1 A/V** : 1 mV de plus sur v_BE donne 0,1 mA de plus (C10)."
+    },
+    {
+      "type": "num",
+      "question": "g_m = 0,2 A/V et β = 200. Que vaut la résistance 1/g_BE, en Ω ?",
+      "answer": 1000,
+      "tolerance": 5,
+      "unit": "Ω",
+      "explanation": "g_BE = g_m/β = 0,001 A/V, donc 1/g_BE = β/g_m = **1000 Ω**. 1/g_m donnerait 5 Ω (C10)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle relation relie g_m et g_BE ?",
+      "options": ["g_m = β·g_BE", "g_BE = β·g_m", "g_m = g_BE", "g_m·g_BE = β"],
+      "answer": 0,
+      "explanation": "Même tangente, mais un courant β fois plus grand côté collecteur : I_C/U_T = β·I_B/U_T (C10)."
+    },
+    {
+      "type": "scq",
+      "question": "Pourquoi le gain v_C/v_BE = −g_m·R_C est-il **négatif** ?",
+      "options": [
+        "Quand v_BE monte, i_C monte, la chute dans R_C augmente et v_C descend",
+        "Parce que le transistor consomme du courant",
+        "Parce que v_BE est négative",
+        "Parce que le courant de collecteur change de sens"
+      ],
+      "answer": 0,
+      "explanation": "V_C = V_CC − R_C·I_C : la sortie est **inversée**. Le courant de collecteur, lui, garde toujours le même sens et varie autour de I_C0 (C10)."
+    },
+    {
+      "type": "num",
+      "question": "V_CC = 15 V, V₁₀ = 5 V, R_B = 200 kΩ, R_C = 1 kΩ, β = 200, U_j = 0,7 V. Que vaut la tension de repos V_C0 ?",
+      "answer": 10.7,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e11-rb.svg",
+      "explanation": "I_B = 4,3/200 kΩ = 21,5 µA ; I_C = 4,3 mA ; V_C0 = 15 − 4,3 = **10,7 V** > 0,7 V : mode normal (C10)."
+    },
+    {
+      "type": "num",
+      "question": "Le courant de repos est I_C0 = 4,3 mA, R_C = 1 kΩ, U_T = 26 mV. Que vaut le gain v_C/v_BE (avec son signe) ?",
+      "answer": -165,
+      "tolerance": 1.5,
+      "img": "img/e11-rb.svg",
+      "explanation": "g_m = 4,3/26 = 0,165 A/V, donc A_v = −g_m·R_C = **−165** (C10)."
+    },
+    {
+      "type": "scq",
+      "question": "Dans ce montage, pourquoi le gain par rapport à **v₁** est-il bien plus faible que par rapport à v_BE ?",
+      "options": [
+        "R_B, en série avec 1/g_BE, ne laisse presque rien de v₁ sur la base",
+        "R_C absorbe une partie de v₁",
+        "La tension continue V₁₀ s'oppose à v₁",
+        "β diminue quand on ajoute un signal"
+      ],
+      "answer": 0,
+      "img": "img/e11-rb.svg",
+      "explanation": "Diviseur : v_BE = v₁·(1/g_BE)/(1/g_BE + R_B). Avec 1 kΩ contre 200 kΩ, il reste 0,5 % de v₁. V₁₀ est éteinte dans le schéma des variations (C10)."
+    },
+    {
+      "type": "num",
+      "question": "R_B = 99 kΩ, 1/g_BE = 1 kΩ, g_m = 0,1 A/V, R_C = 2 kΩ. Que vaut le gain total v_C/v₁ (avec son signe) ?",
+      "answer": -2,
+      "tolerance": 0.03,
+      "img": "img/e11-rb.svg",
+      "explanation": "v_BE = v₁ × 1/(1 + 99) = v₁/100. v_C = −0,1 × 2000 × v_BE = −200·v_BE = **−2·v₁**. Le facteur 200 est presque entièrement perdu dans le diviseur (C10)."
+    },
+    {
+      "type": "mcq",
+      "question": "Comment se comporte un condensateur de **couplage** de très grande capacité ?",
+      "options": [
+        "Circuit ouvert pour la polarisation",
+        "Court-circuit pour le signal variable",
+        "Court-circuit pour la polarisation",
+        "Circuit ouvert pour le signal variable"
+      ],
+      "answer": [0, 1],
+      "explanation": "Z_C = 1/(jωC) : infinie en continu, presque nulle pour le signal. Il isole donc la polarisation de la source sans gêner v₁ (C04, C10)."
+    },
+    {
+      "type": "scq",
+      "question": "Avec le couplage capacitif, où se retrouve R_B dans le schéma des **variations** ?",
+      "options": [
+        "En parallèle avec 1/g_BE, entre la base et la masse",
+        "En série entre v₁ et la base",
+        "En parallèle avec R_C",
+        "Elle disparaît, car V_CC devient un circuit ouvert"
+      ],
+      "answer": 0,
+      "img": "img/e11-cin.svg",
+      "explanation": "V_CC est un potentiel fixe, donc une **masse** pour les variations (pas un circuit ouvert) : R_B va de la base à la masse. v_BE = v₁, et le gain remonte à −g_m·R_C (C10)."
+    },
+    {
+      "type": "num",
+      "question": "V_CC = 10,7 V, R_B = 500 kΩ, β = 130, R_C = 2 kΩ, U_j = 0,7 V, U_T = 26 mV, C_IN très grand. Que vaut le gain v_C/v₁ (avec son signe) ?",
+      "answer": -200,
+      "tolerance": 2,
+      "img": "img/e11-cin.svg",
+      "explanation": "I_B = (10,7 − 0,7)/500 kΩ = 20 µA ; I_C = 2,6 mA ; V_C = 10,7 − 5,2 = 5,5 V (normal) ; g_m = 0,1 A/V ; A_v = −0,1 × 2000 = **−200** (C10)."
+    },
+    {
+      "type": "num",
+      "question": "Un amplificateur a un gain de −200 et une tension de repos V_C0 = 6 V. L'entrée est un sinus de 10 mV d'amplitude. Quelle est la tension **minimale** du collecteur ?",
+      "answer": 4,
+      "tolerance": 0.03,
+      "unit": "V",
+      "explanation": "Variation : 200 × 10 mV = 2 V d'amplitude autour de 6 V. Le collecteur va de **4 V** à 8 V. Les 6 V de repos ne sont pas amplifiés (C10)."
+    },
+    {
+      "type": "plot",
+      "question": "V_C0 = 6 V, gain −200, entrée v₁ = 10 mV·sin(2πt/T) avec T = 2 ms. Trace la tension **totale** du collecteur (en V) en fonction de t (en ms).",
+      "fn": "6-2*sin(pi*x)",
+      "x": [0, 4],
+      "y": [0, 10],
+      "explanation": "Continu + variations : 6 V − 2 V·sin(2πt/T). La courbe commence par **descendre**, car le gain est négatif (C10)."
+    },
+    {
+      "type": "scq",
+      "question": "On ajoute une résistance d'émetteur R_E à la polarisation, sans rien changer d'autre. Que deviennent V_B, I_C et V_C ?",
+      "options": [
+        "V_B monte, I_C baisse, V_C monte",
+        "V_B baisse, I_C baisse, V_C monte",
+        "V_B monte, I_C monte, V_C baisse",
+        "V_B monte, I_C baisse, V_C baisse"
+      ],
+      "answer": 0,
+      "img": "img/e11-rb.svg",
+      "explanation": "V_B = U_j + V_E monte ; I_B = (V₁₀ − V_B)/R_B baisse, donc I_C aussi ; la chute dans R_C diminue, V_C monte. R_E protège contre l'**emballement thermique** (C10)."
+    },
+    {
+      "type": "order",
+      "question": "Remets dans l'ordre le calcul du gain d'un amplificateur.",
+      "items": [
+        "Trouver I_B puis I_C, condensateurs ouverts",
+        "Vérifier que V_C > V_B",
+        "Calculer g_m et 1/g_BE",
+        "Dessiner le schéma des variations, sources continues éteintes",
+        "Calculer v_C en fonction de v₁"
+      ],
+      "explanation": "Polarisation, paramètres, variations : g_m dépend de I_C, donc le continu passe **toujours** en premier (C10)."
+    },
+    {
+      "type": "scq",
+      "question": "On double R_C. Que devient le gain v_C/v_BE ?",
+      "options": [
+        "Il double, sauf si le transistor se sature",
+        "Il double toujours",
+        "Il ne change pas, car g_m dépend seulement de I_C",
+        "Il est divisé par deux"
+      ],
+      "answer": 0,
+      "explanation": "A_v = −g_m·R_C, et I_C ne dépend pas de R_C **en mode normal**. Mais V_C = V_CC − R_C·I_C descend : s'il passe sous V_B, le transistor sature et il n'amplifie plus (C09, C10)."
+    },
+    {
+      "type": "tf",
+      "question": "À courant de collecteur égal, un transistor de β plus grand a un g_m plus grand.",
+      "answer": false,
+      "explanation": "g_m = I_C/U_T ne dépend que du **courant de repos**. À I_C égal, un β plus grand augmente seulement 1/g_BE = β/g_m (C10)."
+    },
+    {
+      "type": "num",
+      "question": "On veut un gain de −100 avec R_C = 1 kΩ (U_T = 26 mV). Quel courant de repos I_C faut-il, en mA ?",
+      "answer": 2.6,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "explanation": "g_m = 100/1000 = 0,1 A/V, donc I_C = g_m·U_T = 0,1 × 26 mV = **2,6 mA** (C10)."
+    },
+    {
+      "type": "num",
+      "question": "V_CC = 12 V et V_C0 = 6 V, en mode normal (U_T = 26 mV). Que vaut le gain v_C/v_BE, quelle que soit R_C (avec son signe) ?",
+      "answer": -231,
+      "tolerance": 2,
+      "explanation": "A_v = −(I_C/U_T)·R_C = −(R_C·I_C)/U_T : c'est la chute continue dans R_C, divisée par U_T. −6/0,026 = **−231**. (Déduit des formules de C10.)"
+    }
+  ]
+}
