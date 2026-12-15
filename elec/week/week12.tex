@@ -1,0 +1,472 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Electronique I}}
+\fancyhead[C]{\small Préparation au Midterm 2}
+\fancyhead[R]{\small Week 12 -- midterm 2 : 18/12/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+%=========================================================
+% SEPARATOR
+%=========================================================
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% DEFINITION - blue
+
+\newtcolorbox{definition}{
+enhanced,
+breakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+
+% IMPORTANT - pink
+
+\newtcolorbox{important}{
+enhanced,
+breakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+
+% FORMULAS - green
+
+% optional argument: extra options, e.g. [unbreakable] for a box that multicols misplaces
+\newtcolorbox{formula}[1][]{
+enhanced,
+breakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries,
+#1
+}
+
+
+% WARNING - orange
+
+\newtcolorbox{warning}{
+enhanced,
+breakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+
+% EXAMPLE - purple
+
+\newtcolorbox{example}{
+enhanced,
+breakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+
+% SUMMARY - yellow
+
+\newtcolorbox{summary}{
+enhanced,
+breakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+% a box only breaks once it has a few lines on this column: no lone title at the bottom
+\tcbset{lines before break=8}
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+\thispagestyle{fancy}
+
+\footnotesize
+
+\begin{multicols}{2}
+
+%=========================================================
+\section{Introduction : les quatre exercices types}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-01.png}
+\end{center}
+
+La préparation n'apporte \textbf{aucune notion nouvelle} : elle applique les chapitres C06 à C10 à quatre exercices types. Les calculs marqués (*) sont ajoutés, ils ne sont pas dans les diapositives.
+
+%=========================================================
+\section{1. Saut indiciel : énoncé et recette}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-02.png}
+\end{center}
+
+\begin{definition}
+\begin{itemize}
+\item \textbf{Cas 1} : premier saut positif ($0\to X$). \textbf{Cas 2} : premier saut négatif ($X\to0$), traité ici.
+\item Circuit : $V_{IN}$ -- $C = 1\,\mu$F -- A -- $R_1 = 4$\,k$\Omega$ -- B -- $R_2 = 2$\,k$\Omega$ -- masse.
+\item \textbf{Recette} : $\tau\to$ tableau $\to$ graphe.
+\end{itemize}
+\end{definition}
+
+\section{1. Saut indiciel : la constante de temps}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-03.png}
+\end{center}
+
+\begin{formula}
+Source éteinte (un fil), résistance \textbf{vue par C} :
+\[ \tau = (R_1 + R_2)C = 6\text{ ms}\qquad 5\tau = 30\text{ ms} < \tfrac T2 = 50\text{ ms} \]
+Le régime permanent est donc atteint avant chaque saut.
+\end{formula}
+
+\section{1. Saut indiciel : le tableau}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-04.png}
+\end{center}
+
+\begin{important}
+\begin{itemize}
+\item \textbf{Entrée stable} : C est \textbf{ouvert}, aucun courant, $V_A = V_B = 0$ (que l'entrée vaille $X$ ou 0).
+\item \textbf{Pendant le saut} : C est un \textbf{fil}. A prend tout le saut, B la part $\frac{R_2}{R_1 + R_2}$.
+\item Valeur juste après = valeur juste avant + effet du saut.
+\end{itemize}
+\end{important}
+
+\section{1. Saut indiciel : le graphe}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-05.png}
+\end{center}
+
+\begin{example}
+$X = 4$\,V. À $t_1$ : $V_A = -4$\,V, $V_B = -4\times\frac26 = -1{,}33$\,V. À $t_3$ : $+4$\,V et $+1{,}33$\,V. Entre les sauts, retour à 0 avec le \textbf{même} $\tau$ pour A et B.
+\end{example}
+
+\begin{warning}
+Écrire \textbf{avant + saut}, pas seulement le saut. Contrôle : la tension aux bornes de C est la même juste avant et juste après.
+\end{warning}
+
+%=========================================================
+\section{2. Diodes : les deux circuits}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-06.png}
+\end{center}
+
+\begin{definition}
+Une Zener a \textbf{trois états} : conduit en normal (chute $U_j$), conduit en Zener (chute $V_Z$ dans l'autre sens), bloquée ($I = 0$).
+\end{definition}
+
+\section{2. Diodes : deux Zener en série}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-07.png}
+\end{center}
+
+\begin{formula}
+\begin{itemize}
+\item $V_{IN} > 2U_j$ : $V_A - V_B = 2U_j$, $I_0 = \frac{V_{IN} - 2U_j}{2R}$ ;
+\item entre $-2V_Z$ et $2U_j$ : $I_0 = 0$, $V_A = V_{IN}$, $V_B = 0$ ;
+\item $V_{IN} < -2V_Z$ : $V_B - V_A = 2V_Z$, $I_0 = \frac{V_{IN} + 2V_Z}{2R}$.
+\end{itemize}
+\end{formula}
+
+\begin{example}
+(*) Avec $R = 1$\,k$\Omega$ : 10\,V $\to$ 4,3\,mA, $V_A = 5{,}7$, $V_B = 4{,}3$\,V ; 3\,V $\to$ 0,8\,mA, 2,2 et 0,8\,V ; $-5$\,V $\to$ 0, $-5$ et 0\,V ; $-12$\,V $\to$ $-1$\,mA, $-11$ et $-1$\,V.
+\end{example}
+
+\section{2. Diodes : deux branches en parallèle}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-08.png}
+\end{center}
+
+\begin{important}
+En parallèle, on décide \textbf{branche par branche}. À $-5$\,V les deux conduisent en normal ; la \textbf{symétrie} donne $I_1 = I_2 = I_3/2$ sans résoudre le système.
+\end{important}
+
+\begin{example}
+(*) Avec $R = 1$\,k$\Omega$ :
+\begin{itemize}
+\item 3\,V : tout est bloqué, $I = 0$, $V_{OUT} = 3$\,V ;
+\item $-5$\,V : $I_3 = \frac{5 - 0{,}7}{1{,}5R} = 2{,}87$\,mA, $V_{OUT} = -2{,}13$\,V ;
+\item 10\,V : Zener seule, $I = \frac{10 - 5}{2R} = 2{,}5$\,mA, $V_{OUT} = 7{,}5$\,V.
+\end{itemize}
+\end{example}
+
+%=========================================================
+\section{3. Hybride : les deux blocs}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-09.png}
+\end{center}
+
+\begin{definition}
+\begin{itemize}
+\item Deux diodes vers la sortie, $R$ à la masse : un \textbf{OU}. Le niveau haut vaut $5 - U_j = 4{,}3$\,V.
+\item Transistor, émetteur à la masse : un \textbf{NON}. $V_4 = 0$ : bloqué, $V_{OUT} = V_{CC}$. $V_4 = 5$\,V : saturé, $V_{OUT}\approx0$.
+\end{itemize}
+\end{definition}
+
+\section{3. Hybride : la porte NOR}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-10.png}
+\end{center}
+
+\begin{important}
+OU suivi de NON : \textbf{NOR}. $(5,0)$ et $(5,5)$ n'apportent rien de plus que $(0,5)$ : $V_{34}$ vaut 4,3\,V dans les trois cas, le transistor ne voit pas la différence.
+\end{important}
+
+\section{3. Hybride : le cas particulier $V_1 = 2$\,V}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-11.png}
+\end{center}
+
+\begin{formula}
+\[ V_{34} = V_1 - U_j = 1{,}3\text{ V}\qquad V_{OUT} = V_{CC} - R_C\,\beta\,\frac{V_1 - 2U_j}{R_B} \]
+\end{formula}
+
+\begin{warning}
+Toujours vérifier $V_{OUT} > V_B$ ; sinon, saturé et $V_{OUT} = V_E = 0$. (*) Avec $V_{CC} = 5$\,V : $\beta = 50$ donne 2\,V (normal, ni 0 ni 1), $\beta = 100$ donnerait $-1$\,V : saturé, 0\,V.
+\end{warning}
+
+%=========================================================
+\section{4. Amplificateur : le montage et la recette}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-12.png}
+\end{center}
+
+\begin{definition}
+Condensateurs infinis : ouverts en continu, fils pour les variations.
+\begin{itemize}
+\item $C_{IN}$ : couplage, amène $v_1$ sans toucher à la polarisation ;
+\item $C_E$ : met l'émetteur à la masse pour les variations, gain $-g_mR_C$ ;
+\item $R_E$ : stabilise la polarisation (emballement thermique).
+\end{itemize}
+\end{definition}
+
+\section{4. Amplificateur : la polarisation}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-13.png}
+\end{center}
+
+\begin{formula}
+$I_B$ négligé devant $I_1$, $I_2$ :
+\[ V_B = V_{CC}\frac{R_2}{R_1 + R_2}\to V_E = V_B - U_j\to I_C\approx\frac{V_E}{R_E} \]
+\[ V_C = V_{CC} - R_CI_C\qquad I_B = \frac{I_C}\beta \]
+\end{formula}
+
+\begin{example}
+(*) $V_B = 7{,}5$\,V, $V_E = 6{,}8$\,V, $I_C\approx6{,}8$\,mA, $V_C = 8{,}2$\,V $> V_B$ : mode normal. $I_B = 34\,\mu$A, contre 0,75\,mA dans le pont : négligeable.
+\end{example}
+
+\section{4. Amplificateur : le schéma et le gain}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-14.png}
+\end{center}
+
+\begin{formula}
+\[ g_m = \frac{I_C}{U_T}\qquad\frac1{g_{BE}} = \frac\beta{g_m}\qquad A_v = \frac{v_C}{v_1} = -g_mR_C \]
+(*) $g_m = 0{,}2615$\,A/V, $1/g_{BE} = 765\,\Omega$, $A_v = -261{,}5$.
+\end{formula}
+
+\section{4. Amplificateur : avec une charge}
+
+\begin{center}
+\includegraphics[
+width=1.0\linewidth
+]{../images/course/c11-15.png}
+\end{center}
+
+\begin{important}
+$C_{OUT}$ isole la charge en continu : \textbf{même polarisation}, même $g_m$. En variations, $R_L$ est en parallèle avec $R_C$ :
+\[ A_v = -g_m(R_C // R_L) \]
+(*) $R_L = 1$\,k$\Omega$ : 500\,$\Omega$, $A_v = -130{,}8$, la moitié.
+\end{important}
+
+\begin{summary}
+\textbf{Récap pour l'examen}
+\begin{itemize}
+\item \textbf{Saut} : $\tau$ (R vue par C), puis avant (C ouvert) + effet du saut (C fil).
+\item \textbf{Diodes} : normal, Zener ou bloquée ; série : même courant ; parallèle : branche par branche.
+\item \textbf{Hybride} : OU + NON = NOR ; supposer normal, puis vérifier $V_{OUT} > V_B$.
+\item \textbf{Ampli} : $V_B\to V_E\to I_C\to V_C$, $g_m$, $1/g_{BE}$, $-g_mR_C$ ; charge : $-g_m(R_C // R_L)$.
+\end{itemize}
+\end{summary}
+
+\end{multicols}
+
+\end{document}
