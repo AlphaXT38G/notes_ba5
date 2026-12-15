@@ -136,7 +136,7 @@
     {
       "type": "num",
       "question": "Un système numérique lit cinq échantillons : 2 V, 4 V, 7 V, 5 V, 2 V. Que vaut la moyenne calculée ?",
-      "answer": 4.0,
+      "answer": 4,
       "tolerance": 0.01,
       "unit": "V",
       "explanation": "Somme = 2 + 4 + 7 + 5 + 2 = 20, divisée par **5 échantillons** : 4 V. L'équivalent analogique est l'intégrale divisée par la durée (C00)."

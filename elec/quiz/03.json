@@ -18,7 +18,7 @@
     {
       "type": "num",
       "question": "Un condensateur de 10 µF est chargé par un courant constant de 2 mA pendant 20 ms. De combien sa tension augmente-t-elle ?",
-      "answer": 4.0,
+      "answer": 4,
       "tolerance": 0.02,
       "unit": "V",
       "explanation": "ΔU = I·Δt/C = 0,002 × 0,020/10⁻⁵ = **4 V**. Un courant constant fait monter la tension **en rampe** (C02)."
@@ -26,7 +26,7 @@
     {
       "type": "num",
       "question": "On applique 5 V constants à une inductance de 50 mH pendant 2 ms. De combien son courant augmente-t-il, en mA ?",
-      "answer": 200.0,
+      "answer": 200,
       "tolerance": 1,
       "unit": "mA",
       "explanation": "ΔI = U·Δt/L = 5 × 0,002/0,050 = 0,2 A = **200 mA**. Une tension constante fait monter le courant en rampe (C02)."
@@ -86,7 +86,7 @@
     {
       "type": "num",
       "question": "Avec V₁ = 10 V et V₂ = 4 V, que vaut le potentiel du nœud X ?",
-      "answer": 6.0,
+      "answer": 6,
       "tolerance": 0.02,
       "unit": "V",
       "img": "img/e03-millman.svg",
@@ -95,7 +95,7 @@
     {
       "type": "num",
       "question": "Que vaut le potentiel du nœud X ?",
-      "answer": 4.800000000000001,
+      "answer": 4.8,
       "tolerance": 0.02,
       "unit": "V",
       "img": "img/e03-millman-courant.svg",
@@ -138,7 +138,7 @@
     {
       "type": "num",
       "question": "Quelle est la capacité équivalente vue des deux bornes de gauche ?",
-      "answer": 2.0,
+      "answer": 2,
       "tolerance": 0.01,
       "unit": "µF",
       "img": "img/e03-capacites.svg",
@@ -154,7 +154,7 @@
     {
       "type": "num",
       "question": "On transforme ce triangle en étoile. Que vaut R_A, la branche reliée au sommet A ?",
-      "answer": 6.0,
+      "answer": 6,
       "tolerance": 0.02,
       "unit": "kΩ",
       "img": "img/e03-triangle.svg",
@@ -171,7 +171,7 @@
     {
       "type": "num",
       "question": "Quelle est la résistance équivalente entre A et D ?",
-      "answer": 3.0,
+      "answer": 3,
       "tolerance": 0.02,
       "unit": "kΩ",
       "img": "img/e03-pont.svg",

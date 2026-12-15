@@ -142,7 +142,7 @@
     {
       "type": "num",
       "question": "U₀ = 12 V, r_i = 50 Ω, R = 550 Ω. Que vaut U_R ?",
-      "answer": 11.0,
+      "answer": 11,
       "tolerance": 0.05,
       "unit": "V",
       "img": "img/e02-source-tension.svg",
@@ -151,7 +151,7 @@
     {
       "type": "num",
       "question": "I₀ = 10 mA, r_i = 9 kΩ, R = 1 kΩ. Que vaut I_R ?",
-      "answer": 9.0,
+      "answer": 9,
       "tolerance": 0.05,
       "unit": "mA",
       "img": "img/e02-source-courant.svg",
@@ -237,7 +237,7 @@
     {
       "type": "num",
       "question": "Un sinus d'amplitude 12 V, de résistance interne 50 Ω, alimente une charge de 100 Ω. Quelle puissance moyenne la **charge** reçoit-elle, en mW ?",
-      "answer": 320.0,
+      "answer": 320,
       "tolerance": 2,
       "unit": "mW",
       "explanation": "1) Diviseur : amplitude sur la charge = 12 × 100/150 = 8 V. 2) P = A²/(2R) = 64/200 = **320 mW**. Avec 12 V au lieu de 8 V on trouve 720 mW ; sans le 2, 640 mW (C01)."
