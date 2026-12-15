@@ -1,295 +1,521 @@
 % =========================================================
-\chapter{Récapitulatif général pour l'examen}
+\chapter{Préparation au Midterm 2}
 % =========================================================
 
-\begin{rembox}[title=Comment utiliser ce chapitre]
-Ce chapitre rassemble \textbf{tout le cours} en quelques pages : le fil conducteur, le
-formulaire complet, les méthodes pas à pas et les pièges classiques. Il ne contient rien de
-nouveau : chaque ligne renvoie à un chapitre (Cxx). La veille de l'examen, lire d'abord la
-boîte \og chèvre\fg{}, puis le formulaire, puis les méthodes.
+\slide[0.7]{c11-01}{Les quatre exercices types du midterm 2 (18.12.2026).}
+
+\begin{rembox}[title=En bref]
+\textbf{De quoi parle ce chapitre ?} La séance de préparation ne contient \textbf{aucune notion
+nouvelle} : elle montre, sur quatre exercices types, \textbf{comment} utiliser les chapitres C06
+à C10 le jour du midterm. Les quatre thèmes :
+\begin{enumerate}
+  \item le \textbf{saut indiciel} (C06) : un signal carré sur un circuit RC ;
+  \item les \textbf{diodes} (C07) : normales et Zener, en série ou en parallèle ;
+  \item un \textbf{circuit hybride diodes--bipolaire} (C07 + C09) : une porte logique ;
+  \item l'\textbf{amplificateur bipolaire} (C10) : polarisation, $g_m$, gain, charge.
+\end{enumerate}
+Les diapositives posent souvent la question sans finir le calcul. Les fins de calcul ajoutées
+ici sont signalées par \og calcul ajouté\fg{}.
 \end{rembox}
 
-\begin{goatbox}[title=Tout le cours expliqué à une chèvre]
-L'électricité, c'est de l'eau : la \textbf{tension} est la hauteur, le \textbf{courant} le
-débit (C01). Une \textbf{résistance} est un tuyau étroit, un \textbf{condensateur} un
-réservoir, une \textbf{inductance} une lourde roue à eau (C02). L'eau ne disparaît jamais aux
-carrefours, et faire le tour de la montagne ramène à la même altitude : ce sont les deux lois
-de \textbf{Kirchhoff} (C02). Vue de l'extérieur, toute machine compliquée faite de ces pièces
-ressemble à une seule pile avec un seul tuyau (\textbf{Thévenin}) ou une seule pompe avec une
-fuite (\textbf{Norton}), et on peut étudier chaque source séparément puis additionner
-(\textbf{superposition}, C03). Quand l'eau va et vient comme une vague (\textbf{sinus}), les
-réservoirs et les roues deviennent des \og tuyaux\fg{} dont l'étroitesse dépend de la vitesse
-de la vague : ce sont les \textbf{impédances}, et le rapport sortie/entrée est la
-\textbf{fonction de transfert} (C04). On la dessine avec des règles droites sur du papier
-logarithmique : \textbf{Bode} (C05). Quand on ouvre le robinet d'un coup (\textbf{créneau}),
-le réservoir se remplit en exponentielle, 63\,\% après $\tau$, presque tout après $5\tau$
-(C06). Enfin la \textbf{diode} est un portillon à sens unique qui demande 0,7\,V pour
-s'ouvrir, et la \textbf{Zener} cède aussi dans l'autre sens à $V_Z$ (C07). Quatre
-portillons bien placés transforment la vague en bosses toujours dans le même sens, un réservoir
-lisse les bosses et une Zener coupe ce qui dépasse : on a fabriqué du continu (C08). Si on fait
-juste trembler l'eau autour d'un débit fixe, la diode se comporte comme un petit tuyau $r_D$.
-Le \textbf{transistor} est un robinet : un petit courant de base commande un courant de
-collecteur $\beta$ fois plus grand (C09) ; un petit tremblement sur la base devient une grosse
-vague sur la résistance de collecteur : c'est l'\textbf{amplification} (C10).
+\begin{goatbox}
+Quatre plats, quatre recettes. La chèvre n'invente rien le jour de l'examen : elle reconnaît le
+plat, sort la bonne fiche et suit les étapes \textbf{dans l'ordre}. Et avant de servir, elle
+goûte : \og est-ce que mon hypothèse de départ est bien vérifiée ?\fg{}
 \end{goatbox}
 
-\section{Le fil conducteur du cours}
+\clearpage
+% ---------------------------------------------------------
+\section{Exercice type 1 : le saut indiciel}
+% ---------------------------------------------------------
 
-\begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{p{0.08\linewidth}p{0.3\linewidth}p{0.52\linewidth}}
-\textbf{Ch.} & \textbf{Thème} & \textbf{Ce qu'il apporte} \\ \hline
-C00 & Introduction & mesurer/décider/agir ; analogique vs numérique ; linéarisation \\
-C01 & Signaux et sources & $U$, $I$, conventions, sources réelles, moyenne, efficace \\
-C02 & R, L, C, Kirchhoff & lois des composants, mailles/n\oe uds, Millman, Kennelly, équivalences \\
-C03 & Méthodes d'analyse & dipôles, Thévenin, Norton, superposition \\
-C04 & Impédances & complexes, $\underline Z$, fonction de transfert, filtres \\
-C05 & Bode & forme canonique, dB, asymptotes \\
-C06 & Impulsions & saut indiciel, continuité de $V_C$, formule magique \\
-C07 & Diodes & non-linéaire, droite de charge, modèles, Zener \\
-C08 & Diodes 2 & redresseurs, filtrage, Zener stabilisatrice, petits signaux ($r_D$) \\
-C09 & Bipolaire & structure, modes, $I_C = \beta I_B$, recette DC \\
-C10 & Ampli bipolaire & trois graphes, $g_{BE}$, $g_m$, recette DC + AC, gain \\
-\end{tabular}
-\end{center}
+\slide{c11-02}{Deux profils de signal carré, un circuit typique, une recette en trois temps.}
 
-\section{Formulaire complet}
-
-\begin{thmbox}[title={Signaux et puissance (C01)}]
+\begin{propbox}[title={Ce qu'il faut lire dans l'énoncé}]
 \begin{itemize}
-  \item $U = RI$ ; $P = UI$ ($>0$ : récepteur, $<0$ : source ; $U$ et $I$ de même sens
-        $\Rightarrow$ même signe).
-  \item Moyenne : $\frac1T\int_0^T v(t)\,dt$. Sinus redressé : $V_{MOY} = \frac{2A}{\pi}\approx0{,}636A$.
-  \item Efficace : $P_{EFF} = \frac1T\int_0^T p(t)\,dt = U_{EFF}I_{EFF} = \frac{U_{EFF}^2}{R}$ ;
-        sinus : $U_{EFF} = \frac{A}{\sqrt2}\approx0{,}707A$, $P_{EFF} = \frac{A^2}{2R}$.
-  \item Source de tension réelle : $U_0$ + $r_i$ série, $U_R = U_0\frac{R}{R + r_i}$.
-        Source de courant réelle : $I_0$ + $r_i$ parallèle, $I_R = I_0\frac{r_i}{R + r_i}$.
+  \item \textbf{Le profil du signal.} Cas 1 : le premier saut est \textbf{positif} ($0\to X$).
+        Cas 2 : le premier saut est \textbf{négatif} ($X\to0$). C'est le cas 2, encadré en rouge,
+        qui est traité ici.
+  \item \textbf{Le circuit.} $V_{IN}$, puis $C = 1\,\mu$F, puis le n\oe ud A,
+        $R_1 = 4$\,k$\Omega$, le n\oe ud B, et $R_2 = 2$\,k$\Omega$ vers la masse. On cherche
+        $V_A(t)$ et $V_B(t)$.
 \end{itemize}
+\textbf{La recette} : (1) la constante de temps $\tau$ ; (2) le \textbf{tableau} des valeurs
+juste avant et juste après chaque saut ; (3) le \textbf{graphe}.
+\end{propbox}
+
+\subsection*{Étape 1 : la constante de temps}
+
+\slide{c11-03}{On court-circuite $V_{IN}$ : le condensateur voit $R_1$ et $R_2$ en série.}
+
+\begin{thmbox}[title={Trouver $\tau$}]
+On \textbf{éteint} la source (une source de tension éteinte est un fil) et on regarde la
+résistance vue par C :
+\[ \tau = (R_1 + R_2)\,C = 6\cdot10^{3}\times10^{-6} = 6\text{ ms}\qquad 5\tau = 30\text{ ms} \]
+On compare ensuite $5\tau$ à la durée d'un palier : ici $\frac T2 = 50$\,ms $> 5\tau$, donc le
+régime permanent est atteint \textbf{avant chaque saut}. C'est ce qui rend le tableau si simple.
 \end{thmbox}
 
-\begin{thmbox}[title={Composants (C02, C04)}]
+\subsection*{Étape 2 : le tableau}
+
+\slide{c11-04}{Le tableau : une ligne par instant, le schéma équivalent, puis $V_A$ et $V_B$.}
+
+\begin{thmbox}[title={Les deux schémas équivalents}]
+\begin{itemize}
+  \item \textbf{Entrée stable} (juste avant un saut) : C est un \textbf{circuit ouvert}. Aucun
+        courant ne passe dans $R_1$ et $R_2$, donc $V_A = V_B = 0$, que l'entrée vaille $X$
+        \emph{ou} 0.
+  \item \textbf{Au moment du saut} : C est un \textbf{court-circuit} pour la variation. A
+        saute d'autant que l'entrée, B reçoit la part du diviseur $\frac{R_2}{R_1 + R_2}$.
+\end{itemize}
+Puis on \textbf{additionne} :
+\[ \text{valeur juste après} = \text{valeur juste avant} + \text{effet du saut} \]
+\end{thmbox}
+
 \begin{center}
 \renewcommand{\arraystretch}{1.5}
-\begin{tabular}{c|c|c|c|c}
- & $u(i)$ & $i(u)$ & $\underline Z$ & en sinus \\ \hline
-R & $Ri$ & $u/R$ & $R$ & en phase \\
-C & $\frac1C\int i\,dt$ & $C\frac{du}{dt}$ & $\frac1{j\omega C}$ & $i$ en avance de $\pi/2$ \\
-L & $L\frac{di}{dt}$ & $\frac1L\int u\,dt$ & $j\omega L$ & $u$ en avance de $\pi/2$ \\
+\begin{tabular}{l|l|c|c}
+\textbf{Instant} & \textbf{Analyse} & $V_A$ & $V_B$ \\ \hline
+avant $t_1$ & entrée stable à $X$, C ouvert & 0 & 0 \\
+à $t_1$ & saut de $-X$ & $-X + 0$ & $-X\frac{R_2}{R_1 + R_2} + 0$ \\
+à $t_2$ & entrée stable à 0, C ouvert & 0 & 0 \\
+à $t_3$ & saut de $+X$ & $+X + 0$ & $+X\frac{R_2}{R_1 + R_2} + 0$ \\
+à $t_4$ & entrée stable à $X$, C ouvert & 0 & 0 \\
 \end{tabular}
 \end{center}
-$q = Cu$. C : ouvert en continu ($\omega = 0$), court-circuit pour un saut ($\omega\to\infty$).
-\end{thmbox}
 
-\begin{thmbox}[title={Assemblages (C02)}]
+\subsection*{Étape 3 : le graphe}
+
+\slide{c11-05}{Avec $X = 4$\,V : $V_A$ part de $\mp4$\,V, $V_B$ de $\mp1{,}33$\,V, retour à 0 en $5\tau$.}
+
+\begin{exbox}[title={Lire le graphe, $X = 4$\,V}]
 \begin{itemize}
-  \item $R$, $L$ : série $R_1 + R_2$ ; parallèle $\frac{R_1R_2}{R_1 + R_2}$.
-        $C$ : parallèle $C_1 + C_2$ ; série $\frac{C_1C_2}{C_1 + C_2}$.
-  \item Mailles : $\sum U = 0$. N\oe uds : $\sum I_{entrants} = \sum I_{sortants}$.
-  \item Diviseur : $v_{R2} = v_{IN}\frac{R_2}{R_1 + R_2}$ (aussi avec $\underline Z$).
-  \item Millman : $V_X = \frac{\sum V_i/R_i + \sum I}{\sum 1/R_i}$.
-  \item Kennelly : $R_A = \frac{R_{AB}R_{AC}}{R_{AB} + R_{AC} + R_{BC}}$ ;
-        $R_{BC} = \frac{R_AR_B + R_AR_C + R_BR_C}{R_A}$.
-  \item RC : $v_{IN} = v + RC\frac{dv}{dt}$. RLC : $C\frac{dv_{IN}}{dt} = i + RC\frac{di}{dt} + LC\frac{d^2i}{dt^2}$.
+  \item à $t_1$ : $V_A = -4$\,V et $V_B = -4\times\frac{2}{6} = -1{,}33$\,V ;
+  \item puis les deux courbes reviennent vers 0 en exponentielle, \textbf{avec le même
+        $\tau$} = 6\,ms : à 30\,ms, c'est fini, bien avant $t_2$ (50\,ms) ;
+  \item à $t_3$ : $V_A = +4$\,V et $V_B = +1{,}33$\,V, puis retour à 0.
 \end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Thévenin / Norton (C03)}]
-\begin{itemize}
-  \item $V_{TH}$ = tension à vide ; $I_{NO}$ = courant de court-circuit ;
-        $R_{IN}$ = résistance vue des bornes, sources éteintes ; $V_{TH} = R_{IN}I_{NO}$.
-  \item Éteindre : source de tension $\to$ fil ; source de courant $\to$ circuit ouvert.
-  \item Source linéaire : $U = U_0 - R_SI$ $\Leftrightarrow$ $U = R_PI_{CC} - R_PI$ ;
-        équivalentes si $R_S = R_P = R$ et $U_0 = RI_{CC}$.
-\end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Complexes et filtres (C04)}]
-\begin{itemize}
-  \item $M = x + jy = \rho e^{j\theta}$, $\rho = \sqrt{x^2 + y^2}$,
-        $\theta = \arctan\frac{y}{x}$ ($+\pi$ si $x<0$). $j^2 = -1$, $1/j = -j$.
-  \item Produit : $\rho_1\rho_2$, $\theta_1 + \theta_2$. Rapport : $\rho_1/\rho_2$,
-        $\theta_1 - \theta_2$.
-  \item Passe-bas : $\frac1{1 + j\omega RC}$, $|H| = \frac1{\sqrt{1 + (\omega RC)^2}}$,
-        $\varphi = -\arctan\omega RC$.
-  \item Passe-haut : $\frac{j\omega RC}{1 + j\omega RC}$, $|H| = \frac{\omega RC}{\sqrt{1 + (\omega RC)^2}}$,
-        $\varphi = \frac\pi2 - \arctan\omega RC$.
-\end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Bode (C05)}]
-\begin{itemize}
-  \item $|H|_{dB} = 20\log|H|$ ; $\times10\to+20$\,dB, $\times2\to+6$\,dB,
-        $1/\sqrt2\to-3$\,dB.
-  \item Forme canonique $K\cdot\frac{\prod(j\omega/\omega_Z)(1 + j\omega/\omega_Z)}{\prod(j\omega/\omega_P)(1 + j\omega/\omega_P)}$ ;
-        les dB et les phases s'additionnent.
-  \item Zéro $1 + j\omega/\omega_Z$ : $+20$\,dB/déc après $\omega_Z$ ; phase $0\to90\ensuremath{^\circ}$ de
-        $0{,}1\omega_Z$ à $10\omega_Z$. Pôle : $-20$\,dB/déc, $0\to-90\ensuremath{^\circ}$. Erreurs : 3\,dB,
-        $5{,}7\ensuremath{^\circ}$.
-  \item $j\omega/\omega_Z$ : $+20$\,dB/déc partout, $+90\ensuremath{^\circ}$. $K<0$ : phase $\pi$.
-\end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Impulsions (C06)}]
-\begin{itemize}
-  \item $V(t) = V(0) + (V(\infty) - V(0))\left(1 - e^{-t/\tau}\right)$, $\tau = RC$ ($R$ vue
-        par C, sources éteintes).
-  \item 63\,\% en $\tau$ ; $>99\,\%$ en $5\tau$ ; $>99{,}9\,\%$ en $7\tau$ ; pente initiale
-        $1/\tau$.
-  \item Continuité : $\Delta V_A = \Delta V_B$ aux bornes de C lors d'un saut.
-  \item Passe-bas : $V_C = V_0(1 - e^{-t/\tau})$ ; passe-haut : $V_B = V_0e^{-t/\tau}$.
-\end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Diodes (C07)}]
-\begin{itemize}
-  \item $I_D = I_S(e^{U_D/nU_T} - 1)$, $U_T = 26$\,mV (27\ensuremath{^\circ}C), $1<n<2$.
-  \item Droite de charge : $I = \frac{U_E - U_D}{R}$ ; point de repos = intersection.
-  \item Modèle : passante $\to$ $U_j = 0{,}7$\,V et $I = \frac{U_E - U_j}{R}$ ; bloquée
-        $\to$ circuit ouvert. Zener : conduit aussi en inverse à $-V_Z$.
-\end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Redresseurs et petits signaux (C08)}]
-\begin{itemize}
-  \item Simple alternance : une bosse sur deux ; double alternance / pont de Graetz :
-        $|u_1|$ (courant toujours dans le même sens dans R).
-  \item Filtrage : $\frac{\Delta U}{U_{MOY}} = \frac{T_1}{RC}\approx\frac{T}{RC}$ (par excès).
-  \item Zener : $V_0 = V_Z$, $I_1 = I_Z + I_L$,
-        $R = \frac{V_{C\min} - V_Z}{I_{Z\min} + I_{L\max}}$.
-  \item Petits signaux : $I_0 = \frac{U_{E0} - U_j}{R_1}$, $r_D = \frac{nU_T}{I_0}$,
-        $u_{S1} = u_{E1}\frac{r_D}{r_D + R_1}$ ; valable si $U_{E0} - \hat U_{E1} > U_j$.
-\end{itemize}
-\end{thmbox}
-
-\begin{thmbox}[title={Bipolaire (C09, C10)}]
-\begin{itemize}
-  \item $I_E = I_C + I_B$ ; mode normal (BE directe, BC inverse) : $I_C = \beta I_B$,
-        $I_C = I_Se^{V_{BE}/U_T}$ ; vérifier $V_C > V_B$ (sinon saturé).
-  \item Petits signaux : $1/g_{BE}$ entre B et E, $g_mv_{BE}$ entre C et E ;
-        $g_{BE} = \frac{I_{B0}}{U_T}$, $g_m = \frac{I_{C0}}{U_T} = \beta g_{BE}$.
-  \item Gain : $\frac{v_C}{v_{BE}} = -g_mR_C$ ; $R_B$ en série :
-        $v_{BE} = v_1\frac{1/g_{BE}}{1/g_{BE} + R_B}$ ; couplage capacitif : $v_{BE} = v_1$.
-\end{itemize}
-\end{thmbox}
-
-\section{Les méthodes pas à pas}
-
-\begin{exbox}[title={Résoudre un circuit en continu (C02, C03)}]
-\begin{enumerate}
-  \item Flécher courants et tensions (convention : même sens $\Rightarrow$ même signe).
-  \item Simplifier ce qui est en série/parallèle (\textbf{sans jamais avaler la charge
-        étudiée}) ; Kennelly si c'est bloqué.
-  \item Une seule tension de n\oe ud cherchée $\to$ \textbf{Millman}. Plusieurs sources
-        $\to$ \textbf{superposition} ou \textbf{Thévenin/Norton} en alternance (parallèle
-        $\to$ Norton, série $\to$ Thévenin).
-  \item Sinon, Kirchhoff : équations \textbf{indépendantes} (mailles sans source de
-        courant, n\oe uds sans source de tension).
-\end{enumerate}
+L'entrée ne descend jamais sous 0, et pourtant $V_A$ descend à $-4$\,V : le condensateur s'était
+chargé à $X$, et c'est la tension à ses bornes qui ne peut pas sauter.
 \end{exbox}
 
-\begin{exbox}[title={Trouver un modèle de Thévenin (C03)}]
-\begin{enumerate}
-  \item Retirer la charge. $V_{TH}$ = tension à vide entre les bornes.
-  \item Éteindre toutes les sources ; $R_{IN}$ = résistance vue des bornes.
-  \item (Ou $I_{NO}$ en court-circuit, puis $R_{IN} = V_{TH}/I_{NO}$.)
-  \item Remettre la charge : $V_L = V_{TH}\frac{R_L}{R_L + R_{IN}}$.
-\end{enumerate}
-\end{exbox}
+\begin{goatbox}
+Le condensateur est un seau bien rempli qui relie deux bassins. Si l'on baisse d'un coup le
+bassin de gauche, le seau n'a pas le temps de se vider : il entraîne le bassin de droite du même
+cran. Ensuite, tranquillement, tout revient au niveau zéro.
+\end{goatbox}
 
-\begin{exbox}[title={Fonction de transfert et Bode (C04, C05)}]
-\begin{enumerate}
-  \item Limites physiques : $\omega\to0$ (C ouvert, L fil), $\omega\to\infty$ (C fil, L
-        ouvert) : que vaut la sortie ? (passe-bas, passe-haut, passe-bande\ldots)
-  \item Remplacer par les impédances ; diviseur ou Millman $\to$ $\underline H(j\omega)$.
-  \item Mettre sous \textbf{forme canonique} ; repérer $K$, zéros, pôles ; trier les
-        pulsations.
-  \item Tracer chaque terme (module puis phase), additionner intervalle par intervalle.
-  \item Vérifier la cohérence avec l'étape 1.
-\end{enumerate}
-\end{exbox}
-
-\begin{exbox}[title={Signal carré sur un circuit RC (C06)}]
-\begin{enumerate}
-  \item $\tau$ : éteindre la source, résistance vue par C, $\tau = R_{vue}C$ ; comparer
-        $5\tau$ à la durée d'un palier.
-  \item Juste après un saut : état d'avant (DC) + effet du saut avec C en court-circuit
-        (AC) ; la tension aux bornes de C ne change pas.
-  \item Juste avant le saut suivant (si $>5\tau$) : C ouvert, diviseurs résistifs. Sinon
-        formule magique avec le temps réel.
-  \item Relier les points par des exponentielles de constante $\tau$.
-\end{enumerate}
-\end{exbox}
-
-\begin{exbox}[title={Circuit à diodes (C07)}]
-\begin{enumerate}
-  \item Supposer chaque diode passante ($U_j$) ou bloquée (ouverte).
-  \item Calculer avec les lois linéaires ; le courant par la \textbf{loi d'Ohm}.
-  \item Vérifier les hypothèses (courant dans le bon sens / tension sous le seuil) ; sinon
-        changer d'hypothèse.
-  \item Pour un sinus en entrée : chercher les seuils d'entrée où chaque diode bascule,
-        dessiner la sortie zone par zone (écrêtage).
-\end{enumerate}
-\end{exbox}
-
-\begin{exbox}[title={Diode en petits signaux (C08)}]
-\begin{enumerate}
-  \item Vérifier que la diode conduit toujours : $U_{E0} - \hat U_{E1} > U_j$.
-  \item DC (sources variables éteintes) : $U_D = U_j$, $I_0 = \frac{U_{E0} - U_j}{R_1}$.
-  \item $r_D = \frac{nU_T}{I_0}$.
-  \item AC (sources continues éteintes, diode $\to r_D$) : diviseur résistif.
-  \item Résultat = continu + variations.
-\end{enumerate}
-\end{exbox}
-
-\begin{exbox}[title={Transistor bipolaire en continu (C09)}]
-\begin{enumerate}
-  \item $V_{IN} > U_j$ ? (sinon bloqué).
-  \item $I_B$ par la loi d'Ohm avec $V_{BE} = U_j$ (avec $R_E$ : $I_B$ et $I_C$ ensemble).
-  \item $I_C = \beta I_B$ ; $V_C = V_{CC} - R_CI_C$, $V_E = R_EI_C$.
-  \item Vérifier $V_C > V_B$ ; sinon saturé, tout recalculer.
-\end{enumerate}
-\end{exbox}
-
-\begin{exbox}[title={Amplificateur bipolaire (C10)}]
-\begin{enumerate}
-  \item $\Phi_1$ polarisation (schéma DC, condensateurs ouverts) : $I_{B0}$, $I_{C0}$, $V_{C0}$,
-        vérifier le mode normal.
-  \item $\Phi_2$ : $g_m = I_{C0}/U_T$, $1/g_{BE} = \beta/g_m$.
-  \item $\Phi_3$ schéma AC (sources continues éteintes, condensateurs en court-circuit,
-        transistor $\to$ $1/g_{BE}$ + $g_mv_{BE}$) : $v_{BE}$ en fonction de $v_1$, puis
-        $v_C = -g_mR_Cv_{BE}$.
-\end{enumerate}
-\end{exbox}
-
-\section{Les pièges classiques}
-
-\begin{warnbox}[title=À ne pas oublier le jour de l'examen]
+\begin{warnbox}[title={Les trois erreurs classiques}]
 \begin{itemize}
-  \item \textbf{Terre $\neq$ masse} ; un potentiel se donne toujours par rapport à une
-        référence.
-  \item \textbf{Amplitude $\neq$ valeur efficace} (facteur $\sqrt2$) ; moyenne du redressé
-        ($2A/\pi$) $\neq$ efficace ($A/\sqrt2$).
-  \item \textbf{C} se combine à l'envers de R (en parallèle, on additionne).
-  \item Ne pas fusionner la \textbf{charge} qu'on étudie.
-  \item Pas de source de courant dans une \textbf{maille}, pas de source de tension sur un
-        \textbf{n\oe ud} utilisé.
-  \item Millman : la résistance reliée à la masse reste au \textbf{dénominateur} ; celle en
-        série avec une source de courant \textbf{disparaît}.
-  \item Éteindre une source : tension $\to$ \textbf{fil}, courant $\to$ \textbf{trou}.
-  \item Argument : \textbf{$+\pi$ si la partie réelle est négative}.
-  \item Bode : la phase d'un terme du premier ordre s'étale sur \textbf{deux décades} ; un
-        $K$ négatif ajoute $\pi$.
-  \item Saut : la tension aux bornes de C \textbf{ne saute pas} ; $\tau$ = R \textbf{vue par
-        C} (pas forcément une seule résistance).
-  \item Diode : jamais $U_j$ dans l'\textbf{exponentielle} ; toujours vérifier l'état
-        supposé.
-  \item Petits signaux : \textbf{DC d'abord}, puis AC (l'ordre n'est pas arbitraire) ;
-        $r_D$ et $g_m$ dépendent du courant de repos.
-  \item Pont de Graetz : \textbf{deux} diodes conduisent à chaque alternance.
-  \item Zener : le pire cas pour R est $V_{C\min}$ \textbf{et} $I_{L\max}$ en même temps ;
-        $I_{Z\max}$ quand la charge ne consomme rien.
-  \item Bipolaire : $I_C = \beta I_B$ \textbf{seulement en mode normal} ; vérifier
-        $V_C > V_B$. Le gain $-g_mR_C$ est \textbf{négatif} (inversion) ; $R_B$ en série
-        écrase le gain.
+  \item Écrire la valeur \textbf{du saut} au lieu de \textbf{avant + saut}. Ici l'état d'avant
+        vaut 0, donc l'erreur ne se voit pas ; dès que le circuit laisse passer du continu, elle
+        coûte tout l'exercice.
+  \item Oublier une résistance dans $\tau$ : c'est la résistance \textbf{vue par C}.
+  \item Dessiner $V_B$ avec un retour plus rapide que $V_A$ : un seul condensateur, un seul
+        $\tau$ pour tout le circuit.
 \end{itemize}
 \end{warnbox}
+
+\begin{easybox}
+\textbf{Énoncé.} Même circuit, $C = 1\,\mu$F, $R_1 = R_2 = 1$\,k$\Omega$. L'entrée passe de 0 à
+10\,V (cas 1, premier saut positif) et y reste. Donner $\tau$, puis $V_A$ et $V_B$ juste avant,
+juste après, et longtemps après le saut. \\
+\textbf{Solution.}
+\begin{enumerate}
+  \item $\tau = (1000 + 1000)\times10^{-6} = 2$\,ms, donc tout est fini en 10\,ms.
+  \item Juste avant : entrée stable, C ouvert : $V_A = V_B = 0$.
+  \item Juste après : $V_A = 0 + 10 = 10$\,V ; $V_B = 0 + 10\times\frac12 = 5$\,V.
+  \item Longtemps après : C ouvert de nouveau : $V_A = V_B = 0$, et le condensateur garde les
+        10\,V à ses bornes.
+\end{enumerate}
+\end{easybox}
+
+\begin{easybox}[title={Exercice tout simple, quand l'état d'avant n'est pas nul}]
+\textbf{Énoncé.} On échange les rôles : $V_{IN}$ -- $R_1 = 1$\,k$\Omega$ -- A -- $C$ -- B --
+$R_2 = 1$\,k$\Omega$ -- masse. $V_{IN}$ passe de 2\,V à 6\,V. Que valent $V_A$ et $V_B$ juste
+après le saut ? \\
+\textbf{Solution.} Avant : C ouvert, pas de courant, donc $V_A = V_{IN} = 2$\,V et $V_B = 0$.
+Saut de $+4$\,V avec C en court-circuit : A et B montent tous les deux de
+$4\times\frac{R_2}{R_1 + R_2} = 2$\,V. Après : $V_A = 2 + 2 = 4$\,V et $V_B = 0 + 2 = 2$\,V.
+Contrôle : $V_A - V_B$ valait 2\,V et vaut toujours 2\,V.
+\end{easybox}
+
+% ---------------------------------------------------------
+\section{Exercice type 2 : les diodes}
+% ---------------------------------------------------------
+
+\slide{c11-06}{Deux circuits : deux Zener en série (\og facile\fg{}), deux branches en parallèle (\og plus complexe\fg{}).}
+
+\begin{propbox}[title={La méthode : trois états possibles pour une Zener}]
+\begin{enumerate}
+  \item Regarder dans quel sens le courant \textbf{voudrait} passer.
+  \item Choisir l'état de chaque diode :
+  \begin{itemize}
+    \item \textbf{conduit en normal} : chute $U_j = 0{,}7$\,V dans le sens de la flèche ;
+    \item \textbf{conduit en Zener} : chute $V_Z$ dans le sens contraire (il faut au moins
+          $V_Z$) ;
+    \item \textbf{bloquée} : courant nul, donc chute nulle dans les résistances en série.
+  \end{itemize}
+  \item Calculer le courant par la \textbf{loi d'Ohm} sur ce qui reste.
+  \item Vérifier le sens du courant (ou que la tension est sous le seuil).
+\end{enumerate}
+\end{propbox}
+
+\subsection*{Le circuit \og facile\fg{} : deux Zener en série}
+
+\slide{c11-07}{Selon $V_{IN}$ : deux $U_j$, rien, ou deux $V_Z$.}
+
+\begin{thmbox}[title={Deux Zener dans le même sens, en série}]
+Les deux diodes sont traversées par le \textbf{même courant} : elles sont dans le même état.
+\begin{itemize}
+  \item $V_{IN} > 2U_j$ : elles conduisent en normal et absorbent $2U_j$ :
+        \[ V_A - V_B = 2U_j\qquad I_0 = \frac{V_{IN} - 2U_j}{2R} \]
+  \item $-2V_Z < V_{IN} < 2U_j$ : elles sont bloquées :
+        $I_0 = 0$, donc $V_A = V_{IN}$ et $V_B = 0$ ;
+  \item $V_{IN} < -2V_Z$ : elles conduisent en Zener et absorbent $2V_Z$ :
+        \[ V_B - V_A = 2V_Z\qquad I_0 = \frac{V_{IN} + 2V_Z}{2R} < 0 \]
+\end{itemize}
+\end{thmbox}
+
+\begin{exbox}[title={Les quatre valeurs du cours, avec $R = 1$\,k$\Omega$ (calcul ajouté, pas dans les slides)}]
+La diapositive ne donne pas $R$. Avec $V_Z = 5$\,V, $U_j = 0{,}7$\,V et $R = 1$\,k$\Omega$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|l|c|c|c}
+$V_{IN}$ & \textbf{état} & $I_0$ & $V_A$ & $V_B$ \\ \hline
+10\,V & normal & $\frac{10 - 1{,}4}{2\text{ k}} = 4{,}3$\,mA & 5,7\,V & 4,3\,V \\
+3\,V & normal & $\frac{3 - 1{,}4}{2\text{ k}} = 0{,}8$\,mA & 2,2\,V & 0,8\,V \\
+$-5$\,V & bloquées & 0 & $-5$\,V & 0 \\
+$-12$\,V & Zener & $\frac{-12 + 10}{2\text{ k}} = -1$\,mA & $-11$\,V & $-1$\,V \\
+\end{tabular}
+\end{center}
+Contrôle sur la dernière ligne : $V_A = V_{IN} - RI_0 = -12 + 1 = -11$\,V, et
+$V_B - V_A = 10$\,V $= 2V_Z$.
+\end{exbox}
+
+\begin{warnbox}[title={$-5$\,V ne suffit pas}]
+On a bien $|V_{IN}| = V_Z$, mais il y a \textbf{deux} Zener en série : il faut dépasser
+$2V_Z = 10$\,V pour que le courant passe à l'envers.
+\end{warnbox}
+
+\subsection*{Le circuit \og plus complexe\fg{} : deux branches en parallèle}
+
+\slide{c11-08}{3\,V : tout est bloqué. $-5$\,V : les deux conduisent. $10$\,V : seule la Zener conduit.}
+
+\begin{propbox}[title={Deux branches : chacune a son état}]
+En parallèle, les diodes ne partagent plus le courant mais la \textbf{tension} : il faut décider
+branche par branche. Les deux flèches pointent vers le haut.
+\begin{itemize}
+  \item \textbf{$V_{IN} = 3$\,V} : le courant voudrait descendre, à contresens des deux diodes.
+        La normale bloque toujours dans ce sens, et $3 < V_Z = 5$ : la Zener bloque aussi.
+        $I = 0$ et $V_{OUT} = V_{IN} = 3$\,V.
+  \item \textbf{$V_{IN} = -5$\,V} : le courant monte dans les deux branches, toutes deux en
+        sens \textbf{normal}. Avec $I_3$ le courant total qui repart vers la source :
+        \[ RI_1 + U_j + RI_3 + V_{IN} = 0\qquad RI_2 + U_j + RI_3 + V_{IN} = 0\qquad
+           I_1 + I_2 = I_3 \]
+  \item \textbf{$V_{IN} = 10$\,V} : la normale bloque, la Zener conduit \textbf{en sens Zener}.
+\end{itemize}
+\end{propbox}
+
+\begin{exbox}[title={Finir les calculs avec $R = 1$\,k$\Omega$ (calcul ajouté, pas dans les slides)}]
+\textbf{\og Pourquoi faire ça alors que c'est évident ?\fg{}} Les deux premières équations sont
+identiques : $I_1 = I_2$. C'est la \textbf{symétrie} (même $R$, même $U_j$), qui se voit sans
+calcul. Donc $I_1 = I_2 = \frac{I_3}2$, et il ne reste qu'une équation :
+\[ R\frac{I_3}2 + U_j + RI_3 = -V_{IN}\ \Rightarrow\
+   I_3 = \frac{-V_{IN} - U_j}{1{,}5R} = \frac{4{,}3}{1500} = 2{,}87\text{ mA} \]
+$I_1 = I_2 = 1{,}43$\,mA, $I = -I_3 = -2{,}87$\,mA et
+$V_{OUT} = V_{IN} + RI_3 = -5 + 2{,}87 = -2{,}13$\,V. Contrôle par une branche :
+$V_{OUT} = -(U_j + RI_1) = -(0{,}7 + 1{,}43) = -2{,}13$\,V. \\
+\textbf{Pour 10\,V} : une seule maille, $I = \frac{V_{IN} - V_Z}{2R} = 2{,}5$\,mA, tout dans la
+Zener (0 dans la diode normale), et $V_{OUT} = V_Z + RI = 5 + 2{,}5 = 7{,}5$\,V.
+\end{exbox}
+
+\begin{goatbox}
+Une diode en série, c'est un portillon sur le chemin ; deux branches, ce sont deux portillons
+côte à côte. Pour chaque portillon, on se demande : \og dans quel sens l'eau pousse, et est-ce
+qu'elle pousse assez fort ?\fg{} Une porte à 0,7 dans un sens, une porte à $V_Z$ dans l'autre.
+\end{goatbox}
+
+\begin{easybox}
+\textbf{Énoncé.} $V_{IN}$ -- $R = 1$\,k$\Omega$ -- sortie, et une seule Zener ($V_Z = 5$\,V,
+$U_j = 0{,}7$\,V) entre la sortie et la masse, flèche vers le haut. $V_{OUT}$ et $I$ pour
+$V_{IN} = 8$, 4 et $-3$\,V ? \\
+\textbf{Solution.}
+\begin{itemize}
+  \item 8\,V : le courant descend, à contresens, et $8 > 5$ : Zener. $V_{OUT} = 5$\,V,
+        $I = \frac{8 - 5}{1\text{ k}} = 3$\,mA.
+  \item 4\,V : $4 < 5$ : bloquée. $I = 0$, $V_{OUT} = 4$\,V (et non 5 !).
+  \item $-3$\,V : le courant monte, sens normal : $V_{OUT} = -0{,}7$\,V,
+        $I = \frac{-3 + 0{,}7}{1\text{ k}} = -2{,}3$\,mA.
+\end{itemize}
+\end{easybox}
+
+% ---------------------------------------------------------
+\section{Exercice type 3 : circuit hybride diodes--bipolaire}
+% ---------------------------------------------------------
+
+\slide{c11-09}{Les deux blocs, d'abord séparés : une porte à diodes et un inverseur.}
+
+\begin{propbox}[title={Bloc 1 : la porte à diodes est un OU}]
+Chaque diode relie une entrée à la sortie ; $R$ ramène la sortie à 0 quand personne ne conduit.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c|c|c|c}
+$V_1$ & $V_2$ & \textbf{diodes} & $V_3$ & \textbf{logique} \\ \hline
+0 & 0 & bloquées & 0 & faux \\
+0 & 5\,V & $D_{N2}$ conduit & 4,3\,V & vrai \\
+5\,V & 0 & $D_{N1}$ conduit & 4,3\,V & vrai \\
+5\,V & 5\,V & les deux conduisent & 4,3\,V & vrai \\
+\end{tabular}
+\end{center}
+La sortie est vraie dès que \textbf{l'une ou l'autre} entrée est vraie : c'est un \textbf{OU}.
+Le \og 1\fg{} a perdu $U_j$ au passage : $5 - 0{,}7 = 4{,}3$\,V, même avec deux diodes passantes
+(elles sont en \textbf{parallèle}, on ne compte pas deux fois $U_j$).
+\end{propbox}
+
+\begin{propbox}[title={Bloc 2 : le transistor est un inverseur}]
+$R_B = 10$\,k$\Omega$, $R_C = 1$\,k$\Omega$, émetteur à la masse :
+\begin{itemize}
+  \item $V_4 = 0$ : $V_4 < U_j$, transistor \textbf{bloqué}, $I_C = 0$, donc
+        $V_{OUT} = V_{CC}$ (vrai) ;
+  \item $V_4 = 5$\,V : $I_B = \frac{5 - 0{,}7}{10\,000} = 0{,}43$\,mA. En mode normal,
+        $\beta I_B$ serait énorme (43\,mA avec $\beta = 100$) et la chute dans $R_C$
+        dépasserait $V_{CC}$ : impossible, il est \textbf{saturé} et $V_{OUT}\approx V_E = 0$
+        (faux).
+\end{itemize}
+($\beta = 100$ est un choix ajouté, la diapositive ne le donne pas.) Entrée vraie, sortie
+fausse et inversement : c'est un \textbf{NON}.
+\end{propbox}
+
+\slide{c11-10}{Les deux blocs mis bout à bout : OU puis NON, soit un NON-OU (NOR).}
+
+\begin{thmbox}[title={Le circuit complet : une porte NOR}]
+\begin{itemize}
+  \item $(0, 0)$ : $V_{34} = 0$, transistor bloqué, $V_{OUT} = V_{CC}$.
+  \item $(0, 5)$ : $V_{34} = 4{,}3$\,V,
+        $I_B = \frac{4{,}3 - 0{,}7}{10\,000} = 0{,}36$\,mA, transistor saturé,
+        $V_{OUT}\approx0$.
+\end{itemize}
+\textbf{Pourquoi $(5, 0)$ et $(5, 5)$ n'ont aucun intérêt ?} Le transistor ne voit que $V_{34}$,
+qui vaut \textbf{4,3\,V dans les trois cas} : même entrée du bloc 2, donc même sortie.
+\end{thmbox}
+
+\subsection*{La surprise : une entrée entre les deux niveaux}
+
+\slide{c11-11}{$V_1 = 2$\,V : le transistor conduit, mais il n'est peut-être pas saturé.}
+
+\begin{thmbox}[title={$V_1 = 2$\,V, $V_2 = 0$}]
+$D_{N1}$ conduit : $V_{34} = 2 - 0{,}7 = 1{,}3$\,V $> U_j$, donc le transistor conduit.
+\textbf{Hypothèse : mode normal.}
+\[ I_B = \frac{V_{34} - U_j}{R_B} = \frac{V_1 - 2U_j}{R_B}\qquad
+   V_{OUT} = V_{CC} - R_C\,\beta\,\frac{V_1 - 2U_j}{R_B} \]
+\textbf{Puis on vérifie} : $V_{OUT} > V_B$ ? Si oui, l'hypothèse tient. Sinon, le transistor est
+saturé et $V_{OUT} = V_E = 0$.
+\end{thmbox}
+
+\begin{exbox}[title={Deux valeurs de $\beta$, deux réponses (calcul ajouté, pas dans les slides)}]
+Avec $V_{CC} = 5$\,V : $I_B = \frac{2 - 1{,}4}{10\,000} = 60\,\mu$A, et $V_B = 0{,}7$\,V.
+\begin{itemize}
+  \item $\beta = 50$ : $I_C = 3$\,mA, $V_{OUT} = 5 - 3 = 2$\,V $> 0{,}7$\,V : mode normal.
+        \textbf{La sortie n'est ni un 0 ni un 1} : c'est la surprise.
+  \item $\beta = 100$ : $I_C$ vaudrait 6\,mA, donc $V_{OUT} = 5 - 6 = -1$\,V : impossible.
+        Saturé : $V_{OUT} = 0$ et $I_C = \frac{V_{CC}}{R_C} = 5$\,mA, pas 6.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+Un interrupteur est ouvert ou fermé. Mais le transistor est un \textbf{robinet} : avec un 0 il
+est fermé, avec un 5\,V il est grand ouvert, et avec un petit 2\,V il coule à moitié. Une porte
+logique ne marche bien que si on tourne le robinet franchement.
+\end{goatbox}
+
+\begin{easybox}
+\textbf{Énoncé.} Inverseur seul : $V_{CC} = 10$\,V, $R_C = 1$\,k$\Omega$,
+$R_B = 100$\,k$\Omega$, $\beta = 100$, $U_j = 0{,}7$\,V. $V_{OUT}$ pour $V_4 = 0{,}5$\,V,
+5,7\,V et 12,7\,V ? \\
+\textbf{Solution.}
+\begin{itemize}
+  \item 0,5\,V $< U_j$ : bloqué, $V_{OUT} = 10$\,V.
+  \item 5,7\,V : $I_B = \frac{5}{100\text{ k}} = 50\,\mu$A, $I_C = 5$\,mA,
+        $V_{OUT} = 10 - 5 = 5$\,V $> 0{,}7$ : normal.
+  \item 12,7\,V : $I_B = 120\,\mu$A, $I_C$ vaudrait 12\,mA et $V_{OUT} = -2$\,V : saturé,
+        $V_{OUT} = 0$, $I_C = 10$\,mA.
+\end{itemize}
+\end{easybox}
+
+% ---------------------------------------------------------
+\section{Exercice type 4 : l'amplificateur bipolaire}
+% ---------------------------------------------------------
+
+\slide{c11-12}{Le montage complet : pont de base $R_1$/$R_2$, $R_E$, deux condensateurs, et la recette en cinq points.}
+
+\begin{propbox}[title={Les données et la recette}]
+$V_{CC} = 15$\,V, $\beta = 200$, $R_1 = R_2 = 10$\,k$\Omega$, $R_C = R_E = 1$\,k$\Omega$,
+$U_j = 0{,}7$\,V, $U_T = 26$\,mV, $C_{IN} = C_E = \infty$.
+\begin{enumerate}
+  \item rôle des condensateurs ;
+  \item polarisation ($I_B$, $I_C$, $I_E$, $V_B$, $V_C$, $V_E$) ;
+  \item paramètres $g_m$ et $1/g_{BE}$ ;
+  \item schéma aux accroissements et gain ;
+  \item variante avec une charge $R_L$.
+\end{enumerate}
+\end{propbox}
+
+\begin{propbox}[title={1. Le rôle des condensateurs}]
+Capacité infinie : \textbf{circuit ouvert en continu, fil pour les variations} (C10).
+\begin{itemize}
+  \item $C_{IN}$ (\textbf{couplage}) amène $v_1(t)$ sur la base sans que la source ne dérange la
+        polarisation.
+  \item $C_E$ (\textbf{découplage}) court-circuite $R_E$ pour les variations : l'émetteur est à
+        la masse en AC, donc $v_{BE} = v_1$ et le gain vaut $-g_mR_C$. En continu, $R_E$ reste
+        là et stabilise le montage (emballement thermique, C10).
+\end{itemize}
+\end{propbox}
+
+\subsection*{2. La polarisation}
+
+\slide{c11-13}{$I_B$ négligeable devant $I_1$ et $I_2$ : le pont $R_1$/$R_2$ devient un simple diviseur.}
+
+\begin{thmbox}[title={La chaîne à dérouler dans l'ordre}]
+On \textbf{néglige $I_B$} devant $I_1$ et $I_2$ (sinon, Kirchhoff, et c'est très long) :
+\[ V_B = V_{CC}\frac{R_2}{R_1 + R_2}\ \Rightarrow\ V_E = V_B - U_j\ \Rightarrow\
+   I_E = \frac{V_E}{R_E}\ \Rightarrow\ I_C\approx I_E \]
+\[ \Rightarrow\ V_C = V_{CC} - R_CI_C\qquad\text{et}\qquad I_B = \frac{I_C}\beta \]
+Et on n'oublie pas de vérifier que le transistor est en \textbf{mode normal}.
+\end{thmbox}
+
+\begin{exbox}[title={Les nombres (calcul ajouté, pas dans les slides)}]
+\[ V_B = 7{,}5\text{ V}\quad V_E = 6{,}8\text{ V}\quad I_E = 6{,}8\text{ mA}\approx I_C \]
+\[ V_C = 15 - 6{,}8 = 8{,}2\text{ V}\quad I_B = \frac{6{,}8\text{ mA}}{200} = 34\,\mu\text{A} \]
+\textbf{Deux vérifications} : $V_C = 8{,}2 > V_B = 7{,}5$\,V, mode normal ; et
+$I_1\approx\frac{15}{20\,000} = 0{,}75$\,mA, soit 22 fois $I_B$ : on avait le droit de le négliger.
+\end{exbox}
+
+\subsection*{3 et 4. Les paramètres, le schéma et le gain}
+
+\slide{c11-14}{En variations : $R_1$, $R_2$ et $1/g_{BE}$ en parallèle sur $v_1$, la source $g_mv_{BE}$ et $R_C$.}
+
+\begin{thmbox}[title={Du schéma au gain}]
+\[ g_m = \frac{I_C}{U_T}\qquad\frac1{g_{BE}} = \frac{\beta}{g_m} = \frac{U_T}{I_B} \]
+Pour les variations, $V_{CC}$ est un point \textbf{fixe}, donc une masse : $R_1$ et $R_C$ vont
+à la masse. $R_1$, $R_2$ et $1/g_{BE}$ sont tous en parallèle sur $v_1$, donc $v_{BE} = v_1$ :
+\[ v_C = -R_C\,g_m\,v_{BE}\quad\Longrightarrow\quad A_v = \frac{v_C}{v_1} = -g_mR_C \]
+\end{thmbox}
+
+\begin{exbox}[title={Les nombres (calcul ajouté, pas dans les slides)}]
+$g_m = \frac{6{,}8}{26} = 0{,}2615$\,A/V ; $\frac1{g_{BE}} = \frac{200}{0{,}2615} = 765\ \Omega$ ;
+$A_v = -0{,}2615\times1000 = \mathbf{-261{,}5}$. Un sinus de 1\,mV à l'entrée donne 0,26\,V
+à la sortie, inversé.
+\end{exbox}
+
+\subsection*{5. La variante avec charge}
+
+\slide{c11-15}{$R_L = 1$\,k$\Omega$ derrière $C_{OUT}$ : en variations, $R_L$ est en parallèle avec $R_C$.}
+
+\begin{thmbox}[title={La charge fait baisser le gain}]
+$C_{OUT}$ est ouvert en continu : \textbf{la polarisation ne change pas}, donc $g_m$ et
+$1/g_{BE}$ non plus. En variations, c'est un fil : le courant $g_mv_{BE}$ se partage entre $R_C$
+et $R_L$.
+\[ A_v = -g_m\,(R_C // R_L) = -g_m\frac{R_CR_L}{R_C + R_L} \]
+Avec $R_L = 1$\,k$\Omega$ : $R_C // R_L = 500\ \Omega$ et $A_v = -130{,}8$ : le gain est
+\textbf{divisé par deux} (valeur ajoutée, pas dans les slides).
+\end{thmbox}
+
+\begin{goatbox}
+L'amplificateur est un robinet qui verse dans un tuyau $R_C$ : plus le tuyau est étroit, plus
+l'eau monte haut. Si on branche un deuxième tuyau $R_L$ à côté, l'eau se partage et monte moins.
+Avec un tuyau énorme (un haut-parleur de 8\,$\Omega$), elle ne monte presque plus.
+\end{goatbox}
+
+\begin{easybox}
+\textbf{Énoncé.} $V_{CC} = 10$\,V, $R_1 = 8$\,k$\Omega$, $R_2 = 2$\,k$\Omega$,
+$R_E = 500\ \Omega$, $R_C = 2$\,k$\Omega$, $\beta = 100$, $U_j = 0{,}7$\,V, $U_T = 26$\,mV,
+condensateurs infinis. Polarisation, $g_m$, gain à vide, puis avec $R_L = 2$\,k$\Omega$. \\
+\textbf{Solution.}
+\begin{enumerate}
+  \item $V_B = 10\times\frac2{10} = 2$\,V ; $V_E = 1{,}3$\,V ;
+        $I_C\approx\frac{1{,}3}{500} = 2{,}6$\,mA ; $V_C = 10 - 5{,}2 = 4{,}8$\,V $> 2$\,V :
+        normal ; $I_B = 26\,\mu$A, contre 1\,mA dans le pont : négligeable.
+  \item $g_m = \frac{2{,}6}{26} = 0{,}1$\,A/V ; $\frac1{g_{BE}} = 1$\,k$\Omega$.
+  \item À vide : $A_v = -0{,}1\times2000 = -200$. Avec $R_L$ : $2\text{ k}//2\text{ k} = 1$\,k$\Omega$,
+        $A_v = -100$.
+\end{enumerate}
+\end{easybox}
+
+% ---------------------------------------------------------
+\section{Ce qui est tombé les années passées}
+% ---------------------------------------------------------
+
+Cette section ne vient pas des diapositives mais des corrections des midterms 2 de 2022 à 2025.
+Les mêmes quatre thèmes reviennent ; ce sont les \textbf{variantes} qu'il faut connaître.
+(Le quiz \og Annales\fg{} reprend ces exercices.)
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{p{0.1\linewidth}p{0.82\linewidth}}
+\textbf{Année} & \textbf{Exercices} \\ \hline
+2022 & diode ou Zener en série avec $R$ ; inverseur et sa courbe $V_{OUT}(V_{IN})$ ;
+       amplificateur complet, puis charge de 50\,$\Omega$ \\
+2023 & paires de diodes entre la sortie et la masse ; deux OU suivis d'un ET à diodes ;
+       amplificateur avec excursion maximale et charge de 100\,$\Omega$ \\
+2024 & quatre circuits à diodes ; OU, inverseur puis NOR ; saut indiciel avec $R_2 // C$ ;
+       amplificateur, puissances et charge de 8\,$\Omega$ \\
+2025 & quatre circuits à diodes ; saut indiciel $R_1$--$C$--$R_2$ ; transistor dont $R_C$
+       varie jusqu'à la saturation ; amplificateur polarisé par une source de courant \\
+\end{tabular}
+\end{center}
+
+\begin{propbox}[title={Les variantes à savoir traiter}]
+\begin{itemize}
+  \item \textbf{Deux Zener tête-bêche} en série : quel que soit le sens, l'une conduit en
+        normal et l'autre en Zener. Seuil $\pm(V_Z + U_j)$.
+  \item \textbf{Diode normale + Zener tête-bêche} en série : la normale bloque un sens pour
+        toujours ; dans l'autre, le seuil est $V_Z + U_j$.
+  \item \textbf{Sinus en entrée} : chercher les seuils, puis dessiner la sortie zone par zone
+        (écrêtage si la sortie est prise sur les diodes, bosses rabotées si elle est prise sur
+        $R$).
+  \item \textbf{$R_2$ en parallèle avec C} : en continu C ouvert, $R_2$ compte ; pendant le saut C
+        est un fil et \textbf{court-circuite $R_2$}. $\tau = \bigl(R_2 // (R_1 + R_3)\bigr)C$.
+  \item \textbf{$R_C$ qui grandit} : $I_C = \beta I_B$ ne change pas, $V_C$ descend en ligne
+        droite, jusqu'à la saturation ; au-delà, $I_C$ est fixé par le circuit et plus par $\beta$.
+  \item \textbf{Source de courant à l'émetteur} : $I_E$ est donné, la polarisation se lit
+        directement ; en variations, une source de courant éteinte est un \textbf{trou}.
+\end{itemize}
+\end{propbox}
+
+\begin{recapbox}[title={Récap pour l'examen --- les quatre recettes du Midterm 2}]
+\textbf{1. Saut indiciel}
+\begin{itemize}
+  \item $\tau = R_{\text{vue par C}}\,C$, source éteinte ; comparer $5\tau$ au palier.
+  \item Avant un saut : C \textbf{ouvert}. Pendant : C \textbf{fil}, on calcule l'effet du saut
+        seul. Après = \textbf{avant + effet du saut}.
+  \item Contrôle : la tension aux bornes de C est la même juste avant et juste après.
+\end{itemize}
+\textbf{2. Diodes}
+\begin{itemize}
+  \item Trois états : normal ($U_j$), Zener ($V_Z$), bloquée ($I = 0$).
+  \item En série : même courant, les chutes s'additionnent. En parallèle : décider branche par
+        branche, penser à la \textbf{symétrie}.
+  \item Bloquée $\Rightarrow$ pas de courant $\Rightarrow$ pas de chute dans $R$.
+\end{itemize}
+\textbf{3. Hybride diodes--bipolaire}
+\begin{itemize}
+  \item Diodes vers la sortie + $R$ à la masse : \textbf{OU}, le 1 vaut 4,3\,V. Transistor avec
+        émetteur à la masse : \textbf{NON}. Ensemble : \textbf{NOR}.
+  \item Conduit si $V_1 > 2U_j$ ; supposer le mode normal, calculer $V_{OUT}$, \textbf{vérifier
+        $V_{OUT} > V_B$}, sinon $V_{OUT} = V_E = 0$.
+\end{itemize}
+\textbf{4. Amplificateur}
+\begin{itemize}
+  \item $V_B\to V_E\to I_E\approx I_C\to V_C\to I_B$, en négligeant $I_B$ dans le pont (à
+        vérifier), puis $V_C > V_B$.
+  \item $g_m = \frac{I_C}{U_T}$, $\frac1{g_{BE}} = \frac{\beta}{g_m}$, $A_v = -g_mR_C$ ; avec
+        charge $-g_m(R_C // R_L)$, polarisation inchangée.
+  \item $C_{IN}$ : couplage ; $C_E$ : court-circuite $R_E$ pour les variations ; $C_{OUT}$ :
+        isole la charge en continu.
+\end{itemize}
+\textbf{Comment ça s'appuie sur le reste} : le saut indiciel est le C06 (et l'extinction des
+sources du C03) ; les diodes et la Zener sont le C07 ; le transistor en normal ou saturé est le
+C09 ; l'amplificateur est la recette du C10, avec le diviseur de tension du C02 pour polariser
+la base.
+\end{recapbox}

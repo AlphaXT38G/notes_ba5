@@ -267,8 +267,9 @@ screen: `http://localhost:8765/?screen=halloween#quiz/swent`.
   `course.tex` and `week/` stay as they are. It shows on the card as "Course notes, explained"
   (`kinds` in `site.json`), among the other documents.
 - `elec/course.tex` is the electronics course, explained, in French, written from the commented
-  slides (C00 to C10): one chapter per lecture in `elec/course/` (`00.tex` ... `10.tex`) and a
-  general exam recap (`11.tex`: formula sheet, step-by-step methods, pitfalls; add new lectures
+  slides (C00 to C10): one chapter per lecture in `elec/course/` (`00.tex` ... `10.tex`), the
+  preparation session of midterm 2 (`11.tex`, screenshots `c11-PP.png`) and a general exam
+  recap (`12.tex`: formula sheet, step-by-step methods, pitfalls; add new lectures
   before it). Like compsec's, each chapter has "Expliqué à une chèvre" boxes and ends with an exam
   recap saying how it builds on the others; from C06 on, green `easybox` boxes ("Exercice tout
   simple", defined in `course.tex`) add a very easy worked exercise with numbers not from the
@@ -276,7 +277,7 @@ screen: `http://localhost:8765/?screen=halloween#quiz/swent`.
   NN, page PP of the commented PDF), shown with the `\slide[width]{cNN-PP}{caption}` command of
   `course.tex`. Worked numbers that are not in the slides are labelled as such. Its weekly notes
   (`elec/week/weekNN.tex`, standalone two-column documents) follow the lectures one per week
-  (week07 = C06 ... week11 = C10) and reuse those screenshots.
+  (week07 = C06 ... week11 = C10, week12 = the midterm 2 preparation) and reuse those screenshots.
 - `comecma/course.tex` (MSE 234, Comportement mécanique des matériaux) follows the same model, in
   French: one chapter per chapter of the slides in `comecma/course/` (`01.tex` essais mécaniques,
   `02.tex` céramiques, `03.tex` Al, Cu et alliages, `04.tex` fer et aciers) and a general exam
