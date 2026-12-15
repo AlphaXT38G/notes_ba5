@@ -1,0 +1,474 @@
+\documentclass[8pt,a4paper,landscape]{extarticle}
+\usepackage[french]{cheatsheet}
+\usepackage[european,straightvoltages]{circuitikz}
+\usetikzlibrary{babel}
+\tcbset{before skip=2pt,after skip=2pt}
+\ctikzset{bipoles/length=6.5mm,bipoles/thickness=1}
+\tikzset{every picture/.style={line width=0.5pt,font=\scriptsize},
+  courbe/.style={blueColor,line width=1pt},axe/.style={->,black!55,line width=0.3pt},
+  aide/.style={black!35,dashed,line width=0.3pt}}
+\newcommand{\jw}{j\omega}
+\newcommand{\dB}{\ensuremath{\,\text{dB}}}
+\newcommand{\kO}{\ensuremath{\,\text{k}\Omega}}
+
+% Text next to a drawing: ragged, so the narrow columns stay readable
+\newcommand{\cote}{\raggedright}
+
+\begin{document}
+\begin{multicols*}{4}
+
+\cheattitle{Électronique --- Midterm 1 (C01 à C05)}{}{BA5}
+
+% =========================================================
+\section{Puissance, moyenne, efficace}
+
+\begin{thm}[title={Lois de base}]
+$U = RI$ \hfill $P = UI = RI^2 = \frac{U^2}{R}$ \hfill $\omega = 2\pi f = \frac{2\pi}{T}$\\
+\textbf{Signe} ($U$ et $I$ fléchés dans le même sens) : $P>0$ le dipôle \textbf{absorbe} (récepteur),
+$P<0$ il \textbf{fournit} (source). Contrôle : $\sum P = 0$ sur tout le circuit.
+\end{thm}
+
+\begin{thm}[title={Moyenne et valeur efficace}]
+$V_{MOY} = \frac1T\int_0^T\! v\,dt$ \hfill $U_{EFF} = \sqrt{\frac1T\int_0^T\! u^2\,dt}$\\
+$P_{EFF} = \frac1T\int_0^T\! p\,dt = U_{EFF}I_{EFF} = \frac{U_{EFF}^2}{R}$\\
+\textbf{Sinus d'amplitude $A$} : $U_{EFF} = \frac{A}{\sqrt2} = 0{,}707A$ ; $P_{EFF} = \frac{A^2}{2R}$ ;
+moyenne 0.\\
+\textbf{Sinus redressé (double)} : moyenne $\frac{2A}{\pi} = 0{,}636A$ ; efficace $\frac{A}{\sqrt2}$.
+Une bosse sur deux : moyenne $\frac A\pi$, efficace $\frac A2$.
+\end{thm}
+
+\begin{ex}[title={Lampe 100 W sous 220 V efficaces}]
+$R = \frac{220^2}{100} = 484\,\Omega$. Amplitude $220\sqrt2 = 311$\,V, donc
+$P_{\max} = \frac{311^2}{484} = 200$\,W (le double).
+\end{ex}
+
+% =========================================================
+\section{Composants et assemblages}
+
+\begin{thm}[title={R, L, C}]
+\centering\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}c|c|c|c|c@{}}
+ & $u(i)$ & $i(u)$ & $\underline Z$ & en sinus\\\hline
+R & $Ri$ & $\frac uR$ & $R$ & en phase\\
+C & $\frac1C\int i\,dt$ & $C\frac{du}{dt}$ & $\frac1{\jw C}$ & $i$ en avance $\frac\pi2$\\
+L & $L\frac{di}{dt}$ & $\frac1L\int u\,dt$ & $\jw L$ & $u$ en avance $\frac\pi2$\\
+\end{tabular}
+\end{thm}
+
+\begin{thm}[title={Série et parallèle}]
+\centering\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}c|c|c@{}}
+ & \textbf{série} & \textbf{parallèle}\\\hline
+$R$, $L$, $\underline Z$ & $X_1 + X_2$ & $\frac{X_1X_2}{X_1 + X_2}$\\
+$C$ \textbf{(à l'envers)} & $\frac{C_1C_2}{C_1 + C_2}$ & $C_1 + C_2$\\
+\end{tabular}\\[1pt]
+\raggedright Deux $R$ égales en parallèle : $\frac R2$ ; $n$ égales : $\frac Rn$.
+Sources de tension : s'ajoutent en \textbf{série}. Sources de courant : en \textbf{parallèle}.
+\end{thm}
+
+\begin{thm}[title={Diviseurs}]
+\begin{minipage}{0.40\linewidth}\centering
+\begin{circuitikz}[scale=0.62]
+\draw (0,0) to[V,l=$U_1$] (0,2) to[R,l=$R_1$] (2,2) to[R,l=$R_2$,-*] (2,0) -- (0,0);
+\draw (2,2) to[short,*-o] (2.7,2) node[above]{$U_S$};
+\draw (2,0) to[short,-o] (2.7,0);
+\end{circuitikz}
+\end{minipage}\hfill
+\begin{minipage}{0.57\linewidth}\cote 
+\textbf{Tension} (série) :\\ $U_S = U_1\frac{R_2}{R_1 + R_2}$ (ou avec des $\underline Z$)\\[2pt]
+\textbf{Courant} (parallèle) :\\ $I_{1} = I\frac{\mathbf{R_2}}{R_1 + R_2}$ \\(\textbf{l'autre} $R$ en haut)
+\end{minipage}\\
+\textbf{Condensateurs} : en parallèle $I_1 = I\frac{C_1}{C_1 + C_2}$ ; en série, même charge :
+$U_1 = U\frac{C_2}{C_1 + C_2}$.
+\end{thm}
+
+\begin{thm}[title={Kennelly : triangle $\leftrightarrow$ étoile}]
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.52]
+\coordinate (A) at (90:1.75); \coordinate (B) at (210:1.75); \coordinate (C) at (330:1.75);
+\ctikzset{bipoles/length=5mm}
+\draw (A) to[R] (B) to[R] (C) to[R] (A);
+\draw[redColor] (A) to[R] (0,0) (B) to[R] (0,0) (C) to[R] (0,0);
+\node[above] at (A) {A}; \node[left] at (B) {B}; \node[right] at (C) {C};
+\node at (-1.65,0.8) {$R_{AB}$}; \node at (1.7,0.8) {$R_{AC}$}; \node at (0,-1.45) {$R_{BC}$};
+
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.54\linewidth}\cote 
+$\triangle\to$ Y : \textbf{produit des 2 qui touchent A, sur la somme}\\
+$R_A = \frac{R_{AB}R_{AC}}{R_{AB} + R_{AC} + R_{BC}}$\\[2pt]
+Y $\to\triangle$ : \textbf{somme des produits, sur la branche opposée}\\
+$R_{BC} = \frac{R_AR_B + R_AR_C + R_BR_C}{R_A}$
+\end{minipage}\\
+Trois $R$ égales : $R_Y = \frac{R_\triangle}3$.
+\end{thm}
+
+\begin{warn}[title={Triangle ou étoile ?}]
+Triangle = une \textbf{boucle} de trois $R$. Trois $R$ qui se rejoignent en un \textbf{n\oe ud}
+= étoile. Ne jamais avaler la résistance ou le n\oe ud qu'on cherche.
+\end{warn}
+
+% =========================================================
+\section{Condensateur et courant constant}
+
+\begin{thm}[title={$i$ constant $\Rightarrow$ rampe}]
+$q = Cu$ \hfill $i = C\frac{du}{dt}$ \hfill
+$\Delta u = \frac{i}{C}\Delta t$ \hfill $\Delta t = \frac{C\,\Delta u}{i}$\\
+\textbf{Attention au sens} : si $u$ et $i$ sont fléchés en sens \textbf{opposés},
+$i = -C\frac{du}{dt}$ et $u$ \textbf{descend}.\\
+Courant nul $\Rightarrow$ $u$ reste \textbf{constante} (elle ne retombe pas à 0).
+\end{thm}
+
+\begin{ex}[title={Créneaux de courant, sens opposés (préparation)}]
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[xscale=0.4,yscale=0.19]
+\draw[axe] (0,0)--(5.4,0) node[above]{$t$}; \draw[axe] (0,-7)--(0,3) node[right]{$u$};
+\draw[courbe] (0,1)--(1,1)--(2,-3)--(3,-5)--(4,-6)--(5.2,-6);
+\foreach \x/\y/\l in {2/-3/{-3},3/-5/{-5},4/-6/{-6}} {\draw[aide] (\x,0)--(\x,\y) (0,\y)--(\x,\y); \node[left] at (0,\y) {$\l$};}
+\node[left] at (0,1) {1};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.56\linewidth}\cote 
+$C = 1\,\mu$F, $u(0) = 1$\,V, $i$ = 0, 4, 2, 1, 0\,mA par pas de 1\,ms.\\
+Chaque ms : $\Delta u = -\frac{i\,\Delta t}{C}$, soit $-1$\,V par mA.\\
+$u$ : $1\to1\to-3\to-5\to-6$, puis reste à $-6$\,V.
+\end{minipage}
+\end{ex}
+
+\begin{ex}[title={$C_1$ en parallèle avec ($C_2 + C_3$ en série)}]
+$C_1 = 100$, $C_2 = C_3 = 200$\,nF : $C_{23} = 100$\,nF, $C_{EQ} = 200$\,nF. $I = 10$\,mA se partage : 5\,mA dans la branche $C_2$, $C_3$.
+Temps pour $U_{C3} = 1$\,V : $t = \frac{200\,\text{nF}\times1}{5\,\text{mA}} = 40\,\mu$s.
+\end{ex}
+
+% =========================================================
+\section{Kirchhoff et Millman}
+
+\begin{defn}[title={Kirchhoff}]
+\textbf{N\oe uds} : $\sum I_{entrants} = \sum I_{sortants}$. \textbf{Mailles} : $\sum U = 0$.
+\begin{enumerate}
+  \item Flécher tous les courants (sens au choix), puis $U_R$ dans le sens du courant.
+  \item Autant d'équations \textbf{indépendantes} que d'inconnues.
+  \item \textbf{Pas de source de courant dans une maille} : sa tension est inconnue.
+  \item Résultat négatif = le courant va dans l'autre sens, c'est tout.
+\end{enumerate}
+\end{defn}
+
+\begin{thm}[title={Millman : une seule tension de n\oe ud}]
+\begin{minipage}{0.47\linewidth}\centering
+\begin{circuitikz}[scale=0.55]
+\draw (0,0) to[V,l=$V_1$] (0,1.5) to[R,l=$R_1$] (0,3) -- (3.4,3);
+\draw (1.75,0) to[V,l=$V_2$] (1.75,1.5) to[R,l=$R_2$,-*] (1.75,3);
+\draw (3.4,0) to[R,l=$R_3$] (3.4,3); \draw (0,0)--(3.4,0);
+\node[above] at (1.75,3) {X};
+\end{circuitikz}
+\end{minipage}\hfill
+\begin{minipage}{0.51\linewidth}\cote 
+\[ V_X = \frac{\sum\frac{V_i}{R_i} + \sum I_{entr.}}{\sum\frac1{R_i}} \]
+Ici : $V_X = \dfrac{\frac{V_1}{R_1} + \frac{V_2}{R_2}}{\frac1{R_1} + \frac1{R_2} + \frac1{R_3}}$
+\end{minipage}
+\begin{itemize}
+  \item $R$ vers la masse : 0 en haut, mais \textbf{$\frac1R$ en bas}.
+  \item $R$ en \textbf{série avec une source de courant} : elle disparaît.
+  \item Source à l'envers : \textbf{$-V_i$}. Avec $R$ en k$\Omega$ : $I$ en mA.
+\end{itemize}
+\end{thm}
+
+% =========================================================
+\section{Thévenin, Norton, superposition}
+
+\begin{thm}[title={Les deux modèles}]
+\centering
+\begin{circuitikz}[scale=0.58]
+\draw (0,0) to[V,l=$V_{TH}$] (0,1.8) to[R,l=$R_{TH}$,-o] (2.2,1.8); \draw (0,0) to[short,-o] (2.2,0);
+\node at (2.7,0.9) {$\Leftrightarrow$};
+\draw (4.6,0) to[I,l=$I_{NO}$] (4.6,1.8) to[short,-o] (6.9,1.8);
+\draw (5.9,1.8) to[R,l=$R_{TH}$,*-*] (5.9,0); \draw (4.6,0) to[short,-o] (6.9,0);
+\end{circuitikz}\\
+$V_{TH} = R_{TH}\,I_{NO}$ \quad (\textbf{même} $R$ des deux côtés)
+\end{thm}
+
+\begin{defn}[title={Recette Thévenin}]
+\begin{enumerate}
+  \item \textbf{Enlever la charge} : bornes A et B ouvertes.
+  \item $V_{TH}$ = tension \textbf{à vide}. Une $R$ reliée à une borne ouverte n'a
+        \textbf{pas de courant}, donc 0\,V : elle ne compte pas ici.
+  \item $R_{TH}$ : éteindre les sources, regarder depuis A et B. Cette $R$ en bout de branche
+        \textbf{compte} ici.
+  \item (ou $I_{NO}$ = courant de court-circuit, $R_{TH} = \frac{V_{TH}}{I_{NO}}$)
+  \item Remettre la charge : $V_L = V_{TH}\frac{R_L}{R_{TH} + R_L}$.
+\end{enumerate}
+\end{defn}
+
+\begin{thm}[title={Éteindre une source}]
+Tension $\to$ \textbf{fil}. \hfill Courant $\to$ \textbf{circuit ouvert}.
+\end{thm}
+
+\begin{prop}[title={Réduire de proche en proche}]
+Branches en \textbf{parallèle} : tout en \textbf{Norton}, additionner les $I$, $R$ en $/\!/$.\\
+Blocs en \textbf{série} : tout en \textbf{Thévenin}, additionner les $V$ et les $R$.
+\end{prop}
+
+\begin{defn}[title={Superposition}]
+Une source à la fois, \textbf{les autres éteintes}, puis additionner les tensions et courants
+\textbf{avec leur signe}. Jamais les puissances.
+\end{defn}
+
+\begin{ex}[title={L'exercice de la préparation}]
+\begin{minipage}{0.40\linewidth}\centering
+\begin{circuitikz}[scale=0.5]
+\draw (0,2.2) to[V,l=$U_1$] (0,3.5) to[R,l=$R_1$] (0,4.9) -- (3,4.9);
+\draw (1.5,2.2) to[I,l=$I_2$,*-*] (1.5,4.9);
+\draw (3,4.9) to[R,l=$R_2$,-*] (3,2.2) to[R,l=$R_3$] (3,0);
+\draw (0,2.2) -- (3,2.2); \draw (0,0) to[I,l=$I_3$,-*] (0,2.2); \draw (0,0)--(3,0);
+\end{circuitikz}
+\end{minipage}\hfill
+\begin{minipage}{0.56\linewidth}\cote 
+$U_S$ du haut au bas, à vide :\\[1pt]
+$U_1$ seule : $U_1\frac{R_2}{R_1 + R_2}$\\
+$I_2$ seule : $I_2\frac{R_1R_2}{R_1 + R_2}$\\
+$I_3$ seule : $R_3I_3$\\[2pt]
+$U_S$ = somme des trois\\
+$R_{TH} = R_3 + \frac{R_1R_2}{R_1 + R_2}$
+\end{minipage}
+\end{ex}
+
+\begin{warn}[title={Puissances : revenir au circuit d'origine}]
+Une transformation Thévenin/Norton donne la bonne tension \textbf{aux bornes}, mais les puissances
+\textbf{à l'intérieur} changent. Trouver $V_A$, $V_B$, puis sur le schéma de départ :
+$P_{R1} = \frac{(V_1 - V_A)^2}{R_1}$, $P_{R3} = \frac{(V_A - V_B)^2}{R_3}$.
+\end{warn}
+
+\begin{prop}[title={Quelle méthode ?}]
+\begin{itemize}
+  \item une tension de n\oe ud cherchée : \textbf{Millman} (le prof l'autorise) ;
+  \item une charge qui varie, ou \og modèle équivalent\fg{} : \textbf{Thévenin} ;
+  \item plusieurs sources, circuit simple : \textbf{superposition} ;
+  \item \og poser les équations\fg{} : \textbf{Kirchhoff}.
+\end{itemize}
+\end{prop}
+
+% =========================================================
+\section{Impédances et complexes}
+
+\begin{defn}[title={Complexes}]
+$\underline M = x + jy = \rho e^{j\theta}$ \hfill $\rho = \sqrt{x^2 + y^2}$ \hfill $j^2 = -1$, $\frac1j = -j$\\
+$\theta = \arctan\frac yx$ si $x>0$ ; \textbf{$+180^\circ$ si $x<0$} ; $\pm90^\circ$ si $x = 0$.\\
+Produit : modules $\times$, arguments $+$. Quotient : modules $\div$, arguments $-$.
+\end{defn}
+
+\begin{thm}[title={Les limites, sans calcul (à faire en premier)}]
+\centering\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}c|c|c@{}}
+ & $\omega\to0$ & $\omega\to\infty$\\\hline
+C & \textbf{ouvert} & \textbf{fil}\\
+L & fil & ouvert\\
+\end{tabular}\\[1pt]
+\raggedright Forme $\frac00$ avec des C partout en $\infty$ : garder les $\frac1{\jw C}$,
+$\frac{u_2}{u_1}\to\frac{C_1}{C_1 + C_2}$.
+\end{thm}
+
+\begin{thm}[title={Briques utiles}]
+$R\,/\!/\,C$ : $\dfrac{R}{1 + \jw RC}$ \hfill $R + C$ série : $\dfrac{1 + \jw RC}{\jw C}$\\[2pt]
+Fonction de transfert : $\underline H = \dfrac{\underline u_2}{\underline u_1} = \dfrac{\underline Z_2}{\underline Z_1 + \underline Z_2}$
+\end{thm}
+
+\begin{thm}[title={Passe-bas, passe-haut ($\omega_0 = 1/RC$, $f_0 = \omega_0/2\pi$)}]
+\begin{minipage}{0.48\linewidth}\centering
+\begin{circuitikz}[scale=0.55]
+\draw (0,1.5) to[R,l=$R$,o-*] (2,1.5) to[C,l=$C$,-*] (2,0); \draw (2,1.5) to[short,-o] (2.6,1.5); \draw (0,0) to[short,o-o] (2.6,0);
+\end{circuitikz}\\
+$\underline H = \frac1{1 + \jw RC}$\\
+$|H| = \frac1{\sqrt{1 + (\omega RC)^2}}$\\
+$\varphi = -\arctan\omega RC$
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\begin{circuitikz}[scale=0.55]
+\draw (0,1.5) to[C,l=$C$,o-*] (2,1.5) to[R,l=$R$,-*] (2,0); \draw (2,1.5) to[short,-o] (2.6,1.5); \draw (0,0) to[short,o-o] (2.6,0);
+\end{circuitikz}\\
+$\underline H = \frac{\jw RC}{1 + \jw RC}$\\
+$|H| = \frac{\omega RC}{\sqrt{1 + (\omega RC)^2}}$\\
+$\varphi = 90^\circ - \arctan\omega RC$
+\end{minipage}\\[2pt]
+En $\omega_0$ : $|H| = \frac1{\sqrt2}$, soit $-3\dB$ ; $\varphi = \mp45^\circ$.
+\end{thm}
+
+% =========================================================
+\section{Bode}
+
+\begin{thm}[title={Décibels}]
+$|H|_{dB} = 20\log_{10}|H|$ \hfill $|H| = 10^{|H|_{dB}/20}$\\
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}c|c|c|c|c|c|c|c|c|c@{}}
+$|H|$ & 100 & 10 & 2 & 1 & $\frac1{\sqrt2}$ & $\frac12$ & $\frac14$ & $\frac1{10}$ & $\frac1{100}$\\\hline
+dB & 40 & 20 & 6 & 0 & $-3$ & $-6$ & $-12$ & $-20$ & $-40$\\
+\end{tabular}
+\end{thm}
+
+\begin{thm}[title={Les termes élémentaires}]
+\centering
+\newcommand{\minibode}[2]{\begin{tikzpicture}[xscale=0.24,yscale=0.2]
+  \draw[axe] (0,0)--(4.4,0); \draw[axe] (0,-2.4)--(0,2.4); \draw[aide] (2,-2.2)--(2,2.2);
+  \draw[courbe] #1; \end{tikzpicture}&\begin{tikzpicture}[xscale=0.24,yscale=0.2]
+  \draw[axe] (0,0)--(4.4,0); \draw[axe] (0,-2.4)--(0,2.4); \draw[aide] (2,-2.2)--(2,2.2);
+  \draw[courbe,redColor] #2; \end{tikzpicture}}
+\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}m{0.19\linewidth}|m{0.165\linewidth}m{0.165\linewidth}|>{\raggedright\arraybackslash}m{0.41\linewidth}@{}}
+\textbf{terme} & \textbf{module} & \textbf{phase} & \textbf{à retenir}\\\hline
+$1 + j\frac{\omega}{\omega_Z}$ & \minibode{(0,0)--(2,0)--(4,2)}{(0,0)--(1,0)--(3,2)--(4.2,2)} &
+ 0 puis $+20$\,dB/déc ; phase $0\to+90^\circ$\\
+$\frac1{1 + j\omega/\omega_P}$ & \minibode{(0,0)--(2,0)--(4,-2)}{(0,0)--(1,0)--(3,-2)--(4.2,-2)} &
+ 0 puis $-20$\,dB/déc ; phase $0\to-90^\circ$\\
+$j\frac{\omega}{\omega_Z}$ & \minibode{(0,-2)--(4,2)}{(0,2)--(4.2,2)} &
+ $+20$\,dB/déc partout, 0\,dB en $\omega_Z$ ; $+90^\circ$\\
+$\frac1{j\omega/\omega_P}$ & \minibode{(0,2)--(4,-2)}{(0,-2)--(4.2,-2)} &
+ $-20$\,dB/déc partout, 0\,dB en $\omega_P$ ; $-90^\circ$\\
+$K$ & \minibode{(0,1.1)--(4.2,1.1)}{(0,0)--(4.2,0)} &
+ $20\log|K|$ ; phase 0, ou $180^\circ$ si $K<0$\\
+\end{tabular}\\[2pt]
+\raggedright\textbf{Phase des termes en $1 + j\ldots$} : de $\mathbf{0{,}1\omega_0}$ à
+$\mathbf{10\omega_0}$ ($45^\circ$ par décade), $\pm45^\circ$ en $\omega_0$. Erreur maximale des
+droites : 3\dB{} et $5{,}7^\circ$.
+\end{thm}
+
+\begin{defn}[title={Recette Bode}]
+\begin{enumerate}
+  \item $\omega\to0$ et $\omega\to\infty$ sur le schéma : les deux paliers.
+  \item Impédances, puis $\underline H$ au même dénominateur.
+  \item \textbf{Forme canonique} $K\frac{(1 + j\omega/\omega_1)\cdots}{(1 + j\omega/\omega_2)\cdots}$ :
+        factoriser pour avoir \textbf{1 +} partout.
+  \item Trier les $\omega_i$, tracer chaque terme, \textbf{additionner}.
+  \item Les paliers doivent redonner l'étape 1.
+\end{enumerate}
+\end{defn}
+
+\begin{ex}[title={Exemple complet (préparation) : $R_1/\!/C_1$ puis $R_2/\!/C_2$}]
+$\underline H = K\frac{1 + j\omega/\omega_1}{1 + j\omega/\omega_2}$,
+$K = \frac{R_2}{R_1 + R_2}$, $\omega_1 = \frac1{R_1C_1}$,
+$\omega_2 = \frac{R_1 + R_2}{R_1R_2(C_1 + C_2)}$\\
+\raggedright $R_1 = R_2 = 1\kO$, $C_1 = 10$\,nF, $C_2 = 190$\,nF : $K = \frac12$ ($-6\dB$),
+$\omega_2 = 10^4$, $\omega_1 = 10^5$\,rad/s.\\[1pt]
+\centering
+\begin{tikzpicture}[xscale=0.56,yscale=0.048]
+\draw[axe] (2,0)--(7.2,0) node[right=-2pt]{$\omega$}; \draw[axe] (2,-34)--(2,6) node[right]{dB};
+\foreach \x in {3,4,5,6} {\draw[aide] (\x,-32)--(\x,2); \node[above=-1pt] at (\x,0) {$10^\x$};}
+\draw[courbe] (2,-6)--(4,-6)--(5,-26)--(7,-26);
+\node[left] at (2,-6) {$-6$}; \node[left] at (2,-26) {$-26$}; \draw[aide] (2,-26)--(5,-26);
+\node[blueColor] at (5.75,-14) {$-20$\,dB/déc};
+\end{tikzpicture}\\
+\begin{tikzpicture}[xscale=0.56,yscale=0.022]
+\draw[axe] (2,0)--(7.2,0) node[right=-2pt]{$\omega$}; \draw[axe] (2,-62)--(2,16) node[right]{$\varphi$};
+\foreach \x in {3,4,5,6} \draw[aide] (\x,-58)--(\x,6);
+\draw[courbe,redColor] (2,0)--(3,0)--(4,-45)--(5,-45)--(6,0)--(7,0);
+\node[left] at (2,-45) {$-45^\circ$}; \draw[aide] (2,-45)--(4,-45);
+\end{tikzpicture}\\
+\raggedright Contrôle en $\infty$ : $\frac{C_1}{C_1 + C_2} = \frac1{20} = -26\dB$.
+\end{ex}
+
+\begin{prop}[title={Lecture rapide}]
+\begin{itemize}
+  \item Entre un pôle et un zéro à \textbf{une décade} : 20\dB{} d'écart.
+        En général : $20\log\frac{\omega_2}{\omega_1}$.
+  \item Pôle avant zéro : le gain baisse, la phase fait un \textbf{creux}. Zéro avant pôle : il
+        monte, la phase fait une \textbf{bosse}.
+  \item Papier log : 2 est à $0{,}3$ de la décade, 3 à $0{,}48$, 5 à $0{,}7$.
+\end{itemize}
+\end{prop}
+
+\begin{thm}[title={Catalogue des circuits à un condensateur}]
+\textbf{Le pôle se lit sans calcul} : $\omega_P = \frac1{R_{vue}\,C}$, avec $R_{vue}$ la résistance
+vue par C, source éteinte.\par\centering\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}c|c|c|c|c@{}}
+\textbf{haut -- bas} & $\omega\to0$ & $\omega\to\infty$ & \textbf{zéro} & \textbf{pôle}\\\hline
+$R_1$ -- ($R_2/\!/C$) & $k$ & 0 & aucun & $\frac1{(R_1/\!/R_2)C}$\\
+($R_1/\!/C$) -- $R_2$ & $k$ & 1 & $\frac1{R_1C}$ & $\frac1{(R_1/\!/R_2)C}$\\
+$R_1$ -- ($R_2 + C$) & 1 & $k$ & $\frac1{R_2C}$ & $\frac1{(R_1 + R_2)C}$\\
+($R_1 + C$) -- $R_2$ & 0 & $k$ & en $\omega = 0$ & $\frac1{(R_1 + R_2)C}$\\
+\end{tabular}\\[1pt]
+\raggedright $k = \frac{R_2}{R_1 + R_2}$. \og Haut\fg{} : entre l'entrée et la sortie ; \og bas\fg{} :
+entre la sortie et la masse. Avec une inductance : $\omega_0 = \frac{R_{vue}}L$.
+\end{thm}
+
+% =========================================================
+\section{Exercices d'annales résolus}
+
+\begin{ex}[title={Kennelly + diviseur de courant (MT1 2025, ex. 1)}]
+\centering
+\begin{circuitikz}[scale=0.55]
+\draw (-1.6,0) to[R,l=$R_1$,*-] (0.4,1.5); \draw (-1.6,0) to[R,l_=$R_2$] (0.4,-1.5);
+\draw (0.4,1.5) to[R,l=$R_3$,*-*] (0.4,-1.5);
+\draw (0.4,1.5) to[R,l=$R_4$] (3,0) (0.4,-1.5) to[R,l_=$R_5$] (3,0) to[R,l=$R_6$,*-o] (5,0);
+\draw (-2.2,0) to[short,o-] (-1.6,0); \node[above] at (-1.7,0.05) {A};
+\node[above] at (0.4,1.5) {B}; \node[below] at (0.4,-1.5) {C}; \node[above] at (3,0.1) {D}; \node[above] at (5,0) {E};
+\end{circuitikz}\\
+\raggedright $R_1$, $R_2$, $R_3$ = 18, 12, 6 ; $R_4$, $R_5$, $R_6$ = 9, 4, 5\kO. $I = 12$\,mA de A vers E.
+\begin{enumerate}
+  \item Triangle ABC $\to$ étoile : $R_A = \frac{18\cdot12}{36} = 6$, $R_B = \frac{18\cdot6}{36} = 3$,
+        $R_C = \frac{12\cdot6}{36} = 2\kO$.
+  \item $R_{AE} = 6 + (3 + 9)/\!/(2 + 4) + 5 = 6 + 4 + 5 = 15\kO$.
+  \item Diviseur : $I_{R5} = 12\cdot\frac{12}{12 + 6} = 8$\,mA.
+  \item $U_{CE} = 4\cdot8 + 5\cdot12 = 92$\,V.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}[title={Thévenin à trois sources (MT1 2025, ex. 2)}]
+Norton ($I_1 = 5$\,mA $/\!/$ $R_1 = 2\kO$) en série avec deux branches en parallèle, ($U_2 = 9$\,V, $R_2 = 1\kO$) et
+($U_3 = 12$\,V, $R_3 = 2\kO$).\\
+À vide, superposition : $I_1 \to 2\cdot5 = 10$\,V ; $U_2\to9\cdot\frac23 = 6$\,V ;
+$U_3\to12\cdot\frac13 = 4$\,V. $V_{TH} = \mathbf{20}$\,\textbf{V}.\\
+$R_{TH} = R_1 + R_2/\!/R_3 = 2 + \frac23 = \mathbf{2{,}67}\kO$.
+\end{ex}
+
+\begin{ex}[title={Millman avec une source inversée (MT1 2017, ex. 2)}]
+Branches (10\,V, 2\kO), (20\,V \textbf{à l'envers}, 3\kO), (50\,V, 6\kO) :\\
+$V_X = \frac{\frac{10}2 - \frac{20}3 + \frac{50}6}{\frac12 + \frac13 + \frac16} = \mathbf{6{,}67}$\,\textbf{V}
+(et non 20\,V). Courant dans la 2\textsuperscript{e} branche : $\frac{6{,}67 - (-20)}3 = 8{,}89$\,mA.
+\end{ex}
+
+\begin{ex}[title={Condensateurs et rampe (MT1 2018, ex. 1)}]
+$C_{EQ} = 200\,\mu$F, source en rampe de 5\,V/s : $I = C\frac{du}{dt} = 1$\,mA, \textbf{constant}.
+Partage entre branches parallèles : en proportion des C. Rampe finie $\Rightarrow I = 0$.
+\end{ex}
+
+\begin{ex}[title={Bode, zéro avant pôle (MT1 2025, ex. 3)}]
+$(R_1/\!/C)$ puis $R_2$, sortie sur $R_3$ : $R_1 = 18\kO$, $R_2 = 1{,}5\kO$, $R_3 = 0{,}5\kO$,
+$C = 0{,}556\,\mu$F.
+\begin{itemize}
+  \item $\omega\to0$ : $\frac{R_3}{R_1 + R_2 + R_3} = \frac1{40} = -32\dB$.
+  \item $\omega\to\infty$ ($R_1$ court-circuitée) : $\frac{R_3}{R_2 + R_3} = \frac14 = -12\dB$.
+  \item Zéro $\frac1{R_1C} = 100$ ; pôle $\frac1{(R_1/\!/(R_2 + R_3))C} = 1000$\,rad/s.
+\end{itemize}
+\centering
+\begin{tikzpicture}[xscale=0.62,yscale=0.05]
+\draw[axe] (0,0)--(5.3,0) node[right=-2pt]{$\omega$}; \draw[axe] (0,-38)--(0,6) node[right]{dB};
+\foreach \x in {1,2,3,4} {\draw[aide] (\x,-36)--(\x,0); \node[above=-1pt] at (\x,0) {$10^\x$};}
+\draw[courbe] (0,-32)--(2,-32)--(3,-12)--(5,-12);
+\node[left] at (0,-32) {$-32$}; \node[left] at (0,-12) {$-12$}; \draw[aide] (0,-12)--(3,-12);
+\end{tikzpicture}\\
+\begin{tikzpicture}[xscale=0.62,yscale=0.022]
+\draw[axe] (0,0)--(5.3,0) node[right=-2pt]{$\omega$}; \draw[axe] (0,-6)--(0,62) node[right]{$\varphi$};
+\foreach \x in {1,2,3,4} \draw[aide] (\x,0)--(\x,55);
+\draw[courbe,redColor] (0,0)--(1,0)--(2,45)--(3,45)--(4,0)--(5,0);
+\node[left] at (0,45) {$45^\circ$}; \draw[aide] (0,45)--(2,45);
+\end{tikzpicture}
+\end{ex}
+
+% =========================================================
+\section{À vérifier avant de rendre}
+
+\begin{atk}[title={Les pièges qui coûtent des points}]
+\begin{itemize}
+  \item \textbf{Unités} : V, mA et k$\Omega$ vont ensemble. $\mu = 10^{-6}$, n $= 10^{-9}$,
+        p $= 10^{-12}$.
+  \item $\omega$ en \textbf{rad/s}, $f$ en \textbf{Hz} : $\omega = 2\pi f$.
+  \item Amplitude $\neq$ efficace (facteur $\sqrt2$).
+  \item Les C s'\textbf{ajoutent en parallèle}.
+  \item Sens des sources (une source inversée change de signe).
+  \item \textbf{Borne ouverte} : pas de courant, pas de chute dans la $R$ en série.
+  \item Millman : ne pas oublier la $R$ à la masse au dénominateur.
+  \item Phase : deux décades, pas un saut en $\omega_0$.
+  \item Argument avec partie réelle négative : $+180^\circ$.
+\end{itemize}
+\end{atk}
+
+\end{multicols*}
+\end{document}

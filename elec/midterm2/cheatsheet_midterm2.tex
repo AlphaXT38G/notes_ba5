@@ -1,0 +1,465 @@
+\documentclass[8pt,a4paper,landscape]{extarticle}
+\usepackage[french]{cheatsheet}
+\usepackage[european,straightvoltages]{circuitikz}
+\usetikzlibrary{babel}
+\tcbset{before skip=2pt,after skip=2pt}
+\ctikzset{bipoles/length=6.5mm,bipoles/thickness=1}
+\tikzset{every picture/.style={line width=0.5pt,font=\scriptsize},
+  courbe/.style={blueColor,line width=1pt},axe/.style={->,black!55,line width=0.3pt},
+  aide/.style={black!35,dashed,line width=0.3pt}}
+\newcommand{\kO}{\ensuremath{\,\text{k}\Omega}}
+\newcommand{\gbe}{\frac1{g_{BE}}}
+% Text next to a drawing: ragged, so the narrow columns stay readable
+\newcommand{\cote}{\raggedright}
+
+\begin{document}
+\begin{multicols*}{4}
+
+\cheattitle{Électronique --- Midterm 2 (C06 à C10)}{}{BA5}
+
+% =========================================================
+\section{Saut indiciel (signal carré sur RC)}
+
+\begin{thm}[title={La formule magique}]
+\[ V(t) = V_\infty + (V_0 - V_\infty)\,e^{-t/\tau}\qquad \tau = R_{\text{vue par C}}\;C \]
+$V_0$ : juste après le saut ; $V_\infty$ : valeur finale. Temps pour atteindre $V$ :
+$t = \tau\ln\frac{V_0 - V_\infty}{V - V_\infty}$.\par\centering
+\begin{tabular}{@{}c|c|c|c|c|c@{}}
+$t$ & $0{,}7\tau$ & $\tau$ & $2\tau$ & $3\tau$ & $5\tau$\\\hline
+parcouru & 50\,\% & \textbf{63\,\%} & 86\,\% & 95\,\% & \textbf{99\,\%}\\
+\end{tabular}
+\end{thm}
+
+\begin{thm}[title={Les deux visages du condensateur}]
+\textbf{Entrée stable depuis $>5\tau$} : C = \textbf{circuit ouvert}.\\
+\textbf{Pendant le saut} : C = \textbf{fil}, pour la \textbf{variation} seule.\\
+La tension \textbf{aux bornes de C ne saute jamais}.
+\end{thm}
+
+\begin{defn}[title={Recette}]
+\begin{enumerate}
+  \item $\tau$ : éteindre la source (fil), résistance vue par C. Comparer $5\tau$ au palier $T/2$.
+  \item \textbf{Avant} le saut : C ouvert, diviseurs résistifs.
+  \item \textbf{Effet du saut} $\Delta E$ (avec son signe) : C en fil.
+  \item \textbf{Juste après = avant + effet du saut.}
+  \item Finale : C ouvert, nouvelle entrée. Relier par des exponentielles, \textbf{même $\tau$ partout}.
+  \item Contrôle : $V_C$ identique juste avant et juste après.
+\end{enumerate}
+\end{defn}
+
+\begin{prop}[title={Les quatre circuits (entrée $E_0\to E_1$, $\Delta E = E_1 - E_0$)}]
+\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}m{0.43\linewidth}@{\hspace{3pt}}>{\raggedright\arraybackslash}m{0.54\linewidth}@{}}
+\begin{circuitikz}[scale=0.5]
+\draw (0,1.6) to[R,l=$R$,o-*] (2.1,1.6) to[C,l=$C$] (2.1,0) node[ground,scale=0.5]{}; \node[above] at (2.1,1.6) {A};
+\end{circuitikz} &
+\textbf{Passe-bas.} $\tau = RC$\newline $V_A$ : $E_0$, puis $E_0$ (pas de saut), puis $E_1$\\\hline
+\begin{circuitikz}[scale=0.5]
+\draw (0,1.6) to[C,l=$C$,o-*] (1.5,1.6) to[R,l=$R_1$,-*] (3.2,1.6) to[R,l=$R_2$] (3.2,0) node[ground,scale=0.5]{};
+\node[above] at (1.5,1.6) {A}; \node[above] at (3.2,1.6) {B};
+\end{circuitikz} &
+$\tau = (R_1 + R_2)C$\newline $V_A$ : 0, puis $\Delta E$, puis 0\newline $V_B$ : 0, puis $\Delta E\frac{R_2}{R_1 + R_2}$, puis 0\\\hline
+\begin{circuitikz}[scale=0.5]
+\draw (0,1.6) to[R,l=$R_1$,o-*] (1.7,1.6) to[C,l=$C$,-*] (3.2,1.6) to[R,l=$R_2$] (3.2,0) node[ground,scale=0.5]{};
+\node[above] at (1.7,1.6) {A}; \node[above] at (3.2,1.6) {B};
+\end{circuitikz} &
+$\tau = (R_1 + R_2)C$, $\;k = \frac{R_2}{R_1 + R_2}$\newline $V_A$ : $E_0$, puis $E_0 + k\Delta E$, puis $E_1$\newline $V_B$ : 0, puis $k\Delta E$, puis 0\\\hline
+\begin{circuitikz}[scale=0.5]
+\draw (0,1.8) to[R,l=$R_1$,o-*] (1.5,1.8) to[R,l=$R_2$,*-*] (3.2,1.8) to[R,l=$R_3$] (3.2,0) node[ground,scale=0.5]{};
+\draw (1.5,1.8) -- (1.5,3) to[C,l=$C$] (3.2,3) -- (3.2,1.8);
+\node[below] at (1.5,1.8) {A}; \node[right] at (3.2,1.9) {B};
+\end{circuitikz} &
+$\tau = \bigl(R_2/\!/(R_1 + R_3)\bigr)C$\newline avant : diviseurs à 3 résistances\newline saut : $R_2$ \textbf{court-circuitée}, $\Delta V_A = \Delta V_B = \Delta E\frac{R_3}{R_1 + R_3}$\\
+\end{tabular}
+\end{prop}
+
+\begin{ex}[title={MT2 2025 : 4\kO{} -- $0{,}5\,\mu$F -- 2\kO, carré 1/7 V}]
+$\tau = 3$\,ms, $5\tau = 15 < 20$\,ms : établi. $k = \frac13$, $\Delta E = \pm6$\,V.\par\centering
+\begin{tabular}{@{}c|c|c|c|c@{}}
+ & avant $\uparrow$ & après $\uparrow$ & avant $\downarrow$ & après $\downarrow$\\\hline
+$V_A$ & 1 & \textbf{3} & 7 & \textbf{5}\\
+$V_B$ & 0 & \textbf{2} & 0 & $\mathbf{-2}$\\
+\end{tabular}\\[1pt]
+\begin{tikzpicture}[xscale=0.115,yscale=0.16]
+\draw[axe] (-4,0)--(43,0) node[right=-2pt]{$t$}; \draw[axe] (0,-2.6)--(0,8.2);
+\draw[black!45,line width=0.5pt] (-4,1)--(0,1)--(0,7)--(20,7)--(20,1)--(41,1);
+\draw[courbe] (-4,1)--(0,1)--(0,3) plot[domain=0:20,samples=40] (\x,{7-4*exp(-\x/3)}) -- (20,5) plot[domain=0:21,samples=40] ({20+\x},{1+4*exp(-\x/3)});
+\draw[courbe,redColor] (-4,0)--(0,0)--(0,2) plot[domain=0:20,samples=40] (\x,{2*exp(-\x/3)}) -- (20,-2) plot[domain=0:21,samples=40] ({20+\x},{-2*exp(-\x/3)});
+\node[blueColor] at (9,5.2) {$V_A$}; \node[redColor] at (7,1.5) {$V_B$};
+\node[black!60,above=-1pt] at (12,7) {$V_{IN}$}; \node[below] at (15.5,0) {\tiny 20\,ms};
+\node[left=-1pt] at (0,7) {\tiny 7}; \node[left=-1pt] at (0,3) {\tiny 3}; \node[left=-1pt] at (0,-2) {\tiny $-2$};
+\end{tikzpicture}
+\end{ex}
+
+\begin{ex}[title={MT2 2024 : $R_1 = 2$, $R_2 = 4\,/\!/\,C$, $R_3 = 2\kO$, 8 V $\to$ 2 V}]
+$C = 1\,\mu$F : $\tau = (4/\!/4)\cdot1 = 2$\,ms. Avant : $V_A = 6$, $V_B = 2$\,V.
+Saut $-6$\,V : $-3$\,V en A et en B. Après : $V_A = 3$, $V_B = \mathbf{-1}$\,\textbf{V}
+($V_A - V_B = 4$ avant et après). Finale : 1,5 et 0,5\,V.
+\end{ex}
+
+\begin{warn}[title={Si $5\tau > T/2$}]
+Le palier finit avant l'équilibre : calculer $V(T/2)$ avec la formule magique, et s'en servir
+comme état \og avant\fg{} du saut suivant.
+Passe-bas, 0/5\,V, $T/2 = \tau$ : 1\textsuperscript{er} palier $5(1 - e^{-1}) = 3{,}16$\,V, puis
+$3{,}16e^{-1} = 1{,}16$\,V {\scriptsize (exemple ajouté)}.
+\end{warn}
+
+% =========================================================
+\section{Diodes et Zener}
+
+\begin{thm}[title={Les trois états}]
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[xscale=0.36,yscale=0.3]
+\draw[axe] (-3.2,0)--(2,0) node[below]{$U$}; \draw[axe] (0,-2.2)--(0,2.3) node[right=-1pt]{$I$};
+\draw[courbe] (-2.35,-2)--(-2.2,0)--(0.7,0)--(0.85,2);
+\node[above] at (-2.1,0) {\tiny $-V_Z$}; \node[below] at (0.8,0) {\tiny $U_j$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.62\linewidth}\cote
+\textbf{Normal} (sens de la flèche) : chute $U_j = 0{,}7$\,V\\
+\textbf{Zener} (contresens) : chute $V_Z$\\
+\textbf{Bloquée} : $I = 0$, trou
+\end{minipage}\\[1pt]
+Diode simple : jamais à contresens. \textbf{Le courant vient de la loi d'Ohm sur $R$}, pas de la diode.
+\end{thm}
+
+\begin{defn}[title={Recette}]
+\begin{enumerate}
+  \item Dans quel sens le courant \textbf{voudrait}-il passer ?
+  \item État supposé de chaque diode dans ce sens ; \textbf{somme des chutes $S$}.
+  \item $|V_{IN}| < S$ : tout est bloqué, $I = 0$, pas de chute dans $R$.
+        Sinon $I = \frac{|V_{IN}| - S}{R}$.
+  \item Vérifier : conduit $\Rightarrow$ courant dans le bon sens ; bloquée $\Rightarrow$ tension
+        sous le seuil.
+\end{enumerate}
+\end{defn}
+
+\begin{prop}[title={Seuils : $V_{IN}$ -- $R$ -- diodes -- masse}]
+\centering\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}l|c|c@{}}
+\textbf{diodes en série} & $V_{IN}>0$ & $V_{IN}<0$\\\hline
+une diode, flèche $\downarrow$ & $U_j$ & bloquée\\
+une diode, flèche $\uparrow$ & bloquée & $U_j$\\
+une Zener, flèche $\uparrow$ & $V_Z$ & $U_j$\\
+deux Zener $\downarrow\downarrow$ & $2U_j$ & $2V_Z$\\
+deux Zener \textbf{tête-bêche} & $V_Z + U_j$ & $V_Z + U_j$\\
+diode $\downarrow$ + Zener $\uparrow$ & $V_Z + U_j$ & \textbf{bloquée}\\
+diode $\uparrow$ + Zener $\uparrow$ & \textbf{bloquée} & $2U_j$\\
+\end{tabular}\\[1pt]
+\raggedright
+\textbf{Sortie sur les diodes} : $V_{OUT} = \pm S$ si ça conduit, sinon $V_{IN}$.\\
+\textbf{Sortie sur $R$} : $V_{OUT} = V_{IN}\mp S$ si ça conduit, sinon 0.
+\end{prop}
+
+\begin{ex}[title={Sinus de 12 V, seuils $\pm7$ V (Zener 6,3 V tête-bêche)}]
+\begin{minipage}{0.49\linewidth}\centering
+\begin{tikzpicture}[xscale=0.4,yscale=0.055]
+\draw[axe] (0,0)--(6.8,0); \draw[axe] (0,-13)--(0,14);
+\draw[black!35] plot[domain=0:6.28,samples=60] (\x,{12*sin(\x r)});
+\draw[courbe] plot[domain=0:6.28,samples=120] (\x,{max(-7,min(7,12*sin(\x r)))});
+\node[left] at (0,7) {\tiny 7}; \node[left] at (0,-7) {\tiny $-7$};
+\end{tikzpicture}\\ \textbf{sur les diodes} : écrêté
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}\centering
+\begin{tikzpicture}[xscale=0.4,yscale=0.055]
+\draw[axe] (0,0)--(6.8,0); \draw[axe] (0,-13)--(0,14);
+\draw[black!35] plot[domain=0:6.28,samples=60] (\x,{12*sin(\x r)});
+\draw[courbe,redColor] plot[domain=0:6.28,samples=120] (\x,{max(0,12*sin(\x r)-7)+min(0,12*sin(\x r)+7)});
+\node[left] at (0,5) {\tiny 5}; \node[left] at (0,-5) {\tiny $-5$};
+\end{tikzpicture}\\ \textbf{sur $R$} : pic $12 - 7$
+\end{minipage}
+\end{ex}
+
+\begin{ex}[title={MT2 2025, ex. 1 : $R = 1\kO$, $V_Z = 6{,}3$ V, $\pm10$ V}]
+\centering\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l|c|c|c@{}}
+\textbf{montage} & $+10$\,V & $-10$\,V & \textbf{sinus 12}\\\hline
+2 diodes, sur $R$ & 8,6 & 0 & pic 10,6\\
+2 Zener t.-bêche, sur D & 7 & $-7$ & plat $\pm7$\\
+diode + Zener, sur $R$ & 0 & $-3$ & creux $-5$\\
+2 flèches $\uparrow$, sur D & 10 & $-1{,}4$ & min $-1{,}4$\\
+\end{tabular}
+\end{ex}
+
+\begin{prop}[title={Branches en parallèle}]
+Même \textbf{tension}, décider \textbf{branche par branche} ; penser à la \textbf{symétrie}
+($I_1 = I_2$). Sans résistance propre, la branche au \textbf{plus petit seuil} gagne et bloque
+l'autre.\\
+Préparation ($R = 1\kO$, deux branches $R$ + diode $\uparrow$, $V_Z = 5$) : 3\,V : bloqué,
+$V_{OUT} = 3$. $-5$\,V : $I_3 = \frac{5 - 0{,}7}{1{,}5R} = 2{,}87$\,mA, $V_{OUT} = -2{,}13$\,V.
+10\,V : Zener seule, $I = \frac{10 - 5}{2R} = 2{,}5$\,mA, $V_{OUT} = 7{,}5$\,V.
+\end{prop}
+
+\begin{prop}[title={Diode réelle et petits signaux (C07, C08)}]
+$I_D = I_S(e^{U_D/nU_T} - 1)$, $U_T = 26$\,mV.\\
+Droite de charge : $I = \frac{U_E - U_D}R$ ; repos = intersection.\\
+\textbf{DC} : $I_0 = \frac{U_{E0} - U_j}{R_1}$. \textbf{AC} : diode $\to r_D = \frac{nU_T}{I_0}$,
+$u_{S1} = u_{E1}\frac{r_D}{r_D + R_1}$. Puis additionner DC + AC.
+\end{prop}
+
+\begin{prop}[title={Redressement, filtrage, Zener (C08)}]
+Simple alternance : une bosse sur deux, $-U_j$. Pont de Graetz : $|u|$, \textbf{deux} diodes
+passantes, $-2U_j$.\\
+Filtrage : $\frac{\Delta U}{U_{MOY}}\approx\frac{T}{RC}$ ($\frac T2$ en double alternance).\\
+Stabilisation : $I_1 = I_Z + I_L$, pire cas :
+$R = \frac{V_{C\min} - V_Z}{I_{Z\min} + I_{L\max}}$.
+\end{prop}
+
+% =========================================================
+\section{Logique à diodes et transistor}
+
+\begin{thm}[title={Les trois portes}]
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{circuitikz}[scale=0.46]
+\ctikzset{bipoles/length=5mm}
+\draw (0,2.4) node[left=-2pt]{$A$} to[D,o-] (1.7,2.4); \draw (0,1.4) node[left=-2pt]{$B$} to[D,o-*] (1.7,1.4);
+\draw (1.7,2.4) -- (1.7,1.4) to[R,l=$R$] (1.7,-0.3) node[ground,scale=0.5]{}; \draw (1.7,1.4) to[short,-o] (2.5,1.4) node[above]{$S$};
+\end{circuitikz}\\ \textbf{OU}\\ $\max(A, B) - U_j$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{circuitikz}[scale=0.46]
+\ctikzset{bipoles/length=5mm}
+\draw (1.7,2.4) to[D,-o] (0,2.4) node[left=-2pt]{$A$}; \draw (1.7,1.4) to[D,*-o] (0,1.4) node[left=-2pt]{$B$};
+\draw (1.7,1.4) -- (1.7,2.4) to[R,l=$R$,*-] (1.7,4.1) node[above=-1pt]{\tiny $V_{CC}$}; \draw (1.7,1.4) to[short,-o] (2.5,1.4) node[above]{$S$};
+\end{circuitikz}\\ \textbf{ET}\\ $\min(A, B) + U_j$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{circuitikz}[scale=0.46]
+\ctikzset{bipoles/length=5mm}
+\draw (0,0) node[npn,scale=0.62](Q){}; \draw (Q.B) to[R,l=$R_B$,-o] ++(-1.7,0);
+\draw (Q.C) to[R,l_=$R_C$,*-] ++(0,1.8) node[above=-1pt]{\tiny $V_{CC}$}; \draw (Q.C) to[short,-o] ++(0.7,0) node[right=-2pt]{$S$};
+\draw (Q.E) node[ground,scale=0.5]{};
+\end{circuitikz}\\ \textbf{NON}\\ (inverseur)
+\end{minipage}\\[2pt]
+OU + NON = \textbf{NOR}. Plusieurs diodes passantes \textbf{en parallèle} : une seule fois $U_j$.
+\end{thm}
+
+\begin{prop}[title={Niveaux avec 0 / 5 V}]
+\begin{itemize}
+  \item OU : le 1 vaut \textbf{4,3\,V}, le 0 vaut 0.
+  \item ET : le 0 vaut \textbf{0,7\,V}, le 1 vaut $V_{CC}$ (diodes bloquées).
+  \item NOR : $I_B = \frac{4{,}3 - 0{,}7}{R_B}$. Conduit dès que $V_1 > 2U_j = 1{,}4$\,V.
+\end{itemize}
+\end{prop}
+
+\begin{thm}[title={Courbe de l'inverseur}]
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[xscale=0.62,yscale=0.3]
+\draw[axe] (0,0)--(3.5,0) node[above left=-1pt]{$V_{IN}$}; \draw[axe] (0,0)--(0,4) node[right]{$V_{OUT}$};
+\draw[courbe] (0,3)--(0.8,3)--(1.9,0.08)--(3.1,0.08);
+\draw[aide] (0.8,0)--(0.8,3); \node[below] at (0.75,0) {\tiny $U_j$}; \node[below] at (1.9,0) {\tiny $V_{sat}$};
+\node[left=-1pt] at (0,3) {\tiny $V_{CC}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.53\linewidth}\cote
+$V_{IN} < U_j$ : $V_{CC}$\\
+Entre : pente $-\beta\frac{R_C}{R_B}$\\
+Saturé ($V_C = 0$) dès\\ $V_{sat} = U_j + \frac{R_B}\beta\cdot\frac{V_{CC}}{R_C}$
+\end{minipage}
+\end{thm}
+
+\begin{ex}[title={NOR, MT2 2024 : $R_B = 100\kO$, $R_C = 1\kO$, $\beta = 100$}]
+$A = 0$, $B = 5$\,V : $I_B = \frac{3{,}6}{100\text{ k}} = 36\,\mu$A, $I_C = 3{,}6$\,mA,
+$S = 5 - 3{,}6 = \mathbf{1{,}4}$\,\textbf{V} : mode normal, un 0 \textbf{dégradé}.
+\end{ex}
+
+\begin{ex}[title={OU puis ET, tout à 0 (MT2 2023)}]
+Le courant descend de $V_{CC}$ par $R_2$, les diodes du ET, puis les $R$ des deux OU en parallèle :
+$I = \frac{5 - 0{,}7}{1\text{ k} + 0{,}5\text{ k}} = 2{,}87$\,mA, $S = 5 - 2{,}87 = \mathbf{2{,}13}$\,\textbf{V} :
+très mauvais 0. Des portes à diodes en cascade se dégradent.
+\end{ex}
+
+\begin{ex}[title={Entrée à 2 V : la surprise (préparation)}]
+$V_{CC} = 5$, $R_B = 10\kO$, $R_C = 1\kO$ : $I_B = \frac{2 - 1{,}4}{10\text{ k}} = 60\,\mu$A.\\
+$\beta = 50$ : $V_{OUT} = 5 - 3 = 2$\,V $> 0{,}7$ : \textbf{normal}, ni 0 ni 1.\\
+$\beta = 100$ : $5 - 6 = -1$\,V, impossible : \textbf{saturé}, $V_{OUT} = 0$, $I_C = 5$\,mA.\\
+{\scriptsize ($\beta$ et $V_{CC}$ ajoutés, absents des slides)}
+\end{ex}
+
+\begin{ex}[title={Courbe de l'inverseur (MT2 2022)}]
+$V_{CC} = 5$, $R_B = 50\kO$, $R_C = 2\kO$, $\beta = 200$ : pente $-200\cdot\frac2{50} = -8$ ;
+$I_{C\max} = 2{,}5$\,mA, $I_B = 12{,}5\,\mu$A, $V_{sat} = 0{,}7 + 0{,}625 = \mathbf{1{,}325}$\,\textbf{V}.
+\end{ex}
+
+% =========================================================
+\section{Transistor bipolaire en continu}
+
+\begin{thm}[title={Relations et modes (NPN)}]
+$I_E = I_B + I_C$ \hfill normal : $I_C = \beta I_B\approx I_E$ \hfill $V_{BE} = U_j$\\[1pt]
+\centering
+\begin{tabular}{@{}l|c|c|l@{}}
+\textbf{mode} & BE & BC & \textbf{usage}\\\hline
+\textbf{normal} & directe & inverse & amplifier\\
+saturé & directe & directe & logique, $V_C\approx V_E$\\
+bloqué & inverse & inverse & logique, $I_C = 0$\\
+\end{tabular}
+\end{thm}
+
+\begin{defn}[title={Recette}]
+\begin{enumerate}
+  \item $V_{IN} < U_j$ ? Bloqué : $V_C = V_{CC}$.
+  \item Supposer le mode \textbf{normal}. $I_B$ par la maille de base :\\
+        sans $R_E$ : $I_B = \frac{V_{IN} - U_j}{R_B}$ ; avec $R_E$ :
+        $I_B = \frac{V_{IN} - U_j}{R_B + \beta R_E}$.
+  \item $I_C = \beta I_B$, $V_C = V_{CC} - R_CI_C$, $V_E = R_EI_C$.
+  \item \textbf{Vérifier $V_C > V_B$.} Sinon : \textbf{saturé}, oublier $\beta$ :\\
+        $I_C = \frac{V_{CC}}{R_C + R_E}$, $V_C = V_E = V_{CC}\frac{R_E}{R_C + R_E}$ (0 sans $R_E$).
+\end{enumerate}
+\end{defn}
+
+\begin{warn}[title={Où commence la saturation ? Lire l'énoncé}]
+Cours : mode normal si $V_C > V_B$. Corrigé 2025 : limite à $V_C = V_E$. Corrigé 2022 : à
+$V_C = 0$. Écrire le critère utilisé.
+\end{warn}
+
+\begin{ex}[title={MT2 2025 : $R_C$ varie ($V_{CC} = 15$, $\beta = 200$)}]
+$R_B = 800\kO$ vers $V_{CC}$, $R_E = 1\kO$ : $I_B = \frac{14{,}3}{800 + 200} = 14{,}3\,\mu$A,
+$I_C = 2{,}86$\,mA, $V_E = 2{,}86$\,V.\\
+$R_C$ monte : $I_C$ \textbf{constant}, $V_C = 15 - 2{,}86R_C$ descend en ligne droite. Limite
+$V_C = V_E$ : $R_C = \frac{15 - 2{,}86}{2{,}86} = \mathbf{4{,}245\kO}$.\\
+$R_C = 10\kO$ : $V_C = -13{,}6$\,V, \textbf{impossible}, donc saturé :
+$V_C\approx V_E = 15\cdot\frac1{11} = 1{,}36$\,V.
+\end{ex}
+
+% =========================================================
+\section{Amplificateur bipolaire}
+
+\begin{thm}[title={Le montage, et son schéma en variations}]
+\centering
+\begin{circuitikz}[scale=0.6]
+\draw (0,0) node[npn,scale=0.8](Q){};
+\coordinate (b) at (-1.7,0); \coordinate (top) at (0,2.6);
+\draw (Q.B) -- (b) to[R,l=$R_1$,*-] (-1.7,2.6); \draw (b) to[R,l=$R_2$] (-1.7,-2.4);
+\draw (b) to[C,l_=$C_{IN}$,-o] (-3.5,0) node[above]{$v_1$};
+\draw (Q.C) to[R,l_=$R_C$,*-] (0,2.6); \draw (Q.E) to[R,l=$R_E$,*-] (0,-2.4);
+\draw (Q.E) -- (1.5,0 |- Q.E) to[C,l=$C_E$] (1.5,-2.4);
+\draw (Q.C) to[C,l=$C_{OUT}$] (2.3,0 |- Q.C) -- (3,0 |- Q.C) to[R,l=$R_L$] (3,-2.4);
+\draw (-2.1,2.6) -- (0.6,2.6) node[right]{$V_{CC}$}; \draw[line width=1pt] (-3.5,-2.4) -- (3.4,-2.4);
+\end{circuitikz}\\[2pt]
+\begin{circuitikz}[scale=0.6]
+\draw (-4.1,0) to[V,l=$v_1$] (-4.1,1.8) -- (-0.7,1.8) to[R,l=$\gbe$] (-0.7,0);
+\draw (-2.8,1.8) to[R,l=$R_1/\!/R_2$,*-*] (-2.8,0);
+\draw (1.1,1.8) to[I,l=$g_mv_{BE}$] (1.1,0); \draw (3.4,1.8) to[R,l=$R_C/\!/R_L$] (3.4,0);
+\draw (1.1,1.8) to[short,-o] (3.4,1.8) node[above]{$v_C$}; \draw[line width=1pt] (-4.1,0) -- (3.6,0);
+\node[above] at (-0.7,1.8) {B};
+\end{circuitikz}
+\end{thm}
+
+\begin{defn}[title={La recette complète}]
+\textbf{1. Continu} (tous les C ouverts, $I_B$ négligé dans le pont) :
+$V_B = V_{CC}\frac{R_2}{R_1 + R_2}$ $\;\to\;$ $V_E = V_B - U_j$ $\;\to\;$ $I_C\approx I_E = \frac{V_E}{R_E}$\\[1pt]
+$\to\;$ $V_C = V_{CC} - R_CI_C$ $\;\to\;$ $I_B = \frac{I_C}\beta$\\[1pt]
+\textbf{2. Vérifier} : $V_C > V_B$ ; $I_B\ll\frac{V_{CC}}{R_1 + R_2}$.\\
+\textbf{3. Paramètres} :
+$\;\mathbf{g_m = \frac{I_C}{U_T}}$ \quad $\mathbf{\gbe = \frac\beta{g_m} = \frac{U_T}{I_B}}$\\[1pt]
+\textbf{4. Variations} : C $\to$ fils, $V_{CC}\to$ masse, source de courant $\to$ trou,
+transistor $\to$ $\gbe$ et $g_mv_{BE}$.\\[1pt]
+\textbf{5. Gain} : $\;\mathbf{A_v = \frac{v_C}{v_1} = -g_m\,(R_C/\!/R_L)}$
+\end{defn}
+
+\begin{ex}[title={Les nombres (préparation et MT2 2024)}]
+$V_{CC} = 15$, $R_1 = R_2 = 10\kO$, $R_C = R_E = 1\kO$, $\beta = 200$ :\\
+$V_B = 7{,}5$ ; $V_E = 6{,}8$ ; $I_C = 6{,}8$\,mA ; $V_C = 8{,}2$\,V ; $I_B = 34\,\mu$A\\
+$g_m = \frac{6{,}8}{26} = 0{,}2615$\,A/V ; $\gbe = 765\,\Omega$ ; $A_v = \mathbf{-261{,}5}$\\
+$R_L = 1\kO$ : $-130{,}8$. \quad $R_L = 8\,\Omega$ : $R_C/\!/R_L = 7{,}94\,\Omega$, $A_v = -2{,}08$
+{\scriptsize (le corrigé 2024 imprime $-2{,}75$, erreur de calcul)}.
+\end{ex}
+
+\begin{ex}[title={MT2 2023 : excursion et charge de 100 $\Omega$}]
+$V_{CC} = 15$, $R_1 = 10{,}4$, $R_2 = 4{,}6$, $R_C = 2$, $R_E = 1\kO$ :\\
+$V_B = 4{,}6$ ; $V_E = 3{,}9$ ; $I_C = 3{,}9$\,mA ; $V_C = 15 - 7{,}8 = 7{,}2$\,V.\\
+$g_m = \frac{3{,}9}{26} = 0{,}15$\,A/V ; $A_v = -300$.\\
+Vers le haut : $15 - 7{,}2 = 7{,}8$\,V ; vers le bas : $7{,}2 - 4{,}6 = \mathbf{2{,}6}$\,\textbf{V}.
+Entrée max $\frac{2{,}6}{300} = 8{,}7$\,mV. Idéal : $V_C = \frac{15 + 4{,}6}2 = 9{,}8$\,V.\\
+$R_L = 100\,\Omega$ : $R_C/\!/R_L = 95\,\Omega$, $A_v = -14{,}3$.
+\end{ex}
+
+\begin{prop}[title={Variantes}]
+\begin{itemize}
+  \item \textbf{Source de courant $I_S$ à l'émetteur} : $I_C\approx I_S$ directement ; le pont ne
+        fixe que $V_B$. 2025 : 2,6\,mA, $R_C = 2\kO$ : $g_m = 0{,}1$, $A_v = -200$, $V_C = 9{,}8$\,V.
+  \item \textbf{$R_B$ en série avec $v_1$}, sans $C_{IN}$ :
+        $v_{BE} = v_1\frac{1/g_{BE}}{1/g_{BE} + R_B}$, donc $A_v = \frac{-\beta R_C}{R_B + 1/g_{BE}}$.
+  \item \textbf{Sans $C_E$} {\scriptsize (calcul ajouté, hors slides)} : $A_v\approx-\frac{R_C}{R_E}$,
+        très faible mais stable.
+  \item \textbf{Petite charge} ($R_L\ll R_C$) : $A_v\approx-g_mR_L$. Augmenter $R_C$ ne sert à
+        rien ; il faut plus de $g_m$ ou un étage à grande résistance d'entrée.
+\end{itemize}
+\end{prop}
+
+\begin{prop}[title={Rôle des condensateurs}]
+$C_{IN}$ et $C_{OUT}$ (\textbf{couplage}) : laissent passer les variations sans toucher à la
+polarisation. $C_E$ (\textbf{découplage}) : court-circuite $R_E$ en variations, d'où $v_{BE} = v_1$ ;
+en continu, $R_E$ stabilise le montage.
+\end{prop}
+
+\begin{prop}[title={Excursion maximale et puissances}]
+$V_C$ doit rester entre $V_B$ et $V_{CC}$ :
+amplitude max $= \min(V_{CC} - V_C,\ V_C - V_B)$, idéal $V_C = \frac{V_{CC} + V_B}2$.
+Entrée max = amplitude $/|A_v|$.\\
+Repos : $P_R = RI^2$, transistor $P\approx V_{CE}I_C$, alimentation $V_{CC}(I_{pont} + I_C)$.
+\end{prop}
+
+\begin{ex}[title={Bilan de puissance au repos (préparation, calcul ajouté)}]
+$R_C$ et $R_E$ : $1\text{ k}\times(6{,}8\text{ mA})^2 = 46{,}2$\,mW chacune. Transistor :
+$(8{,}2 - 6{,}8)\times6{,}8 = 9{,}5$\,mW. Pont : $15\times0{,}75 = 11{,}3$\,mW.\\
+Somme 113,3\,mW = alimentation $15\times(6{,}8 + 0{,}75)$.
+\end{ex}
+
+% =========================================================
+\section{Deux exercices du C08 (calculs ajoutés)}
+
+\begin{ex}[title={Alimentation stabilisée}]
+12\,V efficaces, 50\,Hz, simple alternance, $V_Z = 10$\,V, $I_{Z\min} = 5$\,mA, $I_L$ de 0 à
+50\,mA, $v_C > 14$\,V.
+\begin{enumerate}
+  \item Pic : $12\sqrt2 - 0{,}7 = 16{,}3$\,V.
+  \item $R = \frac{14 - 10}{5 + 50\text{ mA}} = 73\,\Omega$.
+  \item $I_{\max} = \frac{16{,}3 - 10}{73} = 87$\,mA ;
+        $C = \frac{I\,T}{\Delta U} = \frac{0{,}087\times0{,}02}{2{,}3}\approx750\,\mu$F.
+  \item $I_{Z\max}$ quand $I_L = 0$ : 87\,mA, $P_Z = 0{,}87$\,W.
+\end{enumerate}
+\end{ex}
+
+\begin{ex}[title={Diode en petits signaux}]
+$U_{E0} = 10$\,V, $u_{E1} = 0{,}1$\,V d'amplitude, $R_1 = 1\kO$, $n = 1$.\\
+DC : $I_0 = \frac{10 - 0{,}7}{1\text{ k}} = 9{,}3$\,mA. $r_D = \frac{26\text{ mV}}{9{,}3\text{ mA}} = 2{,}8\,\Omega$.\\
+AC : $u_{S1} = 0{,}1\cdot\frac{2{,}8}{1002{,}8} = 0{,}28$\,mV. Sortie : 0,7\,V $\pm$ 0,28\,mV.\\
+Valable car $U_{E0} - \hat U_{E1} > U_j$ : la diode conduit toujours.
+\end{ex}
+
+% =========================================================
+\section{Boîte à outils du midterm 1}
+
+\begin{thm}[title={À ressortir partout}]
+Tension : $U_1\frac{R_2}{R_1 + R_2}$ \hfill Courant : $I_1 = I\frac{R_2}{R_1 + R_2}$\\
+Millman : $V_X = \frac{\sum V_i/R_i + \sum I}{\sum1/R_i}$ \hfill $P = UI = \frac{U^2}R$\\
+Éteindre : source de tension $\to$ \textbf{fil}, de courant $\to$ \textbf{trou}.\\
+$i = C\frac{du}{dt}$ ; C en parallèle : $C_1 + C_2$ ; $U_{EFF} = \frac A{\sqrt2}$.
+\end{thm}
+
+\begin{prop}[title={Pont de base non négligeable : Thévenin}]
+Si $I_B$ n'est pas $\ll I_{pont}$ : $V_{TH} = V_{CC}\frac{R_2}{R_1 + R_2}$, $R_{TH} = R_1/\!/R_2$, puis
+$I_B = \frac{V_{TH} - U_j}{R_{TH} + \beta R_E}$ {\scriptsize (ajouté, hors slides)}.
+\end{prop}
+
+% =========================================================
+\section{À vérifier avant de rendre}
+
+\begin{atk}[title={Les pièges qui coûtent des points}]
+\begin{itemize}
+  \item Saut : \textbf{avant + saut}, pas le saut seul.
+  \item $\tau$ : résistance \textbf{vue par C}, pas la première venue.
+  \item Diode \textbf{bloquée} : $V_{OUT} = V_{IN}$ ou 0, pas $V_Z$.
+  \item Deux Zener en série : il faut dépasser la \textbf{somme}.
+  \item $V_C < 0$ ou $> V_{CC}$ : impossible, donc \textbf{saturé}.
+  \item Avec $R_E$ : ne pas oublier $\beta R_E$ dans la maille de base.
+  \item Gain \textbf{négatif} : la sortie est inversée.
+  \item La charge change le \textbf{gain}, pas la polarisation.
+  \item $g_m$ : mA / mV = A/V ; $g_m$ dépend de $I_C$ de \textbf{repos}.
+  \item V, mA, k$\Omega$ ensemble ; k$\Omega\times\mu$F = ms ; $f = 1/T$.
+\end{itemize}
+\end{atk}
+
+\end{multicols*}
+\end{document}

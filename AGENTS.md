@@ -270,6 +270,9 @@ screen: `http://localhost:8765/?screen=halloween#quiz/swent`.
   (midterm 2 preparation), `12b` (past midterm 2 papers, 2022 to 2025), `12c` (new exercises in that
   style) and `12d` (past midterm 1 papers). Circuits are SVGs drawn for the quizzes,
   `img/eNN-name.svg` (NN = the quiz file), with the course's symbols.
+- `elec/midterm1/cheatsheet_midterm1.tex` (C01 to C05) and `elec/midterm2/cheatsheet_midterm2.tex`
+  (C06 to C10) are the electronics cheat sheets, in French, one A4 sheet (two pages) each, with the
+  circuits drawn in `circuitikz`. Numbers that are not in the slides or past papers are labelled as such.
 - `elec/course.tex` is the electronics course, explained, in French, written from the commented
   slides (C00 to C10): one chapter per lecture in `elec/course/` (`00.tex` ... `10.tex`), the
   preparation session of midterm 2 (`11.tex`, screenshots `c11-PP.png`) and a general exam

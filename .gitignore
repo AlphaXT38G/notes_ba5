@@ -10,6 +10,7 @@
 course.pdf
 course2.pdf
 cheatsheet.pdf
+cheatsheet_midterm*.pdf
 # ...except the official exam formulary of modstoc, a PDF given by the professor (no .tex)
 !modstoc/cheatsheet.pdf
 python_raw_notes.pdf
