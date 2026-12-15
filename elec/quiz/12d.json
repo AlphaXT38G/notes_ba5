@@ -1,0 +1,186 @@
+{
+  "title": "Annales · Midterm 1 (2017, 2018 et 2025)",
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Dans ce circuit, lesquels de ces ensembles de résistances forment un **triangle** ?",
+      "options": ["R₁, R₂, R₃", "R₃, R₄, R₅", "R₁, R₃, R₄", "R₄, R₅, R₆"],
+      "answer": [0, 1],
+      "img": "img/e12d-25pont.svg",
+      "explanation": "Un triangle est une boucle de trois résistances : A-B-C et B-C-D. R₁, R₃, R₄ se rejoignent toutes en **B** : c'est une étoile. R₄, R₅, R₆ en D aussi (midterm 1 de 2025, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "On transforme le triangle R₁, R₂, R₃ en étoile. Que vaut la résistance de la branche reliée à **A**, en kΩ ?",
+      "answer": 6,
+      "tolerance": 0.05,
+      "unit": "kΩ",
+      "img": "img/e12d-25pont.svg",
+      "explanation": "Produit des deux résistances qui touchent A, divisé par la somme : 18 × 12/36 = **6 kΩ**. Les autres branches valent 3 kΩ (B) et 2 kΩ (C) (midterm 1 de 2025, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la résistance équivalente entre A et E, en kΩ ?",
+      "answer": 15,
+      "tolerance": 0.1,
+      "unit": "kΩ",
+      "img": "img/e12d-25pont.svg",
+      "explanation": "Après le passage en étoile (6, 3 et 2 kΩ) : (3 + 9) // (2 + 4) = 12 // 6 = 4 kΩ. Total : 6 + 4 + 5 = **15 kΩ** (midterm 1 de 2025, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "Que vaut la tension U_S ?",
+      "answer": 92,
+      "tolerance": 0.5,
+      "unit": "V",
+      "img": "img/e12d-25pont.svg",
+      "explanation": "Diviseur de courant entre 12 kΩ (côté B) et 6 kΩ (côté C) : I_R5 = 12 × 12/18 = 8 mA. U_S = R₅ × 8 mA + R₆ × 12 mA = 32 + 60 = **92 V** (midterm 1 de 2025, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "Que vaut la tension U_S à vide ?",
+      "answer": 20,
+      "tolerance": 0.1,
+      "unit": "V",
+      "img": "img/e12d-25thevenin.svg",
+      "explanation": "Superposition : I₁ donne R₁·I₁ = 10 V ; U₂ donne 9 × 2/3 = 6 V ; U₃ donne 12 × 1/3 = 4 V. Total **20 V**. À vide, tout I₁ revient par R₁ (midterm 1 de 2025, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la résistance de Thévenin entre A et B, en kΩ ?",
+      "answer": 2.67,
+      "tolerance": 0.03,
+      "unit": "kΩ",
+      "img": "img/e12d-25thevenin.svg",
+      "explanation": "Source de courant ouverte, sources de tension remplacées par des fils : R₁ + (R₂ // R₃) = 2 + 2/3 = **2,67 kΩ** (midterm 1 de 2025, ex. 2)."
+    },
+    {
+      "type": "scq",
+      "question": "Vers quoi tend u₂/u₁ quand ω tend vers **l'infini** ?",
+      "options": ["R₃/(R₂ + R₃)", "R₃/(R₁ + R₂ + R₃)", "0", "1"],
+      "answer": 0,
+      "img": "img/e12d-25bode.svg",
+      "explanation": "Le condensateur devient un fil et court-circuite R₁ : il reste le diviseur R₂, R₃, soit 1/4 (−12 dB). R₃/(R₁ + R₂ + R₃) = 1/40 est la limite en **continu** (midterm 1 de 2025, ex. 3)."
+    },
+    {
+      "type": "num",
+      "question": "Le numérateur de la fonction de transfert s'écrit 1 + jω·R₁·C_EQ. Quelle est la pulsation caractéristique correspondante, en rad/s ?",
+      "answer": 100,
+      "tolerance": 1,
+      "unit": "rad/s",
+      "img": "img/e12d-25bode.svg",
+      "explanation": "ω₁ = 1/(R₁·C_EQ) = 1/(18·10³ × 0,5556·10⁻⁶) = 1/0,01 = **100 rad/s** (midterm 1 de 2025, ex. 3)."
+    },
+    {
+      "type": "plot",
+      "question": "Le gain vaut −32 dB en basse fréquence et −12 dB en haute fréquence, avec un zéro à 100 rad/s et un pôle à 1000 rad/s. Trace le diagramme **asymptotique** du gain (en dB) en fonction de log₁₀(ω).",
+      "fn": "10*(abs(x-2)-abs(x-3)+1)-32",
+      "x": [0, 5],
+      "y": [-40, 0],
+      "img": "img/e12d-25bode.svg",
+      "explanation": "Plat à −32 dB, puis +20 dB/décade entre 10² et 10³, puis plat à −12 dB. Une seule décade sépare zéro et pôle : +20 dB, et −32 + 20 = −12, le compte est bon (midterm 1 de 2025, ex. 3)."
+    },
+    {
+      "type": "scq",
+      "question": "Quelle est l'allure de la **phase** de ce circuit quand ω augmente ?",
+      "options": [
+        "Elle part de 0, devient positive, puis revient à 0",
+        "Elle part de 0, devient négative, puis revient à 0",
+        "Elle passe de 0 à +90° et y reste",
+        "Elle passe de +90° à 0"
+      ],
+      "answer": 0,
+      "img": "img/e12d-25bode.svg",
+      "explanation": "Le zéro (100 rad/s) arrive **avant** le pôle (1000 rad/s) : la phase monte, puis le pôle annule sa contribution. Aux deux extrêmes, il ne reste que des résistances : 0° (midterm 1 de 2025, ex. 3)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la capacité équivalente vue par la source, en µF ? C₁ = C₂ = 100 µF, C₃ = C₅ = 150 µF, C₄ = 200 µF, C₆ = 100 µF.",
+      "answer": 200,
+      "tolerance": 1,
+      "unit": "µF",
+      "img": "img/e12d-18capa.svg",
+      "explanation": "C₃ // C₅ = 300 µF, C₄ // C₆ = 300 µF, les deux en série : 150 µF. C₁ et C₂ en série : 50 µF. Total : **200 µF**. Les condensateurs s'**ajoutent** en parallèle (midterm 1 de 2018, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "La source est une rampe de 5 V/s et la capacité équivalente vaut 200 µF. Quel courant fournit-elle, en mA ?",
+      "answer": 1,
+      "tolerance": 0.01,
+      "unit": "mA",
+      "img": "img/e12d-18capa.svg",
+      "explanation": "I = C·dv/dt = 200 µF × 5 V/s = **1 mA**, constant tant que la rampe dure. Dès que la tension ne varie plus, I = 0 (midterm 1 de 2018, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "Le courant total vaut 1 mA et la capacité équivalente 200 µF. Quel courant traverse C₄, en mA ? C₁ = C₂ = 100 µF, C₃ = C₅ = 150 µF, C₄ = 200 µF, C₆ = 100 µF.",
+      "answer": 0.5,
+      "tolerance": 0.005,
+      "unit": "mA",
+      "img": "img/e12d-18capa.svg",
+      "explanation": "La partie droite (150 µF) prend 150/200 du courant : 0,75 mA. Puis C₄ et C₆ se le partagent en **proportion des capacités** : 0,75 × 200/300 = **0,5 mA** (midterm 1 de 2018, ex. 1)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la résistance équivalente vue entre A et B, en kΩ ?",
+      "answer": 4,
+      "tolerance": 0.03,
+      "unit": "kΩ",
+      "img": "img/e12d-18thevenin.svg",
+      "explanation": "V₁ → fil, I₀ → ouvert. R₁ // R₂ = 3, plus R₃ = 6 kΩ ; en parallèle avec R₄ : 3 kΩ ; plus R₅ : **4 kΩ** (midterm 1 de 2018, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "Quelle est la tension de Thévenin entre A et B ?",
+      "answer": 4,
+      "tolerance": 0.03,
+      "unit": "V",
+      "img": "img/e12d-18thevenin.svg",
+      "explanation": "I₀ seule : 1 mA × [6 // 6] = 3 V. V₁ seule : 1 V. Total **4 V**. À vide, R₅ n'est parcourue par aucun courant (midterm 1 de 2018, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "A et B sont laissés ouverts et la tension entre eux vaut 4 V. Que vaut I_X, en mA (avec son signe) ?",
+      "answer": -0.333,
+      "tolerance": 0.01,
+      "unit": "mA",
+      "img": "img/e12d-18thevenin.svg",
+      "explanation": "Dans R₄ : 4 V/6 kΩ = 0,667 mA. Loi des nœuds : I_X + I₀ = 0,667, donc I_X = **−0,333 mA** : le courant va en réalité vers la gauche (midterm 1 de 2018, ex. 2)."
+    },
+    {
+      "type": "plot",
+      "question": "Trace le diagramme **asymptotique** du gain (en dB) de ce circuit en fonction de log₁₀(ω).",
+      "fn": "-10*(abs(x-4)-abs(x-5)+1)",
+      "x": [2, 7],
+      "y": [-30, 10],
+      "img": "img/e12d-18bode.svg",
+      "explanation": "Pôle à 1/((R₁ + R₂)·C) = 10⁴ rad/s, zéro à 1/(R₂·C) = 10⁵ rad/s. 0 dB, puis −20 dB/décade pendant une décade, puis palier à **−20 dB** (= R₂/(R₁ + R₂) = 1/10) (midterm 1 de 2018, ex. 3)."
+    },
+    {
+      "type": "num",
+      "question": "Attention au sens de V₂. Quelle est la tension de Thévenin entre A et B ?",
+      "answer": 6.67,
+      "tolerance": 0.05,
+      "unit": "V",
+      "img": "img/e12d-17thevenin.svg",
+      "explanation": "Millman : V_X = (10/2 − 20/3 + 50/6)/(1/2 + 1/3 + 1/6) = 6,667/1 = **6,67 V**. R₄ n'est parcourue par aucun courant à vide. Avec V₂ comptée positive, on trouverait 20 V (midterm 1 de 2017, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "Le nœud X est à 6,67 V et A est laissé ouvert. Quel courant descend dans R₂, en mA ?",
+      "answer": 8.89,
+      "tolerance": 0.06,
+      "unit": "mA",
+      "img": "img/e12d-17thevenin.svg",
+      "explanation": "Le bas de R₂ est à **−20 V** (V₂ est inversée) : I₂ = (6,67 + 20)/3 kΩ = **8,89 mA** (midterm 1 de 2017, ex. 2)."
+    },
+    {
+      "type": "num",
+      "question": "Un condensateur de 200 nF, vide au départ, est chargé par un courant constant de 1,667 mA. En combien de temps atteint-il 10 V, en ms ?",
+      "answer": 1.2,
+      "tolerance": 0.02,
+      "unit": "ms",
+      "explanation": "Courant constant ⇒ rampe : t = C·ΔV/I = 200 nF × 10/1,667 mA = **1,2 ms**. Pas d'exponentielle ici : il n'y a pas de résistance qui fasse baisser le courant (midterm 1 de 2017, ex. 1)."
+    }
+  ]
+}
