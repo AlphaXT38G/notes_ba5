@@ -12,20 +12,22 @@
 \(\det(A)=0 \iff A\) singular
 \end{thm}
 
-\section{IEEE 754 (float32)}
+\section{IEEE 754}
 
 \begin{center}
 \fontsize{5.5}{6.2}\selectfont\setlength{\tabcolsep}{1.5pt}
-\begin{tabular}{@{}lcccl@{}}
- & s & exponent & fraction & hex\\\hline
-\(+0\) & \texttt{0} & \texttt{00000000} & \texttt{00000000000000000000000} & \texttt{0x00000000}\\
-\(-0\) & \texttt{1} & \texttt{00000000} & \texttt{00000000000000000000000} & \texttt{0x80000000}\\
-max finite & \texttt{0} & \texttt{11111110} & \texttt{11111111111111111111111} & \texttt{0x7F7FFFFF}\\
-\(+\infty\) & \texttt{0} & \texttt{11111111} & \texttt{00000000000000000000000} & \texttt{0x7F800000}\\
-\(-\infty\) & \texttt{1} & \texttt{11111111} & \texttt{00000000000000000000000} & \texttt{0xFF800000}\\
-NaN & \texttt{0} & \texttt{11111111} & \texttt{10000000000000000000000} & \texttt{0x7FC00000}\\
+\begin{tabular}{@{}lccc@{}}
+ & s & exponent & fraction\\\hline
+\(+0\) & \texttt{0} & \texttt{00000000} & \texttt{00000000000000000000000}\\
+\(-0\) & \texttt{1} & \texttt{00000000} & \texttt{00000000000000000000000}\\
+max finite & \texttt{0} & \texttt{11111110} & \texttt{11111111111111111111111}\\
+\(+\infty\) & \texttt{0} & \texttt{11111111} & \texttt{00000000000000000000000}\\
+\(-\infty\) & \texttt{1} & \texttt{11111111} & \texttt{00000000000000000000000}\\
+NaN & \texttt{0} & \texttt{11111111} & \texttt{10000000000000000000000}\\
 \end{tabular}
 \end{center}
+
+\noindent{\textbf{Denormalized} \mbox{\(\pm\,2^{E}\cdot 0.\mathtt{xxxxxxxxxxx}\)}. Fill the gap around 0, but slow: up to 100--1000\(\times\).}
 
 \section{LU Factorization}
 
