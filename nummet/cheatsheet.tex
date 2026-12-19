@@ -12,11 +12,7 @@
 \(\det(A)=0 \iff A\) singular
 \end{thm}
 
-\begin{defn}[title=Errors,top=3pt,bottom=3pt]
-\textbf{Abs:} true \(-\) approx. \textbf{Relative:} \(\text{(abs. error)}/|\text{true}|\)
-\end{defn}
-
-\section{IEEE 754}
+\section{Lecture I - Floating Point Arithmetic}
 
 \begin{center}
 \fontsize{5.5}{6.2}\selectfont\setlength{\tabcolsep}{1.5pt}
@@ -32,6 +28,10 @@ NaN & \texttt{0} & \texttt{11111111} & \texttt{10000000000000000000000}\\
 \end{center}
 
 \noindent{\textbf{Denormalized} \mbox{\(\pm\,2^{E}\cdot 0.\mathtt{xxxxxxxxxxx}\)}. Fill the gap around 0, but slow: up to 100--1000\(\times\).}
+
+\begin{defn}[title=Errors,top=3pt,bottom=3pt]
+\textbf{Abs:} true \(-\) approx. \textbf{Relative:} \(\text{(abs. error)}/|\text{true}|\)
+\end{defn}
 
 \section{LU Factorization}
 
