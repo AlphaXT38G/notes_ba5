@@ -40,15 +40,18 @@ NaN & \texttt{0} & \texttt{11111111} & \texttt{10000000000000000000000}\\
 \(f(\alpha\vect{x}) = \alpha f(\vect{x})\ (\alpha\in\R)\) \hfill \emph{homogeneity}
 \end{defn}
 
-\section{LU Factorization}
+\begin{defn}[title=Cost and sparse matrices,top=2pt,bottom=2pt]
+Matrix--vector \(\mathcal{O}(n^2)\), matrix--matrix \(\mathcal{O}(n^3)\)\\
+Sparse: \(>99\%\) zeros $\rightarrow$ \(A^{-1}\) usually dense
+\end{defn}
+
+\subsection{LU Factorization}
 
 \begin{center}
-\includegraphics[width=0.6\linewidth]{images/lu.png}
+\includegraphics[width=\linewidth]{images/lu_pivot.png}
 \end{center}
-
-\begin{center}
-\includegraphics[width=0.8\linewidth]{images/lu_solve.png}
-\end{center}
+\vspace{-4pt}
+Factor \(\mathcal{O}(n^3)\) once, \(\mathcal{O}(n^2)\) per \(\vect{b}\). Never invert \(A\).
 
 \begin{defn}[title=Cholesky (SPD)]
 \(A=LL^T\): half the cost/storage of LU. \textbf{2\(\times\)2:}\\
