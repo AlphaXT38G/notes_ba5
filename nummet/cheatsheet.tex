@@ -81,12 +81,10 @@ approximates the backward error of a solver
 \(\operatorname{cond}(A) = \kappa(A) = \norm{A}\,\lVert A^{-1}\rVert\)
 \end{thm}
 
-\begin{prop}[title=Properties]
-\(1 \le \operatorname{cond}(A) \le \infty\)\\
-\(\operatorname{cond}(A)=\infty \iff A\) singular\\
-\(\operatorname{cond}(I)=1\)\\
-\(\operatorname{cond}(\gamma A)=\operatorname{cond}(A),\ \gamma\neq0\)\\
-\(\operatorname{cond}(QA)=\operatorname{cond}(A),\ Q\) rotation
+\begin{prop}[title=Properties of \(\kappa\),top=2pt,bottom=2pt]
+\(1\le\kappa(A)\le\infty\) \quad\(\kappa(I)=1\)\\
+\(\kappa=\infty\iff A\) singular\\
+\(\kappa(\gamma A)=\kappa(QA)=\kappa(A)\) (\(\gamma\neq0\), \(Q\) rotation)
 \end{prop}
 
 \begin{warn}[title=Not the determinant]
