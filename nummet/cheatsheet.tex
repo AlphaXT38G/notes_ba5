@@ -7,7 +7,7 @@
 
 \cheattitle{Numerical Methods}{}{BA5}
 
-\begin{thm}[title=Reminders,halign=center,top=3pt,bottom=3pt]
+\begin{thm}[title=Reminders,halign=center]
 \(\norm{A\vect{x}} \le \norm{A}\,\norm{\vect{x}} \qquad \norm{AB} \le \norm{A}\,\norm{B}\)\\
 \(\det(A)=0 \iff A\) singular \(\iff A\) not invertible
 \end{thm}
@@ -29,18 +29,18 @@ NaN & \texttt{0} & \texttt{11111111} & \texttt{10000000000000000000000}\\
 
 \noindent{\textbf{Denormalized} \mbox{\(\pm\,2^{E}\cdot 0.\mathtt{xxxxxxxxxxx}\)}. Fill the gap around 0, but slow: up to 100--1000\(\times\).}
 
-\begin{defn}[title=Errors,top=3pt,bottom=3pt]
+\begin{defn}[title=Errors]
 \textbf{Abs:} \(|\text{true}-\text{approx}|\). \textbf{Relative:} \(\text{(abs. error)}/|\text{true}|\)
 \end{defn}
 
 \section{Lecture 2 - Linear Systems I}
 
-\begin{defn}[title=\(f\) linear \(\iff\),top=2pt,bottom=2pt]
+\begin{defn}[title=\(f\) linear \(\iff\)]
 \(f(\vect{x}+\vect{y}) = f(\vect{x}) + f(\vect{y})\) \hfill \emph{additivity}\\
 \(f(\alpha\vect{x}) = \alpha f(\vect{x})\ (\alpha\in\R)\) \hfill \emph{homogeneity}
 \end{defn}
 
-\begin{defn}[title=Cost and sparse matrices,top=2pt,bottom=2pt]
+\begin{defn}[title=Cost and sparse matrices]
 Matrix--vector \(\mathcal{O}(n^2)\), matrix--matrix \(\mathcal{O}(n^3)\)\\
 Sparse: \(>99\%\) zeros $\rightarrow$ \(A^{-1}\) usually dense
 \end{defn}
@@ -52,7 +52,7 @@ Sparse: \(>99\%\) zeros $\rightarrow$ \(A^{-1}\) usually dense
 \end{center}
 Factor \(\mathcal{O}(n^3)\) once, \(\mathcal{O}(n^2)\) per \(\vect{b}\). Never invert \(A\).
 
-\begin{thm}[title={\(L_i\) += \(c\cdot L_j\) (\(i\neq j\)): \(c\) at \((i,j)\)},top=2pt,bottom=2pt]
+\begin{thm}[title={\(L_i\) += \(c\cdot L_j\) (\(i\neq j\)): \(c\) at \((i,j)\)}]
 \centering
 \(E=\begin{bmatrix}1&0\\ c&1\end{bmatrix}\qquad
 E^{-1}=\begin{bmatrix}1&0\\ -c&1\end{bmatrix}\)
@@ -64,13 +64,13 @@ E^{-1}=\begin{bmatrix}1&0\\ -c&1\end{bmatrix}\)
 
 \section{Lecture 3 - Linear Systems II}
 
-\begin{defn}[title={Forward / backward error (\(\vect{x}\) theoretical, \(\hat{\vect{x}}\) computed)},top=2pt,bottom=2pt]
+\begin{defn}[title={Forward / backward error (\(\vect{x}\) theoretical, \(\hat{\vect{x}}\) computed)}]
 \textbf{Forward} (output): \(\Delta\vect{x}=\hat{\vect{x}}-\vect{x}\)\\
 \textbf{Backward} (input): \(\Delta\vect{b}\) such that \(\hat{\vect{x}}=A^{-1}(\vect{b}+\Delta\vect{b})\)\\
 \(\Rightarrow\ \Delta\vect{b}\approx r(\hat{\vect{x}})=A\hat{\vect{x}}-\vect{b}\), the residual
 \end{defn}
 
-\begin{thm}[title=Condition number,halign=center,top=3pt,bottom=3pt]
+\begin{thm}[title=Condition number,halign=center]
 \(\displaystyle
 \underset{\text{\scriptsize rel.\ forward}}{\colorbox{greenColor!20}{\(\dfrac{\norm{\Delta\vect{x}}}{\norm{\vect{x}}}\)}}
 \le \underbrace{\lVert A^{-1}\rVert\,\norm{A}}_{=\,\kappa(A)}
@@ -78,24 +78,24 @@ E^{-1}=\begin{bmatrix}1&0\\ -c&1\end{bmatrix}\)
 \(\operatorname{cond}(A) = \kappa(A) = \norm{A}\,\lVert A^{-1}\rVert\)
 \end{thm}
 
-\begin{prop}[title=Properties of \(\kappa\),top=2pt,bottom=2pt]
+\begin{prop}[title=Properties of \(\kappa\)]
 \(1\le\kappa(A)\le\infty\) \quad\(\kappa(I)=1\)\\
 \(\kappa=\infty\iff A\) singular\\
 \(\kappa(\gamma A)=\kappa(QA)=\kappa(A)\) (\(\gamma\neq0\), \(Q\) rotation)
 \end{prop}
 
-\begin{warn}[title=Not the determinant,top=2pt,bottom=2pt]
+\begin{warn}[title=Not the determinant]
 \(A=\tfrac1{10}I\in\R^{1000\times1000}\): \(\det A=10^{-1000}\) (\(0\) in floating point), yet the system is trivial and \(\kappa(A)=1\).
 \end{warn}
 
-\begin{thm}[title=Implications (without proof{,} good solver{,} exact \(\vect{b}\)),halign=center,top=3pt,bottom=3pt]
+\begin{thm}[title=Implications (without proof{,} good solver{,} exact \(\vect{b}\)),halign=center]
 \(\displaystyle \frac{\norm{\Delta\vect{x}}}{\norm{\vect{x}}} \lesssim
 \operatorname{cond}(A)\,\operatorname{ulp}(1)\)\\[2pt]
 \end{thm}
 
 \section{Least Squares}
 
-\begin{thm}[title=Problem (\(A\in\R^{m\times n}{,}\ m>n\)),halign=center,top=3pt,bottom=3pt]
+\begin{thm}[title=Problem (\(A\in\R^{m\times n}{,}\ m>n\)),halign=center]
 \(\displaystyle \min_{\vect{x}\in\R^n} \norm{A\vect{x}-\vect{b}}_2^2\)\\[2pt]
 Normal equations: \(A^T\!A\,\vect{x} = A^T\vect{b}\)
 \end{thm}
