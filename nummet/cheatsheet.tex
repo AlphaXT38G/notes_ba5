@@ -86,14 +86,12 @@ E^{-1}=\begin{bmatrix}1&0\\ -c&1\end{bmatrix}\)
 \(A=\tfrac1{10}I\in\R^{1000\times1000}\): \(\det A=10^{-1000}\) (\(0\) in floating point), yet the system is trivial and \(\kappa(A)=1\).
 \end{warn}
 
-\begin{thm}[title=Implications (without proof{,} good solver{,} exact \(\vect{b}\)),halign=center]
+\begin{prop}[title=Implications (without proof{,} good solver{,} exact \(\vect{b}\)),halign=center]
 \(\displaystyle \frac{\norm{\Delta\vect{x}}}{\norm{\vect{x}}} \lesssim
 \operatorname{cond}(A)\,\operatorname{ulp}(1)\)\\[2pt]
-\end{thm}
+\end{prop}
 
-\section{Least Squares}
-
-\begin{thm}[title=Problem (\(A\in\R^{m\times n}{,}\ m>n\)),halign=center]
+\begin{thm}[title=Least Squares Problem,halign=center]
 \(\displaystyle \min_{\vect{x}\in\R^n} \norm{A\vect{x}-\vect{b}}_2^2\)\\[2pt]
 Normal equations: \(A^T\!A\,\vect{x} = A^T\vect{b}\)
 \end{thm}
