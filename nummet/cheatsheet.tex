@@ -14,8 +14,7 @@
 
 \section{Lecture I - Floating Point Arithmetic}
 
-\begin{center}
-\fontsize{5.5}{6.2}\selectfont\setlength{\tabcolsep}{1.5pt}
+{\centering\fontsize{6.5}{6.8}\selectfont\setlength{\tabcolsep}{1.5pt}
 \begin{tabular}{@{}lccc@{}}
  & s & exponent & fraction\\\hline
 \(+0\) & \texttt{0} & \texttt{00000000} & \texttt{00000000000000000000000}\\
@@ -24,8 +23,7 @@ max finite & \texttt{0} & \texttt{11111110} & \texttt{11111111111111111111111}\\
 \(+\infty\) & \texttt{0} & \texttt{11111111} & \texttt{00000000000000000000000}\\
 \(-\infty\) & \texttt{1} & \texttt{11111111} & \texttt{00000000000000000000000}\\
 NaN & \texttt{0} & \texttt{11111111} & \texttt{10000000000000000000000}\\
-\end{tabular}
-\end{center}
+\end{tabular}\par}\vspace{2pt}
 
 \noindent{\textbf{Denormalized} \mbox{\(\pm\,2^{E}\cdot 0.\mathtt{xxxxxxxxxxx}\)}. Fill the gap around 0, but slow: up to 100--1000\(\times\).}
 
