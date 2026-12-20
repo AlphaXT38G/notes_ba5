@@ -64,13 +64,10 @@ E^{-1}=\begin{bmatrix}1&0\\ -c&1\end{bmatrix}\)
 
 \section{Lecture 3 - Linear Systems II}
 
-\begin{center}
-\includegraphics[width=0.8\linewidth]{images/conditioning.png}
-\end{center}
-
-\begin{defn}[title=Residual,halign=center,top=2pt,bottom=2pt]
-\(r(\hat{\vect{x}})=A\hat{\vect{x}}-\vect{b}\)\\
-approximates the backward error of a solver
+\begin{defn}[title={Forward / backward error (\(\hat{\vect{x}}\) computed, \(\vect{x}=A^{-1}\vect{b}\))},top=2pt,bottom=2pt]
+\textbf{Forward} (output): \(\Delta\vect{x}=\hat{\vect{x}}-\vect{x}\)\\
+\textbf{Backward} (input): \(\Delta\vect{b}\) such that \(\hat{\vect{x}}=A^{-1}(\vect{b}+\Delta\vect{b})\)\\
+\(\Rightarrow\ \Delta\vect{b}=A\hat{\vect{x}}-\vect{b}=r(\hat{\vect{x}})\), the residual
 \end{defn}
 
 \begin{thm}[title=Condition number,halign=center,top=3pt,bottom=3pt]
