@@ -72,9 +72,9 @@ E^{-1}=\begin{bmatrix}1&0\\ -c&1\end{bmatrix}\)
 
 \begin{thm}[title=Condition number,halign=center,top=3pt,bottom=3pt]
 \(\displaystyle
-\colorbox{greenColor!20}{\(\dfrac{\norm{\Delta\vect{x}}}{\norm{\vect{x}}}\)}
+\underset{\text{\scriptsize rel.\ forward}}{\colorbox{greenColor!20}{\(\dfrac{\norm{\Delta\vect{x}}}{\norm{\vect{x}}}\)}}
 \le \underbrace{\lVert A^{-1}\rVert\,\norm{A}}_{=\,\kappa(A)}
-\colorbox{blueColor!20}{\(\dfrac{\norm{\Delta\vect{b}}}{\norm{\vect{b}}}\)}\)\\[2pt]
+\underset{\text{\scriptsize rel.\ backward}}{\colorbox{blueColor!20}{\(\dfrac{\norm{\Delta\vect{b}}}{\norm{\vect{b}}}\)}}\)\\[2pt]
 \(\operatorname{cond}(A) = \kappa(A) = \norm{A}\,\lVert A^{-1}\rVert\)
 \end{thm}
 
