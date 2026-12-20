@@ -53,6 +53,12 @@ Sparse: \(>99\%\) zeros $\rightarrow$ \(A^{-1}\) usually dense
 \vspace{-4pt}
 Factor \(\mathcal{O}(n^3)\) once, \(\mathcal{O}(n^2)\) per \(\vect{b}\). Never invert \(A\).
 
+\begin{defn}[title={\(L_i\) += \(c\cdot L_j\) (\(i\neq j\)): \(c\) at \((i,j)\)},top=2pt,bottom=2pt]
+\centering
+\(E=\begin{bmatrix}1&0&0\\ c&1&0\\ 0&0&1\end{bmatrix}\qquad
+E^{-1}=\begin{bmatrix}1&0&0\\ -c&1&0\\ 0&0&1\end{bmatrix}\)
+\end{defn}
+
 \begin{defn}[title=Cholesky (SPD)]
 \(A=LL^T\): half the cost/storage of LU. \textbf{2\(\times\)2:}\\
 \(L_{11}=\sqrt{A_{11}},\ L_{21}=A_{21}/L_{11},\ L_{22}=\sqrt{A_{22}-L_{21}^2}\)
