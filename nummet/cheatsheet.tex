@@ -84,9 +84,8 @@ E^{-1}=\begin{bmatrix}1&0\\ -c&1\end{bmatrix}\)
 \(\kappa(\gamma A)=\kappa(QA)=\kappa(A)\) (\(\gamma\neq0\), \(Q\) rotation)
 \end{prop}
 
-\begin{warn}[title=Not the determinant]
-A tiny determinant does not mean a hard system: a scaled identity has a
-determinant close to zero, yet it is trivial to solve and perfectly conditioned.
+\begin{warn}[title=Not the determinant,top=2pt,bottom=2pt]
+\(A=\tfrac1{10}I\in\R^{1000\times1000}\): \(\det A=10^{-1000}\) (\(0\) in floating point), yet the system is trivial and \(\kappa(A)=1\).
 \end{warn}
 
 \begin{thm}[title=Implications (without proof{,} good solver{,} exact \(\vect{b}\)),halign=center,top=3pt,bottom=3pt]
