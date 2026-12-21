@@ -9,7 +9,8 @@ LaTeX notes for the BA5 IN semester at EPFL, and nothing else: the subjects, the
 two small files describing the site. `notes-engine` compiles every subject to PDF and generates
 `dist/index.html`, an index page of all the PDFs. On every push to `main`, and every day at 04:00 UTC
 (so the "New" badges expire), the GitHub Pages workflow (`.github/workflows/pages.yml`) runs the
-build and publishes `dist/` at <https://alphaxt38g.github.io/notes_ba5/>.
+build and publishes `dist/` at <https://alphaxt38g.github.io/notes_ba5/>. A push compiles only the
+documents whose sources changed; the daily build compiles all of them.
 
 **The website itself (page, search, screens, LaTeX styles, build code) is the notes engine**, in its own
 repository, <https://github.com/AlphaXT38G/notes-engine> (its `AGENTS.md` explains it), shared by the notes of
