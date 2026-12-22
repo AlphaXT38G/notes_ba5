@@ -125,5 +125,10 @@ Tall \(A\): least squares directly.\\
 Very stable, even if \(A\) singular.
 \end{defn}
 
+\begin{defn}[title=Regularization]
+Improves the condition number, at the cost of bias.\\
+Ex: \textbf{Tikhonov:} \(\min_{\vect{x}} \norm{A\vect{x}-\vect{b}}_2^2+\)\colorbox{orangeColor!30}{\(\boldsymbol{\lambda}\,\boldsymbol{\lVert}\vect{x}\boldsymbol{\rVert_2^2}\)}
+\end{defn}
+
 \end{multicols*}
 \end{document}
