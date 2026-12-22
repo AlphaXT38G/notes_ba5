@@ -2522,4 +2522,31 @@ Python     & 78.58 & 71.90 & 2.80 \\
 \end{itemize}
 \end{propbox}
 
+\begin{defnbox}[title={Data centers and Power Usage Effectiveness (PUE)}]
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/week10_08.png}
+\end{center}
+A building full of machines (servers, storage, network). \textbf{Virtualization}: one physical
+server runs several virtual servers, which shares the hardware and \textbf{limits idle time}. But
+the machines emit heat and must always be powered: in 94 data centers, \textbf{IT equipment}
+$\approx 50\%$ of the energy, \textbf{cooling} $\approx 40\%$, power supply losses and other
+systems $\approx 10\%$.
+\[
+\text{PUE} \;=\; \frac{\text{total energy of the data center}}{\text{energy of the IT equipment}}
+\;\ge\; 1
+\qquad (\text{ideal: } 1)
+\]
+In 2020: $\approx 1.93$ for traditional centers, 1.18 to 1.25 for the ``hyperscale'' ones.
+\end{defnbox}
+
+\begin{exbox}[title={Exam-type computations}]
+\begin{itemize}
+  \item GreenDC consumes 8\,760 MWh per year, 50\% of it for the IT equipment:
+        $\text{PUE} = \dfrac{8760}{8760\times 0.5} = \mathbf{2}$. (0.5 is the ratio upside down:
+        a PUE is \textbf{never below 1}.)
+  \item Total 1\,500 kW, IT 1\,000 kW: $\text{PUE} = 1500/1000 = \mathbf{1.5}$: for each kW of
+        computation, 0.5 kW of overhead.
+\end{itemize}
+\end{exbox}
+
 \end{document}
