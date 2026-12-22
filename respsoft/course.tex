@@ -2865,4 +2865,26 @@ Same node (2 GPUs of 400 W, PUE 1.2, 381 g/kWh). Speed: 120 tokens per second (a
 \end{enumerate}
 \end{exbox}
 
+\begin{keybox}[title={Overall, and what to do}]
+\begin{center}
+\includegraphics[width=0.6\linewidth]{images/week11_02.png}
+\end{center}
+$C_{\text{ML}} = C_{\text{development}} + C_{\text{inference}}$ (\textbf{plus the embodied
+emissions}, next section). At Google, inference is around \textbf{60\%} of the energy (Patterson et
+al., 2022). ``It's important to measure not just how much energy is being used but \textbf{what you
+are getting in exchange}'' (Orland, 2024).
+\begin{enumerate}
+  \item \textbf{Is it worth it?} (weather forecast or health vs.\ funny images)
+  \item \textbf{Optimize training and inference}: type and size of the model, location, time\ldots
+  \item \textbf{Measure and monitor} during the whole life cycle.
+\end{enumerate}
+\end{keybox}
+
+\begin{goatbox}
+Teaching a goat a trick takes a lot of grass, and you never succeed on the first try: count all the
+tries. Then each time someone asks for the trick, the goat eats a little more; with a million
+visitors, the visitors cost more than the lessons. So: do you need this trick? If yes, take a small
+goat that knows only this trick, not a giant goat that knows everything.
+\end{goatbox}
+
 \end{document}
