@@ -3715,4 +3715,36 @@ prediction is always uncertain: better to \textbf{overestimate} a risk than to m
 \end{center}
 \end{exbox}
 
+\begin{keybox}[title={How the case studies are graded}]
+\begin{itemize}
+  \item \textbf{Benefit}: a positive effect \emph{on stakeholders} or their activities.
+  \item \textbf{Risk}: says \textbf{why} it belongs to this lens, on which \textbf{hypothesis} about
+        the implementation, and with which \textbf{impact on stakeholders}.
+  \item \textbf{Level}: justification consistent with the level (probability $\neq$ severity); result
+        read in the matrix.
+  \item \textbf{Mitigation}: \textbf{how} it addresses \emph{this} risk, and \textbf{how much}.
+\end{itemize}
+A risk may fit several lenses, others may not be covered: the process matters more than the result.
+\end{keybox}
+
+\begin{exbox}[title={Case study: an app against doom scrolling (privacy lens)}]
+\begin{itemize}
+  \item \textbf{Risk}: ``the app tracks personal phone usage: it has access to data the user might
+        prefer to keep private''.
+  \item \textbf{Probability high}: tracking is a \emph{feature} of the app. (``Low, because the app is
+        secured against attacks'' can also be argued, if the risk is a leak: it depends on the
+        \textbf{hypothesis}.) \textbf{Severity high}: behavioral data over time reveals habits and has
+        a commercial value. Result: \textbf{high}.
+  \item \textbf{Mitigation}: collect only the essential (by category of app, by slots of 10 minutes).
+        Level \textbf{mid}: these data still reveal habits.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+First write why the new gate is good. Then look at it five times: can it hurt a goat? is it worse
+for some goats? does it decide in place of the goats? does it tell secrets? does it damage the
+meadow? For each problem: how often, how bad? Fix the worst first, look again, and be ready to say
+``we do not build this gate''.
+\end{goatbox}
+
 \end{document}
