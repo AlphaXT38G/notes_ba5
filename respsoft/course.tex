@@ -2816,4 +2816,17 @@ Traps: 29.26 t (multiplied by the 2 GPUs although they are already in the GPU ti
 (result in kg, not in tonnes).
 \end{exbox}
 
+\begin{propbox}[title={A model is never trained only once}]
+Developing a model means choosing the type of model, the objective function, and tuning
+hyper-parameters: many trainings.
+\begin{itemize}
+  \item LISA: 123 parameter searches over about 6 months: from 0.018 t to 35.6 t CO$_2$e, i.e.\
+        \textbf{around 2\,000 times} one training.
+  \item BLOOM: from 24.7 t to 66.3 t ($\times 2.6$).
+\end{itemize}
+\textbf{Look at the full development phase}, and ask whether a small gain in accuracy is worth
+another training. A good reason to optimize further: the resulting model will consume less at each
+use. Techniques: \textbf{pruning}, \textbf{distillation}, \textbf{reuse} of existing models.
+\end{propbox}
+
 \end{document}
