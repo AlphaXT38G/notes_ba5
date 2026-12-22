@@ -1,0 +1,354 @@
+{
+  "title": "Fairness 2: machine learning and fairness metrics",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is an ML **model**, compared with an ML algorithm?",
+      "options": [
+        "The result of training: a function and its parameters",
+        "The process that looks for the best parameters in the data",
+        "The data used to find the parameters",
+        "The program that measures the performance"
+      ],
+      "answer": 0,
+      "explanation": "Algorithm = **process**; model = **result**, e.g. y = ax + b with values for a and b. The data feeds the process, the evaluation comes after."
+    },
+    {
+      "type": "scq",
+      "question": "We predict the **price** of a flat from examples with known prices. Which kind of ML?",
+      "options": [
+        "Supervised, regression",
+        "Supervised, classification",
+        "Unsupervised, clustering",
+        "Unsupervised, dimensionality reduction"
+      ],
+      "answer": 0,
+      "explanation": "Known y (labels) ⇒ supervised; y **continuous** ⇒ regression. Classification predicts categories; the unsupervised methods have no y."
+    },
+    {
+      "type": "scq",
+      "question": "What is **aggregation bias**?",
+      "options": [
+        "Groups with different patterns are merged into one model",
+        "The benchmark does not represent the target population",
+        "The model is used for something else than planned",
+        "Some people are missing from the training data"
+      ],
+      "answer": 0,
+      "explanation": "The others are *evaluation*, *deployment* and *representation* bias. Aggregation: the model fits no group well, or only the majority (Simpson's paradox)."
+    },
+    {
+      "type": "scq",
+      "question": "A shoplifting detector is tested on videos of **actors** who simulate theft. Which bias?",
+      "options": [
+        "Evaluation bias",
+        "Deployment bias",
+        "Aggregation bias",
+        "Pre-existing bias"
+      ],
+      "answer": 0,
+      "explanation": "The **benchmark** does not represent real situations. The use is the planned one (no deployment bias), no groups are merged."
+    },
+    {
+      "type": "scq",
+      "question": "A model designed to find friends with common interests is used to match jobseekers and employers. Which bias?",
+      "options": [
+        "Deployment bias",
+        "Evaluation bias",
+        "Measurement bias",
+        "Aggregation bias"
+      ],
+      "answer": 0,
+      "explanation": "The real use differs from the **intended** problem. The data and the benchmark may have been perfect for friendship."
+    },
+    {
+      "type": "order",
+      "question": "Order the ML life cycle",
+      "items": [
+        "Problem definition",
+        "Data collection",
+        "Data preparation",
+        "Model development",
+        "Evaluation",
+        "Deployment"
+      ],
+      "explanation": "Each stage involves choices that can create a bias: not all problems come from the data."
+    },
+    {
+      "type": "scq",
+      "question": "Among the people who are **actually negative**, which share is wrongly predicted positive?",
+      "options": [
+        "FPR = FP / (FP + TN)",
+        "FDR = FP / (FP + TP)",
+        "FNR = FN / (FN + TP)",
+        "FOR = FN / (FN + TN)"
+      ],
+      "answer": 0,
+      "explanation": "\"Among the actually negative\" ⇒ divide by FP + TN. FDR divides by the *predicted* positives; FNR and FOR count the false **negatives**."
+    },
+    {
+      "type": "num",
+      "question": "Group A: TP = 30, FN = 10, FP = 20, TN = 40. What is its **FDR**?",
+      "answer": 40,
+      "tolerance": 0.1,
+      "unit": "%",
+      "explanation": "FDR = FP / (TP + FP) = 20 / (30 + 20) = 20/50 = **40%**. FPR would be 20/(20+40) = 33%; PPV = 30/50 = 60% is the complement."
+    },
+    {
+      "type": "num",
+      "question": "Group A: TP = 30, FN = 10, FP = 20, TN = 40. What is its **acceptance rate** (positive predictions)?",
+      "answer": 50,
+      "tolerance": 0.1,
+      "unit": "%",
+      "explanation": "(TP + FP) / all = (30 + 20) / (30 + 10 + 20 + 40) = 50/100 = **50%**. (TP + FN)/all = 40% is the *base rate*; (TP + TN)/all = 70% is the accuracy."
+    },
+    {
+      "type": "num",
+      "question": "Group A has an acceptance rate of 50%, group B of 30%. What is the **disparate impact ratio** B / A?",
+      "answer": 0.6,
+      "tolerance": 0.01,
+      "explanation": "0.30 / 0.50 = **0.6**, far from 1: no demographic parity. The difference (0.2) is not the ratio, and 0.5/0.3 ≈ 1.67 is A / B."
+    },
+    {
+      "type": "scq",
+      "question": "Look at the picture (above the line = predicted positive, red = actually positive). What is the **FPR**?",
+      "options": [
+        "1/5",
+        "1/4",
+        "1/8",
+        "2/5"
+      ],
+      "answer": 0,
+      "img": "img/e08-threshold.svg",
+      "explanation": "Not red: 5 people, 1 is above the line: FPR = **1/5**. 1/4 = 1 wrong among the 4 predicted positive: the FDR. 1/8 divides by everybody. There is only one false positive, so not 2/5."
+    },
+    {
+      "type": "scq",
+      "question": "Which criterion did **ProPublica** use against COMPAS?",
+      "options": [
+        "Error rate balance: errors relative to the actual values",
+        "Predictive parity: errors relative to the predictions",
+        "Demographic parity: equal positive prediction rates",
+        "Individual fairness: similar people, similar decisions"
+      ],
+      "answer": 0,
+      "explanation": "FPR and FNR per group, the perspective of the **defendant**. NorthPointe answered with the errors relative to the *predicted* values, the perspective of the decision-maker."
+    },
+    {
+      "type": "flow",
+      "question": "Complete: which rates does each side compare?",
+      "nodes": {
+        "c": {
+          "text": "COMPAS",
+          "shape": "round"
+        },
+        "p": "ProPublica",
+        "n": "NorthPointe",
+        "p1": {
+          "blank": [
+            "actual",
+            "actual values",
+            "real",
+            "true"
+          ]
+        },
+        "n1": {
+          "blank": [
+            "predicted",
+            "predicted values",
+            "predictions"
+          ]
+        },
+        "p2": {
+          "blank": [
+            "defendant",
+            "the defendant"
+          ]
+        },
+        "n2": {
+          "blank": [
+            "decision-maker",
+            "decision maker",
+            "judge",
+            "the judge"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "c"
+        ],
+        [
+          "p",
+          "n"
+        ],
+        [
+          "p1",
+          "n1"
+        ],
+        [
+          "p2",
+          "n2"
+        ]
+      ],
+      "edges": [
+        [
+          "c",
+          "p"
+        ],
+        [
+          "c",
+          "n"
+        ],
+        [
+          "p",
+          "p1",
+          "errors relative to ... values"
+        ],
+        [
+          "n",
+          "n1",
+          "errors relative to ... values"
+        ],
+        [
+          "p1",
+          "p2",
+          "perspective of the"
+        ],
+        [
+          "n1",
+          "n2",
+          "perspective of the"
+        ]
+      ],
+      "explanation": "ProPublica: **actual** values, perspective of the **defendant**. NorthPointe: **predicted** values, perspective of the **decision-maker**. Both computations were right."
+    },
+    {
+      "type": "scq",
+      "question": "What does **demographic parity** require?",
+      "options": [
+        "The same rate of positive predictions in each group",
+        "The same false positive and false negative rates",
+        "The same accuracy in each group",
+        "The same number of people in each group"
+      ],
+      "answer": 0,
+      "explanation": "It looks at the **distribution** of outcomes, not at their correctness. Equal FPR and FNR = error rate balance; the third is equal accuracy; group size is not a criterion."
+    },
+    {
+      "type": "scq",
+      "question": "When can all group fairness criteria **not** hold at the same time?",
+      "options": [
+        "When base rates differ and the classifier is not perfect",
+        "When the model uses a sensitive attribute as an input",
+        "When the two groups have different sizes",
+        "When the training data is too small for one of the groups"
+      ],
+      "answer": 0,
+      "explanation": "Impossibility results (Chouldechova, 2017). Neither the use of a sensitive attribute nor the sizes are the reason. So we must **choose** a notion of fairness: a moral choice."
+    },
+    {
+      "type": "scq",
+      "question": "Why does **fairness through unawareness** often fail?",
+      "options": [
+        "Proxies still carry the sensitive information",
+        "The law forbids to delete attributes",
+        "It treats groups with different thresholds",
+        "It requires to retrain the model"
+      ],
+      "answer": 0,
+      "explanation": "Removing gender leaves the height or the first name. Different thresholds = *post-processing*. Deleting is not forbidden, and retraining is not the problem."
+    },
+    {
+      "type": "scq",
+      "question": "Different decision thresholds are set per group after training. Which approach?",
+      "options": [
+        "Post-processing",
+        "Pre-processing",
+        "In-processing",
+        "Causal analysis"
+      ],
+      "answer": 0,
+      "explanation": "It acts on the **outputs**. Issue: differential treatment. Pre-processing acts on the data, in-processing on the training."
+    },
+    {
+      "type": "mcq",
+      "question": "Which dilemmas appear when improving fairness?",
+      "options": [
+        "Leveling down",
+        "Fairness against transparency of the code",
+        "Fairness against accuracy",
+        "Fairness against the number of parameters",
+        "Fairness against privacy"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Making it worse for some to equalize; losing accuracy; needing **sensitive attributes** to measure fairness. The two others are not among the trade-offs."
+    },
+    {
+      "type": "scq",
+      "question": "Which criterion says \"**similar people should receive similar decisions**\"?",
+      "options": [
+        "Individual fairness",
+        "Intersectional fairness",
+        "Demographic parity",
+        "Causal fairness"
+      ],
+      "answer": 0,
+      "explanation": "Dwork et al. (2012); its difficulty is to define *similar*. Intersectional: combined groups. Demographic parity: equal positive rates per group. Causal: the pathways that lead to the outcome."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **datasheet for datasets**?",
+      "options": [
+        "A document on the content, collection and uses of a dataset",
+        "A summary of the performance of a model for each group of people",
+        "A list of the threats against a database",
+        "A table of the values of the stakeholders"
+      ],
+      "answer": 0,
+      "explanation": "Gebru et al. (2021). The performance of a model goes in a *model card*; threats in STRIDE; values in the value analysis."
+    },
+    {
+      "type": "scq",
+      "question": "What is the goal of **people behind the data**?",
+      "options": [
+        "Remember the human lives behind the numbers",
+        "Identify the participants of the study by their real name",
+        "Remove the outliers of the dataset",
+        "Compute the fairness of each participant"
+      ],
+      "answer": 0,
+      "explanation": "Empathy and storytelling: an outlier is a person, not a warning. Re-identifying people would be a privacy harm."
+    },
+    {
+      "type": "scq",
+      "question": "Admissions: groups X and Y have the same FPR and FNR, but X is admitted much more often. What explains it?",
+      "options": [
+        "The rate of actual positives is lower in Y",
+        "The model makes more errors for Y",
+        "Y is missing from the training data",
+        "The accuracy is too low for both groups"
+      ],
+      "answer": 0,
+      "explanation": "With equal error rates, a different acceptance rate comes from different **base rates**. The errors are equal by hypothesis. And the labels may contain a **pre-existing bias** (Fairness 1): the result is not automatically fair."
+    },
+    {
+      "type": "plot",
+      "question": "Actual positives are a share **x** of a group; the model has FNR = 0.2 and FPR = 0.1. Draw the acceptance rate **y = 0.8x + 0.1(1 − x)**",
+      "fn": "0.8*x+0.1*(1-x)",
+      "x": [
+        0,
+        1
+      ],
+      "y": [
+        0,
+        1
+      ],
+      "explanation": "Accepted = true positives (0.8x) + false positives (0.1(1−x)) = 0.1 + 0.7x: from 0.1 to 0.8. Same error rates, different base rates ⇒ different acceptance rates: this is why the criteria conflict."
+    }
+  ]
+}

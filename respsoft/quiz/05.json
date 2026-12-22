@@ -1,0 +1,339 @@
+{
+  "title": "Safety 2: macro impacts, disinformation, systems",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What are the **micro, meso and macro** levels?",
+      "options": [
+        "Individuals; groups; societies and the planet",
+        "Effects at short, at medium and at long term",
+        "Low, moderate and high severity",
+        "The user, the developer and the company they work for"
+      ],
+      "answer": 0,
+      "explanation": "Safety 2: the levels say **at which scale of the social world** the impact is observed. Time, severity and roles are other dimensions."
+    },
+    {
+      "type": "mcq",
+      "question": "What turns an effect into a **macro** effect?",
+      "options": [
+        "Usage by many people",
+        "A serious bug in the code",
+        "Usage in many places",
+        "Usage a lot, or all the time",
+        "Usage for a long time"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Many people, many places, all the time, for long. A bug can hurt one person badly and stay micro; macro harms often come without any bug."
+    },
+    {
+      "type": "scq",
+      "question": "A friend sincerely tells you that carrots give night vision. What is it?",
+      "options": [
+        "Misinformation",
+        "Disinformation",
+        "Malinformation",
+        "Fake news"
+      ],
+      "answer": 0,
+      "explanation": "False, **without** intent to deceive. Disinformation needs the intent, malinformation is true, and fake news imitates the style of news."
+    },
+    {
+      "type": "scq",
+      "question": "Someone publishes the authentic medical file of a candidate to make them lose. What is it?",
+      "options": [
+        "Malinformation",
+        "Disinformation",
+        "Misinformation",
+        "Fake news"
+      ],
+      "answer": 0,
+      "explanation": "The content is **true** and used to harm. The three others are all false information."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the decision tree",
+      "nodes": {
+        "q": {
+          "text": "Is it false?",
+          "shape": "diamond"
+        },
+        "q1": {
+          "text": "Intent to deceive?",
+          "shape": "diamond"
+        },
+        "q2": {
+          "text": "Intent to harm?",
+          "shape": "diamond"
+        },
+        "d": {
+          "blank": [
+            "disinformation"
+          ]
+        },
+        "m": {
+          "blank": [
+            "misinformation"
+          ]
+        },
+        "l": {
+          "blank": [
+            "malinformation"
+          ]
+        },
+        "i": "Information"
+      },
+      "rows": [
+        [
+          "q"
+        ],
+        [
+          "q1",
+          "q2"
+        ],
+        [
+          "d",
+          "m",
+          "l",
+          "i"
+        ]
+      ],
+      "edges": [
+        [
+          "q",
+          "q1",
+          "yes"
+        ],
+        [
+          "q",
+          "q2",
+          "no"
+        ],
+        [
+          "q1",
+          "d",
+          "yes"
+        ],
+        [
+          "q1",
+          "m",
+          "no"
+        ],
+        [
+          "q2",
+          "l",
+          "yes"
+        ],
+        [
+          "q2",
+          "i",
+          "no"
+        ]
+      ],
+      "explanation": "False + intent = **dis**information; false without intent = **mis**information; true + intent to harm = **mal**information."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **illusory truth effect**?",
+      "options": [
+        "Repetition makes a claim more believable",
+        "A corrected claim keeps influencing our reasoning",
+        "We overestimate how many people share our belief",
+        "We trust a claim because of who says it"
+      ],
+      "answer": 0,
+      "explanation": "The others are the *continued influence effect*, the *false-consensus effect* and *source cues*. Repetition gives familiarity, and less effort to process."
+    },
+    {
+      "type": "scq",
+      "question": "You read that crop circles are made by people. Weeks later you still find the alien story plausible. Which effect?",
+      "options": [
+        "Continued influence effect",
+        "Illusory truth effect",
+        "The false-consensus effect",
+        "Groupthink"
+      ],
+      "answer": 0,
+      "explanation": "The false information survives its **correction**. Illusory truth comes from repetition, false consensus is about what others think, groupthink about a team that avoids disagreement."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **socio-affective** drivers of false beliefs?",
+      "options": [
+        "Source cues",
+        "Intuitive thinking",
+        "Emotions",
+        "Illusory truth effect",
+        "Worldview"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Ecker et al. (2022): the last two are **cognitive** drivers (System 1, mental shortcuts, repetition)."
+    },
+    {
+      "type": "order",
+      "question": "Order the supply chain of false information",
+      "items": [
+        "Creation",
+        "Publication",
+        "Propagation"
+      ],
+      "explanation": "Content is **created** (content farms, generative AI), **published** (users, fake accounts, bots), then **propagated** (resharing, recommender systems)."
+    },
+    {
+      "type": "scq",
+      "question": "Which actor or tool acts mainly at the **propagation** step?",
+      "options": [
+        "A recommender system optimizing engagement",
+        "A content farm paid by advertising revenue",
+        "A tool that generates deepfakes",
+        "A troll who writes an invented story"
+      ],
+      "answer": 0,
+      "explanation": "It selects and amplifies what we see, with a popularity bias. Content farms, deepfake tools and the author of the story **create** the content."
+    },
+    {
+      "type": "scq",
+      "question": "What does **Longevity** mean in the edge cases strategy?",
+      "options": [
+        "What if the product is used for decades?",
+        "What if a huge number of people use it?",
+        "What if people from other cultures use it?",
+        "What if the user enters an extreme value?"
+      ],
+      "answer": 0,
+      "explanation": "Longevity = **time**; mass adoption = **scale**; global reach = **differences**. The extreme value is the original meaning in software testing, which the strategy \"hijacks\"."
+    },
+    {
+      "type": "scq",
+      "question": "A video app is launched where the network is slow and people read from right to left. Which edge case?",
+      "options": [
+        "Global Reach",
+        "Mass Adoption",
+        "Longevity",
+        "Denial of service"
+      ],
+      "answer": 0,
+      "explanation": "Structural and human **differences** between places. The number of users and the duration play no role, and a denial of service is an attack."
+    },
+    {
+      "type": "scq",
+      "question": "In the Ethics Canvas, where does the **teachers' union** go?",
+      "options": [
+        "Block 2: groups affected",
+        "Block 1: individuals affected",
+        "Block 4: relations",
+        "Block 6: group conflicts"
+      ],
+      "answer": 0,
+      "explanation": "An **organised group** (meso). *Teachers* as a type of individuals would go in block 1. Blocks 4 and 6 contain **impacts**, not stakeholders."
+    },
+    {
+      "type": "order",
+      "question": "Order the three stages of the Ethics Canvas",
+      "items": [
+        "Identify the stakeholders",
+        "Identify the ethical impacts",
+        "Find remedial actions"
+      ],
+      "explanation": "Blocks 1-2, then 3-8, then 9. We cannot find the impacts before knowing who is affected."
+    },
+    {
+      "type": "scq",
+      "question": "On a causal loop diagram, what does an arrow **A → B marked +** mean?",
+      "options": [
+        "A and B move in the same direction",
+        "A always increases when time passes",
+        "A has a good effect on B",
+        "A is added to B"
+      ],
+      "answer": 0,
+      "explanation": "A up ⇒ B up **and** A down ⇒ B down. The sign gives neither a value judgment nor a direction of A, nor a sum."
+    },
+    {
+      "type": "num",
+      "question": "How many **−** links does the loop of the picture contain?",
+      "answer": 2,
+      "img": "img/e05-loop.svg",
+      "explanation": "Detection → human skills (−) and human skills → fake news (−): **2**. An even number: the loop is **reinforcing**."
+    },
+    {
+      "type": "scq",
+      "question": "What is the behaviour of a loop with **three** − links?",
+      "options": [
+        "Balancing: it reaches a plateau",
+        "Reinforcing: it grows or collapses",
+        "Reinforcing: it always grows",
+        "Unpredictable: it depends on the delays"
+      ],
+      "answer": 0,
+      "explanation": "Odd number of − ⇒ **balancing**. An even number (0, 2…) is reinforcing, and then the direction depends on the first change. Delays slow a loop down, they do not change its type."
+    },
+    {
+      "type": "plot",
+      "question": "A quantity x is caught in a pure **reinforcing** loop and follows **y = 2^x**. Draw it",
+      "fn": "2^x",
+      "x": [
+        0,
+        4
+      ],
+      "y": [
+        0,
+        16
+      ],
+      "explanation": "Growth that feeds itself: 1, 2, 4, 8, 16. The increase gets larger at each step, unlike a straight line. (Function chosen for the exercise.)"
+    },
+    {
+      "type": "plot",
+      "question": "With a **balancing** loop, the quantity follows **y = 10·(1 − e^(−x))**. Draw it",
+      "fn": "10*(1-exp(-x))",
+      "x": [
+        0,
+        6
+      ],
+      "y": [
+        0,
+        12
+      ],
+      "explanation": "It rises fast, then reaches a **plateau** at 10: the loop brings the system to an equilibrium. At x = 1, y ≈ 6.3. (Function chosen for the exercise.)"
+    },
+    {
+      "type": "scq",
+      "question": "Predictive policing sends more patrols to zone A, where more crimes are then **observed**, which sends more patrols. What happens?",
+      "options": [
+        "A reinforcing loop leads to over-policing of A",
+        "A balancing loop reduces the crime in A",
+        "A balancing loop spreads the patrols evenly",
+        "A reinforcing loop proves that A is more dangerous"
+      ],
+      "answer": 0,
+      "explanation": "All links are + (0 minus, even): reinforcing. The data measures *observed* crime, not true crime, so it proves nothing about A, and nothing brings the system back to equilibrium."
+    },
+    {
+      "type": "scq",
+      "question": "An app that recommends videos leads, after years and for millions of people, to a more polarized society. It works as designed. How do we describe the harm?",
+      "options": [
+        "Intended use, macro level, social detriment",
+        "Misuse, macro level, liberty loss",
+        "Malfunction, meso level, social detriment",
+        "Abuse, micro level, manipulation"
+      ],
+      "answer": 0,
+      "explanation": "Combines two notions of Safety 1 (scenario, taxonomy of harms) with the level of Safety 2. No defect, no attacker, no unsupported use: **intended use**. Society as a whole: **macro**. Polarization: **social detriment**."
+    },
+    {
+      "type": "tf",
+      "question": "An app without any bug, used exactly as planned, can still cause harm at the scale of society.",
+      "answer": true,
+      "explanation": "**Intended use** at the macro level: many people, everywhere, all the time, for years. And one engineer alone cannot solve it (the \"problem of one person\"): it takes stakeholders of all levels and social sciences."
+    }
+  ]
+}

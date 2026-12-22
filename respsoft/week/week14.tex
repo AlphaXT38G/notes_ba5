@@ -1,0 +1,511 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Responsible Software}}
+\fancyhead[C]{\small Empowerment 2: Transparency and Anthropomorphism}
+\fancyhead[R]{\small Week 14 --- 07/12-13/12/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+% separator
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% Boxes are kept whole (unbreakable): inside multicols, a box split by tcolorbox
+% leaves an empty column behind it.
+
+% DEFINITION - blue
+\newtcolorbox{definition}{
+enhanced,
+unbreakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+% IMPORTANT - pink
+\newtcolorbox{important}{
+enhanced,
+unbreakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+% FORMULAS - green
+\newtcolorbox{formula}{
+enhanced,
+unbreakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries
+}
+
+% WARNING - orange
+\newtcolorbox{warning}{
+enhanced,
+unbreakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+% EXAMPLE - purple
+\newtcolorbox{example}{
+enhanced,
+unbreakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+% SUMMARY - orange
+\newtcolorbox{summary}{
+enhanced,
+unbreakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+
+% GOAT - brown: the idea told as simply as possible
+\definecolor{Goat}{HTML}{F7EEDF}
+\definecolor{GoatTitle}{HTML}{8A5A1F}
+\newtcolorbox{goat}{
+enhanced,
+unbreakable,
+colback=Goat,
+colframe=GoatTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Explained to a goat},
+fonttitle=\bfseries
+}
+
+
+
+%=========================================================
+% FIGURE BOX
+%=========================================================
+
+\newtcolorbox{figurebox}{
+enhanced,
+colback=white,
+colframe=gray,
+boxrule=0.5pt,
+arc=0mm,
+center
+}
+
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+%\footnotesize   --> To reduce the size of the text
+
+\thispagestyle{fancy}
+
+
+
+\begin{multicols}{2}
+
+
+%=========================================================
+\section{Software and Transparency}
+
+
+\begin{definition}
+
+\textbf{TRANSPARENCY} (Tu, 2014): the degree to which \textbf{stakeholders can answer their
+questions} with the information they obtain about a system. It must be \textbf{accessible},
+\textbf{understandable}, \textbf{relevant}.
+
+\end{definition}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week14_01.png}
+
+\end{center}
+
+
+\begin{formula}
+
+\textbf{Five ways}
+
+\begin{enumerate}
+
+\item \textbf{Documentation} (design, user)
+
+\item \textbf{Transparency reports} (DSA: policies, statement of reasons, appeal)
+
+\item \textbf{Audits} (code, or input/output: ProPublica)
+
+\item \textbf{Open source}
+
+\item \textbf{Open data}: \textbf{FAIR}
+
+\end{enumerate}
+
+\end{formula}
+
+
+\begin{definition}
+
+\textbf{F}indable: identifier, metadata. \textbf{A}ccessible: protocol, authentication.
+\textbf{I}nteroperable: formats. \textbf{R}eusable: licence, provenance, \textbf{datasheet}.
+
+\end{definition}
+
+
+\begin{warning}
+
+\textbf{Not an ethical principle in itself}: a condition that \textbf{enables} (safety, fairness
+through audits) or \textbf{impairs} (privacy, security: bad actors).
+
+\end{warning}
+
+
+\begin{example}
+
+Unreadable 20-minute privacy policy: not accessible, not understandable, not relevant.
+``Transparency on COMPAS = access to what?'' \textbf{It depends} on the stakeholder.
+
+\end{example}
+
+
+\begin{goat}
+
+The goat locked out wants the reason, not the plan of the lock. And the wolf reads too.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Transparency and Machine Learning}
+
+
+\begin{definition}
+
+\textbf{OPEN WEIGHTS}: only the parameters; we can \textbf{use} the model (gpt-oss-120b).
+
+\textbf{OPEN SOURCE}: + training code + data (or its composition); we can \textbf{reproduce and
+modify} it (Apertus-70B). A \textbf{licence} sets the uses.
+
+\end{definition}
+
+
+\begin{warning}
+
+To modify a model, \textbf{retrain} it; editing the weights by hand breaks it. And \textbf{open
+$\neq$ understandable}.
+
+\end{warning}
+
+
+\begin{definition}
+
+\textbf{WHITE-BOX}: understandable by itself (logistic regression, small tree).
+\textbf{BLACK-BOX}: complex, very large (deep learning) or \textbf{proprietary}.
+
+\textbf{INTERPRETABILITY}: possibility for humans to \textbf{make sense of a model} (how it
+works, why this result). \textbf{Explainability}: generating readable explanations.
+
+\end{definition}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week14_03.png}
+
+\end{center}
+
+
+\begin{formula}
+
+\begin{itemize}
+
+\item \textbf{By design} (white-box) vs. \textbf{post-hoc} (other software, after training).
+
+\item Post-hoc: \textbf{model-specific} or \textbf{model-agnostic} (SHAP: input/output).
+
+\item \textbf{Global}: how it works. \textbf{Local}: why \emph{this} result.
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{warning}
+
+\textbf{Post-hoc}: misleading, not guaranteed faithful, methods disagree. \textbf{High stakes
+$\Rightarrow$ by design}.
+
+\end{warning}
+
+
+\begin{example}
+
+SHAP plot of \textbf{one} customer = \textbf{local} explanation. A wolf/dog classifier that
+looks at the \textbf{snow}: interpretability is needed to debug.
+
+\end{example}
+
+
+\begin{goat}
+
+A see-through machine shows the marble; a closed box needs a second goat to guess.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Anthropomorphism}
+
+
+\begin{definition}
+
+\textbf{ANTHROPOMORPHISM}: natural tendency to attribute \textbf{human traits} (cognitive,
+affective, social) to \textbf{anything} non-human.
+
+\textbf{ELIZA EFFECT}: the same for a program with a \textbf{conversational interface},
+\textbf{even when we know} it is a program (Weizenbaum's ELIZA, 1966).
+
+\end{definition}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week14_04.png}
+
+\end{center}
+
+
+\begin{formula}
+
+\textbf{Cues}: physical (shape), visual (avatar), verbal (``I feel'', emojis, voice).
+
+\textbf{Effects}: likeability, trust, engagement, compliance, \textbf{emotional attachment}
+(illusion of reciprocal care: Tamagotchi, Duolingo).
+
+\end{formula}
+
+
+\begin{warning}
+
+\textbf{Double-edged}: useful in health and education; but manipulation, persuasion, dependence.
+\textbf{AI Act}: art. 5 (manipulation forbidden), art. 50 (tell users it is an AI). Knowing may
+not be enough.
+
+\end{warning}
+
+
+\begin{goat}
+
+Eyes on a bucket: we greet it. A bucket that answers: we tell it our secrets.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Session: Strategies Reviewed}
+
+
+\begin{formula}
+
+\begin{itemize}
+
+\item \textbf{Bad actors}: \textbf{intention}, motivation \textbf{category}, chain action
+$\rightarrow$ impact.
+
+\item \textbf{Datasheets} (MS-Celeb-1M): safety (surveillance), fairness (not representative),
+privacy (biometrics), empowerment (no consent).
+
+\item \textbf{Ethical speculation}: one character, issues by lens, happy ending made by
+\textbf{engineers and citizens}, not only by a law.
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{goat}
+
+Who would do it on purpose, whose picture is it, and how could the story end well?
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Weekly Summary}
+
+
+\begin{summary}
+
+\begin{itemize}
+
+\item Transparency: accessible, understandable, relevant, for \emph{each} stakeholder; 5 ways;
+FAIR.
+
+\item Open weights (use) vs. open source (modify).
+
+\item White-box / black-box; by design / post-hoc; global / local.
+
+\item ELIZA effect, cues, AI Act art. 5 and 50.
+
+\end{itemize}
+
+\end{summary}
+
+
+\end{multicols}
+
+
+\end{document}

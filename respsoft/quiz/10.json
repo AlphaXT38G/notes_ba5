@@ -1,0 +1,302 @@
+{
+  "title": "Sustainability 1: carbon footprint and energy",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is the definition of **strong sustainability**?",
+      "options": [
+        "Economy is nested in society, which is nested in the environment",
+        "Economy, society and environment can compensate each other",
+        "Growth must be strong enough to pay for the repairs",
+        "A product must last as long as possible"
+      ],
+      "answer": 0,
+      "explanation": "Sustainability 1: the environment contains the rest and **cannot be replaced**. Dimensions that compensate each other = *weak* sustainability. A long life is *technical* sustainability (time)."
+    },
+    {
+      "type": "scq",
+      "question": "An app helps farmers use less water. Which narrative is it?",
+      "options": [
+        "Green by software",
+        "Green in software",
+        "Weak sustainability",
+        "The rebound effect"
+      ],
+      "answer": 0,
+      "explanation": "The software helps **another** system: green *by* software. Green *in* software reduces the impact of the software itself."
+    },
+    {
+      "type": "tf",
+      "question": "The carbon footprint covers all the environmental impacts of software.",
+      "answer": false,
+      "explanation": "Climate change is only **one** of the nine planetary boundaries. Software also affects water, resources, land… The footprint in CO₂e says nothing about them."
+    },
+    {
+      "type": "order",
+      "question": "Order the phases of the simplified life cycle of software",
+      "items": [
+        "Development",
+        "Usage",
+        "End-of-life"
+      ],
+      "explanation": "Naumann et al. (2011). Testing and distribution are steps **inside** development; maintenance is inside usage. Each phase consumes resources and produces waste."
+    },
+    {
+      "type": "scq",
+      "question": "What does the **GWP** of a gas measure?",
+      "options": [
+        "Its warming, compared with the same mass of CO₂",
+        "The number of years it stays in the atmosphere once emitted",
+        "The share of this gas in worldwide emissions",
+        "The CO₂ emitted to produce one kWh"
+      ],
+      "answer": 0,
+      "explanation": "Global Warming Potential. The lifetime influences the GWP but is not the GWP; the last option is the *carbon intensity* of electricity."
+    },
+    {
+      "type": "num",
+      "question": "What is the CO₂ equivalent of **3 t** of fossil methane (GWP-100 = 30)?",
+      "answer": 90,
+      "unit": "t CO₂e",
+      "explanation": "mass × GWP = 3 × 30 = **90 t CO₂e**. Dividing (0.1) or adding (33) are the classic slips."
+    },
+    {
+      "type": "scq",
+      "question": "A plant emits, per kWh, 200 g of CO₂ and 5 g of fossil methane (GWP 30). What is its carbon intensity?",
+      "options": [
+        "350 g CO₂e/kWh",
+        "205 g CO₂e/kWh",
+        "6 150 g CO₂e/kWh",
+        "150 g CO₂e/kWh"
+      ],
+      "answer": 0,
+      "explanation": "200 × 1 + 5 × 30 = 200 + 150 = **350**. 205 adds the masses without the GWP; 6 150 applies the GWP to both gases; 150 forgets the CO₂."
+    },
+    {
+      "type": "plot",
+      "question": "Draw the CO₂ equivalent **y** (t) of **x** tonnes of fossil methane (GWP-100 = 30)",
+      "fn": "30*x",
+      "x": [
+        0,
+        10
+      ],
+      "y": [
+        0,
+        300
+      ],
+      "explanation": "y = 30x: a straight line through the origin, 300 t CO₂e for 10 t. The GWP is a constant factor, so the relation is linear."
+    },
+    {
+      "type": "num",
+      "question": "A program consumes 50 kWh in a region at 400 g CO₂e/kWh. What is its footprint in **kg**?",
+      "answer": 20,
+      "unit": "kg CO₂e",
+      "explanation": "50 × 400 = 20 000 g = **20 kg CO₂e**. Forgetting the conversion gives 20 000; dividing 400 by 50 gives 8."
+    },
+    {
+      "type": "mcq",
+      "question": "Which actions reduce the **carbon intensity** of the electricity used by a nightly computation?",
+      "options": [
+        "Run it in a region with low-carbon electricity",
+        "Rewrite it in a compiled language",
+        "Run it at the hour when the mix is the cleanest",
+        "Remove the useless loops"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Intensity depends on **where and when**. The two others are useful, but they reduce **how much** electricity is consumed, not its intensity."
+    },
+    {
+      "type": "scq",
+      "question": "A company rents servers from a cloud provider to run its website. In which scope are the emissions of these servers, **for the company**?",
+      "options": [
+        "Scope 3",
+        "Scope 2",
+        "Scope 1",
+        "None, they belong to the provider"
+      ],
+      "answer": 0,
+      "explanation": "The machines belong to someone else: value chain, **scope 3**. If the company owned the servers, their electricity would be scope 2. Scope 1: sources it owns. The provider also counts them, in its own scopes."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the GHG Protocol for a company",
+      "nodes": {
+        "c": {
+          "text": "Company",
+          "shape": "round"
+        },
+        "v": "Fuel of its own cars",
+        "e": "Electricity of its own offices",
+        "u": "Users' phones running its app",
+        "s1": {
+          "blank": [
+            "1",
+            "scope 1"
+          ]
+        },
+        "s2": {
+          "blank": [
+            "2",
+            "scope 2"
+          ]
+        },
+        "s3": {
+          "blank": [
+            "3",
+            "scope 3"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "c"
+        ],
+        [
+          "v",
+          "e",
+          "u"
+        ],
+        [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      ],
+      "edges": [
+        [
+          "c",
+          "v"
+        ],
+        [
+          "c",
+          "e"
+        ],
+        [
+          "c",
+          "u"
+        ],
+        [
+          "v",
+          "s1",
+          "scope"
+        ],
+        [
+          "e",
+          "s2",
+          "scope"
+        ],
+        [
+          "u",
+          "s3",
+          "scope"
+        ]
+      ],
+      "explanation": "Scope **1**: owned sources. Scope **2**: energy bought. Scope **3**: everything else in the value chain, suppliers and users."
+    },
+    {
+      "type": "num",
+      "question": "A data center consumes 6 000 MWh, 4 000 MWh of which go to the IT equipment. What is its **PUE**?",
+      "answer": 1.5,
+      "tolerance": 0.01,
+      "explanation": "PUE = total / IT = 6000 / 4000 = **1.5**: each kWh of computation needs 0.5 kWh more. The inverse (0.67) is impossible: a PUE is never below 1."
+    },
+    {
+      "type": "plot",
+      "question": "The IT equipment consumes 1 GWh. Draw the **PUE** as a function of the energy **x** (GWh) used by everything else (cooling, losses…)",
+      "fn": "1+x",
+      "x": [
+        0,
+        2
+      ],
+      "y": [
+        0,
+        3
+      ],
+      "explanation": "PUE = total / IT = (1 + x) / 1 = 1 + x. It starts at **1**, the ideal (nothing but computation), never at 0."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **rebound effect**?",
+      "options": [
+        "Lower costs make consumption increase",
+        "A server consumes energy even while it is doing nothing",
+        "An old device consumes more than a new one",
+        "Emissions are transferred to another company"
+      ],
+      "answer": 0,
+      "explanation": "Jevons' paradox: the gain is partly or fully cancelled. Consuming while idle = *idle power draw*."
+    },
+    {
+      "type": "scq",
+      "question": "A video codec halves the data per minute. Users then watch in higher resolution and for longer. How do we model it with a **causal loop diagram**?",
+      "options": [
+        "A reinforcing loop between efficiency, cost and consumption",
+        "A balancing loop that brings back the initial consumption",
+        "No loop: efficiency only reduces consumption",
+        "A reinforcing loop with one − link"
+      ],
+      "answer": 0,
+      "explanation": "Efficiency −→ cost −→ consumption: two −, even, so **reinforcing** (Safety 2), and more use pays for more optimization. One − link would make a *balancing* loop."
+    },
+    {
+      "type": "order",
+      "question": "Order the priorities for sustainable software",
+      "items": [
+        "Ask whether the software should exist",
+        "Optimize it",
+        "Compensate what is left"
+      ],
+      "explanation": "The best software is software that does not exist; compensation is the last resort, since it does not avoid the emissions."
+    },
+    {
+      "type": "mcq",
+      "question": "What limits the **energy** consumed by a piece of software?",
+      "options": [
+        "A better algorithm",
+        "Buying carbon credits",
+        "Fewer data transfers",
+        "Moving it to a low-carbon region",
+        "Virtual machines sharing a server"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Virtualization limits idle machines. Credits compensate, and a low-carbon region changes the **intensity** of each kWh, not the number of kWh."
+    },
+    {
+      "type": "scq",
+      "question": "In a **decision matrix**, why is \"cost\" (1 = cheap, 5 = expensive) a badly defined criterion?",
+      "options": [
+        "Criteria must go in the same direction: higher is better",
+        "Cost cannot be measured with a number between 1 and 5",
+        "Cost never matters for a responsible choice",
+        "Each criterion must have the same weight in the total"
+      ],
+      "answer": 0,
+      "explanation": "With \"cost\", a high rating would reward an expensive option: use **affordability**. Cost is measurable, it can matter, and weights are meant to differ."
+    },
+    {
+      "type": "num",
+      "question": "Decision matrix: weights 5, 3, 2. An option is rated 4, 2, 3. What is its total?",
+      "answer": 32,
+      "explanation": "5×4 + 3×2 + 2×3 = 20 + 6 + 6 = **32**. The sum of the ratings without the weights would be 9."
+    },
+    {
+      "type": "scq",
+      "question": "A company replaces its servers by efficient ones and triples the number of users of its AI. After one year, its **total** emissions have increased. Which explanation is right?",
+      "options": [
+        "A rebound effect, visible at the macro scale",
+        "A PUE below 1",
+        "A measurement bias in the monitoring of the servers",
+        "A wrong value of the GWP"
+      ],
+      "answer": 0,
+      "explanation": "Efficiency makes the service cheaper, usage explodes, and scale does the rest (mass adoption, Safety 2). A PUE below 1 is impossible; nothing suggests a wrong measure or GWP."
+    }
+  ]
+}

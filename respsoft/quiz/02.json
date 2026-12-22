@@ -1,0 +1,355 @@
+{
+  "title": "Introduction: ethics, dilemmas, stakeholders",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What does **responsible software** mean?",
+      "options": [
+        "Software that is engineered in a responsible way",
+        "Software whose code contains no bug",
+        "Software that respects all the laws in force",
+        "Software that takes moral decisions by itself"
+      ],
+      "answer": 0,
+      "explanation": "Introduction, van de Poel (2011): it is about the **engineering process** and human responsibility, not a property of the code. Bug-free or legal software can still harm people, and responsibility stays human."
+    },
+    {
+      "type": "scq",
+      "question": "Which kind of responsibility is at the heart of responsible engineering?",
+      "options": [
+        "Active: preventing harm before it happens",
+        "Passive: finding who is to blame after an accident",
+        "Legal: complying with the regulations",
+        "Shared: leaving the decision to the users"
+      ],
+      "answer": 0,
+      "explanation": "**Active**, forward-looking responsibility. Looking for the culprit afterwards is backward-looking; compliance is only a minimum; users cannot decide what they did not design."
+    },
+    {
+      "type": "scq",
+      "question": "Match the question with the branch of ethics: \"**How should people act in general?**\"",
+      "options": [
+        "Normative ethics",
+        "Metaethics",
+        "Applied ethics",
+        "Care ethics"
+      ],
+      "answer": 0,
+      "explanation": "*Normative* ethics looks for general principles. *Metaethics* asks what \"right\" means. *Applied* ethics asks how to act in a concrete situation. *Care ethics* is one **theory** inside normative ethics, not a branch."
+    },
+    {
+      "type": "scq",
+      "question": "What is **ethical agency**?",
+      "options": [
+        "The capacity to decide and act in line with ethical values",
+        "The ability to notice ethical issues and who they affect",
+        "An institution that checks the ethics of projects",
+        "The emotion felt when facing a moral problem"
+      ],
+      "answer": 0,
+      "explanation": "Agency = decide **and act** according to values. Noticing issues is ethical *sensitivity*; the emotions are *moral emotions*; nothing to do with an institution."
+    },
+    {
+      "type": "scq",
+      "question": "What is **ethical sensitivity**?",
+      "options": [
+        "The ability to recognize ethical issues and their impact on others",
+        "The capacity to act according to one's values",
+        "The tendency to be more hurt than other people by unfair situations",
+        "The skill of computing the exact consequences of every option"
+      ],
+      "answer": 0,
+      "explanation": "Rest (1986): awareness of the issue + who is affected and how. Acting is *agency*. It is a skill that grows with knowledge, experience and habits, not a personal fragility, and nobody can compute everything."
+    },
+    {
+      "type": "order",
+      "question": "Order the steps of ethical decision-making",
+      "items": [
+        "Recognize",
+        "Evaluate",
+        "Act"
+      ],
+      "explanation": "**Recognize → Evaluate → Act** (Rest, 1986; Schwartz, 2016): we cannot judge an issue we have not noticed, nor act well before judging."
+    },
+    {
+      "type": "scq",
+      "question": "What distinguishes an ethical **dilemma** from an ethical **issue**?",
+      "options": [
+        "In a dilemma, every option compromises a value",
+        "In a dilemma, no value is really at stake",
+        "In a dilemma, the law gives no answer",
+        "In a dilemma, there are exactly two options"
+      ],
+      "answer": 0,
+      "explanation": "An issue: at least one value may be compromised. A dilemma: a **wrong-wrong** choice, whatever we choose. It can have more than two options, and the law may well take a side."
+    },
+    {
+      "type": "scq",
+      "question": "\"The recommendation page takes 9 seconds to load.\" What is it?",
+      "options": [
+        "A technical issue",
+        "An ethical issue",
+        "An ethical dilemma",
+        "A dual-use problem"
+      ],
+      "answer": 0,
+      "explanation": "A performance problem with no value at stake: technical. It would become an ethical issue if, say, the slowness excluded people with a poor connection. No conflict of values, so no dilemma; no harmful application, so no dual use."
+    },
+    {
+      "type": "scq",
+      "question": "A model that discovers new medicines can also discover chemical weapons. What is this?",
+      "options": [
+        "A dual-use dilemma",
+        "A malfunction",
+        "A technical issue",
+        "A conflict between desirability and viability"
+      ],
+      "answer": 0,
+      "explanation": "**Dual use**: beneficial and harmful purposes. Developing risks harm, not developing gives up the benefits. The model works (no malfunction), and values are at stake (not only technical). Desirability and viability are product lenses."
+    },
+    {
+      "type": "mcq",
+      "question": "Which statements about **moral emotions** are right?",
+      "options": [
+        "They can be indicators of risks",
+        "They must be put aside to judge well",
+        "Guilt is a negative emotion about oneself",
+        "Anger is a negative emotion about oneself",
+        "Gratitude is a positive emotion about others"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Judgment is cognitive **and** affective, so emotions are used, not removed. Guilt, shame: negative, self. Gratitude: positive, other. Anger, contempt, disgust: negative, towards **others**."
+    },
+    {
+      "type": "scq",
+      "question": "\"It is always wrong to lie, even if the truth hurts someone.\" Which theory?",
+      "options": [
+        "Deontology",
+        "Utilitarianism",
+        "Virtue ethics",
+        "Care ethics"
+      ],
+      "answer": 0,
+      "explanation": "A universal rule about the **action**, whatever its consequences. A utilitarian would compare the harm of the lie and of the truth; virtue ethics would ask what an honest *person* does; care ethics would look at the relationship."
+    },
+    {
+      "type": "scq",
+      "question": "\"If I do not report this bug, I am not a courageous person.\" Which theory?",
+      "options": [
+        "Virtue ethics",
+        "Deontology",
+        "Utilitarianism",
+        "Care ethics"
+      ],
+      "answer": 0,
+      "explanation": "The focus is on the **person** I want to be. Deontology would say \"it is a duty to report bugs\"; utilitarianism \"more people will be harmed if I do not\"; care ethics \"I owe it to the users who rely on me\"."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the table of theories as a diagram: what does each one look at?",
+      "nodes": {
+        "t": {
+          "text": "Normative theory",
+          "shape": "round"
+        },
+        "u": "Utilitarianism",
+        "d": "Deontology",
+        "v": "Virtue ethics",
+        "c": "Care ethics",
+        "u2": {
+          "blank": [
+            "consequences",
+            "the consequences",
+            "consequence"
+          ]
+        },
+        "d2": {
+          "blank": [
+            "action",
+            "the action",
+            "rules",
+            "duties",
+            "duty"
+          ]
+        },
+        "v2": {
+          "blank": [
+            "person",
+            "the person",
+            "character"
+          ]
+        },
+        "c2": {
+          "blank": [
+            "relationships",
+            "relations",
+            "relationship"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "t"
+        ],
+        [
+          "u",
+          "d",
+          "v",
+          "c"
+        ],
+        [
+          "u2",
+          "d2",
+          "v2",
+          "c2"
+        ]
+      ],
+      "edges": [
+        [
+          "t",
+          "u"
+        ],
+        [
+          "t",
+          "d"
+        ],
+        [
+          "t",
+          "v"
+        ],
+        [
+          "t",
+          "c"
+        ],
+        [
+          "u",
+          "u2"
+        ],
+        [
+          "d",
+          "d2"
+        ],
+        [
+          "v",
+          "v2"
+        ],
+        [
+          "c",
+          "c2"
+        ]
+      ],
+      "explanation": "Utilitarianism: the **consequences** (greatest good for the greatest number). Deontology: the **action** (duties, rules). Virtue ethics: the **person**. Care ethics: the **relationships**."
+    },
+    {
+      "type": "scq",
+      "question": "You discover that your company sells user data secretly. You explain the problem to the ethics officer. Which option of **EVIL** is it?",
+      "options": [
+        "Voice",
+        "Exit",
+        "Loyalty",
+        "Insubordination"
+      ],
+      "answer": 0,
+      "explanation": "Voice = raise your concerns to other actors. Exit = quit; Loyalty = do what is asked; Insubordination = e.g. secretly not doing it, or sabotage."
+    },
+    {
+      "type": "order",
+      "question": "Order the steps of the ethical decision-making framework",
+      "items": [
+        "Identify the ethical issues",
+        "Get the facts",
+        "Evaluate the alternatives with several theories",
+        "Choose an option and test it",
+        "Implement it and reflect on the outcome"
+      ],
+      "explanation": "Markkula Center (2021). The facts come before the evaluation, and the reflection on the outcome closes the loop. Several theories are used because each one sees different aspects."
+    },
+    {
+      "type": "scq",
+      "question": "A hospital replaces its paper records by an app. For the app, the **paper supplier** is…",
+      "options": [
+        "an indirect stakeholder: affected without using it",
+        "a direct stakeholder: strongly affected",
+        "not a stakeholder: outside the hospital",
+        "a direct stakeholder: in contact with the hospital"
+      ],
+      "answer": 0,
+      "explanation": "**Direct** means *in contact with the software*, not *strongly affected* nor *in contact with the client*. The supplier never uses the app but loses orders: indirect. Any entity that is affected is a stakeholder, even outside."
+    },
+    {
+      "type": "mcq",
+      "question": "For a self-driving taxi service, which are **direct** stakeholders?",
+      "options": [
+        "The passengers who book with the app",
+        "The traditional taxi drivers of the city",
+        "The developers of the driving software",
+        "The neighbourhood where the cars park at night",
+        "The operators who supervise the cars remotely"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "They use, build or operate the software. Taxi drivers and neighbours feel its effects without interacting with it: indirect."
+    },
+    {
+      "type": "tf",
+      "question": "A river can be a stakeholder of a piece of software.",
+      "answer": true,
+      "explanation": "Stakeholders can be **non-human**: the environment is affected, for example by the water used to cool data centers."
+    },
+    {
+      "type": "scq",
+      "question": "Which happy ending is the best for an **ethical speculation**?",
+      "options": [
+        "The designers add an appeal procedure and publish the error rates",
+        "The government votes a law that forbids this kind of product",
+        "The users become wiser and stop using the product",
+        "The company goes bankrupt and its product disappears from the market"
+      ],
+      "answer": 0,
+      "explanation": "The happy ending must say what the people who **create** the software can do. \"There should be a law\" is too easy; the last two leave the responsibility to others and improve nothing in the design."
+    },
+    {
+      "type": "scq",
+      "question": "A braking system respects every regulation but fails in extreme weather. An engineer asks for a recall. What does this show?",
+      "options": [
+        "Ethics goes beyond compliance with the law",
+        "The law is useless for the safety of products",
+        "The engineer is acting out of loyalty",
+        "The problem is technical and not ethical"
+      ],
+      "answer": 0,
+      "explanation": "Doing the right thing can require more than the law. The law remains a useful minimum; loyalty would be doing what is asked; lives are at stake, so the issue is not only technical."
+    },
+    {
+      "type": "scq",
+      "question": "\"Students' conversations with a chatbot are sent to their teacher, to catch wrong answers.\" Which pair of values makes it a dilemma?",
+      "options": [
+        "Safety of the students against their privacy",
+        "Viability of the product against its feasibility",
+        "Honesty of the teacher against the cost",
+        "Accuracy of the model against its speed"
+      ],
+      "answer": 0,
+      "explanation": "Without the measure, students may learn false things (safety); with it, someone more powerful reads their conversations (privacy). Viability, feasibility, cost and speed are business or technical criteria, not ethical values."
+    },
+    {
+      "type": "scq",
+      "question": "A team thinks of people only through \"customers who buy\". Which lens is missing in **desirability, viability, feasibility**?",
+      "options": [
+        "Ethicality",
+        "Usability",
+        "Profitability",
+        "Scalability"
+      ],
+      "answer": 0,
+      "explanation": "The fourth lens is **ethicality**: people and the environment. Usability belongs to desirability, profitability to viability, scalability to feasibility."
+    }
+  ]
+}

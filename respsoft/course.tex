@@ -24,6 +24,11 @@
   title=Exam-ready recap, #1
 }
 
+% No section title alone at the bottom of a page.
+\usepackage{needspace}
+\usepackage{etoolbox}
+\pretocmd{\section}{\needspace{0.28\textheight}}{}{}
+
 \begin{document}
 \raggedbottom
 
@@ -35,7 +40,7 @@
 These notes cover CS-290 \emph{Responsible Software} by C\'ecile Hardebolle (EPFL, Fall 2026):
 how technical decisions in software have ethical consequences, and practical strategies to
 anticipate and reduce them. They follow the chapters of the course (Introduction, Safety 1 \& 2,
-Fairness 1 \& 2): the theory of the videos, the strategies (with their cheat sheets), and the
+Fairness 1 \& 2, Sustainability 1 \& 2, the guest lectures, Empowerment 1 \& 2, Conclusion): the theory of the videos, the strategies (with their cheat sheets), and the
 review questions and case studies of the Monday sessions.
 
 Each section ends with a brown box, \emph{Explained to a goat}, that says the idea in the
@@ -2247,6 +2252,2186 @@ post-processing (outputs; differential treatment). Dilemmas: \textbf{leveling do
 \textbf{Mid-term reminders}: 2 Nov 15:15, 1h30, 12 pages, one A4 sheet, no electronic device, dark
 pen, SCIPER on top; single-choice + short answers (1 point $\approx$ 1--2 sentences); answers in
 French allowed.
+\end{recapbox}
+
+
+% =========================================================
+\chapter{Sustainability 1: the carbon footprint of software}
+% =========================================================
+
+\begin{rembox}[title={In a nutshell}]
+\textbf{What is this chapter about?} What \emph{sustainable} means for software; when and how
+software harms the natural environment; where its carbon footprint comes from (electricity:
+\emph{how much}, \emph{where}, \emph{when}) and how it is reported (CO$_2$ equivalent, scopes);
+how to make software energy efficient, and why this is not enough (rebound effect); and one
+strategy: the \textbf{decision matrix}. \\
+\textbf{Why is it useful?} It opens the second half of the course (after the mid-term) and
+contains exam-type computations: CO$_2$ equivalent and Power Usage Effectiveness.
+\end{rembox}
+
+\section{Sustainability and software}
+
+\begin{defnbox}[title={Sustainability (Venters et al., 2023; Purvis et al., 2019)}]
+Roughly \textbf{``the capacity to endure''}; the concept is widely debated and used in ambiguous
+ways. Four dimensions:
+\begin{itemize}
+  \item \textbf{Time}: the essential one. For software: take the \textbf{whole lifespan} into
+        account, from the first launch to the end-of-life. Longevity relies on
+        \textbf{maintenance and evolution}: this is \textbf{technical sustainability} (or
+        durability).
+  \item \textbf{Economy}, \textbf{society}, \textbf{environment}: the three classic ``pillars''.
+\end{itemize}
+\end{defnbox}
+
+\begin{defnbox}[title={Weak vs.\ strong sustainability}]
+\begin{itemize}
+  \item \textbf{Weak sustainability}: \textbf{balance} economic success, social progress and
+        environmental management. The three dimensions are \textbf{substitutable}: a loss in one
+        can be compensated by a gain in another.
+  \item \textbf{Strong sustainability}: the dimensions are \textbf{nested}: the economy is a
+        part of society, which is itself a part of the environment. There are \textbf{limits} to
+        the natural environment, society is sustainable only if it lives within them, and the
+        value of nature \textbf{cannot be replaced} by other values. Priority: preserve the
+        environment for future generations.
+\end{itemize}
+\end{defnbox}
+
+\begin{propbox}[title={Two narratives about software and the environment}]
+\begin{itemize}
+  \item \textbf{Green \emph{by} software} (software \emph{for} sustainability): software that
+        helps \emph{other} systems reach their sustainability goals (maps and satellite images to
+        assess the solar potential of a roof).
+  \item \textbf{Green \emph{in} software} (sustainability \emph{in} software): software that is
+        itself \textbf{designed to be sustainable}, e.g.\ with a reduced environmental impact
+        (optimizing the energy efficiency of a program). \textbf{This is our focus.}
+\end{itemize}
+\end{propbox}
+
+\begin{defnbox}[title={When? The simplified life cycle of software (Naumann et al., 2011)}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week10_01.png}
+\end{center}
+\textbf{Development} (requirements, design, implementation, testing, distribution, deployment)
+$\to$ \textbf{usage} (operation, maintenance, evolution) $\to$ \textbf{end-of-life}
+(decommissioning, disposal). At \textbf{every} phase, natural resources are consumed, and
+pollution and waste are produced.
+\end{defnbox}
+
+\begin{warnbox}[title={Software cannot exist alone}]
+Software always runs on some \textbf{hardware} (phone, laptop, server, embedded chip), and most of
+the time needs other software and a \textbf{network}. The impacts of hardware and networks are
+part of the sustainability of software.
+\end{warnbox}
+
+\begin{defnbox}[title={What? The carbon footprint and the planetary boundaries}]
+\begin{itemize}
+  \item \textbf{Carbon footprint}: the emissions of greenhouse gases, which contribute to climate
+        change. The whole ICT sector (data centers + networks + end-user devices) emitted
+        \textbf{1.0 to 1.7 billion tonnes of CO$_2$e in 2020} (Istrate et al., 2024), i.e.\
+        \textbf{1.8 to 2.8\%} of the worldwide emissions: more than France or Australia, and
+        increasing fast.
+  \item \textbf{Planetary boundaries} (Richardson et al., 2023): a \emph{general} model (not
+        specific to software) of the \textbf{nine processes} critical for the stability of Earth
+        as a system, with limits within which humanity can safely operate. The carbon footprint is
+        only \textbf{one} of them (climate change); software also affects the water cycle and,
+        through hardware, almost all the others.
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week10_02.png}
+\end{center}
+\end{defnbox}
+
+\begin{exbox}[title={Exam-type questions}]
+\begin{itemize}
+  \item \emph{Best definition of strong sustainability?} \textbf{Nested systems}: the
+        environment encompasses society, which encompasses the economy. ``Equally
+        substitutable'' describes \textbf{weak} sustainability. Trap: putting the economy around
+        society.
+  \item \emph{Main phases of the simplified life cycle?} Development, usage, end-of-life. Testing
+        is a \textbf{step} of development; recycling belongs to the end-of-life of hardware.
+  \item \emph{The planetary boundaries tell\ldots} \textbf{what types} of impacts exist, not
+        \emph{when} they happen (that is the life cycle).
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+The meadow must still feed goats in a hundred years: that is sustainability. ``Weak'' says you may
+trade a bit of meadow for a nicer barn. ``Strong'' says no meadow, no goats, no barn: the meadow
+comes first. Software looks weightless, but it always runs on a machine that eats electricity, so
+it nibbles the meadow when you build it, when you use it and when you throw it away.
+\end{goatbox}
+
+\section{The carbon footprint of software}
+
+\begin{defnbox}[title={Global warming (IPCC)}]
+The increase, over several years, of the \textbf{global mean surface temperature} compared to
+\textbf{pre-industrial} levels: \textbf{+1.1\,°C} for 2011--2020; 2024 was the warmest year on
+record at the time of the course (\textbf{+1.55\,°C}). There is a scientific consensus: it is
+\textbf{mostly driven by human activity}, in particular by the emission of greenhouse gases. The
+net human emissions of 2019 were \textbf{54\% higher} than in 1990.
+\end{defnbox}
+
+\begin{defnbox}[title={Greenhouse gases (GHG)}]
+Gases of the atmosphere that absorb and reflect the heat radiated by Earth. This is
+\textbf{natural} and allowed life to develop; the problem is the \textbf{increase}, which causes an
+imbalance. The three contributing most: \textbf{carbon dioxide} (CO$_2$), \textbf{methane}
+(CH$_4$), \textbf{nitrous oxide} (N$_2$O); they are not the only ones.
+\end{defnbox}
+
+\begin{defnbox}[title={Global Warming Potential (GWP) and CO$_2$ equivalent}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week10_03.png}
+\end{center}
+The contribution of a gas depends on the \textbf{quantity} emitted, but also on its
+\textbf{efficiency} at the greenhouse effect and on the \textbf{time} it stays in the atmosphere.
+The \textbf{GWP} compares a gas with the \textbf{same mass of CO$_2$} (GWP $=1$ by definition)
+over a given timescale. Over 100 years (GWP-100): fossil CH$_4$ $=\mathbf{30}$, N$_2$O
+$=\mathbf{273}$. A process is reported in \textbf{CO$_2$ equivalent} (CO$_2$e):
+\[
+m_{\text{CO}_2\text{e}} \;=\; \sum_{\text{gas}} m_{\text{gas}} \times \text{GWP-100}_{\text{gas}}
+\]
+\end{defnbox}
+
+\begin{exbox}[title={Exam-type computations}]
+\begin{itemize}
+  \item 2 t of fossil methane: $2 \times 30 = \mathbf{60}$ \textbf{t CO$_2$e}.
+  \item A power plant emits, per kWh, 250 g of CO$_2$ and 8 g of fossil CH$_4$:
+        $250 \times 1 + 8 \times 30 = \mathbf{490}$ \textbf{g CO$_2$e/kWh}. Adding the masses
+        ($250+8=258$) is the classic mistake.
+  \item \emph{Which emits most over 100 years: 1 t of N$_2$O, 9 t of fossil CH$_4$ or 112 t of
+        CO$_2$?} $273$ vs.\ $9\times 30 = 270$ vs.\ $112$ t CO$_2$e: \textbf{the N$_2$O}, by very
+        little.
+\end{itemize}
+\end{exbox}
+
+\begin{keybox}[title={How does software emit CO$_2$? By consuming electricity}]
+\[
+\text{footprint (g CO}_2\text{e)} \;=\;
+\underbrace{\text{electricity consumed (kWh)}}_{\textbf{how much}} \;\times\;
+\underbrace{\text{carbon intensity (g CO}_2\text{e/kWh)}}_{\textbf{where, when}}
+\]
+Software needs a device, the device needs electricity, and producing electricity emits greenhouse
+gases.
+\end{keybox}
+
+\begin{defnbox}[title={Carbon intensity and energy mix}]
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/week10_04.png}
+\end{center}
+\textbf{Carbon intensity} = emissions per kWh produced. It depends on the source: \textbf{coal
+820}, \textbf{gas 490}, \textbf{solar 41} g CO$_2$e/kWh. The electricity of the network combines
+several sources: the \textbf{energy mix}.
+\begin{itemize}
+  \item \textbf{Where}: the mix depends on the infrastructure of the country (fossil, nuclear,
+        renewable).
+  \item \textbf{When}: the mix varies in time, because solar and wind do not produce continuously
+        and because the \textbf{demand} changes.
+\end{itemize}
+\end{defnbox}
+
+\begin{exbox}[title={Same country, same day, ten times more carbon}]
+\begin{center}
+\includegraphics[width=0.75\linewidth]{images/week10_05.png}
+\end{center}
+Switzerland, 1 April 2024. At 08:00, no imports: 7.64 g CO$_2$e/kWh. At 22:00, around one sixth of
+the electricity is imported (mainly from France, also Italy and Germany): 77.61 g CO$_2$e/kWh.
+\end{exbox}
+
+\begin{propbox}[title={What an engineer can do}]
+\begin{itemize}
+  \item Tasks that can be scheduled: \textbf{shift the location and the time of execution}.
+  \item Reduce the electricity needed: \textbf{optimize the software} (next section).
+  \item Measure throughout the \textbf{whole life cycle}: development consumes electricity from
+        day one. Where and when matter most in the \textbf{usage} phase, especially with many
+        users or a long life: these factors \textbf{scale emissions up}.
+\end{itemize}
+\end{propbox}
+
+\begin{defnbox}[title={Reporting emissions: the three scopes of the GHG Protocol}]
+\begin{center}
+\includegraphics[width=0.72\linewidth]{images/week10_06.png}
+\end{center}
+\begin{itemize}
+  \item \textbf{Scope 1} (direct): sources \textbf{owned or controlled} by the company (its
+        vehicles).
+  \item \textbf{Scope 2} (indirect, energy): production of the \textbf{energy bought} by the
+        company (electricity of its offices, of its own servers).
+  \item \textbf{Scope 3} (indirect, value chain): emissions of \textbf{other companies}, upstream
+        (suppliers) and downstream (consumers).
+\end{itemize}
+\end{defnbox}
+
+\begin{exbox}[title={Which scope for software? It depends on who owns the machine}]
+\begin{itemize}
+  \item Development, maintenance and evolution on the company's \textbf{own} equipment:
+        \textbf{scope 2}. On \textbf{another company's cloud}: \textbf{scope 3}.
+  \item Usage by consumers, on their devices or on a third-party cloud: \textbf{scope 3}. On a
+        cloud owned by the company itself: \textbf{scope 2} again.
+  \item Scope 1 only if the company \emph{produces} its own electricity on site (very rare).
+        ``Scope 4'' does not exist.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+Your program drinks electricity, and making electricity makes smoke. So three questions: how many
+buckets does it drink, where was the bucket filled (coal village or sunny village), and at what
+time of day? One gulp of methane warms the barn as much as 30 gulps of CO$_2$, so we convert
+everything into CO$_2$ before adding it up. And for the accounts: smoke from my own chimney is
+scope 1, smoke from the electricity I buy is scope 2, smoke from my neighbours working for me or
+using my cheese is scope 3.
+\end{goatbox}
+
+\section{Energy efficient software}
+
+\begin{propbox}[title={The program itself (Pereira et al., 2017)}]
+Benchmark of 27 languages (energy, time, memory; 1.00 = best energy and time):
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Energy} & \textbf{Time} & \textbf{Memory} \\
+\midrule
+C          & 1.00  & 1.00  & 1.17 \\
+C++        & 1.34  & 1.56  & 1.34 \\
+Java       & 1.98  & 1.89  & 6.01 \\
+JavaScript & 4.45  & 6.52  & 4.59 \\
+Python     & 78.58 & 71.90 & 2.80 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Language}: overall, \textbf{compiled} (C) consumes less than \textbf{virtual
+        machine} (Java), which consumes less than \textbf{interpreted} (Python). A faster language
+        is \textbf{not necessarily} more energy efficient.
+  \item \textbf{Computation} (CPU) is the majority of the energy consumed: work on the
+        \textbf{algorithmic complexity}, the loops, the threads, the data structures; then on
+        memory accesses, data transfers and storage.
+\end{itemize}
+\end{propbox}
+
+\begin{propbox}[title={The host: hardware and operating system}]
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/week10_07.png}
+\end{center}
+\begin{itemize}
+  \item The efficiency of the hardware matters, and the \textbf{operating system} also influences
+        the consumption of the same piece of software.
+  \item \textbf{Idle power draw}: the hardware and the OS consume electricity \textbf{even when
+        they do nothing}.
+  \item \textbf{Context-aware} software uses information from sensors to optimize its energy use
+        (a phone switching to low-power mode).
+\end{itemize}
+\end{propbox}
+
+\begin{defnbox}[title={Data centers and Power Usage Effectiveness (PUE)}]
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/week10_08.png}
+\end{center}
+A building full of machines (servers, storage, network). \textbf{Virtualization}: one physical
+server runs several virtual servers, which shares the hardware and \textbf{limits idle time}. But
+the machines emit heat and must always be powered: in 94 data centers, \textbf{IT equipment}
+$\approx 50\%$ of the energy, \textbf{cooling} $\approx 40\%$, power supply losses and other
+systems $\approx 10\%$.
+\[
+\text{PUE} \;=\; \frac{\text{total energy of the data center}}{\text{energy of the IT equipment}}
+\;\ge\; 1
+\qquad (\text{ideal: } 1)
+\]
+In 2020: $\approx 1.93$ for traditional centers, 1.18 to 1.25 for the ``hyperscale'' ones.
+\end{defnbox}
+
+\begin{exbox}[title={Exam-type computations}]
+\begin{itemize}
+  \item GreenDC consumes 8\,760 MWh per year, 50\% of it for the IT equipment:
+        $\text{PUE} = \dfrac{8760}{8760\times 0.5} = \mathbf{2}$. (0.5 is the ratio upside down:
+        a PUE is \textbf{never below 1}.)
+  \item Total 1\,500 kW, IT 1\,000 kW: $\text{PUE} = 1500/1000 = \mathbf{1.5}$: for each kW of
+        computation, 0.5 kW of overhead.
+\end{itemize}
+\end{exbox}
+
+\begin{propbox}[title={Distributed software: user devices and networks}]
+A web app = browser + front-end web server + application layer + database, possibly on different
+machines; also the Internet of Things and blockchains. Energy is consumed by \textbf{several
+hosts, in several places, and by the network}. Electricity of the ICT sector at the use stage in
+2020: \textbf{user devices 46\%}, \textbf{networks 30\%}, \textbf{data centers 24\%}.
+\begin{itemize}
+  \item Data transfers are hard to estimate (which system boundaries? efficiency evolves):
+        52, 60 or 180 Wh/GB depending on the study. For comparison, charging a smartphone takes
+        about 22 Wh.
+  \item Message: \textbf{limit data transfers}, and care about the user's device too.
+\end{itemize}
+\end{propbox}
+
+\begin{warnbox}[title={Trade-offs}]
+The optimization options may \textbf{conflict with each other}; and energy efficiency competes with
+\textbf{time-to-market}, \textbf{cost}, \textbf{performance} and \textbf{maintainability}.
+\end{warnbox}
+
+\begin{defnbox}[title={Rebound effect, or Jevons' paradox (Jevons, 1865)}]
+The energy savings of an efficiency gain are \textbf{partially or fully negated} by the reaction of
+the consumers: better efficiency $\to$ lower cost of the service $\to$ \textbf{higher
+consumption}.
+\begin{itemize}
+  \item \textbf{Direct}: the \emph{same} service is used more (more users, more often).
+  \item \textbf{Indirect}: the savings are spent on \emph{other} services that also consume energy.
+\end{itemize}
+Scientists agree on its \textbf{existence}, not on its \textbf{magnitude}. In a causal loop
+diagram, it is a \textbf{reinforcing loop}.
+\end{defnbox}
+
+\begin{exbox}[title={Exam-type question}]
+An app now needs 70\% less CPU per photo. As it is fast, users apply more filters and process
+thousands of images at once; the total CPU usage is almost as high as before: \textbf{rebound
+effect} (not scope creep, nor technical debt, nor a memory leak).
+\end{exbox}
+
+\begin{keybox}[title={The right order}]
+``The best software is software that does not exist.'' (1) \textbf{Should it exist at all?} (2) If
+yes, \textbf{optimize} it. (3) Only then, \textbf{compensate} its impacts.
+\end{keybox}
+
+\begin{goatbox}
+To eat less grass: walk a shorter path (better algorithm), pick a lighter cart (compiled language),
+do not leave the lamp on in an empty barn (idle power), share one barn between many goats
+(virtualization), and carry fewer things on the road (network). But careful: if the cart becomes
+cheap to pull, goats start driving it everywhere and eat even more. So first ask if you need the
+cart.
+\end{goatbox}
+
+\section{Strategy: decision matrix}
+
+\begin{defnbox}[title={Decision matrix}]
+Make a decision by \textbf{evaluating and prioritizing a list of options on several criteria}. Use
+it when a list of options must be \textbf{narrowed to one}, when the decision depends on several
+criteria, or when only one solution can be implemented.
+\end{defnbox}
+
+\begin{algbox}[title={Applying the strategy (cheat sheet 5.4)}]
+\begin{enumerate}
+  \item \textbf{Brainstorm} all the potential evaluation criteria.
+  \item \textbf{Refine} the list: keep the most important ones for \emph{your} context.
+  \item Assign \textbf{weights} according to importance (e.g.\ distribute 10 points).
+  \item Draw the \textbf{L-shaped matrix}: criteria and weights on one edge, options on the other.
+  \item \textbf{Rate} each option with a \textbf{consistent scale} (e.g.\ 1--5) where
+        \textbf{higher = more desirable}.
+  \item \textbf{Multiply} weight $\times$ rating, \textbf{sum} for each option: the highest total
+        wins.
+\end{enumerate}
+\[
+\text{total}(\text{option } j) \;=\; \sum_{i} W_i \times O_jC_i
+\qquad (W_i: \text{weight of criterion } i,\; O_jC_i: \text{rating of option } j)
+\]
+\end{algbox}
+
+\begin{exbox}[title={A small worked matrix (numbers invented for the exercise)}]
+Three hosting options, 10 points of weight, ratings from 1 to 3:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Criterion} & \textbf{Weight} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+Low carbon intensity & 5 & 3 ($\to 15$) & 1 ($\to 5$)  & 2 ($\to 10$) \\
+Affordability        & 3 & 1 ($\to 3$)  & 3 ($\to 9$)  & 2 ($\to 6$) \\
+Ease of migration    & 2 & 2 ($\to 4$)  & 3 ($\to 6$)  & 1 ($\to 2$) \\
+\midrule
+\textbf{Total}       & 10 & \textbf{22} & 20 & 18 \\
+\bottomrule
+\end{tabular}
+\end{center}
+A wins, although B has the highest \emph{unweighted} sum (7 against 6 and 5): the
+\textbf{weights} carry the values of the team.
+\end{exbox}
+
+\begin{keybox}[title={How the case studies are graded}]
+\begin{itemize}
+  \item \textbf{Criteria}: \textbf{measurable} (``fun'' is hard to evaluate; ``gamification
+        features'' can be looked up in the documentation), and all in the \textbf{same direction}
+        (``cost'' is lower-is-better: convert it to ``affordability'').
+  \item \textbf{Justification of a weight}: why the criterion matters \textbf{in this scenario}
+        (specific), consistent with the weight.
+  \item \textbf{Justification of a score}: quotes the \textbf{evidence} (here, the privacy
+        policies), consistent with the rating.
+\end{itemize}
+\end{keybox}
+
+\begin{exbox}[title={Case study: a classroom polling system}]
+A professor must choose between Mentimeter, Kahoot!\ 360 and SpeakUp from their terms and privacy
+policies. \textbf{There is no single right answer}: other criteria and weights lead to other
+decisions. A \textbf{non-conclusive} result is possible too: several solutions are acceptable, or a
+criterion is missing. In a team, weights can be set by \emph{multivoting}; the matrix also makes
+the decision \textbf{transparent} to others.
+\end{exbox}
+
+\begin{goatbox}
+Three meadows, one goat, one choice. Write what matters (grass, wolves, distance), say how much each
+thing matters, give marks to each meadow, multiply, add. The winner is not ``the truth'': it is
+what follows from what \emph{you} said matters. Change what matters and the winner changes.
+\end{goatbox}
+
+\section{Monday session: emotions and review of earlier strategies}
+
+\begin{propbox}[title={Emotional responses to sustainability (Pihkala, 2020, 2022)}]
+Strong emotions, often grouped under \textbf{``eco-anxiety''}, are a \textbf{healthy response} to a
+real threat, not a pathology; they also give the energy to act. Coping has three dimensions:
+\textbf{action} (pro-environmental efforts, community, engineering), \textbf{grieving and
+emotional engagement} (expressing and sharing), \textbf{distancing and self-care} (rest).
+\end{propbox}
+
+\begin{exbox}[title={Case study: a new data center}]
+\begin{itemize}
+  \item \textbf{Stakeholders}. \textbf{Direct} = uses, interacts with, acts upon: the IT employees,
+        the corporate clients. \textbf{Indirect} = impacted by: the local population, the local
+        ecosystems. \textbf{Either}: the users of the hosted applications, the energy companies
+        $\Rightarrow$ state your hypothesis. Stakeholders are \textbf{roles}: a neighbour hired by
+        the center changes category.
+  \item \textbf{Rebound effect}: more efficient servers make computing cheaper, so clients host
+        more services, and the total consumption grows.
+\end{itemize}
+\end{exbox}
+
+\begin{exbox}[title={Edge cases with a sustainability focus}]
+The premise is that the product \textbf{is deployed}. \textbf{Global reach} focuses on
+\textbf{differences} (the same app runs on a coal-based mix elsewhere), \textbf{mass adoption} on
+\textbf{scale} (the footprint is multiplied by the number of users), \textbf{longevity} on
+\textbf{time} (old phones no longer supported and thrown away). Each case must be specific to the
+app and describe the impacts on stakeholders; then change the \textbf{design} to mitigate it.
+\end{exbox}
+
+\begin{recapbox}[title={Exam-ready recap --- Sustainability 1}]
+\textbf{Sustainability}
+\begin{itemize}
+  \item ``Capacity to endure'': \textbf{time} (technical sustainability) + economy, society,
+        environment. \textbf{Weak} = substitutable; \textbf{strong} = nested, nature is
+        irreplaceable.
+  \item Green \emph{by} software (helps other systems) vs.\ green \emph{in} software (is itself
+        sustainable).
+  \item \textbf{When}: development, usage, end-of-life. \textbf{What}: carbon footprint (ICT 1.8 to
+        2.8\% of emissions), one of the \textbf{9 planetary boundaries}. Software needs hardware
+        and networks.
+\end{itemize}
+\textbf{Carbon footprint}
+\begin{itemize}
+  \item CO$_2$e $=\sum$ mass $\times$ GWP-100: CO$_2$ 1, fossil CH$_4$ \textbf{30}, N$_2$O
+        \textbf{273}.
+  \item Footprint = electricity (\textbf{how much}) $\times$ carbon intensity (\textbf{where},
+        \textbf{when}). Coal 820, gas 490, solar 41 g/kWh. Shift tasks in place and time.
+  \item Scopes: \textbf{1} own sources, \textbf{2} energy bought, \textbf{3} value chain (someone
+        else's cloud, users).
+\end{itemize}
+\textbf{Energy efficiency}
+\begin{itemize}
+  \item Compiled $<$ virtual machine $<$ interpreted (in consumption); CPU dominates; idle power
+        draw; virtualization; limit data transfers; user devices 46\%, networks 30\%, data centers
+        24\%.
+  \item $\text{PUE} = \dfrac{\text{total}}{\text{IT}} \ge 1$ (average 1.93, hyperscale 1.18--1.25).
+  \item \textbf{Rebound effect} (Jevons): efficiency $\to$ cheaper $\to$ more consumption; direct /
+        indirect; existence agreed, magnitude not. Order: \textbf{not exist $>$ optimize $>$
+        compensate}.
+\end{itemize}
+\textbf{Strategy --- decision matrix}: brainstorm, refine, weigh, L-shaped matrix, rate (higher =
+better, same direction), $\sum$ weight $\times$ rating. Measurable criteria, specific
+justifications, evidence for the scores; a non-conclusive result is possible.
+
+\textbf{Link with earlier chapters}: the rebound effect is a reinforcing loop of the
+\textbf{causal loop diagrams} (Safety 2); mass adoption and longevity come back from the
+\textbf{edge cases}; ecosystems are \textbf{indirect stakeholders} (Introduction).
+\end{recapbox}
+
+
+% =========================================================
+\chapter{Sustainability 2: machine learning, embodied emissions and water}
+% =========================================================
+
+\begin{rembox}[title={In a nutshell}]
+\textbf{What is this chapter about?} The footprint of \textbf{machine learning}, at training and at
+inference; the carbon already spent to \emph{build} the hardware (\textbf{embodied emissions}) and
+the share of it that belongs to a piece of software; the \textbf{water footprint} of electricity
+and data centers; and one strategy: \textbf{ethical decision-making} with six lenses. \\
+\textbf{Why is it useful?} It completes the carbon footprint of the previous chapter (which only
+counted the electricity of the usage phase) and it is full of exam-type computations: training,
+inference, share of embodied emissions, Water Usage Effectiveness.
+\end{rembox}
+
+\section{The footprint of machine learning}
+
+\begin{propbox}[title={Training: ever more computation}]
+A model is obtained by running a learning algorithm on a dataset (\textbf{training}), then it is
+used (\textbf{inference}). Since 2010, the computation needed for training (in floating point
+operations) has grown by \textbf{more than $\times 4$ per year}. Three landmark studies:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Parameters} & \textbf{Electricity} & \textbf{Footprint} \\
+\midrule
+BERTbase (Strubell et al., 2020)  & 110 M & 1.5 MWh   & 0.65 t CO$_2$e \\
+GPT-3 (Patterson et al., 2021)    & 175 B & 1\,287 MWh & 552 t CO$_2$e \\
+BLOOM (Luccioni et al., 2022)     & 176 B & 433 MWh   & 24.7 t CO$_2$e \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item GPT-3 is more than 800 times BERTbase. With a \textbf{carbon budget} of about 2 t CO$_2$e
+        per person and per year, it is the budget of $552/2 = \mathbf{276}$ people for one year.
+  \item BLOOM has the \textbf{same size} as GPT-3 but a much smaller footprint: size is not
+        everything (where, when, which hardware).
+\end{itemize}
+\end{propbox}
+
+\begin{defnbox}[title={Footprint of one training (Lannelongue et al., 2021; Luccioni \& Hernandez-Garcia, 2023)}]
+\begin{center}
+\includegraphics[width=0.65\linewidth]{images/week11_01.png}
+\end{center}
+\[
+C_{\text{training}} \;=\; t \times (P_{\text{CPUs}} + P_{\text{GPUs}} + P_{\text{MEM}})
+\times \text{PUE} \times \text{CI}
+\]
+$t$: training time (h); $P$: power (W, or kW); PUE of the data center; CI: carbon intensity
+(g CO$_2$e/kWh). In decreasing order of impact: the \textbf{training time} (type of model, quantity
+of data, number of parameters), the \textbf{hardware} (the GPUs, CPUs are usually negligible), then
+the \textbf{carbon intensity} (place and time), which varies much more than the PUE.
+\end{defnbox}
+
+\begin{warnbox}[title={GPU time or absolute time?}]
+\textbf{Absolute time}: real duration, during which $N$ GPUs run in parallel. \textbf{GPU time}:
+total, as if a \textbf{single} GPU did everything.
+\[
+t_{\text{GPU}} = t_{\text{abs}} \times n_{\text{GPUs}}
+\qquad\Rightarrow\qquad
+E = t_{\text{GPU}} \times P_{1\,\text{GPU}}
+\quad\text{or}\quad
+E = t_{\text{abs}} \times n_{\text{GPUs}} \times P_{1\,\text{GPU}}
+\]
+With GPU time, \textbf{do not multiply by the number of GPUs again}.
+\end{warnbox}
+
+\begin{exbox}[title={Exam-type computation: training SupChat-7B}]
+A node with 2 GPUs of 400 W, PUE 1.2, Germany (381 g CO$_2$e/kWh), \textbf{80\,000 hours of total
+GPU time}.
+\[
+C = \underbrace{80\,000}_{\text{h (GPU time)}} \times \underbrace{0.4}_{\text{kW}} \times
+\underbrace{1.2}_{\text{PUE}} \times \underbrace{381}_{\text{g/kWh}} \times
+\underbrace{\tfrac{1}{1\,000\,000}}_{\text{g}\to\text{t}} = \mathbf{14.63\ t\ CO_2e}
+\]
+Traps: 29.26 t (multiplied by the 2 GPUs although they are already in the GPU time); 14\,630
+(result in kg, not in tonnes).
+\end{exbox}
+
+\begin{propbox}[title={A model is never trained only once}]
+Developing a model means choosing the type of model, the objective function, and tuning
+hyper-parameters: many trainings.
+\begin{itemize}
+  \item LISA: 123 parameter searches over about 6 months: from 0.018 t to 35.6 t CO$_2$e, i.e.\
+        \textbf{around 2\,000 times} one training.
+  \item BLOOM: from 24.7 t to 66.3 t ($\times 2.6$).
+\end{itemize}
+\textbf{Look at the full development phase}, and ask whether a small gain in accuracy is worth
+another training. A good reason to optimize further: the resulting model will consume less at each
+use. Techniques: \textbf{pruning}, \textbf{distillation}, \textbf{reuse} of existing models.
+\end{propbox}
+
+\begin{defnbox}[title={Footprint of inference (Patterson et al., 2021)}]
+\[
+C_{\text{inference}} \;=\; N_{\text{queries}} \times E_{\text{inference}} \times \text{PUE}
+\times \text{CI}
+\]
+$N_{\text{queries}}$: number of user queries; $E_{\text{inference}}$: electricity of one query
+(kWh). It \textbf{grows with time and with the number of users}.
+\end{defnbox}
+
+\begin{propbox}[title={How much is one query?}]
+\begin{itemize}
+  \item Data is lacking, especially for the largest models. BLOOM: \textbf{0.004 kWh} per query,
+        about 10 times a web search (an old figure: be careful), and 0.28 kWh even when it answers
+        nobody (idle).
+  \item 88 small models on 10 tasks (Luccioni et al., 2024), for 1\,000 queries: text
+        classification 0.002 kWh, image classification 0.007, text generation 0.047, \textbf{image
+        generation 2.907}.
+  \item Hence: \textbf{generating $>$ classifying}; \textbf{images $>$ text}; \textbf{general-purpose
+        $>$ specialised} (a generative model used to classify film reviews: around 30 times more
+        than a fine-tuned one). In the worst cases, one image $\approx$ one smartphone charge.
+\end{itemize}
+\end{propbox}
+
+\begin{exbox}[title={Exam-type computation: one day of inference of SupChat-7B}]
+Same node (2 GPUs of 400 W, PUE 1.2, 381 g/kWh). Speed: 120 tokens per second (absolute time);
+2\,000 users per day, 5\,000 tokens each.
+\begin{enumerate}
+  \item \textbf{Time}: $\dfrac{2000 \times 5000}{120} \times \dfrac{1}{3600} = \mathbf{23.15}$
+        \textbf{h} (less than a day: realistic).
+  \item \textbf{Power}: $2 \times 0.4 = \mathbf{0.8}$ \textbf{kW} (absolute time $\Rightarrow$
+        multiply by the number of GPUs).
+  \item \textbf{Electricity}: $23.15 \times 0.8 \times 1.2 = \mathbf{22.22}$ \textbf{kWh}.
+  \item \textbf{Footprint}: $22.22 \times 381 / 1000 = \mathbf{8.47}$ \textbf{kg CO$_2$e} per day.
+\end{enumerate}
+\end{exbox}
+
+\begin{keybox}[title={Overall, and what to do}]
+\begin{center}
+\includegraphics[width=0.6\linewidth]{images/week11_02.png}
+\end{center}
+$C_{\text{ML}} = C_{\text{development}} + C_{\text{inference}}$ (\textbf{plus the embodied
+emissions}, next section). At Google, inference is around \textbf{60\%} of the energy (Patterson et
+al., 2022). ``It's important to measure not just how much energy is being used but \textbf{what you
+are getting in exchange}'' (Orland, 2024).
+\begin{enumerate}
+  \item \textbf{Is it worth it?} (weather forecast or health vs.\ funny images)
+  \item \textbf{Optimize training and inference}: type and size of the model, location, time\ldots
+  \item \textbf{Measure and monitor} during the whole life cycle.
+\end{enumerate}
+\end{keybox}
+
+\begin{goatbox}
+Teaching a goat a trick takes a lot of grass, and you never succeed on the first try: count all the
+tries. Then each time someone asks for the trick, the goat eats a little more; with a million
+visitors, the visitors cost more than the lessons. So: do you need this trick? If yes, take a small
+goat that knows only this trick, not a giant goat that knows everything.
+\end{goatbox}
+
+\section{Embodied emissions}
+
+\begin{defnbox}[title={Embodied (or embedded) emissions (Morand et al., 2024)}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week11_03.png}
+\end{center}
+The greenhouse gas emissions of the \textbf{production} (extraction of raw materials,
+manufacturing), \textbf{transport} and \textbf{end-of-life} of a product: \textbf{all the phases
+except use}. It is ``carbon already in the product'' when we start using it. For the whole ICT
+sector in 2020: \textbf{36\%} of the emissions (272 Mt CO$_2$e), the use stage being 64\% (Malmodin
+et al., 2024).
+\end{defnbox}
+
+\begin{defnbox}[title={Life cycle assessment (LCA), product carbon footprint (PCF)}]
+\begin{center}
+\includegraphics[width=0.6\linewidth]{images/week11_04.png}
+\end{center}
+\begin{itemize}
+  \item \textbf{LCA} (ISO 14040/44): inventory of the energy and materials over \textbf{all the
+        phases}, and evaluation of \textbf{all the environmental impacts} (climate, water, minerals
+        and metals\ldots): holistic.
+  \item \textbf{PCF}: LCA reduced to the \textbf{greenhouse gases} (Global Warming Potential).
+  \item \textbf{Embodied emissions}: PCF reduced to the \textbf{phases other than use}.
+\end{itemize}
+A full LCA is long, difficult and costly, so we also use \textbf{estimates}: databases of previous
+LCAs, mathematical models.
+\end{defnbox}
+
+\begin{propbox}[title={Where do they come from in a computer?}]
+Mostly from \textbf{manufacturing}. First source: the \textbf{electronic boards and integrated
+circuits} (CPU, GPU, RAM, storage), i.e.\ exactly the components that run software; second source:
+the \textbf{displays}. The impact depends on the type, the size and the performance of the
+component.
+\end{propbox}
+
+\begin{defnbox}[title={The share of a piece of software (Green Software Foundation, 2024)}]
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/week11_05.png}
+\end{center}
+Hardware is manufactured once (a one-shot cost), then runs many programs. Each one receives a
+\textbf{share}:
+\[
+M_S \;=\; M_H \times
+\underbrace{\frac{\text{execution time}}{\text{hardware lifespan}}}_{R_T\ (\text{time share})}
+\times
+\underbrace{\frac{\text{resources used}}{\text{resources available}}}_{R_R\ (\text{resource share})}
+\]
+$M_H$: embodied emissions of the hardware. The footprint of the software is then
+$\text{PCF}_S = M_S + C_S$ (embodied share + emissions at use).
+\end{defnbox}
+
+\begin{exbox}[title={Worked example: the training of BLOOM}]
+48 servers (2\,500 kg CO$_2$e each), 384 GPUs (150 kg each), lifespan 44\,676 h (6 years used at
+85\%); training 2\,812 h, with 100\% of the resources.
+\[
+M_S = (48 \times 2500 + 384 \times 150) \times \frac{2812}{44\,676} \times \frac{100}{100}
+= 177\,600 \times 0.0629 \approx \mathbf{11.2\ t\ CO_2e}
+\]
+To \textbf{add} to the 24.7 t of the electricity: almost a third of the total of 35.9 t (and
+storage, network and cooling are not even counted).
+\end{exbox}
+
+\begin{warnbox}[title={Performance vs.\ embodied emissions}]
+New, more efficient hardware reduces the emissions at \textbf{use}, but building it
+\textbf{increases} the \textbf{embodied} emissions: the gain can be negated. Exam-type question:
+replacing the A100 GPUs by H100 ones (4 times faster, 700 W) is \textbf{likely} to increase the
+energy consumption (\textbf{rebound effect}, more cooling) \emph{and} the overall footprint
+(\textbf{embodied} emissions).
+\end{warnbox}
+
+\begin{keybox}[title={What can software engineers do?}]
+``Software is getting slower more rapidly than hardware becomes faster'' (Wirth, 1995).
+\textbf{Lighter software} reduces both usage \emph{and} embodied emissions, since old hardware
+remains good enough. For the embodied part: hardware with a lower embodied footprint,
+\textbf{extending its lifespan}, \textbf{increasing its utilization}. Smartphones have the worst
+ratio of embodied to usage emissions: renewed too often, very powerful and underused.
+\end{keybox}
+
+\begin{goatbox}
+Before the cart carries anything, someone cut the tree, made the wheels and brought it here: that
+smoke is already ``inside'' the cart. If you use the cart one day out of a hundred, and only half of
+its space, you owe $\frac{1}{100}\times\frac{1}{2}$ of that smoke. So keep your cart for long, fill
+it well, and do not buy a new one each spring because it rolls a bit better.
+\end{goatbox}
+
+\section{The water footprint of software}
+
+\begin{defnbox}[title={Withdrawal, consumption, footprint}]
+\begin{itemize}
+  \item \textbf{Water withdrawal}: the total amount taken from a source.
+  \item \textbf{Water consumption}: withdrawal $-$ what is returned. Water is consumed when it is
+        evaporated, incorporated into products, consumed by humans or livestock, or returned
+        \textbf{elsewhere or later}.
+  \item \textbf{Water footprint} = water \textbf{consumption}: what is no longer available for other
+        uses.
+\end{itemize}
+\end{defnbox}
+
+\begin{defnbox}[title={The colours of water}]
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/week11_06.png}
+\end{center}
+\textbf{Blue}: fresh water, from the surface or underground, including \textbf{potable} water (our
+focus: it is where technology and humans compete). \textbf{Green}: rainwater otherwise used by
+plants or kept in the soil. \textbf{Grey}: water needed to \textbf{dilute pollution} down to the
+quality standards.
+\end{defnbox}
+
+\begin{propbox}[title={Producing electricity consumes water}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week11_07.png}
+\end{center}
+\begin{itemize}
+  \item \textbf{Solar} (photovoltaic) and \textbf{wind}: little. \textbf{Hydropower} with
+        reservoirs (evaporation) and \textbf{biomass} (irrigation): potentially huge. Hydropower on
+        rivers: much less.
+  \item Thermal plants (coal, gas, nuclear): water to convert the energy and to cool; it depends on
+        the cooling system.
+  \item In Europe in 2015: about 15.5 km$^3$, i.e.\ $15.5\times 10^{12}$ L.
+\end{itemize}
+\textbf{Dilemma}: low-carbon electricity is \textbf{not necessarily} low-water electricity.
+\[
+\text{water of the electricity} = \text{energy consumed} \times \text{water intensity of the
+electricity (where, when)}
+\]
+\end{propbox}
+
+\begin{propbox}[title={Cooling consumes water too}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week11_08.png}
+\end{center}
+More computation $\to$ more heat $\to$ more cooling. The consumption depends enormously on the
+system (from 0 with outside air to 2.8 L/kWh, or more in other studies), and on the climate, the
+season and the weather: again \textbf{where} and \textbf{when}. \textbf{Potable water} is often
+used: 60\% or 90\% according to the study, for lack of transparency.
+\end{propbox}
+
+\begin{defnbox}[title={Water Usage Effectiveness (WUE)}]
+\[
+\text{WUE} = \frac{\text{annual water usage (L)}}{\text{energy of the IT equipment (kWh)}}
+\]
+\[
+\text{WUE}_{\text{source}} = \frac{\text{annual \textbf{site} water} + \text{annual
+\textbf{source energy} water}}{\text{energy of the IT equipment}}
+\]
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/week11_09.png}
+\end{center}
+\textbf{Direct} consumption = cooling, on site (scope 1); \textbf{indirect} = production of the
+electricity (scope 2). One study: about \textbf{20\% cooling, 80\% electricity}. The best WUE is
+\textbf{0}, whereas the best PUE is 1.
+\end{defnbox}
+
+\begin{exbox}[title={Exam-type computation}]
+A data center uses 8\,760 MWh per year and 15.8 million litres of water for its cooling:
+\[
+\text{WUE} = \frac{15\,800\,000\ \text{L}}{8\,760\,000\ \text{kWh}} \approx \mathbf{1.8\ L/kWh}
+\]
+Convert MWh to kWh first. (Normally only the electricity of the IT equipment counts; here we
+approximate it with the total.)
+\end{exbox}
+
+\begin{warnbox}[title={Trade-offs}]
+\textbf{Water vs.\ energy}: some cooling systems use less water but more electricity.
+\textbf{Water vs.\ carbon}: reservoir hydropower is low-carbon but thirsty; sunny countries often
+lack water. Both footprints must be considered together (Li et al., 2023).
+\end{warnbox}
+
+\begin{keybox}[title={``But water is never really lost\ldots''}]
+True globally: evaporated water stays about 10 days in the atmosphere, then falls as rain. But
+\textbf{location and time matter}: it cannot be drunk meanwhile, and nothing says it comes back to
+the same place. During a drought (Uruguay, 2023), data centers and people compete for the same
+water: \textbf{water scarcity}. Good news: optimizing the energy of software means less
+electricity, less CO$_2$ \textbf{and} less water.
+\end{keybox}
+
+\begin{goatbox}
+Your program is thirsty twice: the power station drinks to make its electricity, and the data
+center drinks to stay cool. The water comes back as rain, yes, but maybe next week and in someone
+else's valley: the goats of this valley are thirsty today.
+\end{goatbox}
+
+\section{Strategy: ethical decision-making}
+
+\begin{defnbox}[title={Ethical decision-making (Markkula Center for Applied Ethics, 2021)}]
+Explore an ethical decision from \textbf{several perspectives} to make an informed choice. Use it
+when \textbf{several options} are available and only one can be chosen, preferably \textbf{after
+the stakeholders have been identified}. A \textbf{lens} = one theory of normative ethics.
+\end{defnbox}
+
+\begin{algbox}[title={The six lenses and their question (cheat sheet 6.4)}]
+\begin{itemize}
+  \item \textbf{Rights}: which option best respects the rights of all who have a stake? (e.g.\ the
+        Universal Declaration of Human Rights)
+  \item \textbf{Justice}: which option treats people fairly, giving them each what they are due?
+  \item \textbf{Utilitarian}: which option will produce the most good and do the least harm for as
+        many stakeholders as possible?
+  \item \textbf{Common Good}: which option best serves the community as a whole, and the most
+        vulnerable?
+  \item \textbf{Virtue}: what kind of person am I if I take this option? Am I acting at my best?
+  \item \textbf{Care Ethics}: which option best takes into account the relationships, concerns and
+        feelings of all stakeholders?
+\end{itemize}
+\textbf{Procedure}: take a lens $\to$ evaluate \textbf{all} the options $\to$ choose the best one
+\emph{for this lens} and write the \textbf{justification} $\to$ next lens $\to$ look at the whole
+table: is one option clearly better? Otherwise, decide what has priority.
+\end{algbox}
+
+\begin{exbox}[title={Applied to a recidivism model (fictional, simplified)}]
+Option \textbf{accuracy}: a dataset with demographic data, very accurate but biased. Option
+\textbf{fairness}: a dataset without demographic data nor proxies, acceptable accuracy, very fair.
+\begin{center}
+\begin{tabular}{lp{8.6cm}l}
+\toprule
+\textbf{Lens} & \textbf{Justification} & \textbf{Option} \\
+\midrule
+Rights      & All humans are born equal, without distinction (UDHR, articles 1 and 2) & Fairness \\
+Justice     & A punishment must not depend on irrelevant factors & Fairness \\
+Utilitarian & Fewer errors for the largest number of people & Accuracy \\
+Common Good & Fewer errors protect public safety & Accuracy \\
+Virtue      & Personal judgement & --- \\
+Care Ethics & Protect a person who is already discriminated against & Fairness \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here fairness has more support. A draw is not a failure: the problem has been seen from several
+sides.
+\end{exbox}
+
+\begin{warnbox}[title={A few more words}]
+It is \textbf{not} a way to classify problems: the core is to change point of view. \textbf{Don't
+lock yourself} in the listed options: a small change of the software may solve the dilemma (showing
+the judge the three factors behind the score). Good test: could you explain your choice to your
+parents, or to an audience?
+\end{warnbox}
+
+\begin{keybox}[title={How the justifications are graded}]
+The option you choose matters little; the \textbf{analysis} does.
+\begin{itemize}
+  \item \textbf{Rights}: \emph{which} rights, and \emph{for whom}.
+  \item \textbf{Justice}: how benefits, burdens or compensations are \emph{distributed across
+        groups}.
+  \item \textbf{Utilitarian}: \emph{how much} good or harm, for \emph{how many}.
+  \item \textbf{Common Good}: \emph{which community}, which \emph{common conditions}, especially for
+        the most vulnerable.
+  \item \textbf{Virtue}: which virtues (attitudes, traits). \textbf{Care}: \emph{who} cares for
+        \emph{whom}, why and how.
+\end{itemize}
+\end{keybox}
+
+\begin{exbox}[title={Case study: train a moderation model in Switzerland or in India?}]
+India: a more accurate model but a dirtier electricity; Switzerland: cleaner, but a less accurate
+model that may censor unjustly.
+\begin{itemize}
+  \item \textbf{Rights}: India better protects the users' \emph{freedom of expression}, but in
+        tension with the \emph{right to a clean environment} of the local people.
+  \item \textbf{Justice}: India would concentrate the pollution on communities that benefit little,
+        while users worldwide get the gains $\to$ Switzerland.
+  \item \textbf{Utilitarian}: a more accurate model protects a very large user base, which outweighs
+        the harm to a smaller population $\to$ India.
+  \item \textbf{Common Good}: two communities, two common conditions (clean air, a healthy
+        information ecosystem): protect the most vulnerable, those who lack access to healthcare.
+\end{itemize}
+``A breathable planet is good for everyone'' is too vague: no community, no vulnerable people.
+\end{exbox}
+
+\begin{goatbox}
+Two paths, one herd. Put on six pairs of glasses, one after the other: are everyone's rights
+respected? is it fair? how many goats are better off? is it good for the whole meadow? would a good
+goat do this? who will be sad? Each pair shows something the others hide. Then choose, and be able
+to say why.
+\end{goatbox}
+
+\section{Monday session: the causal loop diagram of a data center}
+
+\begin{exbox}[title={Case study (review of Safety 2)}]
+\begin{center}
+\includegraphics[width=0.72\linewidth]{images/week11_10.png}
+\end{center}
+\begin{itemize}
+  \item Better cooling $\xrightarrow{+}$ operational efficiency $\xrightarrow{-}$ energy consumption
+        $\xrightarrow{+}$ carbon footprint: \textbf{better cooling lowers the consumption}, then the
+        footprint.
+  \item Lower server utilization $\Rightarrow$ lower operational efficiency (but also a lower risk of
+        overloading).
+  \item More carbon footprint does \textbf{not} change the energy consumption by itself: there is no
+        arrow in this direction.
+  \item Stricter regulation $\xrightarrow{+}$ green technologies and renewable energy. If a higher
+        footprint makes regulation stricter (green arrow), we get \textbf{balancing} loops: one
+        ``$-$'' on each.
+  \item Downside of buying greener technologies: the \textbf{embodied emissions} of the new
+        equipment (and the cost).
+\end{itemize}
+\end{exbox}
+
+\begin{recapbox}[title={Exam-ready recap --- Sustainability 2}]
+\textbf{Machine learning}
+\begin{itemize}
+  \item Training: $C = t \times P \times \text{PUE} \times \text{CI}$. Most important: time, GPUs,
+        carbon intensity. \textbf{GPU time already includes the number of GPUs}; absolute time does
+        not.
+  \item Count the whole \textbf{development} (LISA $\times 2000$, BLOOM $\times 2.6$).
+  \item Inference: $C = N_{\text{queries}} \times E \times \text{PUE} \times \text{CI}$; grows with
+        time and users ($\approx 60\%$ at Google). Generation $>$ classification, image $>$ text,
+        general-purpose $>$ specialised ($\times 30$).
+  \item Worth it? $\to$ optimize $\to$ measure.
+\end{itemize}
+\textbf{Embodied emissions}
+\begin{itemize}
+  \item All phases \textbf{except use}; 36\% of ICT emissions. LCA (all impacts) $\supset$ PCF
+        (greenhouse gases) $\supset$ embodied. Integrated circuits first, displays second.
+  \item $M_S = M_H \times \dfrac{\text{execution time}}{\text{lifespan}} \times
+        \dfrac{\text{resources used}}{\text{resources available}}$; total $= M_S + C_S$.
+  \item New hardware: usage $\downarrow$, embodied $\uparrow$. Levers: \textbf{lighter software,
+        longer lifespan, better utilization}.
+\end{itemize}
+\textbf{Water}
+\begin{itemize}
+  \item Consumption = withdrawal $-$ returned. Blue (fresh), green (rain), grey (dilution).
+  \item Electricity (indirect, $\approx 80\%$) + cooling (direct, $\approx 20\%$).
+        $\text{WUE} = \dfrac{\text{L}}{\text{kWh of IT}}$, ideal 0; $\text{WUE}_{\text{source}}$
+        counts both.
+  \item Low-carbon $\neq$ low-water (hydropower, biomass). Not ``lost'', but \textbf{where and when}
+        matter: scarcity.
+\end{itemize}
+\textbf{Strategy --- ethical decision-making}: Rights (which, whose), Justice (distribution across
+groups), Utilitarian (how much, how many), Common Good (community, most vulnerable), Virtue, Care.
+All options through each lens, justification, then decide.
+
+\textbf{Link with earlier chapters}: the lenses are the \textbf{normative theories} of the
+Introduction; the CI and the PUE come from Sustainability 1; the \textbf{rebound effect} explains
+why a faster GPU may consume more.
+\end{recapbox}
+
+
+% =========================================================
+\chapter{Guest lectures: software ecodesign in practice}
+% =========================================================
+
+\begin{rembox}[title={In a nutshell}]
+\textbf{What is this chapter about?} The session of 23 November: a method to revise efficiently,
+then the talk ``Responsible Software and Sustainability Challenges'' (Yann Dupont Costedoat,
+Wavestone): what \textbf{ecodesign} is, how to practise it in a company, and a real tool, Impact'IA.
+The second talk, ``Protect or Monitor? The Ethical Issues Surrounding IoT Systems for Occupational
+Health and Safety'' (Ma\"eva El Bouchikhi, IDHEAP), has no published slides: only its topic is
+recalled here. \\
+\textbf{Why is it useful?} It shows how the ideas of Sustainability 1 and 2 are applied by
+professionals, all along a project.
+\end{rembox}
+
+\section{Sobriety and ecodesign}
+
+\begin{defnbox}[title={Digital sobriety: the 3U rule}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week12_01.png}
+\end{center}
+Three questions, one per project phase:
+\begin{itemize}
+  \item \textbf{Useful?} (design) The service satisfies a real \textbf{user need}. Avoid artificial
+        needs and features nobody asked for.
+  \item \textbf{Usable?} (build) It is pleasant, simple and efficient to use. Follow the
+        accessibility guidelines, reduce the complexity.
+  \item \textbf{Used?} (run) It is really adopted and produces value. Check for unused or obsolete
+        features and \textbf{remove} them.
+\end{itemize}
+\end{defnbox}
+
+\begin{defnbox}[title={Ecodesign = sobriety applied to software development: five principles}]
+\begin{center}
+\includegraphics[width=0.7\linewidth]{images/week12_02.png}
+\end{center}
+\begin{enumerate}
+  \item \textbf{Reduce volume}: less hardware, data, code, features (data collected, page size,
+        dependencies).
+  \item \textbf{Reduce waste}: remove what is superfluous (dead code, unused data and servers, logs
+        nobody reads).
+  \item \textbf{Increase relevance}: choices suited to the need, the right tools (appropriate
+        framework, accurate availability requirements).
+  \item \textbf{Improve efficiency}: optimal use of resources (reuse of components, better
+        algorithms, dynamic sizing of the hosting).
+  \item \textbf{Ensure durability}: effective and relevant over time (compatibility with older
+        devices, easy maintenance, limited technical debt).
+\end{enumerate}
+\end{defnbox}
+
+\begin{warnbox}[title={Volume or waste?}]
+\textbf{Volume} = the quantity of things we have, even useful ones (a lighter page).
+\textbf{Waste} = things that serve \textbf{nothing} (data collected but never used).
+\end{warnbox}
+
+\begin{goatbox}
+Before you build a cart: does a goat need it, can a goat pull it, does a goat pull it? Then build it
+small, throw away the pieces that serve nothing, choose the right wheels, make it roll well, and
+make it last.
+\end{goatbox}
+
+\section{Practising ecodesign in an organization}
+
+\begin{propbox}[title={All along the life cycle, but above all at the beginning}]
+\begin{center}
+\includegraphics[width=0.75\linewidth]{images/week12_03.png}
+\end{center}
+Customer and business needs $\to$ user experience design $\to$ technical design $\to$ development
+$\to$ test and deployment $\to$ run and maintenance (then end of life). Ability to reduce the
+impacts: \textbf{design and upstream 60\%}, \textbf{build and release 20\%}, \textbf{run and
+maintenance 20\%}. A \textbf{go / no-go gate} brings environmental criteria into the decision. An
+existing framework (RGESN, WSG) is integrated in the processes that already exist.
+\end{propbox}
+
+\begin{propbox}[title={Everyone's business}]
+\begin{itemize}
+  \item \textbf{Business}: express the need by balancing economy, environment and expectations.
+  \item \textbf{Product}: challenge the requirements, remove the least-used features.
+  \item \textbf{Architecture}: adapt the infrastructure to the needs of the application.
+  \item \textbf{Design} (UX/UI): interfaces with less data and fewer interactions.
+  \item \textbf{Development}: efficient and concise code.
+\end{itemize}
+\end{propbox}
+
+\begin{propbox}[title={Levers on the whole technical stack}]
+\begin{itemize}
+  \item \textbf{Data}: store less, store better, exchange only what is necessary (compression,
+        quality adapted to the device, retention of the backups).
+  \item \textbf{Applications}: sober from the start (asynchronous batches, compatibility with older
+        versions, sustainable tests).
+  \item \textbf{Virtualization}: adjust the resources in real time (automatic scaling, switch off
+        the non-production servers).
+  \item \textbf{Infrastructure and networks}: bring data closer to the users (caching, CDN), limit
+        exchanges between clouds and API requests.
+  \item \textbf{Cloud and data centers}: a \textbf{low-carbon region}, a \textbf{low PUE}.
+\end{itemize}
+A lever has a cost and a gain: \textbf{measure both from the outset}.
+\end{propbox}
+
+\begin{keybox}[title={Common obstacles, and what one person can do}]
+\textbf{Obstacles}: reluctance to change; technical teams working in silos; project managers
+focused on time-to-market; no budget to optimize existing applications; a return on investment hard
+to quantify. It is a transversal effort that needs an executive sponsor.
+
+\textbf{As an individual}: (1) start small, with your own work; (2) use concrete examples and real
+measures, not generalities; (3) challenge the requests and propose optimizations; (4) raise
+awareness, create communities; (5) develop small tools to evaluate the impacts.
+\end{keybox}
+
+\begin{exbox}[title={A real tool: Impact'IA}]
+A calculator (Excel, open source) that lets a project team estimate by itself, \textbf{in less than
+20 minutes}, the impact over one year of using generative AI: 33 models from 4 providers, 3
+indicators (\textbf{electricity}, \textbf{global warming}, \textbf{water}).
+\begin{itemize}
+  \item At \textbf{inference}, the share of the GPUs is significant.
+  \item \textbf{Training} is very substantial per unit, but can become relatively marginal
+        \textbf{per token} for large, heavily used models: it is divided by all the uses.
+\end{itemize}
+\end{exbox}
+
+\begin{rembox}[title={Guidelines}]
+\textbf{RGESN}: the French general policy framework for the ecodesign of digital services.
+\textbf{WSG} (Web Sustainability Guidelines, W3C): 92 guidelines and 254 success criteria on UX, web
+development, infrastructure and product strategy (draft version).
+\end{rembox}
+
+\begin{goatbox}
+Changing the plan is easy when the barn is still a drawing, and hard once it is built: most of the
+savings are decided on the drawing. Everyone helps: the one who orders, the one who draws, the one
+who builds. And one goat alone can start by tidying its own corner and showing the numbers.
+\end{goatbox}
+
+\section{Preparing the exam efficiently}
+
+\begin{keybox}[title={Retrieval practice (Karpicke \& Blunt, 2011)}]
+A memory is not taken from a drawer: it is \textbf{reconstructed} from a network of connections.
+So practise the \textbf{reconstruction}: read then \textbf{recall without looking} works better than
+reading again and again. In practice: do the mock test without the solutions and with a timer; redo
+the case studies, the review questions and the notebooks (Sustainability 1 and 2, Empowerment 1 and
+2) without the answers, then compare; prepare a structured A4 sheet.
+\end{keybox}
+
+\begin{recapbox}[title={Exam-ready recap --- Guest lectures}]
+\begin{itemize}
+  \item \textbf{3U rule}: \textbf{Useful} (design), \textbf{Usable} (build), \textbf{Used} (run).
+  \item \textbf{Ecodesign} = sobriety applied to software: reduce \textbf{volume}, reduce
+        \textbf{waste}, increase \textbf{relevance}, improve \textbf{efficiency}, ensure
+        \textbf{durability}.
+  \item Ability to reduce impacts: design \textbf{60\%}, build 20\%, run 20\% $\Rightarrow$ act
+        \textbf{early}.
+  \item Everyone has a role; levers on data, applications, virtualization, networks, data centers;
+        measure cost and gain.
+  \item Impact'IA: electricity, global warming, water of generative AI uses.
+\end{itemize}
+\textbf{Link with earlier chapters}: ``Useful?'' is ``the best software is software that does not
+exist''; low-carbon region and low PUE come from Sustainability 1; durability extends the lifespan
+of hardware, i.e.\ reduces the \textbf{embodied emissions} (Sustainability 2); acting early avoids
+\textbf{ethical debt} (Getting started).
+\end{recapbox}
+
+
+% =========================================================
+\chapter{Empowerment 1: nudges, deceptive patterns and automation bias}
+% =========================================================
+
+\begin{rembox}[title={In a nutshell}]
+\textbf{What is this chapter about?} How software gives control to people, or takes it away: by
+the way choices are presented (\textbf{nudges}, \textbf{defaults}), by tricking users
+(\textbf{deceptive patterns}), or because users trust the machine too much (\textbf{automation
+bias}); and one strategy: the \textbf{Digital Ethics Canvas}. \\
+\textbf{Why is it useful?} The distinctions (nudge or deceptive pattern? factuality or faithfulness
+error?) are exam-type questions, and the Digital Ethics Canvas is used in the last deliverable of
+the mini-project.
+\end{rembox}
+
+\section{Software and nudges}
+
+\begin{defnbox}[title={Choice architecture and nudge (Thaler \& Sunstein, 2008)}]
+\begin{itemize}
+  \item \textbf{Choice architecture}: the \textbf{context or environment in which a decision is
+        made}. Example: the placement of food in a cafeteria has a significant effect on what
+        people eat (healthy food within reach). Whoever designs it is a \textbf{choice architect}.
+  \item \textbf{Nudge}: ``any aspect of the choice architecture that \textbf{alters people's
+        behavior in a predictable way} \textbf{without forbidding any options} or significantly
+        changing their economic incentives''. In short: it intentionally \textbf{biases} a decision
+        without constraining it.
+\end{itemize}
+A tax or a ban is therefore \textbf{not} a nudge. Uses: public policy, hand hygiene in hospitals,
+towels in hotels, password security.
+\end{defnbox}
+
+\begin{defnbox}[title={System 1 and System 2 (Kahneman, 2011)}]
+Nudges exploit the way we decide. \textbf{System 1}: fast, automatic, emotional, unconscious (we take
+the food that is closest). \textbf{System 2}: slow, effortful, logical, conscious. Some nudges act
+on System 1; others wake up System 2 to make us \textbf{reflect} (``are you sure?'', typical of
+security).
+\end{defnbox}
+
+\begin{propbox}[title={The software engineer is a choice architect}]
+As soon as software displays \textbf{information} for a decision, offers \textbf{choices} (a
+structure) or gives \textbf{assistance}, it influences people. Ten types of digital nudges (Bergram
+et al., 2022): \textbf{social}, \textbf{scarcity}, \textbf{default}, reinforce, disclosure, friction,
+feedback, warning, commitment, deception. Among them:
+\begin{itemize}
+  \item \textbf{Social}: how \emph{others} behave creates a norm (``5 people bought this in the last
+        24 hours'').
+  \item \textbf{Scarcity}: the item will soon be hard to get (``only 3 left''), fear of missing out.
+\end{itemize}
+\end{propbox}
+
+\begin{defnbox}[title={Default, opt-in, opt-out}]
+\textbf{Default}: the choice assigned to the user \textbf{in the absence of an active decision},
+without taking the choice away. Its effect on the most frequent choice is \textbf{large}: it lowers
+the effort, and it looks like a recommendation.
+\begin{itemize}
+  \item \textbf{Opt-in}: the box is \textbf{unticked}; the user must act to say \emph{yes}.
+  \item \textbf{Opt-out}: the box is \textbf{ticked}; the user must act to say \emph{no}.
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week13_01.png}
+\end{center}
+Organ donation (Johnson \& Goldstein, 2003): 42\% of consent with opt-in, \textbf{82\%} with opt-out,
+for the same question.
+\end{defnbox}
+
+\begin{defnbox}[title={Autonomy: three aspects threatened by nudges (Kuyer \& Gordijn, 2023)}]
+\begin{itemize}
+  \item \textbf{Freedom of choice}: freedom from external pressure or influence, a genuine
+        opportunity to resist.
+  \item \textbf{Agency}: the capacity to reason, reflect critically and make choices (System 1
+        nudges go around it).
+  \item \textbf{Self-constitution}: identity, values, being the author of one's own life (a nudge
+        against one's own values).
+\end{itemize}
+Whether nudges really hurt autonomy is \textbf{widely debated}: they are very diverse.
+\end{defnbox}
+
+\begin{keybox}[title={When is a nudge ethical? Autonomy, transparency, welfare}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week13_02.png}
+\end{center}
+\begin{itemize}
+  \item \textbf{Transparency}: can the user perceive it? \textbf{Transparent + reflective} prompts a
+        reflective choice (52\% of the nudges reviewed by Caraban et al., 2019);
+        \textbf{non-transparent + automatic} \textbf{manipulates behavior} (22\%).
+  \item \textbf{Welfare}: individual or societal; \emph{for whom}? \emph{judged by whom}?
+  \item \textbf{Long-term effects}: infantilization, mistrust.
+\end{itemize}
+\end{keybox}
+
+\begin{exbox}[title={Exam-type questions}]
+\begin{itemize}
+  \item ZenPath shows a popup where ``Resume Today!'' is \textbf{preselected}: a \textbf{default}.
+        (Opt-in would be the button \emph{not} preselected.)
+  \item A setting ``use my data to train AI'' is on by default: \textbf{most users leave it as it
+        is}.
+  \item A navigation app lists the most fuel-efficient route \textbf{first}: it relies on
+        \textbf{System 1} (order effect, no reflection). It is visible to the users if the interface
+        says so. It can be judged fine, or criticised: autonomy, and benefit for the community
+        rather than for the user.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+You do not close any gate, you just put the good hay near the door: most goats take the hay near the
+door. That is a nudge. A default is the hay already in the bowl: nobody changes the bowl. It is
+handy when the goat would agree and can see the trick; it is a problem when the goat does not know,
+and when the hay is good for the farmer only.
+\end{goatbox}
+
+\section{Deceptive (``dark'') patterns}
+
+\begin{defnbox}[title={Deceptive pattern, formerly ``dark pattern''}]
+\begin{itemize}
+  \item \textbf{Brignull (2010)}: ``\textbf{tricks} used in websites and apps that make you do things
+        that you didn't mean to, like buying or signing up for something''. 12 types, e.g.\
+        \textbf{confirmshaming} (``No thanks, I do not care about losing my data''), hidden costs,
+        roach motel (easy to enter, hard to leave), sneak into basket.
+  \item \textbf{Mills et al.\ (2023)}: design strategies that influence users to choose options they
+        will find \textbf{undesirable or sub-optimal}, \textbf{for the benefit of the influencing
+        party}.
+\end{itemize}
+Hence the main difference with a nudge: an \textbf{asymmetry of outcomes}, the user loses and the
+platform gains.
+\end{defnbox}
+
+\begin{defnbox}[title={Attributes of deceptive patterns (Mathur et al., 2021)}]
+\begin{center}
+\includegraphics[width=0.75\linewidth]{images/week13_03.png}
+\end{center}
+\textbf{Modifying the decision space}: \textbf{asymmetric} (unequal burden on the choices),
+\textbf{restrictive} (eliminates choices), \textbf{disparate treatment} (disadvantages one group),
+\textbf{covert} (hides the influence). \textbf{Manipulating the information}: \textbf{deceptive}
+(induces false beliefs), \textbf{hiding information} (obscures or delays it).
+\end{defnbox}
+
+\begin{propbox}[title={Nudge or deceptive pattern?}]
+\begin{center}
+\begin{tabular}{p{4.6cm}p{4.2cm}p{4.6cm}}
+\toprule
+\textbf{Shared by both} & \textbf{Nudge} & \textbf{Deceptive pattern} \\
+\midrule
+Modify the choice architecture; change the choice compared with a neutral design; exploit how
+humans decide; bias \textbf{intentionally}
+& Keeps all the options; should benefit the user or society
+& May restrict choices; harms the user, benefits the designer; hidden, misleading or forcing \\
+\bottomrule
+\end{tabular}
+\end{center}
+``5 people bought this'' is a \emph{social nudge} if it is \textbf{true}, and \textbf{fake social
+proof}, a deceptive pattern, if it is \textbf{made up}. Likewise a \textbf{countdown timer} that
+resets.
+\end{propbox}
+
+\begin{propbox}[title={Prevalence and law}]
+\begin{itemize}
+  \item Mathur et al.\ (2019), 11\,000 shopping websites, 53\,000 product pages: \textbf{about 11\%}
+        of the sites use deceptive patterns, \textbf{more often the popular ones}; over
+        \textbf{40\%} of the countdown timers are fake. 15 types in 7 categories: sneaking, urgency,
+        misdirection, social proof, scarcity, obstruction, forced action.
+  \item \textbf{Europe}: Digital Services Act (DSA), GDPR, Unfair Commercial Practices Directive,
+        AI Act\ldots\ \textbf{United States}: ``Click to Cancel'' rule of the FTC (October 2024):
+        ending a subscription must be easy.
+\end{itemize}
+\end{propbox}
+
+\begin{defnbox}[title={Attention-capture damaging patterns (Monge Roffarello et al., 2023)}]
+Recurring patterns that \textbf{exploit psychological vulnerabilities to capture attention}: the user
+loses track of their goals, loses the sense of \textbf{time and control}, and later feels
+\textbf{regret}. They take attention, not money or data; harms: agency, mental health, social
+interactions. Examples: \textbf{infinite scroll}, never-ending \textbf{autoplay}, pull-to-refresh,
+\textbf{time fog} (the app hides the clock), fake notifications, grinding.
+\end{defnbox}
+
+\begin{exbox}[title={Infinite scroll}]
+Invented in 2006 to replace page numbers: a very smooth feature, but it seems to play a role in
+social media addiction. In 2019 its inventor, Aza Raskin, apologised publicly: optimizing for
+\textbf{ease of use} does not mean \textbf{best for the user} or for humanity.
+\end{exbox}
+
+\begin{exbox}[title={Exam-type question}]
+An e-commerce platform plans: (a) style recommendations, (b) size recommendations from past
+purchases, (c) \textbf{registering users to a trial membership at checkout}, (d) QR codes for free
+returns. The deceptive pattern is \textbf{(c)}: the user did not ask for it and the platform
+benefits.
+\end{exbox}
+
+\begin{goatbox}
+A nudge puts the good hay near the door. A deceptive pattern paints straw to look like hay, hides
+the exit, or shouts ``last bale!'' when the barn is full. The question to ask: who wins, the goat or
+the farmer? And would the goat be angry if it knew? Endless hay on a moving belt is a trick too: it
+does not steal the goat's money, it steals its evening.
+\end{goatbox}
+
+\section{Automation bias}
+
+\begin{defnbox}[title={Decision-support system (DSS)}]
+\begin{center}
+\includegraphics[width=0.65\linewidth]{images/week13_04.png}
+\end{center}
+Software that helps people decide (aviation, nuclear plants, finance, medical diagnosis). Four
+functions can be automated, each from fully manual to fully automatic (Parasuraman et al., 2000):
+\textbf{information acquisition} $\to$ \textbf{information analysis} $\to$ \textbf{decision
+selection} $\to$ \textbf{decision implementation}.
+\end{defnbox}
+
+\begin{defnbox}[title={``Hallucinations'' of neural networks: two types of errors}]
+A large language model produces \textbf{plausible} text, with \textbf{no guarantee that it is
+correct}. (The word is criticised because it sounds human; ``errors'' is more neutral.)
+\begin{itemize}
+  \item \textbf{Factuality error}: false compared with \textbf{verified facts} (``Yuri Gagarin was
+        the first person to land on the Moon'').
+  \item \textbf{Faithfulness error}: inconsistent with the \textbf{input or the instructions}, or
+        illogical (a summary that contradicts the text).
+\end{itemize}
+Rates depend on many factors: 34 to 73\% of factual errors for 7 models (2023), 11 to 50\% of
+inconsistencies in summaries (2024). No consensus on whether it can be fixed. They can be
+\emph{useful} (images), or very harmful (translation).
+\end{defnbox}
+
+\begin{defnbox}[title={Automation bias}]
+The tendency to have \textbf{more confidence in automated systems} than in other sources, oneself
+included, and therefore to \textbf{over-rely} on them and follow their recommendations \textbf{even
+when they are wrong}, and even when one would have decided correctly alone. It concerns \emph{all}
+decision-support systems, not only LLMs.
+\end{defnbox}
+
+\begin{warnbox}[title={The dilemma}]
+Overall, decision support \textbf{improves decisions} (fewer human errors) but \textbf{introduces new
+errors}: when the system is wrong, the risk of an incorrect decision increases by \textbf{26\%}, and
+\textbf{6 to 11\%} of users replace their \emph{correct} decision by a wrong one. For safety: look at
+the \textbf{context of use} and at the consequences of the \textbf{false positives and false
+negatives} of the system.
+\end{warnbox}
+
+\begin{propbox}[title={Factors of automation bias}]
+\begin{center}
+\includegraphics[width=0.65\linewidth]{images/week13_05.png}
+\end{center}
+\begin{itemize}
+  \item \textbf{Person}: tendency to trust machines, state of the moment (fatigue).
+  \item \textbf{Task}: workload, complexity, time pressure.
+  \item \textbf{System} (what \emph{we} design): higher level of automation, very prominent display
+        of the recommendation, and \textbf{higher reliability}: this is \textbf{learned
+        carelessness}, a system that is almost always right is no longer checked.
+\end{itemize}
+\end{propbox}
+
+\begin{exbox}[title={Exam-type questions}]
+\begin{itemize}
+  \item A physician sees lab results that clearly show a bacterial infection, but follows the AI
+        tool that suggests a virus: \textbf{automation bias}. Not confirmation bias (looking for
+        evidence of an \emph{initial belief}), nor overconfidence in \emph{one's own} judgement.
+  \item A translation does not match the sentence given in the prompt (about ``Noodle Maps'', which
+        does not exist): \textbf{faithfulness error}. There is no known fact to contradict, so it is
+        not a factuality error.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+A very clever dog tells the goats where the wolves are. It is right 99 days out of 100, so the goats
+stop looking. On day 100 a wolf stands in front of them, the dog says ``no wolf'', and the goats
+believe the dog. The better the dog, the less they look. So when you build a dog, also plan what
+happens on the day it is wrong.
+\end{goatbox}
+
+\section{Strategy: the Digital Ethics Canvas}
+
+\begin{defnbox}[title={Digital Ethics Canvas (Hardebolle et al., 2023)}]
+A visual tool for a \textbf{benefit--risk} approach, to reduce the \textbf{ethical debt}: the cost
+generated by ethically problematic software, unpaid by its authors and carried by individuals,
+communities and society. Use it at the design stage (the best moment) \emph{and} during development,
+several times. After the benefits (beneficence), risks are examined through \textbf{five lenses}:
+\begin{itemize}
+  \item \textbf{Welfare}: can the system harm stakeholders through malfunction, abuse, misuse or
+        intended use?
+  \item \textbf{Fairness}: can it discriminate, or create differences of treatment or outcome
+        between groups?
+  \item \textbf{Autonomy}: can it affect the agency, freedom of choice or self-constitution of
+        stakeholders?
+  \item \textbf{Privacy}: can it disclose information that stakeholders would prefer to keep private?
+  \item \textbf{Sustainability}: can it damage natural resources, environments or ecosystems?
+\end{itemize}
+\end{defnbox}
+
+\begin{algbox}[title={Applying the strategy (cheat sheet 7.4)}]
+\begin{enumerate}
+  \item \textbf{Evaluate the benefits}: context, solution, expected benefits.
+  \item \textbf{Evaluate the risks} through the five lenses: what could go wrong, and for whom?
+        Probability, severity, resulting level.
+  \item \textbf{Reduce the risks}, the highest first: which mitigation, by whom, and how much does it
+        reduce the risk (low / mid / high)?
+  \item \textbf{Review}: are the risks acceptable? Do the benefits outweigh them, and \emph{for
+        whom}? Continue, change or stop.
+  \item \textbf{Repeat} throughout the project.
+\end{enumerate}
+\end{algbox}
+
+\begin{defnbox}[title={Level of a risk = probability $\times$ severity}]
+\begin{center}
+\includegraphics[width=0.6\linewidth]{images/week13_06.png}
+\end{center}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Severity low} & \textbf{Severity mid} & \textbf{Severity high} \\
+\midrule
+\textbf{Probability low}  & low & low  & mid \\
+\textbf{Probability mid}  & low & mid  & high \\
+\textbf{Probability high} & mid & high & high \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Probability}: likelihood, frequency. \textbf{Severity}: type and size of the consequences. A
+prediction is always uncertain: better to \textbf{overestimate} a risk than to miss one.
+\end{defnbox}
+
+\begin{exbox}[title={Applied to a ChatGPT-based customer service chatbot}]
+\textbf{Benefits}: more direct than a web search, handles many requests at once, available 24/7.
+\begin{itemize}
+  \item \textbf{Welfare}: hallucinations that mislead customers; prompt injection.
+  \item \textbf{Fairness}: biased answers; worse service for those who do not speak the main language
+        well.
+  \item \textbf{Autonomy}: no indicator of reliability; emotional manipulation.
+  \item \textbf{Privacy}: the prompts are collected and may contain personal data. \emph{Mitigation}:
+        an opt-out from training.
+  \item \textbf{Sustainability}: carbon and water footprint, depletion of resources (rare metals).
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/week13_07.png}
+\end{center}
+\end{exbox}
+
+\begin{keybox}[title={How the case studies are graded}]
+\begin{itemize}
+  \item \textbf{Benefit}: a positive effect \emph{on stakeholders} or their activities.
+  \item \textbf{Risk}: says \textbf{why} it belongs to this lens, on which \textbf{hypothesis} about
+        the implementation, and with which \textbf{impact on stakeholders}.
+  \item \textbf{Level}: justification consistent with the level (probability $\neq$ severity); result
+        read in the matrix.
+  \item \textbf{Mitigation}: \textbf{how} it addresses \emph{this} risk, and \textbf{how much}.
+\end{itemize}
+A risk may fit several lenses, others may not be covered: the process matters more than the result.
+\end{keybox}
+
+\begin{exbox}[title={Case study: an app against doom scrolling (privacy lens)}]
+\begin{itemize}
+  \item \textbf{Risk}: ``the app tracks personal phone usage: it has access to data the user might
+        prefer to keep private''.
+  \item \textbf{Probability high}: tracking is a \emph{feature} of the app. (``Low, because the app is
+        secured against attacks'' can also be argued, if the risk is a leak: it depends on the
+        \textbf{hypothesis}.) \textbf{Severity high}: behavioral data over time reveals habits and has
+        a commercial value. Result: \textbf{high}.
+  \item \textbf{Mitigation}: collect only the essential (by category of app, by slots of 10 minutes).
+        Level \textbf{mid}: these data still reveal habits.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+First write why the new gate is good. Then look at it five times: can it hurt a goat? is it worse
+for some goats? does it decide in place of the goats? does it tell secrets? does it damage the
+meadow? For each problem: how often, how bad? Fix the worst first, look again, and be ready to say
+``we do not build this gate''.
+\end{goatbox}
+
+\section{Monday session: value analysis of TikTok, dark patterns}
+
+\begin{exbox}[title={Value analysis of the ``For You'' page (review of Fairness 1)}]
+Take a stakeholder with one value-based benefit \emph{and} one harm. The \textbf{value} (from
+Schwartz's table) is described with the words of its definition and evidence from the scenario; the
+\textbf{benefit or harm} is explicitly linked to a \textbf{feature} of the software. For example, for
+a teenager who creates videos: \textbf{achievement} (benefit: the algorithm can show a video to a
+large audience) and \textbf{self-direction} (harm: infinite scroll and autoplay decide how the
+evening is spent). On the map, a \textbf{tension} always links a \textbf{benefit} ($+$) and a
+\textbf{harm} ($-$), for the same or different stakeholders, and for the same or different values.
+\end{exbox}
+
+\begin{propbox}[title={Why would an engineer implement a deceptive pattern?}]
+Financial incentives; pressure from business or management; doing the same as others; inattention;
+normalization in a competitive industry. These are the causes of \textbf{ethical debt} again.
+\end{propbox}
+
+\begin{recapbox}[title={Exam-ready recap --- Empowerment 1}]
+\textbf{Nudges}
+\begin{itemize}
+  \item \textbf{Choice architecture} = context of a decision; engineer = choice architect.
+        \textbf{Nudge} = predictable influence, \textbf{no option forbidden}, no economic incentive.
+        System 1 (automatic) / System 2 (reflective).
+  \item Social, scarcity, \textbf{default} (no active decision; large effect). \textbf{Opt-in}
+        unticked, \textbf{opt-out} ticked (42\% $\to$ 82\% of donors).
+  \item Ethics: \textbf{autonomy} (freedom of choice, agency, self-constitution),
+        \textbf{transparency}, \textbf{welfare} (for whom?), long term. Automatic + hidden =
+        manipulation.
+\end{itemize}
+\textbf{Deceptive patterns}
+\begin{itemize}
+  \item Harm the user, benefit the platform. Attributes: asymmetric, restrictive, disparate
+        treatment, covert, deceptive, hiding information. 11\% of shopping sites, 40\% of timers
+        fake. DSA, GDPR, Click to Cancel.
+  \item \textbf{Attention-capture}: infinite scroll, autoplay, time fog: loss of time and control,
+        regret.
+\end{itemize}
+\textbf{Automation bias}
+\begin{itemize}
+  \item Over-trust and over-reliance, even against one's own correct decision. Dilemma: fewer human
+        errors, but \textbf{new errors} (+26\%, 6--11\%).
+  \item Factors: person, task, system (automation level, prominent display, reliability $\to$
+        \textbf{learned carelessness}).
+  \item \textbf{Factuality} error (vs.\ facts), \textbf{faithfulness} error (vs.\ input).
+\end{itemize}
+\textbf{Strategy --- Digital Ethics Canvas}: benefits $\to$ risks (\textbf{Welfare, Fairness,
+Autonomy, Privacy, Sustainability}; probability $\times$ severity) $\to$ mitigation $\to$ review
+$\to$ repeat.
+
+\textbf{Link with earlier chapters}: automation bias joins the human biases of Fairness 1;
+malfunction / misuse / abuse / intended use and false positives / negatives come from Safety; the
+sustainability lens uses the carbon and water footprints.
+\end{recapbox}
+
+
+% =========================================================
+\chapter{Empowerment 2: transparency, interpretability and anthropomorphism}
+% =========================================================
+
+\begin{rembox}[title={In a nutshell}]
+\textbf{What is this chapter about?} What people need to know about a system to keep control:
+\textbf{transparency} and five ways to achieve it; why an ``open'' machine learning model may
+still be impossible to understand (\textbf{opacity}, \textbf{interpretability}); and why we treat
+chatbots as people (\textbf{ELIZA effect}, \textbf{anthropomorphism}). The session reviews three
+earlier strategies. \\
+\textbf{Why is it useful?} Many pairs of words to keep apart in the exam: open weights / open
+source, white-box / black-box, by design / post-hoc, global / local, ELIZA effect /
+anthropomorphism.
+\end{rembox}
+
+\section{Software and transparency}
+
+\begin{exbox}[title={Locked out of your account}]
+Your account with 10\,000 followers is suspended by an automated content moderation system. You want
+to know \textbf{why} the decision was made and what \textbf{recourse} you have: two
+\textbf{transparency needs}.
+\end{exbox}
+
+\begin{defnbox}[title={Transparency (Tu, 2014)}]
+``The degree to which \textbf{stakeholders can answer their questions} by using the information they
+obtain about a software system during its life cycle.'' Three criteria for the information:
+\begin{itemize}
+  \item \textbf{Accessible}: people can obtain it;
+  \item \textbf{Understandable}: people can make sense of it;
+  \item \textbf{Relevant}: it answers \emph{their} questions.
+\end{itemize}
+\end{defnbox}
+
+\begin{defnbox}[title={Who needs what?}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week14_01.png}
+\end{center}
+\begin{itemize}
+  \item \textbf{Subject} of the decision: understand it, trace it, claim one's rights.
+  \item \textbf{User} (the moderator): evaluate and put into context the output of the system.
+  \item \textbf{Developer}: evaluate its properties (accuracy, fairness).
+  \item \textbf{Regulator}: control, audit, enforce the law.
+  \item \textbf{Public}: scrutiny, social governance.
+\end{itemize}
+``Achieving transparency requires considering \textbf{who must learn what} in order to find a system
+understandable'' (Kroll, 2018).
+\end{defnbox}
+
+\begin{propbox}[title={Five ways to achieve transparency}]
+\begin{enumerate}
+  \item \textbf{Documentation}: \emph{design} documentation (goals, requirements, validation reports:
+        \emph{what} it was designed to do, \emph{how} and \emph{why}) and \emph{user} documentation.
+        One does not replace the other.
+  \item \textbf{Transparency reports} and legal obligations: the \textbf{Digital Services Act}
+        requires clear moderation policies, reports (number of contents removed, error rates), and a
+        \textbf{statement of reasons} + right to \textbf{appeal} for the user. Also the GDPR and the
+        AI Act.
+  \item \textbf{Audits}: by NGOs, journalists, regulators; of the \textbf{code}, or by
+        \textbf{input/output analysis} when the code is closed (ProPublica on COMPAS).
+  \item \textbf{Open source}: the code is public, a licence defines its use. Limits: not everybody
+        can read code; it may be too complex; code \textbf{without the data} is often not enough.
+  \item \textbf{Open data}: anyone can access, use and share the data.
+\end{enumerate}
+\end{propbox}
+
+\begin{defnbox}[title={FAIR principles for open data (Wilkinson et al., 2016)}]
+\begin{itemize}
+  \item \textbf{F}indable: persistent \textbf{identifiers}, \textbf{metadata} readable by humans and
+        machines;
+  \item \textbf{A}ccessible: standardised \textbf{protocol}, information on the authentication
+        needed;
+  \item \textbf{I}nteroperable: well-known \textbf{formats}, standards;
+  \item \textbf{R}eusable: \textbf{licence}, provenance, \textbf{documentation} (e.g.\ a datasheet).
+\end{itemize}
+FAIR has nothing to do with \emph{fairness}.
+\end{defnbox}
+
+\begin{warnbox}[title={Benefits and risks}]
+Transparency is ``\textbf{not an ethical principle in itself} but a pro-ethical \textbf{condition}
+for \textbf{enabling or impairing} other ethical practices or principles'' (Floridi \& Turilli,
+2009).
+\begin{itemize}
+  \item \textbf{Positive}: safety and fairness (independent audits).
+  \item \textbf{Negative}: \textbf{privacy} (published data), \textbf{security and safety} (open code
+        helps bad actors: misuse, abuse).
+\end{itemize}
+\end{warnbox}
+
+\begin{exbox}[title={Exam-type questions}]
+\begin{itemize}
+  \item Privacy policies are hard to navigate, full of legal terms, thousands of words long: a
+        problem of \textbf{accessibility}, \textbf{understandability} \emph{and} \textbf{relevance}.
+  \item You publish a dataset of beer reviews. With a \textbf{datasheet}: \textbf{Reusable}. With a
+        unique public identifier and metadata in a catalog: \textbf{Findable} (not ``accessible'').
+  \item Parcoursup (university admissions in France): NGOs and the media ask for the source code for
+        \textbf{transparency}; a court can refuse for \textbf{security}.
+  \item \emph{Transparency on COMPAS means access to\ldots}\ \textbf{it depends} on the stakeholder:
+        documentation, code, data or explanations all answer different questions.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+The barn door closed on a goat. The goat wants to know why, and how to get back in. Giving it the
+plan of the lock is useless: it cannot read plans. Good information is information the goat can
+reach, can understand, and that answers \emph{its} question. The inspector needs something else. And
+do not publish everything: the wolf reads too.
+\end{goatbox}
+
+\section{Transparency and machine learning}
+
+\begin{propbox}[title={What do we need to know about a model?}]
+\begin{center}
+\includegraphics[width=0.65\linewidth]{images/week14_02.png}
+\end{center}
+Take $y = ax+b$:
+\begin{itemize}
+  \item to \textbf{use} it: the \textbf{architecture} (the equation) and the \textbf{parameters} or
+        ``weights'' ($a$, $b$);
+  \item to \textbf{reproduce or modify} it: the \textbf{training data} and the \textbf{training
+        algorithm}.
+\end{itemize}
+Like a bookcase: with the assembled one you can only use it; with the parts and the instructions you
+can rebuild it differently.
+\end{propbox}
+
+\begin{defnbox}[title={Open weights vs.\ open source}]
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & \textbf{Open weights} & \textbf{Open source} \\
+\midrule
+Weights        & released   & released \\
+Training code  & not shared & released \\
+Training data  & not shared & released, or composition disclosed \\
+\midrule
+Example        & gpt-oss-120b (OpenAI) & Apertus-70B (Swiss AI) \\
+\bottomrule
+\end{tabular}
+\end{center}
++ a \textbf{licence} that says how, and by whom, the components can be used. If the priority is
+transparency: \textbf{open source}.
+\end{defnbox}
+
+\begin{warnbox}[title={Modifying a model = retraining it}]
+Editing the final parameters by hand is technically possible but \textbf{never done}: it breaks the
+model, which no longer reflects the patterns of the data. To modify a model, \textbf{retrain} it
+with other data or another procedure. (A classic algorithm designed by hand, like the admission
+software of Fairness 1, \emph{can} be edited: it is not a learned model.)
+\end{warnbox}
+
+\begin{defnbox}[title={White-box and black-box models}]
+\begin{itemize}
+  \item \textbf{White-box} (or glass-box): \textbf{intrinsically understandable}, mathematically
+        simple and limited in size (logistic regression, small decision tree).
+  \item \textbf{Black-box}: mathematically complex, very large (deep learning), or
+        \textbf{proprietary} (Rudin, 2019).
+\end{itemize}
+\textbf{Opacity problem}: ``you can't look at a weight matrix and understand what it signifies''
+(Meeker, 2023). So \textbf{open does not mean understandable}. Black boxes are used for high-stakes
+decisions (finance, employment, health): unfairness, no explanation nor recourse, loss of trust.
+\end{defnbox}
+
+\begin{defnbox}[title={Interpretability and explainability}]
+\begin{itemize}
+  \item \textbf{Interpretability}: the possibility for humans to \textbf{make sense of a model}: its
+        internal logic (\emph{how it works}) or its outputs (\emph{why this result}).
+  \item \textbf{Explainability}: the ability to \textbf{generate explanations} readable by humans
+        (text, visualization). Some authors use both words as synonyms.
+\end{itemize}
+\end{defnbox}
+
+\begin{defnbox}[title={The interpretability methods}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week14_03.png}
+\end{center}
+\begin{itemize}
+  \item \textbf{By design}: white-box models (read the coefficients of a logistic regression).
+  \item \textbf{Post-hoc}: for black boxes, \textbf{another piece of software} applied after
+        training, without modifying the model.
+    \begin{itemize}
+      \item \textbf{Model-specific}: analyses internal mechanisms of one type of model.
+      \item \textbf{Model-agnostic}: any model, by input/output analysis, e.g.\ \textbf{SHAP}.
+    \end{itemize}
+  \item \textbf{Global}: how the model works in general. \textbf{Local}: why \emph{this} result for
+        \emph{this} case (where SHAP is best).
+\end{itemize}
+\end{defnbox}
+
+\begin{exbox}[title={Reading a SHAP plot}]
+\begin{center}
+\includegraphics[width=0.72\linewidth]{images/week14_05.png}
+\end{center}
+The plot explains the prediction for \textbf{one} customer: a \textbf{local} explanation. Each bar
+is the contribution of a feature (red pushes the score up, blue down). Here \textbf{Education-Num has
+the largest impact} on this prediction. We \textbf{cannot} conclude that the feature with the
+smallest bar is the least important of the whole \emph{model}: that would be global.
+\end{exbox}
+
+\begin{propbox}[title={What is interpretability for?}]
+\begin{itemize}
+  \item \textbf{Justify} the logic and the outputs to stakeholders.
+  \item \textbf{Discover insights}: scientists use models to understand the world.
+  \item \textbf{Improve} the model: debug it and its data. A model can rely on features that are
+        \textbf{not causal} (``Clever Hans'' predictors): a wolf/dog classifier that looked at the
+        \textbf{snow} in the background. In medical imaging, this is a safety hazard.
+\end{itemize}
+\end{propbox}
+
+\begin{warnbox}[title={Limits of post-hoc methods (Rudin, 2019)}]
+(1) \textbf{Incorrect or misleading} explanations; (2) \textbf{no guarantee of faithfulness} to the
+original model; (3) \textbf{disagreements} between methods, since they rely on different
+assumptions. $\Rightarrow$ For \textbf{high-stakes decisions}, prefer models that are
+\textbf{interpretable by design}.
+\end{warnbox}
+
+\begin{exbox}[title={Exam-type questions}]
+\begin{itemize}
+  \item A logistic regression is \textbf{white-box} and \textbf{interpretable by design} (synonyms).
+        A post-hoc method \emph{could} be applied to it, but brings nothing.
+  \item A clinic needs decisions that doctors can check: a \textbf{decision tree}, because the
+        \textbf{path leading to the decision can be verified}; not because SHAP exists. (Very deep or
+        large trees become hard to read again.)
+  \item A CEO says ``machine learning is always a black box'': \textbf{false}, some models are
+        interpretable by design. Answering ``it is very accurate'' is not an argument: accuracy is
+        not transparency.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+A see-through machine: you follow the marble and see why it falls on the left. A closed box: you can
+only shake it and ask a second goat to guess what is inside; two guessing goats may disagree, and
+both may be wrong. If the marble decides who gets medicine, choose the see-through machine.
+\end{goatbox}
+
+\section{Anthropomorphism}
+
+\begin{defnbox}[title={ELIZA and the ELIZA effect}]
+\textbf{ELIZA} (Joseph Weizenbaum, MIT, 1966), the ancestor of chatbots: \textbf{pattern matching +
+substitution rules}; its DOCTOR script imitates a psychotherapist (``mother'' $\to$ ``tell me more
+about your family''). ``Some subjects have been very hard to convince that ELIZA is \emph{not}
+human.'' \\
+\textbf{ELIZA effect} (Turkle): \textbf{unconsciously attributing human qualities to a program with a
+conversational interface} (natural language, written or spoken) because of the way it communicates,
+\textbf{despite knowing that it is a program}.
+\end{defnbox}
+
+\begin{defnbox}[title={Anthropomorphism}]
+\begin{center}
+\includegraphics[width=0.65\linewidth]{images/week14_04.png}
+\end{center}
+The \textbf{natural tendency of humans to attribute human traits to non-human entities}: objects,
+animals, software; conscious (``mindful'') or not (``mindless''). It is not a defect: we need it to
+relate to the world. Three types of traits: \textbf{cognitive} (thinking, understanding),
+\textbf{affective} (empathy, care), \textbf{social} (norms, reciprocity: being polite with a chatbot).
+\end{defnbox}
+
+\begin{warnbox}[title={ELIZA effect $\neq$ anthropomorphism}]
+Anthropomorphism applies to \textbf{everything}; the ELIZA effect only to \textbf{conversational
+software}. Anthropomorphism is one of the factors of the ELIZA effect.
+\end{warnbox}
+
+\begin{defnbox}[title={Anthropomorphic cues and design}]
+\textbf{Cues} trigger anthropomorphism: \textbf{physical} (shape, movement), \textbf{visual} (avatar),
+\textbf{verbal}, written or spoken (first person, ``I feel'', emojis, voice).
+\textbf{Anthropomorphic design}: specific \textbf{design choices that encourage} users to consider a
+product as human-like. Effects (computers as social agents):
+\begin{itemize}
+  \item \textbf{perception}: more likeable, easier to use;
+  \item \textbf{attitudes}: trust, acceptance;
+  \item \textbf{behavior}: engagement, compliance with the recommendations;
+  \item \textbf{emotional attachment}, through the \textbf{illusion of reciprocal care} (Turkle): we
+        want to care for the object, and want it to care about us.
+\end{itemize}
+\end{defnbox}
+
+\begin{exbox}[title={Tamagotchi, Duolingo, chatbots}]
+The \textbf{Tamagotchi} ``dies'' if it is not fed. The \textbf{Duolingo} bird looks tired, then sick:
+it seems to ask to be taken care of, and interest in the app increases. A chatbot that says ``I
+learned\ldots'', ``I'm curious'', ``I care about people'' gives \textbf{verbal} cues of cognitive and
+affective traits; so does its first name.
+\end{exbox}
+
+\begin{keybox}[title={A double-edged sword}]
+\begin{itemize}
+  \item \textbf{Benefits}: health, education, social work (calming distressed people, staying
+        motivated during a treatment).
+  \item \textbf{Harms}: \textbf{manipulation}, \textbf{persuasion} (disclose data, give money, change
+        an opinion), \textbf{over-reliance and dependence}. Some researchers see these cues as
+        \textbf{deceptive patterns}.
+  \item \textbf{LLMs}: their language cannot be distinguished from a human's: a very strong ELIZA
+        effect. \textbf{AI Act}: article \textbf{5} forbids deceptive and manipulative AI; article
+        \textbf{50} (August 2026) requires informing users that they interact with an AI. But
+        \textbf{knowing may be insufficient} (Freire et al., 2026): this is the ELIZA effect itself.
+\end{itemize}
+\end{keybox}
+
+\begin{goatbox}
+Put two eyes and a smile on a bucket, and the goats say good night to it. That is anthropomorphism.
+Make the bucket \emph{answer}, and they tell it their secrets, even though they know it is a bucket:
+that is the ELIZA effect. Useful if the bucket reminds an old goat to drink; dangerous if the bucket
+sells hay.
+\end{goatbox}
+
+\section{Monday session: three strategies reviewed}
+
+\begin{keybox}[title={Bad actors (review of Safety 1): what is graded}]
+A \textbf{threat}, with its \textbf{intentional} nature clear; an explicit \textbf{motivation
+category}; the \textbf{causal chain} action $\to$ impacts on stakeholders. Be specific to the scenario
+and choose actors who \textbf{differ} (type of threat, type of harm).
+\end{keybox}
+
+\begin{exbox}[title={Datasheet of MS-Celeb-1M, a dataset of faces (review of Fairness 2)}]
+\begin{itemize}
+  \item \textbf{Safety}: problematic content (pornography), exploitation for surveillance or tracking.
+  \item \textbf{Fairness}: lack of representativeness.
+  \item \textbf{Privacy}: confidential content, identification of people, sensitive (biometric) data.
+  \item \textbf{Empowerment}: people were neither informed nor asked for their \textbf{consent}.
+\end{itemize}
+The site \href{https://exposing.ai/}{exposing.ai} (Harvey \& Laplace, 2021) traces who used such
+datasets around the world.
+\end{exbox}
+
+\begin{keybox}[title={Ethical speculation, ``Escape the Mirror'' (review of the Introduction)}]
+\textbf{Part I}: one main character (or a small group), and how a software product impacts their life.
+\textbf{Part II}: classify the ethical issues of the story by lens (``students are graded differently
+depending on their identity'' $\to$ fairness; ``employees must suppress their emotions'' $\to$
+empowerment), then imagine a \textbf{happy ending}. ``The government makes a law'' is too easy: what
+can the \textbf{people who create the algorithm} do? What can citizens and engineers do
+\textbf{now}?
+\end{keybox}
+
+\begin{recapbox}[title={Exam-ready recap --- Empowerment 2}]
+\textbf{Transparency}
+\begin{itemize}
+  \item Stakeholders can answer \emph{their} questions; information \textbf{accessible,
+        understandable, relevant}. Subject, user, developer, regulator, public: different needs.
+  \item \textbf{Five ways}: documentation, transparency reports (DSA), audits (code or
+        input/output), open source, open data (\textbf{FAIR}: Findable = identifier + metadata,
+        Accessible = protocol, Interoperable = formats, Reusable = licence + documentation).
+  \item \textbf{Not an ethical principle}: enables (safety, fairness) or impairs (privacy, security).
+\end{itemize}
+\textbf{Machine learning}
+\begin{itemize}
+  \item \textbf{Open weights}: use only. \textbf{Open source}: + training code and data: reproduce,
+        modify (by \textbf{retraining}).
+  \item \textbf{White-box} = interpretable by design. \textbf{Black-box} (complex, large,
+        proprietary) $\to$ \textbf{post-hoc}: model-specific or \textbf{agnostic} (SHAP); global
+        (how) or \textbf{local} (why this result).
+  \item Goals: justify, discover, improve (snow and wolves). Limits: misleading, unfaithful,
+        disagreeing. High stakes $\Rightarrow$ by design.
+\end{itemize}
+\textbf{Anthropomorphism}
+\begin{itemize}
+  \item Human traits (cognitive, affective, social) on \emph{anything}; \textbf{ELIZA effect}: only
+        conversational programs, even when we know.
+  \item Cues: physical, visual, verbal. Effects: perception, attitudes, behavior, attachment.
+        Benefits vs.\ manipulation, persuasion, dependence. AI Act art.\ 5 and 50.
+\end{itemize}
+\textbf{Reviews}: bad actors (intention, motivation, causal chain); datasheets (issues by lens);
+ethical speculation (character, issues, happy ending through engineers).
+
+\textbf{Link with earlier chapters}: transparency is also a criterion of ethical \textbf{nudges}, and
+trust in a human-like chatbot feeds \textbf{automation bias} (Empowerment 1); audits like
+ProPublica's made the \textbf{fairness metrics} debate possible (Fairness 2).
+\end{recapbox}
+
+
+% =========================================================
+\chapter{Conclusion: strategies, mock test and exam}
+% =========================================================
+
+\begin{rembox}[title={In a nutshell}]
+\textbf{What is this chapter about?} The last session (14 December): how the final exam works, all
+the strategies of the course sorted by purpose, the discussed questions of the mock test, new
+exam-type questions, and two case studies (Ethics Canvas, Digital Ethics Canvas). \\
+\textbf{Why is it useful?} It is a revision chapter: every question here combines something from an
+earlier chapter. Try to answer \textbf{before} reading the answer.
+\end{rembox}
+
+\section{The final exam}
+
+\begin{keybox}[title={Final exam: 20 January 2027, 15:15, 3 hours}]
+\begin{itemize}
+  \item On paper: single choice, true/false, short answers. Whole course: theory, case studies,
+        \textbf{notebooks of the second part} (Sustainability 1 and 2, Empowerment 1 and 2) and
+        \textbf{questions on your mini-project}.
+  \item \textbf{One A4 sheet} (both sides, free format); \textbf{no} electronic device (no calculator,
+        no smartwatch): computations are doable by hand. Black or dark blue pen, camipro card on the
+        table.
+  \item Single choice: marked = selected; to cancel, \textbf{whiten} the box completely.
+  \item Answers in French allowed. Full sentences that show your logic, not keywords:
+        \textbf{1 point $\approx$ 1 to 2 sentences}. Do not write near the staples.
+  \item Watch the time: use the points to decide what to do first, and move on when stuck.
+\end{itemize}
+\textbf{Mini-project}: (share of the submissions received, grade of the graded one) $\times\ 0.05$: a 4
+gives 0.2 points of the final grade, a 6 gives 0.3.
+\end{keybox}
+
+\begin{warnbox}[title={Frequent mistakes when applying a strategy}]
+Harm modeling without the \textbf{harm categories}; bad actors without \textbf{motivation
+categories}; edge cases without \textbf{edge case categories}; value analysis without
+\textbf{Schwartz's values}; inclusive design without the \textbf{capability table}; Ethics Canvas
+mixing \textbf{individuals and groups}; ethical decision-making without naming the
+\textbf{rights}, or without a utilitarian \textbf{accounting}; vague or missing
+\textbf{mitigations}.
+\end{warnbox}
+
+\section{All the strategies, by purpose}
+
+\begin{algbox}[title={Which strategy for which question?}]
+\begin{center}
+\includegraphics[width=0.72\linewidth]{images/week15_01.png}
+\end{center}
+\begin{itemize}
+  \item \textbf{Investigating stakeholders} (who is concerned?): stakeholder analysis, bad actors,
+        inclusive design, people behind the data, Ethics Canvas.
+  \item \textbf{Eliciting values} (what matters to them?): value analysis.
+  \item \textbf{Anticipating impacts} (what could go wrong?): ethical speculation, bad actors,
+        STRIDE, harm modeling, edge cases, causal loop diagrams, inclusive design, value analysis,
+        people behind the data, datasheets, Ethics Canvas.
+  \item \textbf{Thinking in systems} (how do effects propagate?): causal loop diagrams.
+  \item \textbf{Making decisions} (which option?): decision matrix, ethical decision-making.
+\end{itemize}
+The \textbf{Digital Ethics Canvas} (Empowerment 1) also belongs to the anticipation of impacts.
+\end{algbox}
+
+\begin{exbox}[title={Exam-type question}]
+\emph{As the ethics referee, anticipate the consequences of a platform for safety and fairness: name
+one strategy.} Any strategy of the third line, e.g.\ \textbf{harm modeling}, with one sentence saying
+what it brings \emph{here}. A decision matrix does not fit: there is no option to choose between.
+\end{exbox}
+
+\begin{keybox}[title={The four ethical lenses of the course (+ privacy)}]
+\begin{itemize}
+  \item \textbf{Safety}: the different ways software can cause downstream harm.
+  \item \textbf{Fairness}: how groups of people can be treated differently by software.
+  \item \textbf{Sustainability}: the impact of software on our planet.
+  \item \textbf{Empowerment}: how software gives control to people, or removes it.
+  \item {[}+ \textbf{Privacy}: what software and data reveal about people.{]}
+\end{itemize}
+\end{keybox}
+
+\begin{goatbox}
+Your bag is full of tools. Who is in the meadow? What do they care about? What could go wrong? What
+pushes what? Which path do we take? Find the question first, then the tool. A hammer is no good for
+choosing a path.
+\end{goatbox}
+
+\section{Mock test: the discussed questions}
+
+\begin{exbox}[title={Bias, safety, edge cases}]
+\begin{itemize}
+  \item \emph{Commuting habits of a city studied with the GPS data of the e-bike app}:
+        \textbf{representation bias}. Drivers, bus users and pedestrians are missing; the values
+        collected are not wrong (not a measurement bias).
+  \item \emph{A model made to connect people with common interests is reused to match jobseekers and
+        employers}: \textbf{deployment bias} (used for something else than intended).
+  \item \emph{Read receipts collapse at 500 million users}: \textbf{mass adoption}. Denial of service
+        and tampering are STRIDE \emph{threats}, with an attacker; here there is none.
+  \item \emph{A news feed ranked by engagement increases the time spent and spreads divisive content}:
+        \textbf{intended use}. The algorithm does exactly what it was designed for; nobody diverts it
+        and nothing is broken.
+\end{itemize}
+\end{exbox}
+
+\begin{exbox}[title={Fairness, data, sustainability}]
+\begin{itemize}
+  \item \emph{The proportion of athletes predicted to dope, among all predictions, is higher for men}:
+        \textbf{demographic parity}. Only predictions are compared, no error is counted, even though
+        the actual values are available.
+  \item \emph{A piece of software behaves in a} \textbf{neutral} \emph{way at first glance, but puts}
+        \textbf{specific groups} \emph{at} \textbf{a disadvantage}: \textbf{indirect} discrimination.
+  \item \emph{Conscientiousness, rated by the employees, is a latent variable}: \textbf{true}. We
+        observe a rating, not the trait itself.
+  \item \emph{Handedness is a proxy for work performance}: \textbf{false}. A proxy must
+        \textbf{correlate}; here handedness is linked to \emph{wellbeing}, not to performance.
+  \item \emph{A data center uses 5\,000 MWh with a PUE of 1.25; how much for the IT equipment?}
+        $5000/1.25 = \mathbf{4000}$ \textbf{MWh}. (6\,250 multiplies instead of dividing.)
+\end{itemize}
+\end{exbox}
+
+\begin{keybox}[title={Case studies of the mock test: what is graded}]
+\begin{itemize}
+  \item \textbf{Harm modeling}: a negative impact on a stakeholder, \textbf{how} the software leads to
+        it, the \textbf{category}, specific to the scenario. (``People trust the chatbot, it is wrong
+        about an allergen, someone is hurt'' is a valid \emph{physical injury}, if linked to
+        \emph{this} chatbot.)
+  \item \textbf{Value analysis}: values \textbf{from Schwartz's table}, with the words of their
+        definition; benefit or harm linked to a feature.
+  \item \textbf{Tension map}: one node per value, $+$ / $-$ on the stakeholders, a tension between a
+        $+$ and a $-$. Explain it as a \textbf{dilemma}: who, which values, how the \textbf{software}
+        creates it.
+\end{itemize}
+\end{keybox}
+
+\section{New exam-type questions}
+
+\begin{exbox}[title={Ethics and safety}]
+\begin{itemize}
+  \item \emph{Ethical sensitivity}: the capability to \textbf{identify the impact of a situation on
+        others} (not to predict everything, nor to sacrifice oneself).
+  \item \emph{``The greatest good for the greatest number''}: \textbf{utilitarianism}.
+  \item \emph{Payment data stolen from a food delivery app}: \textbf{security} risk (unauthorized
+        access).
+  \item \emph{Hospital records encrypted by criminals who want a ransom}: \textbf{abuse} (intentional,
+        malicious).
+  \item \emph{False negatives of a test for a contagious disease}: \textbf{infected people spread it
+        without knowing}. (Useless quarantine of healthy people = false positives.)
+  \item \emph{Authentic documents leaked to damage a party}: \textbf{malinformation} (true + intention
+        to harm).
+\end{itemize}
+\end{exbox}
+
+\begin{exbox}[title={Which metric? Fissures in concrete}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week15_02.png}
+\end{center}
+Above the line = predicted ``fissure''; red dot = real fissure. The metric is $1/5$ for plain
+concrete and $1/7$ for reinforced concrete.
+\begin{itemize}
+  \item Plain: 5 crosses (no fissure), 1 above the line: $\text{FPR} = \dfrac{FP}{FP+TN} =
+        \dfrac{1}{1+4} = \dfrac{1}{5}$. Reinforced: 7 crosses, 1 above: $\dfrac{1}{1+6} =
+        \dfrac{1}{7}$. It is the \textbf{false positive rate}.
+  \item Not the others, for plain / reinforced: $\text{FNR} = 0/3$ and $0/2$; accuracy $= 7/8$ and
+        $8/9$; positive prediction rate $= 4/8$ and $3/9$.
+\end{itemize}
+\end{exbox}
+
+\begin{exbox}[title={Data and base rates}]
+\begin{itemize}
+  \item \emph{A loan model refuses rural applicants; it was trained on \textbf{all} the decisions of
+        the bank over 5 years}: \textbf{pre-existing bias}. Nobody is missing from the data (no
+        sampling or representation bias): the past decisions were already unfair.
+  \item \emph{Admission model: accuracy 85\%, similar FPR and FNR for X and Y, but a disparate impact
+        ratio of 0.613 in favour of X}: \textbf{group Y has a lower rate of actual positive labels}.
+        With equal error rates, only different \textbf{base rates} explain different acceptance
+        rates (impossibility results). It says nothing about who ``deserves'' it: the labels can be
+        biased.
+\end{itemize}
+\end{exbox}
+
+\begin{exbox}[title={Sustainability and transparency}]
+\begin{itemize}
+  \item \emph{BreezeTalk is trained for 3 months on 100\% of 10 servers (1\,200 kg CO$_2$e embodied
+        each, lifespan 3 years). Its share?}
+        \[
+        10 \times 1200 \times \frac{3}{36} \times \frac{100}{100} = \mathbf{1000\ kg\ CO_2e}
+        \]
+        (100: only one server; 3\,000: 3 months over 1 year; 12\,000: no time share.)
+  \item \emph{A unique public identifier + metadata in a catalog}: \textbf{Findable}.
+  \item \emph{Best reading of the SHAP plot of one customer}: \textbf{Education-Num has the largest
+        impact on the prediction}. 56.2\% is the probability predicted, not an ``increase in income''.
+  \item \emph{Doctors must check the decision}: \textbf{decision tree}, its path is checkable.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+Read the question like a goat in front of a fence: slowly. Is someone attacking, or is it just
+broken? Are goats missing from the picture, or was the picture taken in an unfair meadow? Divide or
+multiply? One wrong word (``local'' for ``global'', ``proxy'' without correlation) and you are on
+the wrong side.
+\end{goatbox}
+
+\section{Last case studies: the two canvases}
+
+\begin{keybox}[title={Ethics Canvas vs.\ Digital Ethics Canvas}]
+\begin{itemize}
+  \item \textbf{Ethics Canvas} (Safety 2), here on \emph{Be My Eyes} (help for blind people):
+        \textbf{9 blocks in 3 stages}: stakeholders (blocks 1--2), ethical impacts (3--8), remedial
+        actions (9). It starts from the \textbf{people}. Block 1 = \textbf{types of individuals}
+        (micro level); block 2 = \textbf{organized groups}: companies, institutions, governments
+        (meso / macro level).
+  \item \textbf{Digital Ethics Canvas} (Empowerment 1), here on an AI that \emph{cancels emotions} in
+        the voice of callers: benefits, then \textbf{five lenses}, with a \textbf{level of risk} and a
+        \textbf{mitigation}. It starts from the \textbf{ethical issues}.
+\end{itemize}
+\end{keybox}
+
+\section{The path forward}
+
+\begin{propbox}[title={Responsible engineering of software}]
+\begin{center}
+\includegraphics[width=0.65\linewidth]{images/week15_03.png}
+\end{center}
+Making engineering decisions responsibly: (1) with a goal to \textbf{do good}; (2) while
+\textbf{preventing avoidable negative impacts}; (3) taking \textbf{people}, other systems, social
+structures and our \textbf{planet} into account. Ethical decision-making: \textbf{recognize} $\to$
+\textbf{evaluate} $\to$ \textbf{act}, fed by experience, knowledge and habits.
+\end{propbox}
+
+\begin{keybox}
+You have the power to change things; many questions still need research; do not be fooled by the hype.
+Working on ethics from the inside has an impact, but means arguing constructively (``this is a bad
+idea'') and accepting that some products ship with their issues.
+\end{keybox}
+
+\begin{recapbox}[title={Exam-ready recap --- the whole course on one page}]
+\textbf{Do not confuse}
+\begin{itemize}
+  \item Misuse (not as intended) / \textbf{abuse} (malicious) / \textbf{malfunction} (broken) /
+        \textbf{intended use} (works as designed, harms anyway).
+  \item Misinformation (false, no intention) / \textbf{disinformation} (false, intention) /
+        \textbf{malinformation} (true, intention to harm).
+  \item \textbf{Representation} (people missing) / \textbf{measurement} (wrong values) /
+        \textbf{pre-existing} (unfair world) / \textbf{evaluation} (benchmark) / \textbf{deployment}
+        (other use).
+  \item FPR, FNR: divide by the \textbf{actual} values. FDR, FOR: by the \textbf{predicted} ones.
+  \item \textbf{Nudge} / \textbf{deceptive pattern}: who benefits, is it hidden?
+  \item \textbf{Factuality} (facts) / \textbf{faithfulness} (input).
+  \item \textbf{Open weights} / \textbf{open source}; \textbf{local} / \textbf{global};
+        \textbf{by design} / \textbf{post-hoc}.
+\end{itemize}
+\textbf{Formulas}
+\[
+\text{CO}_2\text{e} = \sum m \times \text{GWP}
+\qquad
+\text{PUE} = \frac{\text{total}}{\text{IT}}
+\qquad
+\text{WUE} = \frac{\text{litres}}{\text{kWh IT}}
+\]
+\[
+C_{\text{training}} = t \times P \times \text{PUE} \times \text{CI}
+\qquad
+C_{\text{inference}} = N \times E \times \text{PUE} \times \text{CI}
+\qquad
+M_S = M_H \times \frac{t_{\text{exec}}}{t_{\text{life}}} \times \frac{r_{\text{used}}}{r_{\text{avail}}}
+\]
+\textbf{Strategies}: stakeholders $\to$ values $\to$ impacts $\to$ systems $\to$ decisions. Always use
+the \textbf{categories of the cheat sheet}, be \textbf{specific to the scenario}, name the
+\textbf{stakeholder}, and explain \textbf{how the software} causes the impact.
 \end{recapbox}
 
 \end{document}

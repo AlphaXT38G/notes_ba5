@@ -1,0 +1,526 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Responsible Software}}
+\fancyhead[C]{\small Conclusion: Strategies and Mock Test}
+\fancyhead[R]{\small Week 15 --- 14/12-20/12/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+% separator
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% Boxes are kept whole (unbreakable): inside multicols, a box split by tcolorbox
+% leaves an empty column behind it.
+
+% DEFINITION - blue
+\newtcolorbox{definition}{
+enhanced,
+unbreakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+% IMPORTANT - pink
+\newtcolorbox{important}{
+enhanced,
+unbreakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+% FORMULAS - green
+\newtcolorbox{formula}{
+enhanced,
+unbreakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries
+}
+
+% WARNING - orange
+\newtcolorbox{warning}{
+enhanced,
+unbreakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+% EXAMPLE - purple
+\newtcolorbox{example}{
+enhanced,
+unbreakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+% SUMMARY - orange
+\newtcolorbox{summary}{
+enhanced,
+unbreakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+
+% GOAT - brown: the idea told as simply as possible
+\definecolor{Goat}{HTML}{F7EEDF}
+\definecolor{GoatTitle}{HTML}{8A5A1F}
+\newtcolorbox{goat}{
+enhanced,
+unbreakable,
+colback=Goat,
+colframe=GoatTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Explained to a goat},
+fonttitle=\bfseries
+}
+
+
+
+%=========================================================
+% FIGURE BOX
+%=========================================================
+
+\newtcolorbox{figurebox}{
+enhanced,
+colback=white,
+colframe=gray,
+boxrule=0.5pt,
+arc=0mm,
+center
+}
+
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+%\footnotesize   --> To reduce the size of the text
+
+\thispagestyle{fancy}
+
+
+
+\begin{multicols}{2}
+
+
+%=========================================================
+\section{Final Exam}
+
+
+\begin{summary}
+
+\begin{itemize}
+
+\item \textbf{20 January, 15h15}, 3 h; single choice, true/false, short answers; \textbf{one A4
+sheet}; \textbf{no calculator}.
+
+\item Marked = selected; to cancel, \textbf{whiten} the box.
+
+\item \textbf{1 point $\approx$ 1 to 2 sentences}, not keywords; French allowed.
+
+\item Mini-project: grade $\times\ 0.05$, and questions on it.
+
+\end{itemize}
+
+\end{summary}
+
+
+\begin{warning}
+
+Always use the \textbf{categories of the cheat sheet}: harm categories, motivations, Schwartz's
+values, capability table, individuals $\neq$ groups, rights. Precise mitigations.
+
+\end{warning}
+
+
+
+%=========================================================
+\section{Strategies by Purpose}
+
+
+\begin{formula}
+
+\begin{itemize}
+
+\item \textbf{Stakeholders}: stakeholder analysis, bad actors, inclusive design, people behind
+the data, Ethics Canvas.
+
+\item \textbf{Values}: value analysis.
+
+\item \textbf{Impacts}: ethical speculation, bad actors, STRIDE, harm modeling, edge cases,
+causal loops, inclusive design, values, people behind the data, datasheets, Ethics Canvas.
+
+\item \textbf{Systems}: causal loop diagrams.
+
+\item \textbf{Decisions}: decision matrix, ethical decision-making.
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{definition}
+
+\textbf{SAFETY}: how software causes harm. \textbf{FAIRNESS}: groups treated differently.
+\textbf{SUSTAINABILITY}: impact on the planet. \textbf{EMPOWERMENT}: control given or removed.
+(+ \textbf{PRIVACY})
+
+\end{definition}
+
+
+\begin{goat}
+
+First the question, then the tool: a hammer does not choose a path.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Mock Test}
+
+
+\begin{example}
+
+\begin{itemize}
+
+\item City habits from the \textbf{e-bike app} $\rightarrow$ \textbf{representation} bias.
+
+\item Friend matcher reused for jobs $\rightarrow$ \textbf{deployment} bias.
+
+\item Collapse at 500 M users $\rightarrow$ \textbf{mass adoption} (no attacker).
+
+\item Feed that maximises engagement and divides $\rightarrow$ \textbf{intended use}.
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{example}
+
+\begin{itemize}
+
+\item Proportion predicted positive, men vs. women $\rightarrow$ \textbf{demographic parity}.
+
+\item Neutral rule, specific groups disadvantaged $\rightarrow$ \textbf{indirect}
+discrimination.
+
+\item Self-rated conscientiousness: \textbf{latent}. No correlation $\Rightarrow$ \textbf{not a
+proxy}.
+
+\item 5\,000 MWh, PUE 1.25: IT $= 5000/1.25 = \mathbf{4000}$ MWh.
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{goat}
+
+Attack or accident? People missing, or an unfair world? Divide or multiply?
+
+\end{goat}
+
+
+
+%=========================================================
+\section{New Exam-Type Questions}
+
+
+\begin{example}
+
+\begin{itemize}
+
+\item Ethical sensitivity = \textbf{identify the impact on others}.
+
+\item Greatest good for the greatest number = \textbf{utilitarianism}.
+
+\item Ransomware in a hospital = \textbf{abuse}.
+
+\item False negatives of a contagious disease = infected people \textbf{spread it unknowingly}.
+
+\item Authentic leak to harm = \textbf{malinformation}.
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week15_02.png}
+
+\end{center}
+
+
+\begin{formula}
+
+Metric $1/5$ and $1/7$: 1 false alarm among the 5 (or 7) samples \textbf{without} fissure:
+
+\[
+\text{FPR} = \frac{FP}{FP+TN}
+\]
+
+\end{formula}
+
+
+\begin{important}
+
+Same FPR and FNR but disparate impact ratio 0.613: the \textbf{base rates} differ (fewer actual
+positives in Y).
+
+\end{important}
+
+
+\begin{example}
+
+\begin{itemize}
+
+\item Trained on \textbf{all} past decisions, refuses rural applicants $\rightarrow$
+\textbf{pre-existing} bias.
+
+\item 10 servers of 1\,200 kg, 3 months of 3 years: $12\,000 \times \frac{3}{36} =
+\mathbf{1000}$ kg CO$_2$e.
+
+\item Identifier + metadata $\rightarrow$ \textbf{Findable}.
+
+\item Doctors must check $\rightarrow$ \textbf{decision tree} (path).
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{goat}
+
+One word changes everything: ``all'', ``local'', ``neutral''. Read slowly.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{The Two Canvases}
+
+
+\begin{definition}
+
+\textbf{ETHICS CANVAS}: 9 blocks; individuals (1, micro), groups (2, meso / macro), impacts
+(3-8), remedies (9). Starts from the \textbf{people}.
+
+\textbf{DIGITAL ETHICS CANVAS}: benefits, 5 lenses, \textbf{level of risk}, mitigation. Starts
+from the \textbf{issues}.
+
+\end{definition}
+
+
+\begin{goat}
+
+One asks ``who is in the meadow?'', the other ``what could hurt it, and how badly?''.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{The Path Forward}
+
+
+\begin{important}
+
+Responsible engineering: \textbf{do good}, \textbf{prevent avoidable harm}, account for
+\textbf{people, systems and planet}. Recognize $\rightarrow$ evaluate $\rightarrow$ act. You
+have the power to change things.
+
+\end{important}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week15_03.png}
+
+\end{center}
+
+
+\begin{goat}
+
+You now see the wolf before it comes in: say it, politely, and early.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Weekly Summary}
+
+
+\begin{summary}
+
+\begin{itemize}
+
+\item Strategies: stakeholders, values, impacts, systems, decisions.
+
+\item Pre-existing / representation / deployment; abuse / intended use; mal- / dis- /
+misinformation.
+
+\item FPR on actual negatives; base rates explain the disparate impact.
+
+\item Be specific, use the categories, explain how the software causes the impact.
+
+\end{itemize}
+
+\end{summary}
+
+
+\end{multicols}
+
+
+\end{document}
