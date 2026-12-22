@@ -2777,4 +2777,18 @@ BLOOM (Luccioni et al., 2022)     & 176 B & 433 MWh   & 24.7 t CO$_2$e \\
 \end{itemize}
 \end{propbox}
 
+\begin{defnbox}[title={Footprint of one training (Lannelongue et al., 2021; Luccioni \& Hernandez-Garcia, 2023)}]
+\begin{center}
+\includegraphics[width=0.65\linewidth]{images/week11_01.png}
+\end{center}
+\[
+C_{\text{training}} \;=\; t \times (P_{\text{CPUs}} + P_{\text{GPUs}} + P_{\text{MEM}})
+\times \text{PUE} \times \text{CI}
+\]
+$t$: training time (h); $P$: power (W, or kW); PUE of the data center; CI: carbon intensity
+(g CO$_2$e/kWh). In decreasing order of impact: the \textbf{training time} (type of model, quantity
+of data, number of parameters), the \textbf{hardware} (the GPUs, CPUs are usually negligible), then
+the \textbf{carbon intensity} (place and time), which varies much more than the PUE.
+\end{defnbox}
+
 \end{document}
