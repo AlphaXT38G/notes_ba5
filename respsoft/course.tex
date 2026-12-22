@@ -2938,4 +2938,15 @@ $M_H$: embodied emissions of the hardware. The footprint of the software is then
 $\text{PCF}_S = M_S + C_S$ (embodied share + emissions at use).
 \end{defnbox}
 
+\begin{exbox}[title={Worked example: the training of BLOOM}]
+48 servers (2\,500 kg CO$_2$e each), 384 GPUs (150 kg each), lifespan 44\,676 h (6 years used at
+85\%); training 2\,812 h, with 100\% of the resources.
+\[
+M_S = (48 \times 2500 + 384 \times 150) \times \frac{2812}{44\,676} \times \frac{100}{100}
+= 177\,600 \times 0.0629 \approx \mathbf{11.2\ t\ CO_2e}
+\]
+To \textbf{add} to the 24.7 t of the electricity: almost a third of the total of 35.9 t (and
+storage, network and cooling are not even counted).
+\end{exbox}
+
 \end{document}
