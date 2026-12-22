@@ -3927,4 +3927,29 @@ Like a bookcase: with the assembled one you can only use it; with the parts and 
 can rebuild it differently.
 \end{propbox}
 
+\begin{defnbox}[title={Open weights vs.\ open source}]
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & \textbf{Open weights} & \textbf{Open source} \\
+\midrule
+Weights        & released   & released \\
+Training code  & not shared & released \\
+Training data  & not shared & released, or composition disclosed \\
+\midrule
+Example        & gpt-oss-120b (OpenAI) & Apertus-70B (Swiss AI) \\
+\bottomrule
+\end{tabular}
+\end{center}
++ a \textbf{licence} that says how, and by whom, the components can be used. If the priority is
+transparency: \textbf{open source}.
+\end{defnbox}
+
+\begin{warnbox}[title={Modifying a model = retraining it}]
+Editing the final parameters by hand is technically possible but \textbf{never done}: it breaks the
+model, which no longer reflects the patterns of the data. To modify a model, \textbf{retrain} it
+with other data or another procedure. (A classic algorithm designed by hand, like the admission
+software of Fairness 1, \emph{can} be edited: it is not a learned model.)
+\end{warnbox}
+
 \end{document}
