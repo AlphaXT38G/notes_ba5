@@ -1,0 +1,299 @@
+{
+  "title": "Sustainability 2: machine learning, hardware, water",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "Which factor is usually the **most important** in the footprint of a training?",
+      "options": [
+        "The training time",
+        "The PUE of the data center",
+        "The size of the screen of the engineer",
+        "The number of users of the model"
+      ],
+      "answer": 0,
+      "explanation": "Time first, then the GPUs, then the carbon intensity. The PUE varies much less (about 1.1 to 2). The number of users matters for **inference**."
+    },
+    {
+      "type": "num",
+      "question": "A training takes 1 000 h of **GPU time** on GPUs of 0.5 kW, with a PUE of 1.2 and 400 g CO₂e/kWh. What is its footprint in **kg**?",
+      "answer": 240,
+      "unit": "kg CO₂e",
+      "explanation": "1000 × 0.5 = 500 kWh; × 1.2 = 600 kWh; × 400 = 240 000 g = **240 kg CO₂e**. Without the PUE: 200 kg."
+    },
+    {
+      "type": "scq",
+      "question": "\"The 4 GPUs worked **10 hours in parallel**; each needs 0.3 kW.\" Which energy do they consume (without PUE)?",
+      "options": [
+        "12 kWh",
+        "3 kWh",
+        "1.2 kWh",
+        "0.75 kWh"
+      ],
+      "answer": 0,
+      "explanation": "**Absolute** time: multiply by the number of GPUs: 10 × 4 × 0.3 = 12 kWh. 3 kWh forgets the 4 GPUs (this would be right for 10 h of *GPU time*); 1.2 kWh forgets the hours; 0.75 divides by 4."
+    },
+    {
+      "type": "tf",
+      "question": "When the training time is given as **GPU time**, it already includes the number of GPUs.",
+      "answer": true,
+      "explanation": "GPU time is the total, as if one GPU did everything. Multiplying it again by the number of GPUs counts them twice. Only *absolute* time is multiplied."
+    },
+    {
+      "type": "scq",
+      "question": "Why is the footprint of the final training of a model misleading?",
+      "options": [
+        "Many other trainings are done during development",
+        "The final training is always the shortest one of the project",
+        "The final training uses no GPU",
+        "Inference emits nothing"
+      ],
+      "answer": 0,
+      "explanation": "Search for the architecture, tuning, failed tries: ×2 000 for LISA, ×2.6 for BLOOM. And inference does emit, with each query."
+    },
+    {
+      "type": "plot",
+      "question": "A model emits 20 t CO₂e for its development, then 5 t per year of use. Draw its total footprint after **x** years",
+      "fn": "20+5*x",
+      "x": [
+        0,
+        10
+      ],
+      "y": [
+        0,
+        80
+      ],
+      "explanation": "y = 20 + 5x: it starts at 20 (development) and grows with **time and users**. After 4 years, use has emitted as much as development."
+    },
+    {
+      "type": "scq",
+      "question": "Which task needs the most energy per query, on average?",
+      "options": [
+        "Generating an image",
+        "Generating a text",
+        "Classifying an image",
+        "Classifying a text"
+      ],
+      "answer": 0,
+      "explanation": "Luccioni et al. (2024): **generating > classifying**, **image > text**, and general-purpose models > specialised ones."
+    },
+    {
+      "type": "scq",
+      "question": "What are **embodied emissions**?",
+      "options": [
+        "Those of all the life cycle phases of hardware except use",
+        "Those of the electricity of the hardware while idle",
+        "Those of the training phase of a model",
+        "Those of hardware owned by the company"
+      ],
+      "answer": 0,
+      "explanation": "Production + transport + end-of-life. Idle electricity belongs to the use phase. Owned or not is a question of *scopes*."
+    },
+    {
+      "type": "flow",
+      "question": "Complete: from the widest analysis to the narrowest",
+      "nodes": {
+        "a": {
+          "blank": [
+            "LCA",
+            "life cycle assessment",
+            "life cycle analysis"
+          ]
+        },
+        "b": {
+          "blank": [
+            "PCF",
+            "product carbon footprint"
+          ]
+        },
+        "c": {
+          "blank": [
+            "embodied",
+            "embodied emissions"
+          ]
+        },
+        "a2": "All environmental impacts, all phases",
+        "b2": "Greenhouse gases, all phases",
+        "c2": "Greenhouse gases, all phases but use"
+      },
+      "rows": [
+        [
+          "a",
+          "a2"
+        ],
+        [
+          "b",
+          "b2"
+        ],
+        [
+          "c",
+          "c2"
+        ]
+      ],
+      "edges": [
+        [
+          "a",
+          "b",
+          "only greenhouse gases"
+        ],
+        [
+          "b",
+          "c",
+          "without use"
+        ],
+        [
+          "a",
+          "a2"
+        ],
+        [
+          "b",
+          "b2"
+        ],
+        [
+          "c",
+          "c2"
+        ]
+      ],
+      "explanation": "**LCA** ⊃ **PCF** ⊃ **embodied emissions**."
+    },
+    {
+      "type": "num",
+      "question": "A server embodies 1 800 kg CO₂e and lives 6 years. An app uses **half** of it during **1 year**. What is the embodied share of the app, in kg?",
+      "answer": 150,
+      "unit": "kg CO₂e",
+      "explanation": "M = 1800 × (1/6) × (1/2) = **150 kg CO₂e**. Without the resource share: 300. Without the time share: 900."
+    },
+    {
+      "type": "scq",
+      "question": "A company replaces 3-year-old servers by new ones, twice as efficient. What can we be sure of?",
+      "options": [
+        "New embodied emissions are added",
+        "The total footprint decreases",
+        "The water footprint becomes zero",
+        "The rebound effect is avoided"
+      ],
+      "answer": 0,
+      "explanation": "Producing hardware emits. The use phase *may* decrease, but a rebound is likely, and the total can go either way."
+    },
+    {
+      "type": "mcq",
+      "question": "Which levers reduce the **embodied** part?",
+      "options": [
+        "Keep the devices longer",
+        "Run the servers at a cleaner hour",
+        "Use a server closer to its full capacity",
+        "Improve the PUE",
+        "Write software that runs on old devices"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Longer lifespan, better utilization, lighter software. The clean hour and the PUE act on the **use** phase."
+    },
+    {
+      "type": "scq",
+      "question": "What is water **consumption**, as opposed to withdrawal?",
+      "options": [
+        "The water taken and not returned to its source",
+        "All the water that is taken from a source",
+        "The water needed to dilute the pollution produced",
+        "The rainwater used by plants"
+      ],
+      "answer": 0,
+      "explanation": "Consumption = withdrawal − returned: evaporated, in products… *Grey* water dilutes pollution, *green* water is rainwater."
+    },
+    {
+      "type": "scq",
+      "question": "Which water does potable water belong to?",
+      "options": [
+        "Blue water",
+        "Green water",
+        "Grey water",
+        "None of them"
+      ],
+      "answer": 0,
+      "explanation": "**Blue**: fresh water, surface or underground, incl. potable. Green: rainwater. Grey: water needed to dilute pollution."
+    },
+    {
+      "type": "num",
+      "question": "A data center uses 9 000 000 L of water per year for 5 000 MWh of IT equipment. What is its **WUE**, in L/kWh?",
+      "answer": 1.8,
+      "tolerance": 0.01,
+      "unit": "L/kWh",
+      "explanation": "5 000 MWh = 5 000 000 kWh; 9 000 000 / 5 000 000 = **1.8 L/kWh**. Without the conversion: 1 800."
+    },
+    {
+      "type": "scq",
+      "question": "What are the ideal values of the **PUE** and of the **WUE**?",
+      "options": [
+        "PUE = 1 and WUE = 0",
+        "PUE = 0 and WUE = 0",
+        "PUE = 1 and WUE = 1",
+        "PUE = 0 and WUE = 1"
+      ],
+      "answer": 0,
+      "explanation": "PUE = total / IT: at best everything goes to IT, so 1. WUE = water / IT energy: at best no water, so 0."
+    },
+    {
+      "type": "scq",
+      "question": "A data center moves to electricity from hydropower with reservoirs. What is the likely effect?",
+      "options": [
+        "Less carbon, but possibly more water",
+        "Less carbon and less water",
+        "More carbon, but less water",
+        "No effect at all, since the PUE stays the same"
+      ],
+      "answer": 0,
+      "explanation": "Low-carbon is **not** low-water: reservoirs evaporate a lot. The PUE measures neither carbon nor water."
+    },
+    {
+      "type": "scq",
+      "question": "\"This option protects the free expression of the users, a right of the Universal Declaration.\" Which lens?",
+      "options": [
+        "Rights",
+        "Justice",
+        "Common Good",
+        "Virtue"
+      ],
+      "answer": 0,
+      "explanation": "It says **which** right and **whose**. Justice: how benefits and burdens are distributed; common good: the community's shared conditions; virtue: the person I want to be."
+    },
+    {
+      "type": "scq",
+      "question": "Which justification fits the **justice** lens?",
+      "options": [
+        "The locals bear the pollution while others enjoy the service",
+        "The option saves the most lives in total",
+        "An honest engineer would choose it",
+        "It keeps the promise made to our partners who rely on us"
+      ],
+      "answer": 0,
+      "explanation": "The **distribution** across groups. The others: utilitarian, virtue, care ethics."
+    },
+    {
+      "type": "order",
+      "question": "Order the use of the six lenses",
+      "items": [
+        "Identify the stakeholders and the options",
+        "Take one lens and evaluate all the options",
+        "Write the justification",
+        "Repeat with the other lenses",
+        "Compare the results and decide"
+      ],
+      "explanation": "All options go through **each** lens, before looking at the whole table. Deciding first and justifying afterwards would be confirmation bias (Fairness 1)."
+    },
+    {
+      "type": "scq",
+      "question": "A GPU generation is 3 times more efficient. A firm replaces its GPUs after one year and trains 5 times more. Compared with before, its **yearly electricity** for training is…",
+      "options": [
+        "5/3 of the previous one",
+        "1/3 of the previous one",
+        "15 times the previous one",
+        "3/5 of the previous one"
+      ],
+      "answer": 0,
+      "explanation": "5 times more work, each costing 1/3: 5/3 ≈ 1.67 times. A **rebound effect** (Sustainability 1), to which new embodied emissions are added. 1/3 forgets the extra work; 15 multiplies instead of dividing."
+    }
+  ]
+}
