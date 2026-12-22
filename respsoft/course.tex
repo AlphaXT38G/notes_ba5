@@ -3588,4 +3588,18 @@ functions can be automated, each from fully manual to fully automatic (Parasuram
 selection} $\to$ \textbf{decision implementation}.
 \end{defnbox}
 
+\begin{defnbox}[title={``Hallucinations'' of neural networks: two types of errors}]
+A large language model produces \textbf{plausible} text, with \textbf{no guarantee that it is
+correct}. (The word is criticised because it sounds human; ``errors'' is more neutral.)
+\begin{itemize}
+  \item \textbf{Factuality error}: false compared with \textbf{verified facts} (``Yuri Gagarin was
+        the first person to land on the Moon'').
+  \item \textbf{Faithfulness error}: inconsistent with the \textbf{input or the instructions}, or
+        illogical (a summary that contradicts the text).
+\end{itemize}
+Rates depend on many factors: 34 to 73\% of factual errors for 7 models (2023), 11 to 50\% of
+inconsistencies in summaries (2024). No consensus on whether it can be fixed. They can be
+\emph{useful} (images), or very harmful (translation).
+\end{defnbox}
+
 \end{document}
