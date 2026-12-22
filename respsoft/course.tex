@@ -3182,4 +3182,43 @@ to say why.
 \end{itemize}
 \end{exbox}
 
+\begin{recapbox}[title={Exam-ready recap --- Sustainability 2}]
+\textbf{Machine learning}
+\begin{itemize}
+  \item Training: $C = t \times P \times \text{PUE} \times \text{CI}$. Most important: time, GPUs,
+        carbon intensity. \textbf{GPU time already includes the number of GPUs}; absolute time does
+        not.
+  \item Count the whole \textbf{development} (LISA $\times 2000$, BLOOM $\times 2.6$).
+  \item Inference: $C = N_{\text{queries}} \times E \times \text{PUE} \times \text{CI}$; grows with
+        time and users ($\approx 60\%$ at Google). Generation $>$ classification, image $>$ text,
+        general-purpose $>$ specialised ($\times 30$).
+  \item Worth it? $\to$ optimize $\to$ measure.
+\end{itemize}
+\textbf{Embodied emissions}
+\begin{itemize}
+  \item All phases \textbf{except use}; 36\% of ICT emissions. LCA (all impacts) $\supset$ PCF
+        (greenhouse gases) $\supset$ embodied. Integrated circuits first, displays second.
+  \item $M_S = M_H \times \dfrac{\text{execution time}}{\text{lifespan}} \times
+        \dfrac{\text{resources used}}{\text{resources available}}$; total $= M_S + C_S$.
+  \item New hardware: usage $\downarrow$, embodied $\uparrow$. Levers: \textbf{lighter software,
+        longer lifespan, better utilization}.
+\end{itemize}
+\textbf{Water}
+\begin{itemize}
+  \item Consumption = withdrawal $-$ returned. Blue (fresh), green (rain), grey (dilution).
+  \item Electricity (indirect, $\approx 80\%$) + cooling (direct, $\approx 20\%$).
+        $\text{WUE} = \dfrac{\text{L}}{\text{kWh of IT}}$, ideal 0; $\text{WUE}_{\text{source}}$
+        counts both.
+  \item Low-carbon $\neq$ low-water (hydropower, biomass). Not ``lost'', but \textbf{where and when}
+        matter: scarcity.
+\end{itemize}
+\textbf{Strategy --- ethical decision-making}: Rights (which, whose), Justice (distribution across
+groups), Utilitarian (how much, how many), Common Good (community, most vulnerable), Virtue, Care.
+All options through each lens, justification, then decide.
+
+\textbf{Link with earlier chapters}: the lenses are the \textbf{normative theories} of the
+Introduction; the CI and the PUE come from Sustainability 1; the \textbf{rebound effect} explains
+why a faster GPU may consume more.
+\end{recapbox}
+
 \end{document}
