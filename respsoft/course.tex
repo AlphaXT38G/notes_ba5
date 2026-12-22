@@ -2481,4 +2481,31 @@ scope 1, smoke from the electricity I buy is scope 2, smoke from my neighbours w
 using my cheese is scope 3.
 \end{goatbox}
 
+\section{Energy efficient software}
+
+\begin{propbox}[title={The program itself (Pereira et al., 2017)}]
+Benchmark of 27 languages (energy, time, memory; 1.00 = best energy and time):
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Energy} & \textbf{Time} & \textbf{Memory} \\
+\midrule
+C          & 1.00  & 1.00  & 1.17 \\
+C++        & 1.34  & 1.56  & 1.34 \\
+Java       & 1.98  & 1.89  & 6.01 \\
+JavaScript & 4.45  & 6.52  & 4.59 \\
+Python     & 78.58 & 71.90 & 2.80 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Language}: overall, \textbf{compiled} (C) consumes less than \textbf{virtual
+        machine} (Java), which consumes less than \textbf{interpreted} (Python). A faster language
+        is \textbf{not necessarily} more energy efficient.
+  \item \textbf{Computation} (CPU) is the majority of the energy consumed: work on the
+        \textbf{algorithmic complexity}, the loops, the threads, the data structures; then on
+        memory accesses, data transfers and storage.
+\end{itemize}
+\end{propbox}
+
 \end{document}
