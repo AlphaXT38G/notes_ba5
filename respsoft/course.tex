@@ -2752,4 +2752,29 @@ counted the electricity of the usage phase) and it is full of exam-type computat
 inference, share of embodied emissions, Water Usage Effectiveness.
 \end{rembox}
 
+\section{The footprint of machine learning}
+
+\begin{propbox}[title={Training: ever more computation}]
+A model is obtained by running a learning algorithm on a dataset (\textbf{training}), then it is
+used (\textbf{inference}). Since 2010, the computation needed for training (in floating point
+operations) has grown by \textbf{more than $\times 4$ per year}. Three landmark studies:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Parameters} & \textbf{Electricity} & \textbf{Footprint} \\
+\midrule
+BERTbase (Strubell et al., 2020)  & 110 M & 1.5 MWh   & 0.65 t CO$_2$e \\
+GPT-3 (Patterson et al., 2021)    & 175 B & 1\,287 MWh & 552 t CO$_2$e \\
+BLOOM (Luccioni et al., 2022)     & 176 B & 433 MWh   & 24.7 t CO$_2$e \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item GPT-3 is more than 800 times BERTbase. With a \textbf{carbon budget} of about 2 t CO$_2$e
+        per person and per year, it is the budget of $552/2 = \mathbf{276}$ people for one year.
+  \item BLOOM has the \textbf{same size} as GPT-3 but a much smaller footprint: size is not
+        everything (where, when, which hardware).
+\end{itemize}
+\end{propbox}
+
 \end{document}
