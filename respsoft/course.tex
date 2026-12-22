@@ -3973,4 +3973,21 @@ decisions (finance, employment, health): unfairness, no explanation nor recourse
 \end{itemize}
 \end{defnbox}
 
+\begin{defnbox}[title={The interpretability methods}]
+\begin{center}
+\includegraphics[width=0.68\linewidth]{images/week14_03.png}
+\end{center}
+\begin{itemize}
+  \item \textbf{By design}: white-box models (read the coefficients of a logistic regression).
+  \item \textbf{Post-hoc}: for black boxes, \textbf{another piece of software} applied after
+        training, without modifying the model.
+    \begin{itemize}
+      \item \textbf{Model-specific}: analyses internal mechanisms of one type of model.
+      \item \textbf{Model-agnostic}: any model, by input/output analysis, e.g.\ \textbf{SHAP}.
+    \end{itemize}
+  \item \textbf{Global}: how the model works in general. \textbf{Local}: why \emph{this} result for
+        \emph{this} case (where SHAP is best).
+\end{itemize}
+\end{defnbox}
+
 \end{document}
