@@ -2922,4 +2922,20 @@ the \textbf{displays}. The impact depends on the type, the size and the performa
 component.
 \end{propbox}
 
+\begin{defnbox}[title={The share of a piece of software (Green Software Foundation, 2024)}]
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/week11_05.png}
+\end{center}
+Hardware is manufactured once (a one-shot cost), then runs many programs. Each one receives a
+\textbf{share}:
+\[
+M_S \;=\; M_H \times
+\underbrace{\frac{\text{execution time}}{\text{hardware lifespan}}}_{R_T\ (\text{time share})}
+\times
+\underbrace{\frac{\text{resources used}}{\text{resources available}}}_{R_R\ (\text{resource share})}
+\]
+$M_H$: embodied emissions of the hardware. The footprint of the software is then
+$\text{PCF}_S = M_S + C_S$ (embodied share + emissions at use).
+\end{defnbox}
+
 \end{document}
