@@ -3990,4 +3990,14 @@ decisions (finance, employment, health): unfairness, no explanation nor recourse
 \end{itemize}
 \end{defnbox}
 
+\begin{exbox}[title={Reading a SHAP plot}]
+\begin{center}
+\includegraphics[width=0.72\linewidth]{images/week14_05.png}
+\end{center}
+The plot explains the prediction for \textbf{one} customer: a \textbf{local} explanation. Each bar
+is the contribution of a feature (red pushes the score up, blue down). Here \textbf{Education-Num has
+the largest impact} on this prediction. We \textbf{cannot} conclude that the feature with the
+smallest bar is the least important of the whole \emph{model}: that would be global.
+\end{exbox}
+
 \end{document}
