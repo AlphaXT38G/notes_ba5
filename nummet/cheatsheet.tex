@@ -106,5 +106,10 @@ Normal equations: \(A^T\!A\,\vect{x} = A^T\vect{b}\)
 \(\hat{\vect{y}} = \vect{y} - \dfrac{\langle\vect{x},\vect{y}\rangle}{\langle\vect{x},\vect{x}\rangle}\,\vect{x} \quad\Rightarrow\quad \langle\vect{x},\hat{\vect{y}}\rangle = 0\)
 \end{defn}
 
+\begin{prop}[title={Polynomial fit error},halign=center]
+\textbf{\(k\) points:} \(R_{k-1}(x)=\dfrac{f^{(k)}(y)}{k!}\prod_{i=1}^{k}|x-x_i|\)\\
+Best points: Chebyshev \(x_i=\cos\bigl(\tfrac{2i-1}{2k}\pi\bigr)\)
+\end{prop}
+
 \end{multicols*}
 \end{document}
