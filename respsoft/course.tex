@@ -2829,4 +2829,27 @@ another training. A good reason to optimize further: the resulting model will co
 use. Techniques: \textbf{pruning}, \textbf{distillation}, \textbf{reuse} of existing models.
 \end{propbox}
 
+\begin{defnbox}[title={Footprint of inference (Patterson et al., 2021)}]
+\[
+C_{\text{inference}} \;=\; N_{\text{queries}} \times E_{\text{inference}} \times \text{PUE}
+\times \text{CI}
+\]
+$N_{\text{queries}}$: number of user queries; $E_{\text{inference}}$: electricity of one query
+(kWh). It \textbf{grows with time and with the number of users}.
+\end{defnbox}
+
+\begin{propbox}[title={How much is one query?}]
+\begin{itemize}
+  \item Data is lacking, especially for the largest models. BLOOM: \textbf{0.004 kWh} per query,
+        about 10 times a web search (an old figure: be careful), and 0.28 kWh even when it answers
+        nobody (idle).
+  \item 88 small models on 10 tasks (Luccioni et al., 2024), for 1\,000 queries: text
+        classification 0.002 kWh, image classification 0.007, text generation 0.047, \textbf{image
+        generation 2.907}.
+  \item Hence: \textbf{generating $>$ classifying}; \textbf{images $>$ text}; \textbf{general-purpose
+        $>$ specialised} (a generative model used to classify film reviews: around 30 times more
+        than a fine-tuned one). In the worst cases, one image $\approx$ one smartphone charge.
+\end{itemize}
+\end{propbox}
+
 \end{document}
