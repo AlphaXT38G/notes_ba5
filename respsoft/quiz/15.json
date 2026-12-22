@@ -1,0 +1,338 @@
+{
+  "title": "Conclusion: choosing the right notion and the right strategy",
+  "questions": [
+    {
+      "type": "flow",
+      "question": "Complete: which purpose does each strategy serve?",
+      "nodes": {
+        "s1": "Stakeholder analysis",
+        "s2": "Value analysis",
+        "s3": "Harm modeling",
+        "s4": "Causal loop diagram",
+        "s5": "Decision matrix",
+        "p1": "Who is affected?",
+        "p2": {
+          "blank": [
+            "values",
+            "value",
+            "elicit values"
+          ]
+        },
+        "p3": {
+          "blank": [
+            "impacts",
+            "impact",
+            "harms",
+            "harm"
+          ]
+        },
+        "p4": {
+          "blank": [
+            "systems",
+            "system",
+            "thinking in systems"
+          ]
+        },
+        "p5": {
+          "blank": [
+            "decision",
+            "decisions",
+            "options",
+            "option"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "s1",
+          "p1"
+        ],
+        [
+          "s2",
+          "p2"
+        ],
+        [
+          "s3",
+          "p3"
+        ],
+        [
+          "s4",
+          "p4"
+        ],
+        [
+          "s5",
+          "p5"
+        ]
+      ],
+      "edges": [
+        [
+          "s1",
+          "p1",
+          "stakeholders"
+        ],
+        [
+          "s2",
+          "p2",
+          "elicits the"
+        ],
+        [
+          "s3",
+          "p3",
+          "anticipates the"
+        ],
+        [
+          "s4",
+          "p4",
+          "thinks in"
+        ],
+        [
+          "s5",
+          "p5",
+          "makes a"
+        ]
+      ],
+      "explanation": "Stakeholders → **values** → **impacts** → **systems** → **decisions**."
+    },
+    {
+      "type": "scq",
+      "question": "You must choose between three hosting providers. Which strategy?",
+      "options": [
+        "Decision matrix",
+        "Harm modeling",
+        "Datasheet for datasets",
+        "Bad actors"
+      ],
+      "answer": 0,
+      "explanation": "Several **options**, several criteria. The others anticipate impacts; they do not choose."
+    },
+    {
+      "type": "scq",
+      "question": "You want to know who could attack an online voting system, and why. Which strategy?",
+      "options": [
+        "Bad actors",
+        "Inclusive design",
+        "Decision matrix",
+        "People behind the data"
+      ],
+      "answer": 0,
+      "explanation": "Five motivations: money, politics, entertainment, ideas, self-interest. STRIDE would complete it with the *types* of attacks."
+    },
+    {
+      "type": "mcq",
+      "question": "Which strategies help to **anticipate impacts**?",
+      "options": [
+        "Harm modeling",
+        "Decision matrix",
+        "Edge cases",
+        "Ethical speculation"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "The decision matrix compares options once they are known. The three others imagine what could go wrong."
+    },
+    {
+      "type": "scq",
+      "question": "The habits of a whole city are studied with the GPS data of its e-bike app. Which bias?",
+      "options": [
+        "Representation bias",
+        "Measurement bias",
+        "Deployment bias",
+        "Pre-existing bias"
+      ],
+      "answer": 0,
+      "explanation": "Drivers, bus users and pedestrians are **missing**. The GPS values themselves are correct."
+    },
+    {
+      "type": "scq",
+      "question": "A bank trains a model on **all** its decisions of five years; the model refuses rural applicants. Which bias is the most likely?",
+      "options": [
+        "Pre-existing bias",
+        "Sampling bias",
+        "Evaluation bias",
+        "Deployment bias"
+      ],
+      "answer": 0,
+      "explanation": "Nobody is missing: past decisions were already unfair, and the model learns them. \"All\" excludes a sampling problem."
+    },
+    {
+      "type": "scq",
+      "question": "Criminals encrypt the records of a hospital and ask for a ransom. Which scenario of harm?",
+      "options": [
+        "Abuse",
+        "Misuse",
+        "Malfunction",
+        "Intended use"
+      ],
+      "answer": 0,
+      "explanation": "**Malicious** intent. Misuse is careless, not malicious."
+    },
+    {
+      "type": "scq",
+      "question": "A news feed ranks by engagement; divisive content spreads. Which scenario?",
+      "options": [
+        "Intended use",
+        "Abuse",
+        "Malfunction",
+        "Misuse"
+      ],
+      "answer": 0,
+      "explanation": "It does exactly what it was designed for. Neither attacker nor bug."
+    },
+    {
+      "type": "scq",
+      "question": "A messaging app adds read receipts; at 500 million users, its servers collapse. Which notion?",
+      "options": [
+        "Mass adoption",
+        "Denial of service",
+        "Longevity",
+        "Tampering"
+      ],
+      "answer": 0,
+      "explanation": "An **edge case** of scale. A denial of service is an *attack*; here nobody attacks."
+    },
+    {
+      "type": "scq",
+      "question": "Authentic e-mails are published just before a vote to harm a party. What is it?",
+      "options": [
+        "Malinformation",
+        "Disinformation",
+        "Misinformation",
+        "Fake news"
+      ],
+      "answer": 0,
+      "explanation": "**True** + intention to harm."
+    },
+    {
+      "type": "scq",
+      "question": "In the picture, the metric is 1/5 for plain concrete and 1/7 for reinforced concrete (above the line = \"fissure\" predicted, red = real fissure). Which metric?",
+      "options": [
+        "FPR",
+        "FNR",
+        "Accuracy",
+        "Positive prediction rate"
+      ],
+      "answer": 0,
+      "img": "img/e15-fissures.svg",
+      "explanation": "Plain: 5 samples without fissure, 1 above: 1/(1+4). Reinforced: 7 without, 1 above: 1/(1+6). FNR would be 0/3 and 0/2; accuracy 7/8 and 8/9; positive prediction rate 4/8 and 3/9."
+    },
+    {
+      "type": "scq",
+      "question": "Which false result is the most dangerous for others in a test for a **contagious** disease (positive = infected)?",
+      "options": [
+        "False negative: infected people spread it without knowing",
+        "False positive: healthy people spread it without knowing",
+        "False negative: healthy people stay at home for nothing",
+        "False positive: infected people are not treated"
+      ],
+      "answer": 0,
+      "explanation": "FN = predicted healthy, actually infected. Healthy people have nothing to spread; staying home for nothing is the effect of a false **positive**."
+    },
+    {
+      "type": "scq",
+      "question": "The share of athletes predicted \"doping\" is compared between men and women, without looking at who is really doping. Which criterion?",
+      "options": [
+        "Demographic parity",
+        "Equal opportunity",
+        "Error rate balance",
+        "Predictive parity"
+      ],
+      "answer": 0,
+      "explanation": "Only **predictions** are compared. The others need the actual values (FNR; FPR and FNR; PPV)."
+    },
+    {
+      "type": "tf",
+      "question": "Handedness is linked to wellbeing at work but not to performance, so it is a proxy for performance.",
+      "answer": false,
+      "explanation": "A proxy must **correlate** with what it stands for. No link with performance ⇒ no proxy for it."
+    },
+    {
+      "type": "num",
+      "question": "A data center consumes 5 000 MWh with a PUE of 1.25. How much goes to the IT equipment, in MWh?",
+      "answer": 4000,
+      "unit": "MWh",
+      "explanation": "IT = total / PUE = 5000 / 1.25 = **4 000 MWh**. Multiplying gives 6 250, more than the total: impossible."
+    },
+    {
+      "type": "num",
+      "question": "A model is trained during 3 months on 10 full servers (1 200 kg CO₂e embodied each, lifespan 3 years). What is its embodied share, in kg?",
+      "answer": 1000,
+      "unit": "kg CO₂e",
+      "explanation": "10 × 1200 × 3/36 = 12 000 / 12 = **1 000 kg CO₂e**. One server only: 100; 3 months out of one year: 3 000."
+    },
+    {
+      "type": "scq",
+      "question": "A dataset receives a unique public identifier and is described in a catalog. Which FAIR principle?",
+      "options": [
+        "Findable",
+        "Accessible",
+        "Interoperable",
+        "Reusable"
+      ],
+      "answer": 0,
+      "explanation": "Identifier + metadata. *Accessible* concerns the protocol to obtain it, *reusable* the licence and documentation."
+    },
+    {
+      "type": "scq",
+      "question": "In the Ethics Canvas of an app for blind people, where do \"volunteers who describe images\" and \"the national association of the blind\" go?",
+      "options": [
+        "Individuals; groups",
+        "Groups; individuals",
+        "Both in individuals",
+        "Both in groups"
+      ],
+      "answer": 0,
+      "explanation": "A **type of individuals** (micro) and an **organised group** (meso)."
+    },
+    {
+      "type": "scq",
+      "question": "What does the **Digital Ethics Canvas** ask that the Ethics Canvas does not?",
+      "options": [
+        "A level of risk for each issue",
+        "A list of the people affected",
+        "A search for negative impacts",
+        "Actions to reduce the impacts"
+      ],
+      "answer": 0,
+      "explanation": "Both look for impacts and remedies, and the Ethics Canvas starts with the people. Only the Digital Ethics Canvas **rates** the risks, through five lenses."
+    },
+    {
+      "type": "scq",
+      "question": "An AI removes the emotion from the voice of callers to protect call center employees. Which risk belongs to the **autonomy** lens?",
+      "options": [
+        "Callers do not know that it is used",
+        "The servers consume electricity and water",
+        "It works badly for some accents",
+        "Voice recordings may be leaked to others"
+      ],
+      "answer": 0,
+      "explanation": "They have no control nor information. The others: sustainability, fairness, privacy."
+    },
+    {
+      "type": "order",
+      "question": "Order a responsible analysis of a new product",
+      "items": [
+        "Identify the stakeholders",
+        "Find what matters to them (values)",
+        "Anticipate the impacts",
+        "Compare the options and decide",
+        "Act, then review regularly"
+      ],
+      "explanation": "We cannot find values before people, nor decide before knowing the impacts. The review closes the loop: responsibility is **active**."
+    },
+    {
+      "type": "scq",
+      "question": "A recruiter's tool: equal accuracy for A and B, but the qualified people of B are rejected twice as often. Its explanations are given by a post-hoc method. What is the best criticism?",
+      "options": [
+        "The FNR differs, and the explanations may not be faithful",
+        "The accuracy is equal, so only the explanations are a problem",
+        "The FPR differs, and the explanations modify the model",
+        "Demographic parity holds, so there is no problem"
+      ],
+      "answer": 0,
+      "explanation": "Qualified but rejected = **false negatives**: equal *opportunity* is violated despite equal accuracy. And post-hoc explanations are not guaranteed to be **faithful**. They never modify the model; nothing says that parity holds."
+    }
+  ]
+}
