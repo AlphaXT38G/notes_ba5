@@ -313,6 +313,33 @@ $>$ text, general-purpose $>$ specialised ($\times 30$).
 \end{formula}
 
 
+\begin{example}
+
+120 tokens/s, 2\,000 users, 5\,000 tokens each, 2 GPUs of 0.4 kW:
+
+\begin{enumerate}
+
+\item $2000 \times 5000 / 120 / 3600 = 23.15$ h
+
+\item $2 \times 0.4 = 0.8$ kW
+
+\item $23.15 \times 0.8 \times 1.2 = 22.22$ kWh
+
+\item $22.22 \times 381 / 1000 = \mathbf{8.47}$ kg CO$_2$e per day
+
+\end{enumerate}
+
+\end{example}
+
+
+\begin{important}
+
+\textbf{Is it worth it?} $\rightarrow$ optimize training and inference $\rightarrow$ measure and
+monitor.
+
+\end{important}
+
+
 \end{multicols}
 
 
