@@ -4330,4 +4330,17 @@ concrete and $1/7$ for reinforced concrete.
 \end{itemize}
 \end{exbox}
 
+\begin{exbox}[title={Data and base rates}]
+\begin{itemize}
+  \item \emph{A loan model refuses rural applicants; it was trained on \textbf{all} the decisions of
+        the bank over 5 years}: \textbf{pre-existing bias}. Nobody is missing from the data (no
+        sampling or representation bias): the past decisions were already unfair.
+  \item \emph{Admission model: accuracy 85\%, similar FPR and FNR for X and Y, but a disparate impact
+        ratio of 0.613 in favour of X}: \textbf{group Y has a lower rate of actual positive labels}.
+        With equal error rates, only different \textbf{base rates} explain different acceptance
+        rates (impossibility results). It says nothing about who ``deserves'' it: the labels can be
+        biased.
+\end{itemize}
+\end{exbox}
+
 \end{document}
