@@ -3952,4 +3952,16 @@ with other data or another procedure. (A classic algorithm designed by hand, lik
 software of Fairness 1, \emph{can} be edited: it is not a learned model.)
 \end{warnbox}
 
+\begin{defnbox}[title={White-box and black-box models}]
+\begin{itemize}
+  \item \textbf{White-box} (or glass-box): \textbf{intrinsically understandable}, mathematically
+        simple and limited in size (logistic regression, small decision tree).
+  \item \textbf{Black-box}: mathematically complex, very large (deep learning), or
+        \textbf{proprietary} (Rudin, 2019).
+\end{itemize}
+\textbf{Opacity problem}: ``you can't look at a weight matrix and understand what it signifies''
+(Meeker, 2023). So \textbf{open does not mean understandable}. Black boxes are used for high-stakes
+decisions (finance, employment, health): unfairness, no explanation nor recourse, loss of trust.
+\end{defnbox}
+
 \end{document}
