@@ -24,6 +24,11 @@
   title=Exam-ready recap, #1
 }
 
+% No section title alone at the bottom of a page.
+\usepackage{needspace}
+\usepackage{etoolbox}
+\pretocmd{\section}{\needspace{0.28\textheight}}{}{}
+
 \begin{document}
 \raggedbottom
 
