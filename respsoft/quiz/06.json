@@ -1,0 +1,384 @@
+{
+  "title": "Fairness 1: data, bias, inclusive design, values",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is a **proxy attribute**?",
+      "options": [
+        "An attribute that correlates with a sensitive one",
+        "An attribute banned by data protection law",
+        "An attribute that cannot be observed directly",
+        "An attribute replaced by a random value"
+      ],
+      "answer": 0,
+      "explanation": "Fairness 1: height correlates with gender, SAT scores with race. Banned by default = *special category* data. Not observable = *latent* variable. A random value is a privacy technique."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **latent variable**?",
+      "options": [
+        "A construct we cannot observe directly, like interest",
+        "A variable that correlates with a protected group",
+        "A variable whose value is missing in the data",
+        "A variable that the law protects"
+      ],
+      "answer": 0,
+      "explanation": "We observe *clicks* and use them for *interest*. Correlation with a group makes a proxy; missing is not latent; protected by law makes it legally sensitive."
+    },
+    {
+      "type": "scq",
+      "question": "A rule looks neutral but puts people of specific groups at a particular disadvantage. What is it?",
+      "options": [
+        "Indirect discrimination",
+        "Direct discrimination",
+        "Measurement bias",
+        "Groupthink"
+      ],
+      "answer": 0,
+      "explanation": "Direct discrimination names the group openly. Measurement bias concerns wrong values in data, groupthink how a team decides."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are **special category data**, banned by default under the GDPR?",
+      "options": [
+        "Religious beliefs",
+        "Age",
+        "Health data",
+        "Height",
+        "Political opinions",
+        "Ethnic origin"
+      ],
+      "answer": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "explanation": "Age is personal data and protected by non-discrimination law, but not a special category. Height is only *ethically* sensitive."
+    },
+    {
+      "type": "tf",
+      "question": "Because it is measured by machines, data gives an objective picture of the world.",
+      "answer": false,
+      "explanation": "Data is an imperfect representation: someone chose what to measure, how, and for which goal. **Data ≠ objectivity**."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **bias**?",
+      "options": [
+        "A systematic deviation from a standard",
+        "A random error in the measurement of a value",
+        "An unfair decision about a person or a group",
+        "An opinion that is always harmful"
+      ],
+      "answer": 0,
+      "explanation": "*Systematic* (not random) and *relative to a standard*. It is not always bad. The unfair decision is a possible **effect** of a bias."
+    },
+    {
+      "type": "flow",
+      "question": "Where does each bias enter? Complete the diagram",
+      "nodes": {
+        "w": {
+          "text": "World",
+          "shape": "round"
+        },
+        "s": "Sample",
+        "d": "Dataset",
+        "b1": {
+          "blank": [
+            "pre-existing",
+            "preexisting",
+            "pre-existing bias",
+            "preexisting bias"
+          ]
+        },
+        "b2": {
+          "blank": [
+            "representation",
+            "representation bias"
+          ]
+        },
+        "b3": {
+          "blank": [
+            "measurement",
+            "measurement bias"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "w",
+          "b1"
+        ],
+        [
+          "s",
+          "b2"
+        ],
+        [
+          "d",
+          "b3"
+        ]
+      ],
+      "edges": [
+        [
+          "w",
+          "s",
+          "sampling"
+        ],
+        [
+          "s",
+          "d",
+          "measurement"
+        ],
+        [
+          "b1",
+          "w"
+        ],
+        [
+          "b2",
+          "s"
+        ],
+        [
+          "b3",
+          "d"
+        ]
+      ],
+      "explanation": "**Pre-existing**: the world itself is unfair. **Representation**: some people are missing from the sample. **Measurement**: the values recorded are wrong."
+    },
+    {
+      "type": "scq",
+      "question": "An app lets citizens report potholes with their smartphone; the city repairs what is reported. Which bias?",
+      "options": [
+        "Representation bias",
+        "Measurement bias",
+        "Pre-existing bias",
+        "Confirmation bias"
+      ],
+      "answer": 0,
+      "explanation": "People without a smartphone are **missing**. The potholes reported are described correctly (no measurement bias), and nobody seeks to confirm a belief."
+    },
+    {
+      "type": "scq",
+      "question": "A watch uses the same calorie formula for everybody; it is wrong for older people. Which bias?",
+      "options": [
+        "Measurement bias",
+        "Representation bias",
+        "Pre-existing bias",
+        "Sunk cost fallacy"
+      ],
+      "answer": 0,
+      "explanation": "Everybody is in the data, but the **values** are wrong for some. Representation would mean that older people are absent."
+    },
+    {
+      "type": "scq",
+      "question": "Salaries of the last 20 years, complete and exact, show women paid less. A model trained on them reproduces it. Which bias?",
+      "options": [
+        "Pre-existing bias",
+        "Representation bias",
+        "Measurement bias",
+        "Population bias"
+      ],
+      "answer": 0,
+      "explanation": "The data faithfully records an **unfair world**. \"Complete\" rules out representation and population bias, \"exact\" rules out measurement bias."
+    },
+    {
+      "type": "scq",
+      "question": "What is **confirmation bias**?",
+      "options": [
+        "Seeking evidence that supports what we already believe",
+        "Keeping a plan because we already invested a lot in it",
+        "Agreeing with the group to avoid a conflict",
+        "Imagining all users like a default user"
+      ],
+      "answer": 0,
+      "explanation": "The others are the *sunk cost fallacy*, *groupthink* and *implicit stereotypes*."
+    },
+    {
+      "type": "scq",
+      "question": "\"We spent eight months on this feature, we cannot remove it now\", although tests show that it confuses users. What is it?",
+      "options": [
+        "Sunk cost fallacy",
+        "Confirmation bias",
+        "Groupthink",
+        "Implicit stereotype"
+      ],
+      "answer": 0,
+      "explanation": "The **past investment** justifies the decision. With confirmation bias, they would ignore or reinterpret the tests; here they accept them."
+    },
+    {
+      "type": "mcq",
+      "question": "Which statements about **cognitive biases** are right?",
+      "options": [
+        "They are generally unconscious",
+        "Intelligent people do not have them",
+        "They are part of human nature",
+        "A homogeneous team reduces them",
+        "Slowing down helps to resist them"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "They do not depend on cognitive ability, and homogeneous groups **increase** confirmation bias. Know, resist (slow down, structure), involve others."
+    },
+    {
+      "type": "scq",
+      "question": "In inclusive design, what is a **disability**?",
+      "options": [
+        "A mismatch between the system and a person's needs",
+        "A medical condition that belongs to the person only",
+        "A lack of training that a tutorial can solve",
+        "A defect in the software"
+      ],
+      "answer": 0,
+      "explanation": "The problem is in the **relation** between system and person, so design can solve it. The medical view places it in the person only."
+    },
+    {
+      "type": "order",
+      "question": "Order the stages of inclusive design",
+      "items": [
+        "Identify the capabilities needed",
+        "Identify the non-average users",
+        "Expand to other users and minorities",
+        "Propose solutions"
+      ],
+      "explanation": "Capabilities (from the table) → non-average users → **expand** beyond the table → solutions for each."
+    },
+    {
+      "type": "scq",
+      "question": "Which user belongs to stage 03 (**expand**), not to stages 01-02?",
+      "options": [
+        "A person new to smartphones",
+        "A person who is colour-blind",
+        "A person with a hand in plaster",
+        "A person with dyslexia"
+      ],
+      "answer": 0,
+      "explanation": "Low digital experience is **not** linked to a capability of the table. Vision, dexterity and communication are in the table, so stages 01-02."
+    },
+    {
+      "type": "mcq",
+      "question": "A game shows \"correct\" in green and \"wrong\" in red, with a sound. Which changes include more people?",
+      "options": [
+        "Add the words \"correct\" and \"wrong\"",
+        "Use brighter red and green",
+        "Add a visual signal with the sound",
+        "Play the sound louder"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Text helps colour-blind people, a visual signal helps deaf people. Brighter red and green are still confused by a colour-blind person, and a louder sound does not reach a deaf person."
+    },
+    {
+      "type": "scq",
+      "question": "What is a **value tension**?",
+      "options": [
+        "Supporting one value hinders another",
+        "Two people hold the same value",
+        "A value is missing from the product",
+        "A user does not understand a value"
+      ],
+      "answer": 0,
+      "explanation": "Harbers (2021): a value-based **benefit** opposed to a value-based **harm**, for one or several stakeholders."
+    },
+    {
+      "type": "scq",
+      "question": "\"I want to decide for myself when to feed my baby.\" Which value of Schwartz?",
+      "options": [
+        "Self-direction (action)",
+        "Achievement (competence)",
+        "Security (personal)",
+        "Conformity (interpersonal)"
+      ],
+      "answer": 0,
+      "explanation": "Freedom to determine one's **own actions**. Achievement is success through competence, security a safe environment, conformity the respect of rules."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the value tension of a smart diaper",
+      "nodes": {
+        "p": {
+          "text": "Parents",
+          "shape": "round"
+        },
+        "a": "Self-direction (action)",
+        "t": "Self-direction (thought)",
+        "b": {
+          "blank": [
+            "benefit",
+            "+",
+            "a benefit"
+          ]
+        },
+        "h": {
+          "blank": [
+            "harm",
+            "-",
+            "a harm"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "p"
+        ],
+        [
+          "a",
+          "t"
+        ],
+        [
+          "b",
+          "h"
+        ]
+      ],
+      "edges": [
+        [
+          "p",
+          "a",
+          "decide the feeding time"
+        ],
+        [
+          "p",
+          "t",
+          "no longer learn to read the baby"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "t",
+          "h"
+        ]
+      ],
+      "explanation": "They gain freedom of action (**benefit**, +) but lose the occasion to develop their own abilities (**harm**, −): a tension inside **one** stakeholder, between two values."
+    },
+    {
+      "type": "scq",
+      "question": "Five engineers of the same school design an app for \"normal people\", keep the tests that please them, and launch in spite of the complaints. What is the best remedy?",
+      "options": [
+        "Involve people with other viewpoints and structure the tests",
+        "Ask one of the five to play the devil's advocate",
+        "Collect many more tests from the same users with the same method",
+        "Wait for the users to report the problems"
+      ],
+      "answer": 0,
+      "explanation": "Default user, confirmation bias, group effects. A devil's advocate in a homogeneous group is not enough; the same method confirms again; waiting creates **ethical debt** (Getting started)."
+    },
+    {
+      "type": "scq",
+      "question": "A bank removes \"origin\" from its data but keeps the postcode, which is strongly linked to origin. What is the risk?",
+      "options": [
+        "Indirect discrimination through a proxy",
+        "Direct discrimination by origin",
+        "No risk, since the attribute is removed",
+        "Measurement bias on the postcode"
+      ],
+      "answer": 0,
+      "explanation": "The postcode **correlates** with origin: a proxy, and a discrimination that is harder to detect. It is not direct, since origin is not used; the postcode is recorded exactly."
+    }
+  ]
+}

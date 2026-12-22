@@ -1,54 +1,227 @@
 {
-  "title": "Getting started: the course and ethical debt",
+  "title": "Getting started: ethical debt and AI incidents",
   "questions": [
     {
       "type": "scq",
       "question": "What is **ethical debt** (Petrozzino, 2021)?",
       "options": [
         "The price paid by people and the environment for systems released with ethical flaws",
-        "The technical debt of an ethics module",
-        "The fines a company pays for breaking the law",
-        "The time engineers spend on ethics training"
+        "The extra work engineers will have to do later because of quick and dirty code",
+        "The fines a company has to pay when its product breaks the law",
+        "The money a company owes to the people whose data it collected"
       ],
       "answer": 0,
-      "explanation": "Like technical debt, it accumulates when issues are ignored to go faster, but it is paid by others."
+      "explanation": "Getting started: ethical debt accumulates when issues are ignored to go faster, like technical debt, but it is **paid by others**. The extra work caused by quick code is *technical* debt; fines are legal sanctions, which may never come; money owed for data is not the notion."
+    },
+    {
+      "type": "scq",
+      "question": "What is the main difference between **technical debt** and **ethical debt**?",
+      "options": [
+        "Who pays: the team pays the first, people and the environment pay the second",
+        "When it appears: the first before the release, the second after it",
+        "Its cause: the first comes from haste, the second from bad intentions",
+        "Its size: the first is always smaller than the second"
+      ],
+      "answer": 0,
+      "explanation": "Both accumulate when problems are ignored to go faster. The difference is **who pays**. Ethical debt needs no bad intention (time pressure is enough), and neither its date nor its size defines it."
     },
     {
       "type": "scq",
       "question": "What is a **\"veiled\" ethical agency**?",
       "options": [
         "Not seeing that a technical decision is also an ethical one",
-        "Hiding ethical problems on purpose",
-        "An ethics committee that works in secret",
-        "Letting an AI take the ethical decisions"
+        "Hiding the ethical problems of a product from the public",
+        "Knowing that a decision is wrong and obeying anyway",
+        "Leaving the ethical decisions to a dedicated committee"
       ],
       "answer": 0,
-      "explanation": "Engineers do care about ethics, but often do not see the ethical side of their technical decisions: this is what the course is about."
+      "explanation": "Herkert et al. (2020), Widder et al. (2023): the ethical implications of technical decisions are *not seen*. Hiding problems and obeying against one's values both suppose that the problem **was** seen; a committee is an organisational choice."
     },
     {
       "type": "mcq",
-      "question": "Which are causes of ethical debt seen in class?",
+      "question": "Which are causes of ethical debt?",
       "options": [
         "Competition and time pressure",
-        "Beliefs about tool neutrality (\"it's just a tool\")",
+        "Engineers do not care about ethics",
+        "The belief that \"it's just a tool\"",
+        "Ethical flaws are always impossible to foresee",
         "Lack of ethical knowledge",
-        "Engineers do not care about ethics"
+        "Organisational incentives and inherited practices"
       ],
-      "answer": [0, 1, 2],
-      "explanation": "Engineers *are* concerned by ethics; the causes are pressure, incentives, culture, power, \"neutral tools\", lack of knowledge and veiled agency."
+      "answer": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "explanation": "Getting started: pressure, incentives, culture, decision-making power, belief in tool neutrality, lack of knowledge, veiled agency. Engineers **are** concerned by ethical questions, and many flaws **can** be anticipated (that is what the strategies are for)."
     },
     {
       "type": "tf",
-      "question": "In the OECD AI Incidents Monitor, an *incident* is an event that could lead to harm.",
-      "answer": false,
-      "explanation": "An incident is harm that happened; a hazard is an event that could lead to harm."
+      "question": "An AI **hazard** can be reported even if nobody was harmed.",
+      "answer": true,
+      "explanation": "A *hazard* is an event that **could** lead to harm; an *incident* is harm that **happened**. The two words are often swapped."
     },
     {
       "type": "scq",
-      "question": "How much is the final exam worth?",
-      "options": ["70%", "25%", "5%", "100%"],
+      "question": "A navigation AI almost sends a lorry onto a closed bridge; the driver notices in time and nobody is hurt. How is this event classified?",
+      "options": [
+        "AI hazard",
+        "AI incident",
+        "Ethical debt",
+        "Technical debt"
+      ],
       "answer": 0,
-      "explanation": "Mini-project 5% (with questions on it at the final), mid-term 25%, final exam 70%. One A4 sheet, both sides."
+      "explanation": "It **could** have led to harm, but no harm happened: a hazard. It would be an incident if someone had been hurt or something damaged. The two debts describe accumulated costs, not an event."
+    },
+    {
+      "type": "mcq",
+      "question": "What can be concluded from the OECD AI Incidents Monitor, which is built from press articles?",
+      "options": [
+        "The raw number of reported incidents and hazards increases",
+        "AI systems become more dangerous each year, everything else being equal",
+        "Their share among all reported AI events is rather stable",
+        "Countries with few reports have few incidents",
+        "Spectacular cases are probably over-represented"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Raw number up, **proportion** stable (slightly decreasing): AI events in general increase too, so the number alone does not show that systems are more dangerous. The press covers some countries, languages and spectacular cases better: few *reports* is not few *incidents*."
+    },
+    {
+      "type": "num",
+      "question": "A monitor lists 2 000 AI-related events in a year, 160 of which are incidents or hazards. The next year it lists 5 000 events, 350 of which are incidents or hazards. What is the **share** of incidents and hazards in the second year?",
+      "answer": 7,
+      "tolerance": 0.05,
+      "unit": "%",
+      "explanation": "350 / 5000 = 0.07 = **7%**, against 160 / 2000 = 8% the first year. The raw number more than doubled (160 → 350) while the share slightly decreased: this is the pattern of the OECD monitor (numbers invented for the exercise)."
+    },
+    {
+      "type": "scq",
+      "question": "A team knows its face filter works badly on dark skin. The manager says: \"ship now, we will fix it if people complain\". What is this an example of?",
+      "options": [
+        "Creating ethical debt under time pressure",
+        "A veiled ethical agency of the whole team",
+        "A belief in the neutrality of tools",
+        "An AI hazard caught before it became an incident"
+      ],
+      "answer": 0,
+      "explanation": "The flaw is **known** and the release goes on: users will pay for it. It is not *veiled* agency, since they see the problem. Nobody says that the filter is neutral. Nothing is caught in time: it is shipped."
+    },
+    {
+      "type": "scq",
+      "question": "\"I only wrote the ranking function; what people do with the list is not my concern.\" Which cause of ethical debt does this illustrate best?",
+      "options": [
+        "The belief that tools are neutral",
+        "The competition between two companies",
+        "The lack of a legal framework",
+        "The groupthink of a homogeneous team"
+      ],
+      "answer": 0,
+      "explanation": "The engineer separates the tool from its effects, as if design decisions carried no values (\"it's just a tool\"). Nothing in the sentence speaks of competitors, of the law, or of a group that avoids disagreement."
+    },
+    {
+      "type": "tf",
+      "question": "If every engineer in a team cares about ethics, the team cannot create ethical debt.",
+      "answer": false,
+      "explanation": "Caring is not enough: time pressure, incentives, who holds the decision-making power, and above all **not seeing** the ethical side of a technical decision still create debt."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the chain that creates ethical debt",
+      "nodes": {
+        "p": "Time pressure, incentives, veiled agency",
+        "i": {
+          "blank": [
+            "ignored",
+            "are ignored"
+          ]
+        },
+        "r": {
+          "text": "System released with ethical flaws"
+        },
+        "d": {
+          "blank": [
+            "ethical debt",
+            "debt"
+          ]
+        },
+        "w": {
+          "text": "Paid by people and the environment",
+          "shape": "round"
+        }
+      },
+      "rows": [
+        [
+          "p"
+        ],
+        [
+          "i"
+        ],
+        [
+          "r"
+        ],
+        [
+          "d"
+        ],
+        [
+          "w"
+        ]
+      ],
+      "edges": [
+        [
+          "p",
+          "i"
+        ],
+        [
+          "i",
+          "r",
+          "issues are ..."
+        ],
+        [
+          "r",
+          "d",
+          "creates"
+        ],
+        [
+          "d",
+          "w"
+        ]
+      ],
+      "explanation": "Issues are **ignored** to go faster, the system is released with its flaws, and this creates **ethical debt**, paid by others. (Answers: *ignored*; *ethical debt*.)"
+    },
+    {
+      "type": "order",
+      "question": "Order the events of a typical ethical debt story",
+      "items": [
+        "The deadline gets closer",
+        "A known bias is left \"for later\"",
+        "The product is released",
+        "Some users are treated unfairly",
+        "Trust is lost and the repair is expensive"
+      ],
+      "explanation": "Pressure comes first, the issue is postponed, the release turns it into a debt, then **others** pay, and the company may pay too, much later. The harm cannot come before the release."
+    },
+    {
+      "type": "tf",
+      "question": "Repairing a product after its release always cancels its ethical debt.",
+      "answer": false,
+      "explanation": "The fix prevents *future* harm, but the people already harmed (refused loan, leaked data) have already paid. This is why responsibility must be **active**, before the release."
+    },
+    {
+      "type": "scq",
+      "question": "Which decision **increases** ethical debt the most?",
+      "options": [
+        "Launching in ten countries a chatbot tested in only one language",
+        "Delaying a launch to finish the accessibility tests",
+        "Rewriting an old module that nobody understands any more",
+        "Publishing the known limitations of a model with the model"
+      ],
+      "answer": 0,
+      "explanation": "The untested languages will give worse service to millions of people who did not choose it: a flaw is released, others pay. Delaying and publishing the limitations **reduce** the debt; rewriting an old module reduces *technical* debt."
     }
   ]
 }

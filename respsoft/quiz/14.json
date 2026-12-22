@@ -1,0 +1,320 @@
+{
+  "title": "Empowerment 2: transparency, interpretability, anthropomorphism",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is **transparency** (Tu, 2014)?",
+      "options": [
+        "How far stakeholders can answer their questions about a system",
+        "How much of the source code of a system has been published online",
+        "The absence of any secret in a company",
+        "How accurate the information given by the makers of a system is"
+      ],
+      "answer": 0,
+      "explanation": "It depends on the **stakeholders and their questions**. Publishing the code is only one way, and often not enough."
+    },
+    {
+      "type": "scq",
+      "question": "A privacy policy is on the home page, answers all questions, but is written in legal jargon. Which criterion fails?",
+      "options": [
+        "Understandable",
+        "Accessible",
+        "Relevant",
+        "Interoperable"
+      ],
+      "answer": 0,
+      "explanation": "People obtain it (accessible) and it answers their questions (relevant), but they cannot make sense of it. *Findable* belongs to FAIR."
+    },
+    {
+      "type": "scq",
+      "question": "A user's account is suspended by an algorithm. Which information does this **user** need the most?",
+      "options": [
+        "The reason for the decision and how to appeal",
+        "The weights of the model",
+        "The error rate of the model per demographic group",
+        "The list of the employees who built it"
+      ],
+      "answer": 0,
+      "explanation": "The **subject** needs to understand the decision and claim rights. The error rate interests developers and regulators; the weights answer nobody's question here."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are ways to achieve transparency?",
+      "options": [
+        "Documentation",
+        "Encryption of the logs",
+        "Audits by third parties",
+        "A shorter training",
+        "Open data",
+        "Transparency reports"
+      ],
+      "answer": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "explanation": "The five ways: documentation, transparency reports, audits, open source, open data. Encryption protects confidentiality."
+    },
+    {
+      "type": "scq",
+      "question": "Journalists have no access to the code of a system. Can they audit it?",
+      "options": [
+        "Yes, by analysing its inputs and outputs",
+        "No, an audit requires the source code",
+        "Yes, by reading its weights",
+        "No, only the state may audit"
+      ],
+      "answer": 0,
+      "explanation": "This is what ProPublica did with COMPAS. NGOs and journalists can audit; the weights are as closed as the code."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the **FAIR** principles",
+      "nodes": {
+        "f": {
+          "blank": [
+            "findable"
+          ]
+        },
+        "a": {
+          "blank": [
+            "accessible"
+          ]
+        },
+        "i": {
+          "blank": [
+            "interoperable"
+          ]
+        },
+        "r": {
+          "blank": [
+            "reusable"
+          ]
+        },
+        "f2": "Persistent identifier, metadata",
+        "a2": "Standard protocol, authentication",
+        "i2": "Known formats and standards",
+        "r2": "Licence, provenance, datasheet"
+      },
+      "rows": [
+        [
+          "f",
+          "f2"
+        ],
+        [
+          "a",
+          "a2"
+        ],
+        [
+          "i",
+          "i2"
+        ],
+        [
+          "r",
+          "r2"
+        ]
+      ],
+      "edges": [
+        [
+          "f2",
+          "f"
+        ],
+        [
+          "a2",
+          "a"
+        ],
+        [
+          "i2",
+          "i"
+        ],
+        [
+          "r2",
+          "r"
+        ]
+      ],
+      "explanation": "**F**indable, **A**ccessible, **I**nteroperable, **R**eusable. Nothing to do with fairness."
+    },
+    {
+      "type": "scq",
+      "question": "Which statement about transparency is right?",
+      "options": [
+        "It can support safety and harm privacy",
+        "It is an ethical principle that always comes first",
+        "It never helps bad actors",
+        "It is the same as fairness"
+      ],
+      "answer": 0,
+      "explanation": "A *condition* that enables **or impairs** other principles (Turilli and Floridi, 2009): audits help safety, but published data can harm privacy and open code can help attackers."
+    },
+    {
+      "type": "scq",
+      "question": "A company releases the weights of a model, but neither the training code nor the data. What can others do?",
+      "options": [
+        "Use the model, but not reproduce it",
+        "Reproduce the training exactly",
+        "Check whether the data was biased",
+        "Nothing, since the code is missing"
+      ],
+      "answer": 0,
+      "explanation": "**Open weights**. To reproduce or modify the training we need the training code and the data: *open source*."
+    },
+    {
+      "type": "tf",
+      "question": "A neural network can be fully open source and still be impossible for humans to understand.",
+      "answer": true,
+      "explanation": "**Opacity**: nobody can read a decision in millions of weights. Open ≠ understandable."
+    },
+    {
+      "type": "mcq",
+      "question": "Which models are usually **white-box**?",
+      "options": [
+        "A small decision tree",
+        "A deep neural network",
+        "A logistic regression",
+        "A proprietary scoring system"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Simple and of limited size. A proprietary system is a black box even if it is simple inside: nobody can look."
+    },
+    {
+      "type": "scq",
+      "question": "How do we make a linear regression learn a new pattern properly?",
+      "options": [
+        "Retrain it with other data",
+        "Edit its coefficients by hand",
+        "Apply SHAP to it",
+        "Publish its weights"
+      ],
+      "answer": 0,
+      "explanation": "Editing the parameters is possible but breaks the link with the data. SHAP **explains** and modifies nothing."
+    },
+    {
+      "type": "scq",
+      "question": "What is the difference between **global** and **local** interpretability?",
+      "options": [
+        "How the model works, versus why this result",
+        "All the features together, versus only one feature",
+        "For all models, versus for one type of model",
+        "Before training, versus after training"
+      ],
+      "answer": 0,
+      "explanation": "All models or one type = *model-agnostic / model-specific*. Before or after = *by design / post-hoc*."
+    },
+    {
+      "type": "scq",
+      "question": "The picture shows a SHAP plot for **one** customer. What can we conclude?",
+      "options": [
+        "Education contributes the most to this prediction",
+        "Education is the most important feature of the model",
+        "Education causes the income of this person",
+        "Age is useless in the model"
+      ],
+      "answer": 0,
+      "img": "img/e14-shap.svg",
+      "explanation": "A **local** explanation: only this prediction. It says nothing about the whole model, and a contribution to a prediction is not a cause in the world."
+    },
+    {
+      "type": "scq",
+      "question": "Two post-hoc methods give different explanations of the same prediction. Why?",
+      "options": [
+        "They rely on different assumptions",
+        "One of them has retrained the model",
+        "The model gives random results",
+        "Post-hoc methods only work on white boxes"
+      ],
+      "answer": 0,
+      "explanation": "They only **approximate** the model, without modifying it: no guarantee of faithfulness, hence disagreements."
+    },
+    {
+      "type": "scq",
+      "question": "Doctors must be able to check each decision of a system. What do we choose?",
+      "options": [
+        "A decision tree, whose path can be followed",
+        "A deep network explained by SHAP",
+        "A deep network, since its accuracy is higher",
+        "A closed model with a user guide"
+      ],
+      "answer": 0,
+      "explanation": "**High stakes ⇒ interpretable by design** (Rudin, 2019). A post-hoc explanation may be misleading; accuracy is not transparency."
+    },
+    {
+      "type": "scq",
+      "question": "What is the **ELIZA effect**?",
+      "options": [
+        "Seeing human qualities in a chatbot while knowing it is a program",
+        "Attributing human traits to any object, animal or natural phenomenon",
+        "Following the advice of a machine that is wrong",
+        "Being unable to tell whether we talk to a program or to a human"
+      ],
+      "answer": 0,
+      "explanation": "Any object = *anthropomorphism*; following wrong advice = *automation bias*. We **know** that it is a program: that is the striking point."
+    },
+    {
+      "type": "scq",
+      "question": "Someone says that their old car \"does not want to wake up\". What is it?",
+      "options": [
+        "Anthropomorphism, not the ELIZA effect",
+        "The ELIZA effect, not anthropomorphism",
+        "Both of them",
+        "Automation bias"
+      ],
+      "answer": 0,
+      "explanation": "A human trait given to an object **without a conversational interface**."
+    },
+    {
+      "type": "mcq",
+      "question": "A chatbot is called Léa, says \"I'm so happy for you! 😊\" in text, and has no face. Which cues are present?",
+      "options": [
+        "Verbal: the first person",
+        "Visual: an avatar",
+        "Verbal: an emoji and the vocabulary of emotion",
+        "Physical: a human shape"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "All its cues go through language. No avatar, no body."
+    },
+    {
+      "type": "scq",
+      "question": "Users of a chatbot are informed that it is an AI. Is the risk of manipulation removed?",
+      "options": [
+        "Not necessarily: knowing may be insufficient",
+        "Yes: informed users cannot be manipulated",
+        "Yes: the ELIZA effect needs users who are deceived",
+        "Not necessarily: but only children are concerned"
+      ],
+      "answer": 0,
+      "explanation": "The ELIZA effect exists **despite** knowing. The AI Act requires informing (art. 50) *and* forbids manipulation (art. 5)."
+    },
+    {
+      "type": "scq",
+      "question": "A chatbot for lonely people says \"I would miss you\" when they want to leave. Which analysis is right?",
+      "options": [
+        "An anthropomorphic cue used as a deceptive pattern",
+        "A transparent nudge toward a more reflective choice",
+        "A faithfulness error of the language model",
+        "A misuse by the users"
+      ],
+      "answer": 0,
+      "explanation": "It exploits emotional attachment to keep the user (Empowerment 1): **benefit for the platform, harm for the user**. It hides its goal, contradicts no input, and the users do nothing unusual."
+    },
+    {
+      "type": "scq",
+      "question": "A wolf/dog classifier is excellent, but looks at the snow in the background. What reveals the problem before deployment?",
+      "options": [
+        "An interpretability method on some predictions",
+        "A higher accuracy measured on the same images",
+        "A larger number of parameters",
+        "The publication of a licence"
+      ],
+      "answer": 0,
+      "explanation": "\"Clever Hans\" predictor: the test images have the same snow, so accuracy hides the flaw, like an unrepresentative benchmark (**evaluation bias**, Fairness 2)."
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "title": "Safety 1: harms, moderation, confusion matrix",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is a **security** problem, as opposed to a safety problem?",
+      "options": [
+        "The environment harms the system, intentionally",
+        "The system harms its environment, accidentally",
+        "The system harms its users, intentionally",
+        "The environment harms the system, accidentally"
+      ],
+      "answer": 0,
+      "explanation": "Leveson (1986). Security: environment → system, **threats**, intentional. Safety: system → environment, **hazards**, accidental. The two other options mix the direction and the intention."
+    },
+    {
+      "type": "scq",
+      "question": "The software of a car misreads 10% of the traffic signs. What is it?",
+      "options": [
+        "A safety hazard",
+        "A security threat",
+        "A misuse",
+        "An abuse"
+      ],
+      "answer": 0,
+      "explanation": "The defect is accidental and the car endangers its environment: a hazard. Nobody attacks it (no threat, no abuse) and the driver uses it as planned (no misuse)."
+    },
+    {
+      "type": "mcq",
+      "question": "Someone puts stickers on a stop sign so that cars read \"80\". Which descriptions are right?",
+      "options": [
+        "A security threat",
+        "A malfunction only",
+        "A safety hazard for the passengers",
+        "A misuse by the driver"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "The environment attacks the system (security), **and** the system then endangers people (safety): one event can be both. It is not a plain defect, since someone provoked it, and the driver did nothing unusual."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the decision tree of the four scenarios of harm",
+      "nodes": {
+        "s": {
+          "text": "Software causes harm",
+          "shape": "round"
+        },
+        "q1": {
+          "text": "Works as specified?",
+          "shape": "diamond"
+        },
+        "m": {
+          "blank": [
+            "malfunction",
+            "a malfunction"
+          ]
+        },
+        "q2": {
+          "text": "Used as planned?",
+          "shape": "diamond"
+        },
+        "i": {
+          "blank": [
+            "intended use",
+            "intended"
+          ]
+        },
+        "q3": {
+          "text": "Malicious?",
+          "shape": "diamond"
+        },
+        "a": {
+          "blank": [
+            "abuse"
+          ]
+        },
+        "u": {
+          "blank": [
+            "misuse"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "s"
+        ],
+        [
+          "q1"
+        ],
+        [
+          "m",
+          "q2"
+        ],
+        [
+          "i",
+          "q3"
+        ],
+        [
+          "a",
+          "u"
+        ]
+      ],
+      "edges": [
+        [
+          "s",
+          "q1"
+        ],
+        [
+          "q1",
+          "m",
+          "no"
+        ],
+        [
+          "q1",
+          "q2",
+          "yes"
+        ],
+        [
+          "q2",
+          "i",
+          "yes"
+        ],
+        [
+          "q2",
+          "q3",
+          "no"
+        ],
+        [
+          "q3",
+          "a",
+          "yes"
+        ],
+        [
+          "q3",
+          "u",
+          "no"
+        ]
+      ],
+      "explanation": "A defect is a **malfunction**. If it works and is used as planned, **intended use**. Otherwise the **intent** separates **abuse** (malicious) from **misuse** (careless, not supported)."
+    },
+    {
+      "type": "scq",
+      "question": "Employees paste confidential source code into a public chatbot to save time. Which scenario?",
+      "options": [
+        "Misuse",
+        "Abuse",
+        "Malfunction",
+        "Intended use"
+      ],
+      "answer": 0,
+      "explanation": "A careless use, not supported, without malice (Samsung, 2023). Abuse needs malicious intent; the chatbot works (no malfunction); it is not meant to receive the secrets of a company."
+    },
+    {
+      "type": "scq",
+      "question": "Infinite scrolling works exactly as designed, and many users lose control of their time. Which scenario?",
+      "options": [
+        "Intended use",
+        "Misuse",
+        "Malfunction",
+        "Abuse"
+      ],
+      "answer": 0,
+      "explanation": "Used correctly, as planned, and it still harms: the hardest scenario to anticipate. No bug, no unsupported use, no attacker."
+    },
+    {
+      "type": "scq",
+      "question": "What are the three attributes of **hate speech** (United Nations, 2019)?",
+      "options": [
+        "Pejorative, about identity factors, in any form",
+        "Pejorative, repeated, published on a social network",
+        "False, intentional, about identity factors",
+        "Illegal, public, addressed to one person"
+      ],
+      "answer": 0,
+      "explanation": "Discriminatory or pejorative + real or perceived **identity factors** + **any form** (images, memes, symbols). It need not be false, repeated, online or illegal: there is no agreed legal definition."
+    },
+    {
+      "type": "scq",
+      "question": "A platform wants to block slightly cropped copies of a known video. Which technique?",
+      "options": [
+        "Perceptual hashing",
+        "Sentiment analysis",
+        "Keyword screening",
+        "Shadow banning"
+      ],
+      "answer": 0,
+      "explanation": "A **matching** technique, robust to small changes. Sentiment analysis and keywords *classify* text and do not recognise a given video. Shadow banning is an **action**, not a detection technique."
+    },
+    {
+      "type": "order",
+      "question": "Order these moderation actions from the harshest to the softest",
+      "items": [
+        "Exclude the user (ban)",
+        "Organize the content (delete, reduce visibility)",
+        "Set norms (warn)"
+      ],
+      "explanation": "Jiang et al. (2023): **exclude > organize > set norms**. A ban removes the person, organizing touches the content, a warning only reminds the rules."
+    },
+    {
+      "type": "mcq",
+      "question": "Why does content moderation remain **hybrid** (machines + humans)?",
+      "options": [
+        "Machines miss context and nuance",
+        "Human moderators face no particular risk",
+        "Users adapt their words to evade the filters",
+        "Hashing cannot recognise known images",
+        "People disagree on what is offensive"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Duarte et al. (2017). Hashing does recognise known content. And human moderators face **severe** mental health risks: exposing them to protect others is a dilemma."
+    },
+    {
+      "type": "scq",
+      "question": "In a toxic content filter (positive = toxic), what is a **false positive**?",
+      "options": [
+        "A harmless post that is removed",
+        "A toxic post that stays online",
+        "A toxic post that is removed",
+        "A harmless post that stays online"
+      ],
+      "answer": 0,
+      "explanation": "Predicted positive (toxic), wrongly: harmless post censored, a harm to free speech. The toxic post that stays is a FN; the two others are correct (TP, TN)."
+    },
+    {
+      "type": "num",
+      "question": "A detector gives TP = 60, FN = 15, FP = 20, TN = 100. What is its **false negative rate**?",
+      "answer": 20,
+      "tolerance": 0.1,
+      "unit": "%",
+      "explanation": "FNR = FN / (TP + FN) = 15 / (60 + 15) = 15 / 75 = 0.20 = **20%**. Dividing by all samples gives 15/195 ≈ 7.7%; dividing by the predicted negatives, 15/115 ≈ 13% (that is the FOR)."
+    },
+    {
+      "type": "scq",
+      "question": "Same detector: TP = 60, FN = 15, FP = 20, TN = 100. What is the **false positive rate**?",
+      "options": [
+        "20/120 ≈ 17%",
+        "20/80 = 25%",
+        "20/195 ≈ 10%",
+        "15/75 = 20%"
+      ],
+      "answer": 0,
+      "explanation": "FPR = FP / (FP + TN) = 20 / (20 + 100) = 20/120 ≈ **16.7%**. 20/80 divides by the *predicted* positives (FDR); 20/195 by all the samples; 15/75 is the FNR."
+    },
+    {
+      "type": "num",
+      "question": "How many errors does the detector of the picture make (positive = above the line)?",
+      "answer": 3,
+      "img": "img/e04-detector.svg",
+      "explanation": "Above the line and not red: 1 false positive. Red and below the line: 2 false negatives. 1 + 2 = **3** errors. (Counting only the false alarms gives 1, only the misses gives 2.)"
+    },
+    {
+      "type": "scq",
+      "question": "In a quality control, **positive = \"the part is good\"**. Which error is dangerous?",
+      "options": [
+        "False positive: a defective part is used",
+        "False negative: a good part is checked again",
+        "False positive: a good part is thrown away",
+        "False negative: a defective part is used"
+      ],
+      "answer": 0,
+      "explanation": "Predicted good, actually defective: FP, and the part is used. The FN only costs an extra check. The last two swap the definitions: always look at what **positive** means."
+    },
+    {
+      "type": "scq",
+      "question": "Which strategy starts from five **motivations** (money, politics, entertainment, ideas, self-interest)?",
+      "options": [
+        "Bad actors",
+        "STRIDE",
+        "Harm modeling",
+        "Stakeholder analysis"
+      ],
+      "answer": 0,
+      "explanation": "Bad actors looks for *who* would attack and *why*. STRIDE lists *types of attacks*; harm modeling lists *what is harmed*; stakeholder analysis, *who is affected*."
+    },
+    {
+      "type": "scq",
+      "question": "Which description of a **bad actor** is the best for a dating app?",
+      "options": [
+        "Scammers create fake profiles to get money: users lose their savings",
+        "A server outage prevents users from chatting for a whole day: they are upset",
+        "Hackers could attack the app and create many problems",
+        "Users give a wrong age because the form is unclear"
+      ],
+      "answer": 0,
+      "explanation": "Intent + motivation (money) + action → impact, specific to the app. The outage and the unclear form have **no intent**. \"Hackers could attack\" says neither why, nor how, nor who suffers."
+    },
+    {
+      "type": "flow",
+      "question": "Complete STRIDE: which security property is violated?",
+      "nodes": {
+        "s": "Spoofing",
+        "t": "Tampering",
+        "i": "Information disclosure",
+        "d": "Denial of service",
+        "s2": {
+          "blank": [
+            "authenticity",
+            "authentication"
+          ]
+        },
+        "t2": {
+          "blank": [
+            "integrity"
+          ]
+        },
+        "i2": {
+          "blank": [
+            "confidentiality"
+          ]
+        },
+        "d2": {
+          "blank": [
+            "availability"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "s",
+          "t"
+        ],
+        [
+          "s2",
+          "t2"
+        ],
+        [
+          "i",
+          "d"
+        ],
+        [
+          "i2",
+          "d2"
+        ]
+      ],
+      "edges": [
+        [
+          "s",
+          "s2"
+        ],
+        [
+          "t",
+          "t2"
+        ],
+        [
+          "i",
+          "i2"
+        ],
+        [
+          "d",
+          "d2"
+        ]
+      ],
+      "explanation": "Spoofing → **authenticity**, tampering → **integrity**, information disclosure → **confidentiality**, denial of service → **availability**. (And repudiation → accountability, elevation of privilege → authorization.)"
+    },
+    {
+      "type": "scq",
+      "question": "A nurse changes a dose in the records, then says \"it wasn't me\", and nothing can prove otherwise. Which threat does the missing log allow?",
+      "options": [
+        "Repudiation",
+        "Tampering",
+        "Spoofing",
+        "Elevation of privilege"
+      ],
+      "answer": 0,
+      "explanation": "Denying an action with no trace = **repudiation** (accountability). Changing the dose is tampering, but the question is about the missing log. Spoofing would be acting under the identity of another; elevation, obtaining rights the nurse did not have."
+    },
+    {
+      "type": "scq",
+      "question": "An image search for \"nurse\" shows only women. Which type of harm is it first?",
+      "options": [
+        "Social detriment",
+        "Opportunity loss",
+        "Dignity loss",
+        "Privacy loss"
+      ],
+      "answer": 0,
+      "explanation": "It reinforces a **stereotype** in society: social detriment. No one is refused a job here (opportunity), no one is humiliated (dignity), no personal fact is revealed (privacy)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which criteria give the **magnitude** of a harm?",
+      "options": [
+        "Severity",
+        "Legality",
+        "Scale",
+        "Motivation",
+        "Probability",
+        "Frequency"
+      ],
+      "answer": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "explanation": "How acutely, how broadly, how likely, how often. Legality is another question; motivation belongs to the bad actors."
+    },
+    {
+      "type": "scq",
+      "question": "A clinic uses an AI to detect a rare contagious disease: 1 000 people, 10 infected; it always answers \"healthy\". Which statement is right?",
+      "options": [
+        "Accuracy is 99%, but the FNR is 100%",
+        "Accuracy is 99%, and the FNR is 1%",
+        "Accuracy is 1%, and the FPR is 100%",
+        "Accuracy is 99%, and the FPR is 100%"
+      ],
+      "answer": 0,
+      "explanation": "TN = 990, FN = 10, TP = FP = 0. Accuracy = 990/1000 = 99%. FNR = 10/(0+10) = **100%**: every infected person is sent home and spreads the disease. FPR = 0/990 = 0%. A high accuracy can hide a dangerous system."
+    }
+  ]
+}

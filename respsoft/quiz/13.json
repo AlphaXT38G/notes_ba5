@@ -1,0 +1,326 @@
+{
+  "title": "Empowerment 1: nudges, deceptive patterns, automation bias",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is a **nudge**?",
+      "options": [
+        "A change of the choice context that influences without forbidding",
+        "A financial incentive that makes the good option cheaper",
+        "A rule that removes the options considered as bad for people",
+        "A trick that harms the user for the platform's benefit"
+      ],
+      "answer": 0,
+      "explanation": "Thaler and Sunstein (2008). A price is an economic incentive, a ban removes an option, and a harmful trick is a *deceptive pattern*."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are nudges?",
+      "options": [
+        "Putting fruit at eye level in a cafeteria",
+        "A tax on sugar",
+        "Preselecting double-sided printing",
+        "Forbidding single-sided printing",
+        "\"Most guests reuse their towels\""
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "The options remain open and their price does not change. The tax is an economic incentive, the ban forbids."
+    },
+    {
+      "type": "scq",
+      "question": "A box \"I accept the newsletter\" is **already ticked**. What is it?",
+      "options": [
+        "Opt-out",
+        "Opt-in",
+        "A social nudge",
+        "A countdown"
+      ],
+      "answer": 0,
+      "explanation": "The user must act to **refuse**: opt-out. With opt-in the box is empty and we act to accept."
+    },
+    {
+      "type": "scq",
+      "question": "Why do **defaults** have such a large effect?",
+      "options": [
+        "They need no effort and look recommended",
+        "They make all the other options impossible",
+        "They always match what users want",
+        "They are hidden in the terms of use"
+      ],
+      "answer": 0,
+      "explanation": "The other choices remain possible. Users often keep a default that does not suit them: that is why it must be chosen carefully."
+    },
+    {
+      "type": "scq",
+      "question": "\"Only 2 rooms left!\" Which type of nudge?",
+      "options": [
+        "Scarcity",
+        "Social",
+        "Default",
+        "Commitment"
+      ],
+      "answer": 0,
+      "explanation": "Fear of missing out. *Social* would show what others do (\"5 people booked today\")."
+    },
+    {
+      "type": "scq",
+      "question": "When is a nudge the most **manipulative**?",
+      "options": [
+        "When it is hidden and acts on automatic thinking",
+        "When it is visible and makes people think",
+        "When it is visible and acts on automatic thinking",
+        "When it is approved by the users"
+      ],
+      "answer": 0,
+      "explanation": "Non-transparent + System 1 = manipulates behaviour. Transparent + reflective = prompts a choice, the least problematic case."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the four cases of nudges",
+      "nodes": {
+        "n": {
+          "text": "Nudge",
+          "shape": "round"
+        },
+        "a": "Automatic (System 1)",
+        "r": "Reflective (System 2)",
+        "a1": {
+          "blank": [
+            "manipulates",
+            "manipulate",
+            "manipulation"
+          ]
+        },
+        "a2": "Influences behaviour",
+        "r1": "Manipulates the choice",
+        "r2": {
+          "blank": [
+            "reflective choice",
+            "prompts a reflective choice",
+            "reflection",
+            "prompts reflection"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "n"
+        ],
+        [
+          "a",
+          "r"
+        ],
+        [
+          "a1",
+          "a2",
+          "r1",
+          "r2"
+        ]
+      ],
+      "edges": [
+        [
+          "n",
+          "a"
+        ],
+        [
+          "n",
+          "r"
+        ],
+        [
+          "a",
+          "a1",
+          "hidden"
+        ],
+        [
+          "a",
+          "a2",
+          "transparent"
+        ],
+        [
+          "r",
+          "r1",
+          "hidden"
+        ],
+        [
+          "r",
+          "r2",
+          "transparent"
+        ]
+      ],
+      "explanation": "Automatic + hidden: **manipulates** behaviour. Reflective + transparent: prompts a **reflective choice**. Transparency makes the difference."
+    },
+    {
+      "type": "scq",
+      "question": "What distinguishes a **deceptive pattern** from a nudge?",
+      "options": [
+        "It harms the user for the benefit of the platform",
+        "It modifies the choice architecture of the user",
+        "It exploits the way in which people really decide",
+        "It is designed intentionally"
+      ],
+      "answer": 0,
+      "explanation": "The three others are **shared** by both. The asymmetry of outcomes, and hiding, misleading or forcing, make the pattern deceptive."
+    },
+    {
+      "type": "scq",
+      "question": "\"5 people are looking at this item\" – the number is generated at random. What is it?",
+      "options": [
+        "Fake social proof",
+        "A social nudge",
+        "Confirmshaming",
+        "A default"
+      ],
+      "answer": 0,
+      "explanation": "With a **true** number it would be a social nudge. Invented, it deceives. Confirmshaming makes the user feel guilty."
+    },
+    {
+      "type": "scq",
+      "question": "Unsubscribing requires a phone call; subscribing takes one click. Which attribute?",
+      "options": [
+        "Asymmetric",
+        "Hiding information",
+        "Covert",
+        "Disparate treatment"
+      ],
+      "answer": 0,
+      "explanation": "Unequal burden on the options. Covert hides the influence; disparate treatment disadvantages one *group* of users; the phone number is not hidden here."
+    },
+    {
+      "type": "scq",
+      "question": "What is the target of **attention-capture damaging patterns**?",
+      "options": [
+        "The time of the users",
+        "The money of the users",
+        "The passwords of the users",
+        "The health data of the users"
+      ],
+      "answer": 0,
+      "explanation": "Infinite scroll, autoplay, time fog: loss of control, then regret. The interface can even be very easy to use."
+    },
+    {
+      "type": "scq",
+      "question": "What is **automation bias**?",
+      "options": [
+        "Following an automated system even when it is wrong",
+        "Trusting only the evidence that supports our belief",
+        "A bias of the data used to train an automated system",
+        "Refusing the help of a machine after one error"
+      ],
+      "answer": 0,
+      "explanation": "Over-trust and over-reliance. The second is *confirmation bias*, the third a bias in data (Fairness), the last the opposite attitude."
+    },
+    {
+      "type": "scq",
+      "question": "A tool is right 99% of the time. Why can this increase the risk?",
+      "options": [
+        "Users stop checking it",
+        "It makes more errors than a tool right 90% of the time",
+        "Its errors become easier to see",
+        "The law forbids to correct it"
+      ],
+      "answer": 0,
+      "explanation": "**Learned carelessness**: high reliability ⇒ less checking ⇒ the rare error goes through. It makes *fewer* errors, but they are seen less."
+    },
+    {
+      "type": "num",
+      "question": "Without help, professionals make 100 wrong decisions out of 1 000. With an aid that gives wrong advice, this number rises by **26%** (relative). How many wrong decisions?",
+      "answer": 126,
+      "explanation": "100 × 1.26 = **126**. Adding 26 points (10% → 36%, so 360) confuses a relative increase with percentage points. (Base value invented for the exercise.)"
+    },
+    {
+      "type": "scq",
+      "question": "A summary says that a report recommends a merger; the report says the opposite. Which error of the language model?",
+      "options": [
+        "Faithfulness error",
+        "Factuality error",
+        "Automation bias",
+        "Measurement bias"
+      ],
+      "answer": 0,
+      "explanation": "Inconsistent with the **input**. A factuality error contradicts verified facts of the world. Automation bias would be the *reader* believing it."
+    },
+    {
+      "type": "order",
+      "question": "Order the four functions of decision support, from the data to the action",
+      "items": [
+        "Information acquisition",
+        "Information analysis",
+        "Decision selection",
+        "Decision implementation"
+      ],
+      "explanation": "Parasuraman et al. (2000). Each function can be more or less automated; the later ones leave less control to the human."
+    },
+    {
+      "type": "order",
+      "question": "Order the steps of the Digital Ethics Canvas",
+      "items": [
+        "Evaluate the benefits",
+        "Evaluate the risks through the five lenses",
+        "Reduce the risks",
+        "Review: do the benefits outweigh the risks?",
+        "Repeat during the project"
+      ],
+      "explanation": "Benefits first, then risks with their level, mitigation, review, and again."
+    },
+    {
+      "type": "scq",
+      "question": "In the risk matrix of the picture, a **low** probability and a **high** severity give which level?",
+      "options": [
+        "Mid",
+        "Low",
+        "High",
+        "Zero"
+      ],
+      "answer": 0,
+      "img": "img/e13-risk.svg",
+      "explanation": "Low × high = **mid** (medium). Mid × high = high. A risk with severe consequences is never zero just because it is rare."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are lenses of the **Digital Ethics Canvas**?",
+      "options": [
+        "Autonomy",
+        "Profitability",
+        "Privacy",
+        "Popularity",
+        "Welfare",
+        "Sustainability"
+      ],
+      "answer": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "explanation": "Welfare, fairness, autonomy, privacy, sustainability. The two others are business criteria."
+    },
+    {
+      "type": "scq",
+      "question": "A medical aid misses more cancers for women, and doctors follow it. Which combination explains the harm?",
+      "options": [
+        "Unequal FNR between groups, plus automation bias",
+        "Unequal FPR between groups, plus a digital nudge",
+        "Demographic parity, plus confirmation bias",
+        "Equal accuracy, plus a deceptive pattern"
+      ],
+      "answer": 0,
+      "explanation": "Missed cancers = **false negatives**, more frequent for one group (Fairness 2), and doctors who no longer check (automation bias). FPR would be false alarms; no one is nudged or tricked."
+    },
+    {
+      "type": "scq",
+      "question": "A shop adds a \"trial membership\" to the basket at checkout. Which harm is it, and which solution respects autonomy the most?",
+      "options": [
+        "Economic loss; an empty box to tick if one wants it",
+        "Physical injury; a warning in the terms of use",
+        "Liberty loss; a ticked box with a small text",
+        "Economic loss; a ticked box in a visible colour"
+      ],
+      "answer": 0,
+      "explanation": "The user pays for something not asked for: **economic loss** (Safety 1). An **opt-in** leaves the decision to the user; a ticked box, even visible, remains an opt-out."
+    }
+  ]
+}

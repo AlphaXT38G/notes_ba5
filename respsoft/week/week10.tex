@@ -1,0 +1,594 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Responsible Software}}
+\fancyhead[C]{\small Sustainability 1: the Carbon Footprint of Software}
+\fancyhead[R]{\small Week 10 --- 09/11-15/11/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+% separator
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% Boxes are kept whole (unbreakable): inside multicols, a box split by tcolorbox
+% leaves an empty column behind it.
+
+% DEFINITION - blue
+\newtcolorbox{definition}{
+enhanced,
+unbreakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+% IMPORTANT - pink
+\newtcolorbox{important}{
+enhanced,
+unbreakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+% FORMULAS - green
+\newtcolorbox{formula}{
+enhanced,
+unbreakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries
+}
+
+% WARNING - orange
+\newtcolorbox{warning}{
+enhanced,
+unbreakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+% EXAMPLE - purple
+\newtcolorbox{example}{
+enhanced,
+unbreakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+% SUMMARY - orange
+\newtcolorbox{summary}{
+enhanced,
+unbreakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+
+% GOAT - brown: the idea told as simply as possible
+\definecolor{Goat}{HTML}{F7EEDF}
+\definecolor{GoatTitle}{HTML}{8A5A1F}
+\newtcolorbox{goat}{
+enhanced,
+unbreakable,
+colback=Goat,
+colframe=GoatTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Explained to a goat},
+fonttitle=\bfseries
+}
+
+
+
+%=========================================================
+% FIGURE BOX
+%=========================================================
+
+\newtcolorbox{figurebox}{
+enhanced,
+colback=white,
+colframe=gray,
+boxrule=0.5pt,
+arc=0mm,
+center
+}
+
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+%\footnotesize   --> To reduce the size of the text
+
+\thispagestyle{fancy}
+
+
+
+\begin{multicols}{2}
+
+
+%=========================================================
+\section{Sustainability and Software}
+
+
+\begin{definition}
+
+\textbf{SUSTAINABILITY}: roughly ``the capacity to endure''. Four dimensions: \textbf{time}
+(whole lifespan, maintenance: \emph{technical} sustainability), \textbf{economy},
+\textbf{society}, \textbf{environment}.
+
+\textbf{WEAK}: the dimensions are \textbf{substitutable} (balance). \textbf{STRONG}: they are
+\textbf{nested}, economy $\subset$ society $\subset$ environment; nature cannot be replaced.
+
+\end{definition}
+
+
+\begin{important}
+
+Green \textbf{by} software (helps \emph{other} systems) vs. green \textbf{in} software (is
+\emph{itself} sustainable: our focus). Software never exists alone: \textbf{hardware} and
+\textbf{networks} count.
+
+\end{important}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week10_01.png}
+
+\end{center}
+
+
+\begin{formula}
+
+\begin{itemize}
+
+\item \textbf{When?} Development, usage, end-of-life.
+
+\item \textbf{What?} \textbf{Carbon footprint} (ICT in 2020: 1 to 1.7 Gt CO$_2$e, \textbf{1.8 to
+2.8\%} of the world) = only \textbf{one} of the \textbf{9 planetary boundaries}.
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{goat}
+
+The meadow must still feed goats in a hundred years. ``Weak'': trade a bit of meadow for a nicer
+barn. ``Strong'': no meadow, no goats, no barn.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{The Carbon Footprint of Software}
+
+
+\begin{definition}
+
+\textbf{GLOBAL WARMING}: increase of the mean surface temperature vs. pre-industrial levels
+(+1.1\,°C in 2011-2020), mostly due to human \textbf{greenhouse gases}: CO$_2$, CH$_4$, N$_2$O
+(+54\% of emissions in 2019 vs. 1990).
+
+\textbf{GWP}: warming of a gas compared with the \textbf{same mass of CO$_2$} over a given time.
+
+\end{definition}
+
+
+\begin{formula}
+
+\[
+m_{\text{CO}_2\text{e}} = \sum m_{\text{gas}} \times \text{GWP-100}
+\]
+
+CO$_2$: 1 \quad fossil CH$_4$: \textbf{30} \quad N$_2$O: \textbf{273}
+
+\end{formula}
+
+
+\begin{example}
+
+250 g of CO$_2$ and 8 g of fossil CH$_4$ per kWh: $250 + 8 \times 30 = \mathbf{490}$ g
+CO$_2$e/kWh (not 258!).
+
+\end{example}
+
+
+\begin{formula}
+
+\[
+\text{footprint} = \underbrace{\text{electricity (kWh)}}_{\text{how much}} \times \underbrace{\text{carbon intensity (g/kWh)}}_{\text{where, when}}
+\]
+
+Coal \textbf{820}, gas \textbf{490}, solar \textbf{41} g CO$_2$e/kWh. The \textbf{energy mix}
+depends on the country and on the hour.
+
+\end{formula}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week10_05.png}
+
+\end{center}
+
+
+\begin{important}
+
+Tasks that can be scheduled: \textbf{shift the place and the time}. Many users or a long life
+\textbf{scale} emissions up.
+
+\end{important}
+
+
+\begin{definition}
+
+\textbf{GHG PROTOCOL}
+
+\begin{itemize}
+
+\item \textbf{Scope 1}: sources owned (vehicles).
+
+\item \textbf{Scope 2}: energy bought (own offices and servers).
+
+\item \textbf{Scope 3}: value chain (someone else's cloud, users).
+
+\end{itemize}
+
+\end{definition}
+
+
+\begin{warning}
+
+Same activity, different scope: development on \textbf{own} machines = scope 2, on a
+\textbf{third-party cloud} = scope 3. It depends on who owns the machine.
+
+\end{warning}
+
+
+\begin{goat}
+
+Your program drinks electricity: how many buckets, filled in which village, at what time? And
+one gulp of methane counts as 30 gulps of CO$_2$.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Energy Efficient Software}
+
+
+\begin{formula}
+
+\begin{itemize}
+
+\item \textbf{Language}: compiled (C: 1.00) $<$ virtual machine (Java: 1.98) $<$ interpreted
+(Python: 78.58). Faster is not always greener.
+
+\item \textbf{CPU} dominates: algorithms, loops, data structures.
+
+\item \textbf{Idle power draw}: consumes while doing nothing. \textbf{Virtualization} limits it.
+
+\item \textbf{Network}: limit transfers. ICT electricity: user devices 46\%, networks 30\%, data
+centers 24\%.
+
+\end{itemize}
+
+\end{formula}
+
+
+\begin{definition}
+
+\textbf{PUE} (Power Usage Effectiveness):
+
+\[
+\text{PUE} = \frac{\text{total energy of the data center}}{\text{energy of the IT equipment}} \ge 1
+\]
+
+Average 1.93 in 2020; hyperscale 1.18 to 1.25. Typical shares: IT 50\%, cooling 40\%, other
+10\%.
+
+\end{definition}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week10_08.png}
+
+\end{center}
+
+
+\begin{example}
+
+8\,760 MWh in total, 50\% for IT: $\text{PUE} = 8760/4380 = \mathbf{2}$. A result below 1 is
+always wrong.
+
+\end{example}
+
+
+\begin{warning}
+
+\textbf{REBOUND EFFECT} (Jevons, 1865): efficiency $\rightarrow$ lower cost $\rightarrow$
+\textbf{more consumption}. \textbf{Direct} (same service) or \textbf{indirect} (other services).
+Its existence is agreed on, not its magnitude.
+
+\end{warning}
+
+
+\begin{important}
+
+The best software is software that \textbf{does not exist}; then \textbf{optimize}; only then
+\textbf{compensate}.
+
+\end{important}
+
+
+\begin{goat}
+
+A lighter cart, a shorter path, no lamp in an empty barn. But if the cart becomes cheap, goats
+drive it everywhere and eat even more.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Strategy: Decision Matrix}
+
+
+\begin{formula}
+
+Choose \textbf{one} option on \textbf{several criteria}:
+
+\begin{enumerate}
+
+\item Brainstorm criteria.
+
+\item Refine for your context.
+
+\item Weights (e.g. 10 points).
+
+\item L-shaped matrix.
+
+\item Rate, same scale, \textbf{higher = better}.
+
+\item $\sum$ weight $\times$ rating.
+
+\end{enumerate}
+
+\end{formula}
+
+
+\begin{warning}
+
+Criteria must be \textbf{measurable} (``gamification features'', not ``fun'') and go in the
+\textbf{same direction} (``cost'' $\rightarrow$ ``affordability''). Justify weights with the
+\textbf{scenario}, scores with \textbf{evidence}.
+
+\end{warning}
+
+
+\begin{example}
+
+\textbf{Polling system} (Mentimeter, Kahoot! 360, SpeakUp): other weights, other winner. A
+\textbf{non-conclusive} result is possible: several good options, or a missing criterion.
+
+\end{example}
+
+
+\begin{goat}
+
+Write what matters, how much it matters, give marks, multiply, add. The winner follows from what
+\emph{you} said matters.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Session: Data Center Case}
+
+
+\begin{example}
+
+\begin{itemize}
+
+\item \textbf{Direct} stakeholders (use, act upon): IT employees, corporate clients.
+\textbf{Indirect} (impacted): local population, ecosystems. Users of the hosted apps: state your
+hypothesis.
+
+\item \textbf{Edge cases}: global reach = \emph{differences}, mass adoption = \emph{scale},
+longevity = \emph{time}.
+
+\item \textbf{Eco-anxiety} is a healthy response: action, grieving, distancing.
+
+\end{itemize}
+
+\end{example}
+
+
+\begin{goat}
+
+The goats who work in the big barn are \emph{direct}; those who only hear its noise are
+\emph{indirect}.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Weekly Summary}
+
+
+\begin{summary}
+
+\begin{itemize}
+
+\item Weak (substitutable) vs. strong (nested) sustainability; green by / in software.
+
+\item CO$_2$e = mass $\times$ GWP; footprint = kWh $\times$ carbon intensity (how much, where,
+when).
+
+\item Scopes 1 (own), 2 (energy), 3 (value chain).
+
+\item PUE = total / IT $\ge 1$; compiled languages, idle power, network.
+
+\item Rebound effect; decision matrix.
+
+\end{itemize}
+
+\end{summary}
+
+
+\end{multicols}
+
+
+\end{document}

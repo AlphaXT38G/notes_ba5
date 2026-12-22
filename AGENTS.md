@@ -294,6 +294,11 @@ screen: `http://localhost:8765/?screen=halloween#quiz/swent`.
   (`comecma/week/weekNN.tex`, standalone two-column documents, each section ending with a goat box
   and the document with a "Récap pour l'examen") reuse those screenshots; their week numbers follow
   the lecture each part was taught in (no lecture in weeks 03 and 07).
+- `respsoft/course.tex` (CS-290, in English) is one file, one chapter per lecture, each opened by an "In a
+  nutshell" box and closed by an "Exam-ready recap" saying how it builds on the others; every section ends with
+  a goat box. Its weekly notes are the standalone documents `respsoft/week/weekNN.tex` (none for weeks 03, 07
+  and 09), committed with their PDF. Both share the screenshots `respsoft/images/weekNN_MM.png`, and
+  `respsoft/quiz/NN.json` is the quiz of the same week (pictures `img/eNN-name.svg`).
 - Courses and cheat sheets load `\usepackage{course}` / `\usepackage{cheatsheet}`, the engine's styles
   (the engine's `notes_engine/shared/`; layout, boxes, footer with the repository link of `site.json`). No path is needed:
   the build sets `TEXINPUTS`. Change the look of all of them there.

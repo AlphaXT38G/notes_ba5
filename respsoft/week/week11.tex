@@ -1,0 +1,599 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+%=========================================================
+% PACKAGES
+%=========================================================
+
+\usepackage[
+a4paper,
+top=1.8cm,
+bottom=1.5cm,
+footskip=7mm,
+left=1cm,
+right=1cm,
+headheight=14pt,
+headsep=5mm
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[sfdefault]{FiraSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.7cm}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\usepackage{xcolor}
+
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{tikz}
+
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+
+%=========================================================
+% PAGE SETTINGS
+%=========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\setlist[itemize]{
+leftmargin=*,
+itemsep=1pt,
+topsep=1pt
+}
+
+
+%=========================================================
+% COLORS
+%=========================================================
+
+\definecolor{Blue}{HTML}{E3F0FF}
+\definecolor{Green}{HTML}{E3F7EA}
+\definecolor{Pink}{HTML}{FFE5ED}
+\definecolor{Orange}{HTML}{FFF0DC}
+\definecolor{Purple}{HTML}{EEE7FF}
+\definecolor{Yellow}{HTML}{FFFADB}
+
+
+\definecolor{BlueTitle}{HTML}{285B8F}
+\definecolor{GreenTitle}{HTML}{287052}
+\definecolor{PinkTitle}{HTML}{A84063}
+\definecolor{OrangeTitle}{HTML}{A96500}
+\definecolor{PurpleTitle}{HTML}{6245A5}
+
+
+%=========================================================
+% HEADER
+%=========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Responsible Software}}
+\fancyhead[C]{\small Sustainability 2: ML, Embodied Emissions and Water}
+\fancyhead[R]{\small Week 11 --- 16/11-22/11/2026}
+
+\fancyfoot[C]{\small\href{https://github.com/AlphaXT38G/notes_ba5}{github.com/AlphaXT38G/notes\_ba5}}
+\fancyfoot[R]{\small \thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+
+
+%=========================================================
+% TITLES
+%=========================================================
+
+\titleformat{\section}
+{\large\bfseries\color{BlueTitle}}
+{}{0pt}{}
+
+\titlespacing{\section}
+{0pt}{6pt}{3pt}
+
+
+% separator
+
+\newcommand{\separator}{
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+}
+
+
+%=========================================================
+% BOXES
+%=========================================================
+
+% Boxes are kept whole (unbreakable): inside multicols, a box split by tcolorbox
+% leaves an empty column behind it.
+
+% DEFINITION - blue
+\newtcolorbox{definition}{
+enhanced,
+unbreakable,
+colback=Blue,
+colframe=BlueTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Definition},
+fonttitle=\bfseries
+}
+
+% IMPORTANT - pink
+\newtcolorbox{important}{
+enhanced,
+unbreakable,
+colback=Pink,
+colframe=PinkTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key idea},
+fonttitle=\bfseries
+}
+
+% FORMULAS - green
+\newtcolorbox{formula}{
+enhanced,
+unbreakable,
+colback=Green,
+colframe=GreenTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Key formulas},
+fonttitle=\bfseries
+}
+
+% WARNING - orange
+\newtcolorbox{warning}{
+enhanced,
+unbreakable,
+colback=Orange,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Warning},
+fonttitle=\bfseries
+}
+
+% EXAMPLE - purple
+\newtcolorbox{example}{
+enhanced,
+unbreakable,
+colback=Purple,
+colframe=PurpleTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Example},
+fonttitle=\bfseries
+}
+
+% SUMMARY - orange
+\newtcolorbox{summary}{
+enhanced,
+unbreakable,
+colback=Yellow,
+colframe=OrangeTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Summary},
+fonttitle=\bfseries
+}
+
+
+
+% GOAT - brown: the idea told as simply as possible
+\definecolor{Goat}{HTML}{F7EEDF}
+\definecolor{GoatTitle}{HTML}{8A5A1F}
+\newtcolorbox{goat}{
+enhanced,
+unbreakable,
+colback=Goat,
+colframe=GoatTitle,
+boxrule=0.7pt,
+arc=0mm,
+title=\textbf{Explained to a goat},
+fonttitle=\bfseries
+}
+
+
+
+%=========================================================
+% FIGURE BOX
+%=========================================================
+
+\newtcolorbox{figurebox}{
+enhanced,
+colback=white,
+colframe=gray,
+boxrule=0.5pt,
+arc=0mm,
+center
+}
+
+
+
+%=========================================================
+% DOCUMENT
+%=========================================================
+
+\begin{document}
+
+%\footnotesize   --> To reduce the size of the text
+
+\thispagestyle{fancy}
+
+
+
+\begin{multicols}{2}
+
+
+%=========================================================
+\section{The Footprint of Machine Learning}
+
+
+\begin{formula}
+
+\textbf{Training}:
+
+\[
+C = t \times (P_{\text{CPU}} + P_{\text{GPU}} + P_{\text{MEM}}) \times \text{PUE} \times \text{CI}
+\]
+
+Biggest factors: \textbf{time}, then \textbf{GPUs}, then \textbf{carbon intensity} (more than
+the PUE).
+
+\end{formula}
+
+
+\begin{important}
+
+Compute of training: more than $\times 4$ \textbf{per year} since 2010. GPT-3 (175 B): 552 t
+CO$_2$e = the yearly budget (2 t) of \textbf{276 people}. BLOOM, same size: 24.7 t.
+
+\end{important}
+
+
+\begin{warning}
+
+\textbf{GPU time} already includes the number of GPUs: $E = t_{\text{GPU}} \times P_1$.
+\textbf{Absolute time} does not: $E = t_{\text{abs}} \times n \times P_1$.
+
+\end{warning}
+
+
+\begin{example}
+
+2 GPUs of 400 W, 80\,000 h of \textbf{GPU time}, PUE 1.2, 381 g/kWh:
+
+\[
+80\,000 \times 0.4 \times 1.2 \times 381 \times 10^{-6} = \mathbf{14.63}\ \text{t}
+\]
+
+\end{example}
+
+
+\begin{important}
+
+Never trained \textbf{once}: full development $\times 2000$ for LISA (123 searches), $\times
+2.6$ for BLOOM.
+
+\end{important}
+
+
+\begin{formula}
+
+\textbf{Inference}:
+
+\[
+C = N_{\text{queries}} \times E_{\text{query}} \times \text{PUE} \times \text{CI}
+\]
+
+Grows with \textbf{time and users} ($\approx 60\%$ at Google). Generating $>$ classifying, image
+$>$ text, general-purpose $>$ specialised ($\times 30$).
+
+\end{formula}
+
+
+\begin{example}
+
+120 tokens/s, 2\,000 users, 5\,000 tokens each, 2 GPUs of 0.4 kW:
+
+\begin{enumerate}
+
+\item $2000 \times 5000 / 120 / 3600 = 23.15$ h
+
+\item $2 \times 0.4 = 0.8$ kW
+
+\item $23.15 \times 0.8 \times 1.2 = 22.22$ kWh
+
+\item $22.22 \times 381 / 1000 = \mathbf{8.47}$ kg CO$_2$e per day
+
+\end{enumerate}
+
+\end{example}
+
+
+\begin{important}
+
+\textbf{Is it worth it?} $\rightarrow$ optimize training and inference $\rightarrow$ measure and
+monitor.
+
+\end{important}
+
+
+\begin{goat}
+
+Teaching the trick costs grass, counting all the failed tries. Then each request costs a bit
+more. A small goat that knows one trick eats less than a giant one.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Embodied Emissions}
+
+
+\begin{definition}
+
+\textbf{EMBODIED EMISSIONS}: production + transport + end-of-life, i.e. \textbf{all phases
+except use}. 36\% of ICT emissions in 2020.
+
+\textbf{LCA} (all impacts, all phases) $\supset$ \textbf{PCF} (greenhouse gases) $\supset$
+\textbf{embodied}.
+
+\end{definition}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week11_03.png}
+
+\end{center}
+
+
+\begin{formula}
+
+\[
+M_S = M_H \times \frac{\text{execution time}}{\text{lifespan}} \times \frac{\text{resources used}}{\text{available}}
+\]
+
+Total of the software: $M_S + C_S$ (embodied + use).
+
+\end{formula}
+
+
+\begin{example}
+
+\textbf{BLOOM}: $(48 \times 2500 + 384 \times 150) \times \frac{2812}{44\,676} \times 1 \approx
+\mathbf{11.2}$ t, to add to 24.7 t of electricity.
+
+\end{example}
+
+
+\begin{warning}
+
+New efficient hardware: usage $\downarrow$ but embodied $\uparrow$, and a \textbf{rebound
+effect} is likely (A100 $\rightarrow$ H100).
+
+\end{warning}
+
+
+\begin{important}
+
+First source: \textbf{integrated circuits}, then displays. Levers: \textbf{lighter software},
+\textbf{longer lifespan}, \textbf{better utilization}.
+
+\end{important}
+
+
+\begin{goat}
+
+The smoke of making the cart is already inside the cart: use it long, fill it well.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{The Water Footprint}
+
+
+\begin{definition}
+
+\textbf{WITHDRAWAL}: water taken. \textbf{CONSUMPTION} (= footprint): taken $-$ returned
+(evaporated, in products, drunk, returned elsewhere or later).
+
+\textbf{Blue}: fresh water, incl. potable. \textbf{Green}: rainwater. \textbf{Grey}: to dilute
+pollution.
+
+\end{definition}
+
+
+\begin{important}
+
+Software drinks \textbf{twice}: the \textbf{electricity} (indirect, $\approx 80\%$) and the
+\textbf{cooling} (direct, $\approx 20\%$).
+
+\end{important}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week11_09.png}
+
+\end{center}
+
+
+\begin{formula}
+
+\[
+\text{WUE} = \frac{\text{annual water (L)}}{\text{energy of IT (kWh)}} \qquad \text{ideal: } 0
+\]
+
+$\text{WUE}_{\text{source}}$ also counts the water of the electricity.
+
+\end{formula}
+
+
+\begin{example}
+
+15.8 million L for 8\,760 MWh: $\frac{15\,800\,000}{8\,760\,000} = \mathbf{1.8}$ L/kWh (convert
+MWh!).
+
+\end{example}
+
+
+\begin{warning}
+
+\textbf{Low-carbon $\neq$ low-water}: hydropower with reservoirs and biomass are thirsty; solar
+and wind are not. Water is not ``lost'', but \textbf{where and when} matter: scarcity (Uruguay,
+2023).
+
+\end{warning}
+
+
+\begin{goat}
+
+The water comes back as rain, but next week and in another valley. The goats here are thirsty
+today.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Strategy: Ethical Decision-Making}
+
+
+\begin{formula}
+
+\textbf{Six lenses} (Markkula Center):
+
+\begin{itemize}
+
+\item \textbf{Rights}: whose rights are respected?
+
+\item \textbf{Justice}: is each given what they are due?
+
+\item \textbf{Utilitarian}: most good, least harm, for most?
+
+\item \textbf{Common Good}: the community, the most vulnerable?
+
+\item \textbf{Virtue}: what kind of person am I?
+
+\item \textbf{Care Ethics}: relationships, concerns, feelings?
+
+\end{itemize}
+
+All options through \textbf{each} lens, justify, then decide.
+
+\end{formula}
+
+
+\begin{important}
+
+Graded: \textbf{which} rights and \textbf{whose}; distribution \textbf{across groups};
+\textbf{how much} good for \textbf{how many}; \textbf{which community} and condition. The option
+chosen matters little.
+
+\end{important}
+
+
+\begin{example}
+
+\textbf{Train in India (more accurate) or in Switzerland (cleaner)?} Rights: free expression vs.
+clean environment. Justice: pollution for locals, gains for others $\rightarrow$ Switzerland.
+Utilitarian: very large user base protected $\rightarrow$ India.
+
+\end{example}
+
+
+\begin{goat}
+
+Six pairs of glasses for the same two paths; each shows what the others hide.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Session: Causal Loop Diagram}
+
+
+\begin{center}
+
+\includegraphics[
+width=0.85\linewidth
+]{../images/week11_10.png}
+
+\end{center}
+
+
+\begin{example}
+
+Better cooling $\xrightarrow{+}$ operational efficiency $\xrightarrow{-}$ energy consumption
+$\xrightarrow{+}$ carbon footprint. If a higher footprint $\xrightarrow{+}$ stricter regulation:
+\textbf{balancing} loops. Greener equipment also has \textbf{embodied} emissions.
+
+\end{example}
+
+
+\begin{goat}
+
+Follow the arrows and count the ``$-$'' signs: an odd number calms the loop down.
+
+\end{goat}
+
+
+
+%=========================================================
+\section{Weekly Summary}
+
+
+\begin{summary}
+
+\begin{itemize}
+
+\item Training $= t \times P \times \text{PUE} \times \text{CI}$; inference $= N \times E \times
+\text{PUE} \times \text{CI}$; GPU time vs. absolute time.
+
+\item Embodied = all but use; share = time $\times$ resources; LCA $\supset$ PCF $\supset$
+embodied.
+
+\item Water: withdrawal vs. consumption, colours, WUE (direct + indirect).
+
+\item Six ethical lenses with precise justifications.
+
+\end{itemize}
+
+\end{summary}
+
+
+\end{multicols}
+
+
+\end{document}
