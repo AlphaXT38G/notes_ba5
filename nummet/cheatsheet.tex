@@ -8,6 +8,7 @@
 \cheattitle{Numerical Methods}{}{BA5}
 
 \begin{thm}[title=Reminders,halign=center]
+\(\norm{A}=\max_{\norm{\vect{x}}=1}\norm{A\vect{x}}\): max stretch (ellipse rad.)\\
 \(\norm{A\vect{x}} \le \norm{A}\,\norm{\vect{x}} \qquad \norm{AB} \le \norm{A}\,\norm{B}\)\\
 \(\det(A)=0 \iff A\) singular \(\iff A\) not invertible
 \end{thm}
@@ -71,10 +72,6 @@ E^{-1}=\begin{bmatrix}1&0\\ -c&1\end{bmatrix}\)
 \textbf{Forward} (output): \(\Delta\vect{x}=\hat{\vect{x}}-\vect{x}\)\\
 \textbf{Backward} (input): \(\Delta\vect{b}\) such that \(\hat{\vect{x}}=A^{-1}(\vect{b}+\Delta\vect{b})\)\\
 \(\Rightarrow\ \Delta\vect{b}\approx r(\hat{\vect{x}})=A\hat{\vect{x}}-\vect{b}\), the residual
-\end{defn}
-
-\begin{defn}[title=Matrix norm]
-\(\norm{A}=\max_{\norm{\vect{x}}=1}\norm{A\vect{x}}\): max stretch (ellipse radius)
 \end{defn}
 
 \begin{thm}[title=Condition number,halign=center]
@@ -153,6 +150,13 @@ Ex: \textbf{Tikhonov:} \(\min_{\vect{x}} \norm{A\vect{x}-\vect{b}}_2^2+\)\colorb
 \end{center}
 
 \section{Lecture 6 - GPU Architecture}
+
+\begin{prop}[title=GPU summary]
+Throughput-oriented parallel architecture.\\
+\textbf{Warp:} 32 threads running the same program.\\
+Stall (memory, jump\ldots) \(\to\) switch to another warp at once: stalls don't matter \textbf{if} there is enough parallel work (10\,000s of independent pieces).\\
+Good: graphics, matrix multiplication. Not everything is parallel enough.
+\end{prop}
 
 \end{multicols*}
 \end{document}
