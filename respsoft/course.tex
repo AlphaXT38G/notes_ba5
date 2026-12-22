@@ -2791,4 +2791,29 @@ of data, number of parameters), the \textbf{hardware} (the GPUs, CPUs are usuall
 the \textbf{carbon intensity} (place and time), which varies much more than the PUE.
 \end{defnbox}
 
+\begin{warnbox}[title={GPU time or absolute time?}]
+\textbf{Absolute time}: real duration, during which $N$ GPUs run in parallel. \textbf{GPU time}:
+total, as if a \textbf{single} GPU did everything.
+\[
+t_{\text{GPU}} = t_{\text{abs}} \times n_{\text{GPUs}}
+\qquad\Rightarrow\qquad
+E = t_{\text{GPU}} \times P_{1\,\text{GPU}}
+\quad\text{or}\quad
+E = t_{\text{abs}} \times n_{\text{GPUs}} \times P_{1\,\text{GPU}}
+\]
+With GPU time, \textbf{do not multiply by the number of GPUs again}.
+\end{warnbox}
+
+\begin{exbox}[title={Exam-type computation: training SupChat-7B}]
+A node with 2 GPUs of 400 W, PUE 1.2, Germany (381 g CO$_2$e/kWh), \textbf{80\,000 hours of total
+GPU time}.
+\[
+C = \underbrace{80\,000}_{\text{h (GPU time)}} \times \underbrace{0.4}_{\text{kW}} \times
+\underbrace{1.2}_{\text{PUE}} \times \underbrace{381}_{\text{g/kWh}} \times
+\underbrace{\tfrac{1}{1\,000\,000}}_{\text{g}\to\text{t}} = \mathbf{14.63\ t\ CO_2e}
+\]
+Traps: 29.26 t (multiplied by the 2 GPUs although they are already in the GPU time); 14\,630
+(result in kg, not in tonnes).
+\end{exbox}
+
 \end{document}
