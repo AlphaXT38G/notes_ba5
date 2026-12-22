@@ -4000,4 +4000,21 @@ the largest impact} on this prediction. We \textbf{cannot} conclude that the fea
 smallest bar is the least important of the whole \emph{model}: that would be global.
 \end{exbox}
 
+\begin{propbox}[title={What is interpretability for?}]
+\begin{itemize}
+  \item \textbf{Justify} the logic and the outputs to stakeholders.
+  \item \textbf{Discover insights}: scientists use models to understand the world.
+  \item \textbf{Improve} the model: debug it and its data. A model can rely on features that are
+        \textbf{not causal} (``Clever Hans'' predictors): a wolf/dog classifier that looked at the
+        \textbf{snow} in the background. In medical imaging, this is a safety hazard.
+\end{itemize}
+\end{propbox}
+
+\begin{warnbox}[title={Limits of post-hoc methods (Rudin, 2019)}]
+(1) \textbf{Incorrect or misleading} explanations; (2) \textbf{no guarantee of faithfulness} to the
+original model; (3) \textbf{disagreements} between methods, since they rely on different
+assumptions. $\Rightarrow$ For \textbf{high-stakes decisions}, prefer models that are
+\textbf{interpretable by design}.
+\end{warnbox}
+
 \end{document}
