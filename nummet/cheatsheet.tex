@@ -119,11 +119,18 @@ Via Gram-Schmidt, Givens, \textbf{Householder}.
 \end{center}
 \end{defn}
 
-\begin{defn}[title={Using QR}]
-\(\sim2\times\) LU cost.\\
-Tall \(A\): least squares directly.\\
-Very stable, even if \(A\) singular.
-\end{defn}
+\begin{warn}[title=LU vs QR]
+\begin{center}
+    {\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll@{}}
+    & \textbf{LU} & \textbf{QR}\\\hline
+    For \(A\) & square & tall, ill-cond.\\
+    Cost & \(1\times\) & \(\sim2\times\)\\
+    Solve & \(LU\vect{x}=P^{-1}\vect{b}\) & \(R\vect{x}=Q^T\vect{b}\)
+    \end{tabular}}
+\end{center}
+\(Q\) preserves lengths and angles: no error amplif.\\
+QR: very stable, even if \(A\) singular.
+\end{warn}
 
 \begin{defn}[title=Regularization]
 Improves the condition number, at the cost of bias.\\
