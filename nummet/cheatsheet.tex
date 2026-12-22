@@ -98,18 +98,32 @@ Normal equations: \(A^T\!A\,\vect{x} = A^T\vect{b}\)
 
 \section{Lecture 4 - Linear Systems III}
 
-\begin{prop}[title={Okay, so what's the catch:},halign=center]
+\begin{prop}[title={Okay, so what's the catch:}]
 \(\operatorname{cond}(A^T\!A) \approx \operatorname{cond}(A)^2\)
 \end{prop}
 
-\begin{defn}[title=Gram-Schmidt reminder,halign=center]
+\begin{defn}[title=Gram-Schmidt reminder]
 \(\hat{\vect{y}} = \vect{y} - \dfrac{\langle\vect{x},\vect{y}\rangle}{\langle\vect{x},\vect{x}\rangle}\,\vect{x} \quad\Rightarrow\quad \langle\vect{x},\hat{\vect{y}}\rangle = 0\)
 \end{defn}
 
-\begin{prop}[title={Polynomial fit error},halign=center]
+\begin{prop}[title={Polynomial fit error}]
 \textbf{\(k\) points:} \(R_{k-1}(x)=\dfrac{f^{(k)}(y)}{k!}\prod_{i=1}^{k}|x-x_i|\)\\
 Best points: Chebyshev \(x_i=\cos\bigl(\tfrac{2i-1}{2k}\pi\bigr)\)
 \end{prop}
+
+\begin{defn}[title={QR factorization: \(A=QR\)}]
+\(Q\) orthogonal (\(Q^TQ=I\)).\\
+Via Gram-Schmidt, Givens, \textbf{Householder}.
+\begin{center}
+\includegraphics[width=0.6\linewidth]{images/qr_economy.png}
+\end{center}
+\end{defn}
+
+\begin{defn}[title={Using QR}]
+\(\sim2\times\) LU cost.\\
+Tall \(A\): least squares directly.\\
+Very stable, even if \(A\) singular.
+\end{defn}
 
 \end{multicols*}
 \end{document}
