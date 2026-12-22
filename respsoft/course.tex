@@ -2852,4 +2852,17 @@ $N_{\text{queries}}$: number of user queries; $E_{\text{inference}}$: electricit
 \end{itemize}
 \end{propbox}
 
+\begin{exbox}[title={Exam-type computation: one day of inference of SupChat-7B}]
+Same node (2 GPUs of 400 W, PUE 1.2, 381 g/kWh). Speed: 120 tokens per second (absolute time);
+2\,000 users per day, 5\,000 tokens each.
+\begin{enumerate}
+  \item \textbf{Time}: $\dfrac{2000 \times 5000}{120} \times \dfrac{1}{3600} = \mathbf{23.15}$
+        \textbf{h} (less than a day: realistic).
+  \item \textbf{Power}: $2 \times 0.4 = \mathbf{0.8}$ \textbf{kW} (absolute time $\Rightarrow$
+        multiply by the number of GPUs).
+  \item \textbf{Electricity}: $23.15 \times 0.8 \times 1.2 = \mathbf{22.22}$ \textbf{kWh}.
+  \item \textbf{Footprint}: $22.22 \times 381 / 1000 = \mathbf{8.47}$ \textbf{kg CO$_2$e} per day.
+\end{enumerate}
+\end{exbox}
+
 \end{document}
