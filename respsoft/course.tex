@@ -4017,4 +4017,23 @@ assumptions. $\Rightarrow$ For \textbf{high-stakes decisions}, prefer models tha
 \textbf{interpretable by design}.
 \end{warnbox}
 
+\begin{exbox}[title={Exam-type questions}]
+\begin{itemize}
+  \item A logistic regression is \textbf{white-box} and \textbf{interpretable by design} (synonyms).
+        A post-hoc method \emph{could} be applied to it, but brings nothing.
+  \item A clinic needs decisions that doctors can check: a \textbf{decision tree}, because the
+        \textbf{path leading to the decision can be verified}; not because SHAP exists. (Very deep or
+        large trees become hard to read again.)
+  \item A CEO says ``machine learning is always a black box'': \textbf{false}, some models are
+        interpretable by design. Answering ``it is very accurate'' is not an argument: accuracy is
+        not transparency.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+A see-through machine: you follow the marble and see why it falls on the left. A closed box: you can
+only shake it and ask a second goat to guess what is inside; two guessing goats may disagree, and
+both may be wrong. If the marble decides who gets medicine, choose the see-through machine.
+\end{goatbox}
+
 \end{document}
