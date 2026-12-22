@@ -1,0 +1,275 @@
+{
+  "title": "Software ecodesign in practice",
+  "questions": [
+    {
+      "type": "scq",
+      "question": "What is **ecodesign** applied to software?",
+      "options": [
+        "Sobriety applied to software development",
+        "Paying to compensate the emissions of a product",
+        "Giving a green look to the interface",
+        "Measuring the footprint once the product is finished"
+      ],
+      "answer": 0,
+      "explanation": "Guest lectures: reducing the impacts **by design**. Compensation comes last, the look of the interface is marketing, and measuring only at the end is too late."
+    },
+    {
+      "type": "flow",
+      "question": "Complete the **3U rule**: one question per phase",
+      "nodes": {
+        "d": "Design",
+        "b": "Build",
+        "r": "Run",
+        "u1": {
+          "blank": [
+            "useful",
+            "useful?"
+          ]
+        },
+        "u2": {
+          "blank": [
+            "usable",
+            "usable?"
+          ]
+        },
+        "u3": {
+          "blank": [
+            "used",
+            "used?"
+          ]
+        }
+      },
+      "rows": [
+        [
+          "d",
+          "b",
+          "r"
+        ],
+        [
+          "u1",
+          "u2",
+          "u3"
+        ]
+      ],
+      "edges": [
+        [
+          "d",
+          "b"
+        ],
+        [
+          "b",
+          "r"
+        ],
+        [
+          "d",
+          "u1"
+        ],
+        [
+          "b",
+          "u2"
+        ],
+        [
+          "r",
+          "u3"
+        ]
+      ],
+      "explanation": "**Useful** (a real need), **usable** (simple, accessible, efficient), **used** (really adopted: otherwise remove it)."
+    },
+    {
+      "type": "scq",
+      "question": "Statistics show that a feature is opened by 0.1% of the users, one year after its launch. Which question of the 3U rule fails?",
+      "options": [
+        "Used",
+        "Usable",
+        "Useful",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "In the **run** phase we look at the real adoption. It may also be useless or hard to use, but the statistics only show that it is not *used*."
+    },
+    {
+      "type": "scq",
+      "question": "Which action is an example of reducing **waste**?",
+      "options": [
+        "Deleting data collected but never read",
+        "Compressing the images of a heavy web page",
+        "Choosing a faster algorithm",
+        "Supporting the phones of ten years ago"
+      ],
+      "answer": 0,
+      "explanation": "Waste = what serves **nothing**. Compressing reduces *volume*, the algorithm improves *efficiency*, older phones extend *durability*."
+    },
+    {
+      "type": "scq",
+      "question": "A team uses a huge general-purpose AI model to detect the language of a sentence. Which principle is neglected first?",
+      "options": [
+        "Increase relevance",
+        "Ensure durability",
+        "Reduce waste of stored data",
+        "Make the interface usable"
+      ],
+      "answer": 0,
+      "explanation": "The tool does not suit the need: a small specialised model is enough (up to about 30 times less energy, Sustainability 2)."
+    },
+    {
+      "type": "mcq",
+      "question": "Which belong to the five principles of software ecodesign?",
+      "options": [
+        "Reduce volume",
+        "Increase the number of features",
+        "Increase relevance",
+        "Buy green certificates",
+        "Ensure durability"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Volume, waste, relevance, efficiency, durability. More features increase the volume; certificates do not change the design."
+    },
+    {
+      "type": "scq",
+      "question": "When can we reduce the most impacts of a piece of software?",
+      "options": [
+        "During design",
+        "During build and release",
+        "During run and maintenance",
+        "At the end of life"
+      ],
+      "answer": 0,
+      "explanation": "About **60%** in design and upstream, 20% in build and release, 20% in run. Hence a go / no-go gate at the beginning."
+    },
+    {
+      "type": "num",
+      "question": "If 60% of the ability to reduce impacts is in design and 20% in build and release, how much is left for run and maintenance?",
+      "answer": 20,
+      "unit": "%",
+      "explanation": "100 − 60 − 20 = **20%**. Optimizing in production is useful, but the important decisions have already been taken."
+    },
+    {
+      "type": "order",
+      "question": "Order the phases in which ecodesign applies",
+      "items": [
+        "Business needs",
+        "User experience and technical design",
+        "Development",
+        "Test and deployment",
+        "Run and maintenance"
+      ],
+      "explanation": "Ecodesign applies all along the life cycle, above all at the beginning."
+    },
+    {
+      "type": "scq",
+      "question": "Whose role is it to **challenge the requirements** and remove the least used features?",
+      "options": [
+        "Product",
+        "Architecture",
+        "Development",
+        "Infrastructure"
+      ],
+      "answer": 0,
+      "explanation": "Product decides what is built. Architecture adapts the infrastructure to the need, development writes concise code."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are levers on the **data**?",
+      "options": [
+        "Limit how long backups are kept",
+        "Choose a compiled language",
+        "Compress files",
+        "Lower the brightness of the screens",
+        "Store only what is necessary"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Store less, for less time, in a lighter form. The compiled language acts on computation, the brightness on the devices."
+    },
+    {
+      "type": "mcq",
+      "question": "Which are common **obstacles** to ecodesign in a company?",
+      "options": [
+        "Projects focused on time-to-market",
+        "Ecodesign always makes software slower",
+        "Teams that work in silos",
+        "No guidelines exist",
+        "A return on investment hard to quantify"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Also resistance to change and lack of budget. Sober software is often *faster*, and guidelines exist (RGESN, WSG)."
+    },
+    {
+      "type": "scq",
+      "question": "You are alone in your team to care about the footprint. Which first step is the most effective?",
+      "options": [
+        "Start small on your own work and show measured results",
+        "Refuse to work on the projects that are not green enough",
+        "Wait until the company has a strategy",
+        "Send general articles about the climate to everyone"
+      ],
+      "answer": 0,
+      "explanation": "Concrete examples with **measures** convince. Refusing everything isolates you, waiting creates debt, general articles say nothing about *your* software."
+    },
+    {
+      "type": "scq",
+      "question": "What does a tool like **Impact'IA** estimate?",
+      "options": [
+        "The electricity, warming and water of using generative AI",
+        "The accuracy of a generative AI model",
+        "The number of jobs that a generative AI could replace in a firm",
+        "The fairness of an AI between two groups"
+      ],
+      "answer": 0,
+      "explanation": "Three indicators over one year. The others belong to evaluation or fairness, not to the environmental footprint."
+    },
+    {
+      "type": "scq",
+      "question": "A connected helmet detects falls of construction workers, and records where they are all day. Which tension?",
+      "options": [
+        "Safety against privacy",
+        "Efficiency against durability",
+        "Security against availability",
+        "Volume against relevance"
+      ],
+      "answer": 0,
+      "explanation": "The sensor that **protects** also **monitors**: a dilemma, as defined in the Introduction. The other pairs are ecodesign principles or security properties. (Example not detailed in the talk, whose slides are not published.)"
+    },
+    {
+      "type": "scq",
+      "question": "What is the most effective way to **memorize** for an exam, according to Karpicke and Blunt (2011)?",
+      "options": [
+        "Recalling the content without looking at it",
+        "Reading the content several times in a row",
+        "Highlighting the important sentences",
+        "Copying the most important content by hand"
+      ],
+      "answer": 0,
+      "explanation": "**Retrieval practice**: recalling strengthens memory. Re-reading, highlighting and copying give an impression of familiarity (the same feeling as the illusory truth effect, Safety 2)."
+    },
+    {
+      "type": "scq",
+      "question": "A press site wants to reduce its impact. Which plan follows the principles in the best **order**?",
+      "options": [
+        "Remove useless features, lighten pages, then choose the host",
+        "Buy carbon credits, then lighten pages if money is left",
+        "Change all servers for new ones, then measure",
+        "Add a \"green mode\" in the settings that few users will activate"
+      ],
+      "answer": 0,
+      "explanation": "First question the need, then optimize, then the hosting. Credits come last; new servers add **embodied emissions** (Sustainability 2); an optional mode is opt-in, so its effect is small."
+    },
+    {
+      "type": "tf",
+      "question": "An application hosted in a data center with a low PUE can still be wasteful.",
+      "answer": true,
+      "explanation": "The PUE only describes the **data center**: a useless and heavy application remains useless and heavy. It measures neither the need, nor the carbon intensity, nor water."
+    }
+  ]
+}
