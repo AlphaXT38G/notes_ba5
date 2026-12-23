@@ -160,6 +160,15 @@ Good: graphics, matrix multiplication. Not everything is parallel enough.
 
 \section{Lecture 7 - Eigendecomposition and SVD}
 
+\begin{defn}[title={Multivariate normal \(\vect{x}\sim\mathcal{N}(\boldsymbol{\mu},\boldsymbol{\Sigma})\)}]
+Mean \(\boldsymbol{\mu}\in\mathbb{R}^n\), covariance \(\boldsymbol{\Sigma}\in\mathbb{R}^{n\times n}\).
+\begin{align*}
+f(\vect{x})={}&(2\pi)^{-\frac n2}\det(\boldsymbol{\Sigma})^{-\frac12}\\
+&\exp\Big(-\tfrac12(\vect{x}-\boldsymbol{\mu})^T\boldsymbol{\Sigma}^{-1}(\vect{x}-\boldsymbol{\mu})\Big)
+\end{align*}
+1D: \(f(x)=(2\pi)^{-\frac12}\sigma^{-1}\exp\big(-\tfrac{(x-\mu)^2}{2\sigma^2}\big)\)
+\end{defn}
+
 
 \end{multicols*}
 \end{document}
