@@ -160,6 +160,12 @@ Good: graphics, matrix multiplication. Not everything is parallel enough.
 
 \section{Lecture 7 - Eigen Decompositions}
 
+\begin{thm}[title=Eigendecomposition]
+If \(A\in\mathbb{R}^{n\times n}\) has \(n\) independent eigenvectors \(\vect{v}_i\) (values \(\lambda_i\)), let \(V=[\vect{v}_1\cdots\vect{v}_n]\), \(\Lambda=\mathrm{diag}(\lambda_i)\):
+\[AV=V\Lambda\quad\Rightarrow\quad A=V\Lambda V^{-1}\]
+\(\vect{v}_i\) orthogonal only guaranteed if \(A\) symmetric.
+\end{thm}
+
 \begin{defn}[title={Multivariate normal \(\vect{x}\sim\mathcal{N}(\boldsymbol{\mu},\boldsymbol{\Sigma})\)}]
 Mean \(\boldsymbol{\mu}\in\mathbb{R}^n\), covariance \(\boldsymbol{\Sigma}\in\mathbb{R}^{n\times n}\).
 \begin{align*}
