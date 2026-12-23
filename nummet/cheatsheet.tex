@@ -26,15 +26,16 @@ max finite & \texttt{0} & \texttt{11111110} & \texttt{11111111111111111111111}\\
 NaN & \texttt{0} & \texttt{11111111} & \texttt{10000000000000000000000}\\
 \end{tabular}\par}\vspace{2pt}
 
-\noindent{\textbf{Denormalized} \mbox{\(\pm\,2^{E}\cdot 0.\mathtt{xxxxxxxxxxx}\)}. Fill the gap around 0, but slow: up to 100--1000\(\times\).}
-
-\begin{defn}[title=Errors]
-\textbf{Abs:} \(|\text{true}-\text{approx}|\). \textbf{Relative:} \(\text{(abs. error)}/|\text{true}|\)
+\begin{defn}[title=Gaps between numbers]
+\textbf{ulp:} next gap; \(\operatorname{ulp}(1)\approx2^{-23}\) \textit{(1p)}, \(2^{-52}\) \textit{(2p)}.\\
+\(\operatorname{ulp}(x)=2^E\operatorname{ulp}(1)\), \(2^E\le|x|<2^{E+1}\): grows.\\
+\textbf{Denormalized} \mbox{\(\pm\,2^{E}\cdot 0.\mathtt{xxxxxxxxxxx}\)}: fill the gap around 0, but up to 100--1000\(\times\) slower.
 \end{defn}
 
-\begin{thm}[title=Error types]
-\textbf{Catastrophic cancellation:} \(a-b\) with \(a\approx b\) reveals the operands' imprecision.\\
-\textbf{ulp:} smallest gap; \(\operatorname{ulp}(1)\approx2^{-23}\) \textit{(1p)}, \(2^{-52}\) \textit{(2p)}.
+\begin{thm}[title=Errors]
+\textbf{Abs:} \(|\text{true}-\text{approx}|\). \textbf{Relative:} \(\text{(abs. error)}/|\text{true}|\).\\
+\textbf{Rounding:} \(\mathrm{f}(a\circ b)=(a\circ b)(1+\varepsilon)\), \(|\varepsilon|\le\operatorname{ulp}(1)/2\).\\
+\textbf{Catastrophic cancellation:} \(a-b\) with \(a\approx b\) reveals the operands' imprecision.
 \end{thm}
 
 \section{Lecture 2 - Linear Systems I}
