@@ -169,6 +169,11 @@ f(\vect{x})={}&(2\pi)^{-\frac n2}\det(\boldsymbol{\Sigma})^{-\frac12}\\
 1D: \(f(x)=(2\pi)^{-\frac12}\sigma^{-1}\exp\big(-\tfrac{(x-\mu)^2}{2\sigma^2}\big)\)
 \end{defn}
 
+\begin{prop}[title=Covariance estimator]
+\(\Sigma_{ij}=\mathrm{Cov}(X_i,X_j)\), \ \(\boldsymbol{\Sigma}=\mathbb{E}\big[(\vect{x}-\boldsymbol{\mu})(\vect{x}-\boldsymbol{\mu})^T\big]\)
+\[\overline{(X_k-\bar X)(Y_k-\bar Y)}\xrightarrow[k\to\infty]{}\mathrm{Cov}(X,Y)\]
+\end{prop}
+
 
 \end{multicols*}
 \end{document}
