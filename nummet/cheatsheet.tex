@@ -26,6 +26,9 @@ max finite & \texttt{0} & \texttt{11111110} & \texttt{11111111111111111111111}\\
 NaN & \texttt{0} & \texttt{11111111} & \texttt{10000000000000000000000}\\
 \end{tabular}\par}\vspace{2pt}
 
+\noindent\textbf{Bits} (s/exp/mantissa): 1/8/23 \textit{(1p)}, 1/11/52 \textit{(2p)}.\\
+\textbf{Exp field} \(=E+127\) \textit{(1p)}, \(E+1023\) \textit{(2p)}, \(E=\lfloor\log_2|x|\rfloor\).
+
 \begin{defn}[title=Gaps between numbers]
 \textbf{ulp:} next gap; \(\operatorname{ulp}(1)\approx2^{-23}\) \textit{(1p)}, \(2^{-52}\) \textit{(2p)}.\\
 \(\operatorname{ulp}(x)=2^E\operatorname{ulp}(1)\), \(2^E\le|x|<2^{E+1}\): grows.\\
@@ -35,7 +38,8 @@ NaN & \texttt{0} & \texttt{11111111} & \texttt{10000000000000000000000}\\
 \begin{thm}[title=Errors]
 \textbf{Abs:} \(|\text{true}-\text{approx}|\). \textbf{Relative:} \(\text{(abs. error)}/|\text{true}|\).\\
 \textbf{Rounding:} \(\mathrm{f}(a\circ b)=(a\circ b)(1+\varepsilon)\), \(|\varepsilon|\le\operatorname{ulp}(1)/2\).\\
-\textbf{Catastrophic cancellation:} \(a-b\) with \(a\approx b\) reveals the operands' imprecision.
+\textbf{Catastrophic cancellation:} \(a-b\) with \(a\approx b\) reveals the operands' imprecision.\\
+\textbf{Overflow} (even intermediate): above \(\approx2^{128}\) \textit{(1p)}, \(2^{1024}\) \textit{(2p)} \(\to\pm\infty\); \(\infty/\infty=\) NaN.
 \end{thm}
 
 \section{Lecture 2 - Linear Systems I}
