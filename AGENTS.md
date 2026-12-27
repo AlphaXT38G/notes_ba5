@@ -266,7 +266,9 @@ screen: `http://localhost:8765/?screen=halloween#quiz/swent`.
   the slides, with "Explained to a goat" boxes, an exam-ready recap per chapter (saying how it
   builds on the earlier ones) and, in `04.tex`, a `forest` tree of every access control seen.
   `course.tex` and `week/` stay as they are. It shows on the card as "Course notes, explained"
-  (`kinds` in `site.json`), among the other documents.
+  (`kinds` in `site.json`), among the other documents. Week 14 has two lectures:
+  `14a.tex` (malware) and `14b.tex` (privacy); their figures are cropped from the slides, in
+  `compsec/images/lecture14/`.
 - `elec/quiz/`: in French, one file per lecture (`01.json` = C00 ... `11.json` = C10), then `12a`
   (midterm 2 preparation), `12b` (past midterm 2 papers, 2022 to 2025), `12c` (new exercises in that
   style) and `12d` (past midterm 1 papers). Circuits are SVGs drawn for the quizzes,
