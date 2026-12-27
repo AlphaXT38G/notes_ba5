@@ -1,0 +1,464 @@
+% =========================================================
+\chapter{Lecture 14 : Privacy}
+% =========================================================
+
+\begin{rembox}[title=In a nutshell]
+\textbf{What is this lecture about?} Privacy has \textbf{several meanings}, and each one supposes a different
+\textbf{adversary}: my friends, the service provider, or everyone. For each, there are \textbf{Privacy Enhancing
+Technologies} (PETs) that protect more or less. Then the strongest case: encryption hides the \textbf{content}, but not
+the \textbf{metadata} (who talks to whom, when, how much). \textbf{Anonymous communications} (Tor, mix networks) and
+\textbf{anonymous credentials} repair this. \\
+\textbf{Why is it useful?} For any system, answer: \textbf{private against whom?} Which mechanism protects, and what
+does the adversary still see?
+\end{rembox}
+
+\section{What is privacy, and why does it matter?}
+
+\begin{defnbox}[title={Three definitions of privacy}]
+An abstract and subjective concept: it depends on the culture, the discipline, the context.
+\begin{itemize}
+  \item \textbf{``The right to be let alone''} (Warren and Brandeis, 1890): freedom from \textbf{intrusion}.
+  \item \textbf{``Informational self-determination''} (Westin, 1967): \textbf{control}. I decide when, how and to what
+        extent information about me is communicated.
+  \item \textbf{``The freedom from unreasonable constraints on the construction of one's own identity''} (Agre and
+        Rotenberg, 2001): \textbf{autonomy}. I show a different side of me to my family, my friends, my
+        colleagues.
+\end{itemize}
+None of them can be programmed. Engineers formalize \textbf{measurable properties} instead: anonymity, \textbf{unlinkability}\ldots
+\end{defnbox}
+
+\begin{warnbox}[title={The context: a cheap surveillance infrastructure}]
+Recommendations, maps, health monitoring, chatbots, smart meters: each application is \textbf{legitimate}. \textbf{Together}, they
+reveal every aspect of our life. \\
+\textbf{Cambridge Analytica}: about 100\,000 users installed a Facebook application, which collected the data of \textbf{their contacts}
+too: \textbf{87 million} people. Public profile, likes, birthday and city were enough to build \textbf{profiles}, and to target advertisements
+during the 2016 US elections.
+\end{warnbox}
+
+\begin{rembox}[title={Local or global?}]
+In Cambridge Analytica, 87 million people were profiled because of \textbf{somebody else's} click. Privacy is
+\textbf{not only an individual problem}, it is a \textbf{global property}: my choices reveal information about others.
+\end{rembox}
+
+\begin{keybox}[title={``We must trade privacy for security'': no}]
+The belief: surveillance = security, so privacy is bad. But surveillance:
+\begin{itemize}
+  \item \textbf{may not be effective}: criminals use Signal or Threema; average users do not;
+  \item \textbf{can be abused}: no transparency, no safeguards (the NSA spying on Americans);
+  \item \textbf{can be subverted}: in the Greek Vodafone scandal (2004--2005), ``someone'' used the \textbf{legal
+        interception} functions of the switches, a backdoor, to monitor 106 key people.
+\end{itemize}
+\end{keybox}
+
+\begin{propbox}[title={Privacy \emph{is} a security property}]
+\begin{itemize}
+  \item \textbf{Individuals}: against profiling, manipulation, crime, identity theft. (``I am going on
+        vacation'' tells burglars that the house is empty.)
+  \item \textbf{Companies}: trade secrets, strategy, internal operations.
+  \item \textbf{Governments, military}: national secrets, investigations, negotiations.
+\end{itemize}
+\textbf{The infrastructure is shared}: all use the same Internet, clouds and AI models, and employees are users.
+The map of runs published by \textbf{Strava} revealed secret US military bases. \textbf{Denying privacy to some is denying
+privacy to all.}
+\end{propbox}
+
+\begin{rembox}[title={And for society? Kafka rather than Orwell (Daniel Solove)}]
+\begin{itemize}
+  \item \textbf{Orwell, \emph{1984}}: we are \textbf{watched}, so we change our behavior. A problem of \textbf{collection}.
+  \item \textbf{Kafka, \emph{The Trial}}: a bureaucracy decides about us with our data (a loan, a citizenship) and we can neither know nor
+        correct. A problem of \textbf{processing}: storage, use, analysis.
+\end{itemize}
+\end{rembox}
+
+\begin{goatbox}
+Each neighbor knows one small thing about the goat: one sells her hay, one sees her at the river, one
+hears her snore. Harmless. But if they put their notebooks together, they know her whole life. And if the
+wolf steals the notebooks of the village guard, the guard's notebooks work for the wolf.
+\end{goatbox}
+
+\section{Three kinds of privacy, three adversaries}
+
+\textbf{Privacy Enhancing Technologies (PETs)} differ by the \textbf{concerns} they address (and who defines them),
+their \textbf{goals}, and their \textbf{limitations}.
+
+\begin{defnbox}[title={1. Social privacy: the adversary is in your social circle}]
+\begin{itemize}
+  \item \textbf{Concerns}, defined by the \textbf{users}: ``my boss knows I am looking for another job'', ``my friends saw my
+        pictures''.
+  \item \textbf{Goal}: \textbf{do not surprise the user}. (a) \emph{Support decisions}: easy defaults (public, friends,
+        custom). (b) \emph{Show the impact of actions}: \textbf{contextual feedback} (``view my profile as\ldots''),
+        \textbf{privacy nudges} (``other people may perceive your post as negative'').
+  \item \textbf{Limitations}: only protects from \textbf{other users}, the \textbf{provider is trusted}; users do not manage fine
+        policies; if the user expects no privacy, there is nothing to do.
+\end{itemize}
+Common in industry: users feel comfortable, and the collection continues.
+\end{defnbox}
+
+\begin{defnbox}[title={2. Institutional privacy: the provider may be adversarial}]
+\begin{itemize}
+  \item \textbf{Concerns}, defined by \textbf{legislation} (\textbf{GDPR}): data must not be collected without consent or processed
+        for illegitimate uses; it must be secured (correct, integrity, deletion).
+  \item \textbf{Personal data}: any information that relates to an \textbf{identified or identifiable} living individual.
+  \item \textbf{Goal}: \textbf{comply} with the data protection principles (next box). Tools: \textbf{access control},
+        \textbf{logging}, ``anonymization''.
+  \item \textbf{Limitations}: never questions the \textbf{collection}, only limits \textbf{misuse}; no technical measure protects from the
+        provider, which is \textbf{still trusted}; only covers \emph{personal} data (city sensors can profile a whole population).
+\end{itemize}
+Implemented by industry because it is \textbf{mandatory}.
+\end{defnbox}
+
+\begin{defnbox}[title={The data protection principles}]
+\begin{itemize}
+  \item \textbf{Informed consent}: users know what is collected, how it is processed, with whom it is shared.
+  \item \textbf{Purpose limitation}: data is only used for the goal it was collected for.
+  \item \textbf{Data minimization}: collect only what the service needs.
+  \item \textbf{Subject access rights}: ``what do you have on me? correct it, delete it''.
+  \item \textbf{Security} of the data.
+  \item \textbf{Auditability and accountability}: the company must be able to \textbf{prove} what it did with the data.
+\end{itemize}
+\end{defnbox}
+
+\begin{warnbox}[title={Anonymization: magic does not exist}]
+Anonymized data is no longer \emph{personal} data, so the law no longer applies: very tempting. But turning
+a dataset full of personal data into one without any, \textbf{while keeping all its value, cannot happen in general}.
+(Sweeney and Netflix, Lecture 12.)
+\end{warnbox}
+
+\begin{rembox}[title={GDPR in practice (speaker notes)}]
+\begin{itemize}
+  \item ``It might be useful later'' is not a reason: \textbf{each piece of data} needs a legal basis (``we need the address to
+        deliver the package''). The slide counts seven legal bases; Article 6 of the GDPR lists six.
+  \item A request (``delete me'') must be answered \textbf{within 30 days}.
+  \item Accountability: the provider is \textbf{considered non-compliant unless it can show the documents}.
+  \item Examples of institutional PETs: consent pop-ups (OneTrust, Cookiebot); \textbf{secure multi-party
+        computation} (hospitals compute a common result, nobody sees the others' data); \textbf{federated
+        learning}: the model learns on the user's device and only sends back updates (which can still leak a
+        lot).
+\end{itemize}
+\end{rembox}
+
+\begin{defnbox}[title={3. Anti-surveillance privacy: everyone is the adversary}]
+\begin{itemize}
+  \item \textbf{Concerns}, defined by \textbf{security experts}: the infrastructure itself discloses data \textbf{by default}. Censorship, surveillance,
+        freedom of speech.
+  \item \textbf{Goals}: \textbf{minimize the disclosure} of information to anyone, \textbf{explicit} (content) and \textbf{implicit} (IP address, location); \textbf{minimize the need to
+        trust} others: split the information so that no single entity can break privacy (\textbf{separation of
+        privilege}).
+  \item \textbf{Limitations}: \textbf{narrow} designs (one problem at a time, no ``general purpose privacy''); hard to use
+        for developers (complex mathematics, slow) and for users (unintuitive); \textbf{industry has no incentive}.
+\end{itemize}
+\end{defnbox}
+
+\begin{exbox}[title={Google Photos: ``extremely private''?}]
+A user asks for ``some privacy''; the tech lead answers that Google Photos \emph{is} extremely private. Who is right? \textbf{Both, with
+different adversaries}. The lead thinks of \textbf{social} privacy: nobody else sees the photos unless you
+share them. The user can think of the \textbf{provider}, which stores all the photos and recognizes the faces. (Our reading: the slide leaves the question open.)
+\end{exbox}
+
+\begin{goatbox}
+``Is my diary private?'' Against whom? A curtain stops the other goats (social). A rule on the wall says that
+the farmer may read it only for good reasons (institutional): he still has the diary, you hope he obeys. Never
+writing it, or writing it in a code only you know (anti-surveillance): then you need to trust nobody.
+\end{goatbox}
+
+\section{End-to-end encryption, and what it leaves}
+
+\begin{defnbox}[title={End-to-end encryption: what is an ``end''?}]
+On the network, a message can be read by almost anyone: Internet providers, administrators, intelligence agencies.
+Cryptography gives confidentiality (and integrity, authenticity) \textbf{between the ends}.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X}
+\textbf{The ends are\ldots} & \textbf{the users' devices} & \textbf{the providers' servers} \\ \hline
+Example & WhatsApp, Signal & Gmail, Outlook: TLS between client and server, and between servers \\
+Keys & on the devices & at the providers \\
+Protects from & everyone on the path, \textbf{including the provider} & only from who \textbf{watches the network} \\
+Remaining & metadata & the provider reads all, and so does anyone who can \textbf{force} it (law enforcement)
+\end{tabularx}
+\end{center}
+Messengers also use \textbf{ephemeral keys}: \textbf{forward secrecy} (Lecture 11). A phone compromised today does not reveal past messages.
+\end{defnbox}
+
+\begin{center}
+\includegraphics[width=0.48\linewidth]{images/lecture14/e2e-devices.png}\hfill
+\includegraphics[width=0.48\linewidth]{images/lecture14/e2e-servers.png}\\[2pt]
+{\small The keys show where the ends are: on the devices (left), or at the providers' servers (right).}
+\end{center}
+
+\begin{warnbox}[title={The problem that remains: metadata and traffic analysis}]
+The message is encrypted, but the \textbf{header} is not: source and destination are in clear in IP, and also in
+Ethernet, TCP, SMTP, HTTP\ldots{} \\
+\textbf{Traffic analysis}: extract information from the \textbf{traffic data} (metadata) \emph{only}, without the content and
+without breaking the encryption: \textbf{identities} of the parties, \textbf{timing, frequency, duration}, \textbf{location}, \textbf{volume}, \textbf{device}.
+\end{warnbox}
+
+\begin{center}
+\includegraphics[width=0.6\linewidth]{images/lecture14/traffic-analysis.png}\\[2pt]
+{\small The adversary cannot read the message, but sees that Rick writes to Dr.\ Morty, an oncologist: enough.}
+\end{center}
+
+\begin{keybox}[title={Implicit data is as important as explicit data}]
+\begin{itemize}
+  \item \textbf{Where data is stored}: in an encrypted medical database where mild and severe diseases are in different
+        places, the \textbf{address accessed} reveals the disease.
+  \item \textbf{Where an action happens}: a message sent from an oncology clinic says a lot about its sender.
+  \item \textbf{Browser fingerprinting} (\texttt{amiunique.org}): screen resolution, fonts, time zone, user agent\ldots{} make a browser
+        nearly \textbf{unique}: it can be tracked \textbf{without cookies or login}.
+\end{itemize}
+Stewart Baker (NSA): ``metadata absolutely tells you everything about somebody's life.''
+\end{keybox}
+
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/lecture14/metadata.png}\\[2pt]
+{\small Left: the address in memory reveals the content. Right: the address in the city reveals the sender.}
+\end{center}
+
+\begin{rembox}[title={Traffic analysis has military roots}]
+WWI: the British located German boats. WWII: estimating the size of the German Air Force, and recognizing the
+transmitters or their operators to locate troops. In both cases, \textbf{without decrypting} the messages. Today it is the backbone
+of communications intelligence (Diffie and Landau).
+\end{rembox}
+
+\begin{goatbox}
+The goat sends her letters in locked boxes. Nobody reads them. But the postman sees a box go to the
+cancer doctor every Monday, and he understands. The lock hides the letter, not the address.
+\end{goatbox}
+
+\section{Anonymous communications}
+
+\begin{defnbox}[title={Why, and the abstract model}]
+\textbf{Hide who talks with whom} (and when, how much). Useful to criminals, but \textbf{also} to journalists, whistleblowers, activists,
+abuse victims, the military, companies, and anyone who wants to avoid tracking. The system stands between senders and receivers, and
+must provide:
+\begin{itemize}
+  \item \textbf{Bitwise unlinkability}: a message does not \textbf{look} the same when it enters and when it leaves. How:
+        \textbf{encryption}.
+  \item \textbf{Resistance to traffic analysis}: destroy the \textbf{patterns}. How: \textbf{repacketize} (same-size packets) and
+        \textbf{reschedule} (regular intervals, random delays).
+\end{itemize}
+\end{defnbox}
+
+\begin{warnbox}[title={One proxy is not enough}]
+If the whole system is one machine: \textbf{low throughput}, and a \textbf{single point of failure}: corrupt, hacked or \textbf{forced} to
+give its logs, it reveals everyone (real case: \texttt{penet.fi} against the Church of Scientology, 1996). \\
+\textbf{Solution}: many nodes, in different jurisdictions, and \textbf{rerouting} through several of them. It balances the load and
+\textbf{distributes trust} (separation of privilege).
+\end{warnbox}
+
+\begin{center}
+\includegraphics[width=0.58\linewidth]{images/lecture14/anonymous-model.png}\\[2pt]
+{\small The adversary observes identities, timing, volume and length on both sides. Inside, several nodes reroute the messages.}
+\end{center}
+
+\subsection{Tor and onion routing}
+
+\begin{defnbox}[title={The Tor network: three steps}]
+\begin{enumerate}
+  \item \textbf{Select a path}: three \textbf{onion routers} (entry, middle, exit). \textbf{Directory authorities} publish the
+        list of nodes with their IP addresses and public keys.
+  \item \textbf{Prepare the circuit}: agree on a \textbf{symmetric key with each node}, by \textbf{authenticated Diffie-Hellman} (the
+        routers sign, so the user knows it is a Tor node). Directly with the entry; with the middle \textbf{through the
+        entry}; with the exit \textbf{through both}. So the middle and the exit never see who the user is.
+  \item \textbf{Send the stream}: encrypt for the exit, then the middle, then the entry:
+        \[ \mathrm{Enc}(k_{entry},\ \mathrm{Enc}(k_{middle},\ \mathrm{Enc}(k_{exit},\ m))). \]
+        Each node \textbf{removes one layer}: the message looks different at each step (bitwise unlinkability).
+        For the answer, each node \textbf{adds} its layer, and the user removes all three.
+\end{enumerate}
+\end{defnbox}
+
+\begin{center}
+\includegraphics[width=0.66\linewidth]{images/lecture14/tor-circuit.png}\\[2pt]
+{\small One color per key. The message loses one layer at each node, and leaves the exit node \textbf{without any Tor
+encryption}.}
+\end{center}
+
+\begin{keybox}[title={Who knows what?}]
+\begin{center}
+\small
+\begin{tabular}{l|c|c|c}
+ & \textbf{Who is the user?} & \textbf{The destination?} & \textbf{The content?} \\ \hline
+Entry node & \textbf{yes} & no & no \\
+Middle node & no & no & no \\
+Exit node & no & \textbf{yes} & \textbf{yes, unless TLS is used}
+\end{tabular}
+\end{center}
+No node alone can link the user and the destination. After the exit, only \textbf{TLS} protects the content.
+\end{keybox}
+
+\begin{goatbox}
+The goat puts her letter in a red box, the red one in a yellow one, the yellow one in a blue one. The first
+helper has only the blue key: he sees who sent it, and that it goes to the second helper. The last one has the red key: he sees the address, but not
+where it came from. To know both, the first and the last must talk to each other.
+\end{goatbox}
+
+\subsection{Low latency vs.\ high latency}
+
+\begin{defnbox}[title={Two families}]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X}
+ & \textbf{Low latency (Tor)} & \textbf{High latency (mix networks)} \\ \hline
+Used for & web browsing, messaging, streaming & e-mail, voting, Bitcoin \\
+Based on & \textbf{streams}: one fixed route per stream & \textbf{messages}: a new route for each message \\
+Nodes & relay \textbf{immediately} & each \textbf{mix} waits for a \textbf{threshold} of messages, changes their appearance, and sends them all together \\
+Cryptography & public key to build the circuit only, then symmetric & public key for \textbf{every} message (hybrid if long): slower \\
+Global adversary & \textbf{does not resist} & \textbf{resists}, at the cost of latency
+\end{tabularx}
+\end{center}
+\end{defnbox}
+
+\begin{warnbox}[title={The limit of Tor: whoever sees both edges}]
+Without delays, the \textbf{volume of cells per second} keeps the same shape at the entry and at the exit. An adversary who
+observes \textbf{both edges} compares the shapes and concludes ``Bob is visiting CNN'', without decrypting anything. Tor
+\textbf{assumes} that nobody sees both edges. \\
+Mixes break this link, but \textbf{long-term patterns} remain: if Bob receives a message each time Alice sends one, the
+adversary ends up knowing it, statistically.
+\end{warnbox}
+
+\begin{center}
+\includegraphics[width=0.74\linewidth]{images/lecture14/latency-adversary.png}\\[2pt]
+{\small Left, the same volume (blue bars) at the two edges of Tor. Right, the hourglasses of the mixes break the pattern.}
+\end{center}
+
+\begin{exbox}[title={Tor is an overlay network}]
+Onion routers and mixes are \textbf{not Internet routers}: they work at the \textbf{application layer}, \textbf{on top of} the Internet. Between two Tor
+nodes, each packet crosses many ordinary routers, going down and up all the layers each time.
+\begin{center}
+\includegraphics[width=0.8\linewidth]{images/lecture14/tor-overlay.png}
+\end{center}
+\end{exbox}
+
+\begin{defnbox}[title={Tor vs.\ VPN: different trust models}]
+\begin{itemize}
+  \item \textbf{VPN: centralized trust}. One provider sees who you are \textbf{and} where you go. \textbf{No anonymity} against it, nor
+        against anyone who observes or compromises it (\texttt{penet.fi} again).
+  \item \textbf{Tor: decentralized trust}. No node knows both; private as long as the adversary does not see both
+        edges.
+\end{itemize}
+\end{defnbox}
+
+\begin{center}
+\includegraphics[width=0.7\linewidth]{images/lecture14/tor-vs-vpn.png}\\[2pt]
+{\small Top: Tor; the last link (dotted, red) is not encrypted by Tor. Bottom: a VPN, one single intermediary.}
+\end{center}
+
+\begin{goatbox}
+The VPN is one big sheepdog who walks you to the shop: outsiders do not see you, but the dog knows
+everything. Tor is three dogs who do not know each other: each one knows only a piece of the road.
+\end{goatbox}
+
+\section{Anonymity at the application layer}
+
+\begin{defnbox}[title={Anonymous credentials (attribute-based credentials, ABC)}]
+\textbf{Problem}: Tor hides the network address, but if I \textbf{log in} as \texttt{me@cnn.com}, the site knows who I
+am. \\
+\textbf{Idea}: often the service does not need my \textbf{identity}, only an \textbf{attribute}: ``is subscribed'', ``is over
+18'', ``lives in Lausanne''. I \textbf{prove the attribute} without revealing who I am. The server \textbf{cannot}:
+\begin{itemize}
+  \item \textbf{identify} the user (if the name is not given);
+  \item \textbf{learn more} than what is proven (over 18, not the date of birth), and what can be inferred from it;
+  \item \textbf{distinguish} two users with the same attributes;
+  \item \textbf{link} two uses of the same credential.
+\end{itemize}
+\end{defnbox}
+
+\begin{defnbox}[title={PKI certificates vs.\ attribute-based credentials}]
+\textbf{In common}: signed by a \textbf{trusted issuer}, which certifies attributes; the user authenticates with a
+\textbf{secret key}.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X}
+ & \textbf{PKI (usual authentication)} & \textbf{Attribute-based credentials} \\ \hline
+Data & no minimization: the whole certificate is shown & \textbf{minimization}: only the proof of the attribute \\
+Users & \textbf{identifiable} & \textbf{anonymous} \\
+Tracking & possible: always the same key and signature & \textbf{unlinkable} across contexts
+\end{tabularx}
+\end{center}
+\end{defnbox}
+
+\begin{defnbox}[title={Other PETs}]
+\begin{itemize}
+  \item \textbf{Private set intersection (PSI)}: client and server compute the \textbf{intersection of their private sets}. One-way: only
+        the client learns it, the server learns nothing. Mutual: both learn it.
+  \item \textbf{Blind signatures}: a server signs a message \textbf{without seeing its content} (eCash).
+  \item \textbf{Multiparty computation}: compute a function of everyone's inputs \textbf{while keeping them private}
+        (statistics).
+  \item \textbf{Private information retrieval}: query a database \textbf{without the server knowing which item}.
+\end{itemize}
+\end{defnbox}
+
+\begin{keybox}[title={No Free Lunch theorem (Kifer and Machanavajjhala, 2011)}]
+For every algorithm that outputs data with even a \textbf{sliver of utility}, there is \textbf{some adversary}, with some prior knowledge, for
+whom privacy is \textbf{not guaranteed}. \\
+\textbf{So}: useful data and privacy against \emph{every} adversary cannot both be had. Always state the adversary.
+\end{keybox}
+
+\begin{goatbox}
+At the door of the dance, the guard wants to know if you are an adult goat. Today you show your
+passport: he reads your name, your birthday, your address. With an anonymous credential, a trusted office gave
+you a magic stamp: it says ``adult'' and nothing else, and tomorrow the guard cannot even tell that you came
+yesterday.
+\end{goatbox}
+
+\begin{exbox}[title={Exercise ``Who's the fan?'' (live session)}]
+On OurSpace, likes are public, restricted (friends) or private; registering needs a valid e-mail. A shy TA uses
+\textbf{Tor}, sets the likes to \textbf{friends only}, and likes Taylor Swift. Private against\ldots
+\begin{enumerate}
+  \item \textbf{the other TAs?} \textbf{It depends} on whether they are friends on OurSpace. The mechanism is the
+        \textbf{privacy setting} (social privacy); Tor plays no role.
+  \item \textbf{OurSpace?} \textbf{No}. It sees all the likes, and the \textbf{account} links them together. Neither the setting (only
+        for other users) nor Tor (the TA is logged in) changes this.
+  \item \textbf{the Internet provider?} \textbf{Yes}. Thanks to \textbf{Tor} the traffic is encrypted: the ISP does not see the content. Even if it
+        guessed the destination, it would not know what is liked.
+\end{enumerate}
+\end{exbox}
+
+\begin{exbox}[title={True or false, agree or disagree (live session)}]
+\begin{itemize}
+  \item ``Easy default privacy preferences do not guarantee privacy from the \textbf{provider}.'' \textbf{True}: they only decide what other
+        users see; the provider sees everything.
+  \item ``For anonymity against a \textbf{state} adversary, the first and last nodes of a Tor path must be owned by different
+        people in different countries.'' \textbf{True}: if the state does not control one of the two edges, it cannot
+        correlate them.
+  \item ``With TLS, Tor adds nothing against an adversary who only observes the \textbf{client's LAN}.''
+        \textbf{Disagree}: TLS hides the content, but not the server's \textbf{IP}, nor its name (\textbf{SNI}), nor the
+        \textbf{DNS} request. Tor hides all three.
+  \item ``Facebook via Tor needs no TLS for the password, against an adversary who sees the link to the \textbf{entry node}
+        and can do \textbf{BGP hijacking} towards Facebook.'' \textbf{Disagree}: between the exit node and Facebook, Tor no longer
+        encrypts. The hijack (Lecture 11) brings that traffic to the adversary, who reads the password.
+\end{itemize}
+\end{exbox}
+
+\begin{recapbox}[title={Exam-ready recap --- Lecture 14: Privacy}]
+\textbf{First reflex: private against whom?}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X|X}
+ & \textbf{Social} & \textbf{Institutional} & \textbf{Anti-surveillance} \\ \hline
+Adversary & friends, boss, family & the provider (if it misuses) & everyone \\
+Defined by & users & legislation (GDPR) & security experts \\
+Goal & no surprise & compliance & minimize disclosure and trust \\
+Tools & defaults, feedback, nudges & access control, logging, consent & E2E encryption, Tor, ABC \\
+Limit & provider trusted & collection not questioned, provider trusted & narrow, hard to use, no incentive
+\end{tabularx}
+\end{center}
+\begin{itemize}
+  \item \textbf{Privacy is a security property}: surveillance is evaded, abused, subverted (Vodafone); the infrastructure
+        is \textbf{shared} (Strava).
+  \item \textbf{E2E}: ends = devices (the provider sees no content) or servers (the provider sees all). Encryption \textbf{does not hide
+        metadata} $\Rightarrow$ \textbf{traffic analysis}, fingerprinting.
+  \item \textbf{Anonymous communications}: bitwise unlinkability (encryption) + broken patterns (repacketize,
+        reschedule, reroute). Several nodes = distributed trust.
+  \item \textbf{Tor}: path, circuit (authenticated DH with each node, through the previous ones), stream (3 layers). Entry knows the user, exit
+        knows the destination. Defeated by who sees \textbf{both edges}. No encryption after the exit: \textbf{keep TLS}.
+  \item \textbf{Mixes}: wait and shuffle, one route per message; resist a global adversary, but slow.
+  \item \textbf{VPN}: one party to trust. \textbf{ABC}: prove an attribute, unlinkable; a PKI certificate identifies and tracks.
+  \item \textbf{PSI, blind signatures, MPC, PIR}: one sentence each. \textbf{No Free Lunch}: utility always leaks to
+        some adversary.
+\end{itemize}
+\textbf{How it builds on what came before}: ``against whom?'' is the \textbf{threat model} of Lecture 1. Tor assembles the
+\textbf{Diffie-Hellman, signatures and symmetric encryption} of Lectures 5 and 6, and its distributed trust is \textbf{separation
+of privilege} (Lecture 2). It repairs what \textbf{TLS and VPNs} (Lecture 11) leave visible. Anonymous credentials are
+\textbf{authentication} (Lecture 7) without identity. And the impossibility of perfect anonymization continues
+\textbf{Lecture 12}: Sweeney, Netflix, and utility against privacy.
+\end{recapbox}
