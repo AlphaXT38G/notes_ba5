@@ -1,0 +1,460 @@
+% =========================================================
+\chapter{Lecture 14 : Malware}
+% =========================================================
+
+\begin{rembox}[title=In a nutshell]
+\textbf{What is this lecture about?} So far the adversary was an \textbf{expert} who studied a system
+by hand. With \textbf{malware}, the attack is a \textbf{program}: it spreads and acts alone, and anyone can
+use it. We sort malware by two questions (does it \textbf{spread by itself}? does it \textbf{need a host
+program}?), see each type with a real case (\textbf{virus, worm, Trojan, rootkit, backdoor}), then
+\textbf{botnets}: millions of infected machines under one command. \\
+\textbf{Why is it useful?} For each type, know how it spreads, with which permissions it runs, which
+defense stops it, and what that defense misses.
+\end{rembox}
+
+\section{Why malware?}
+
+\begin{defnbox}[title={Malware (malicious software)}]
+Software that \textbf{fulfills the author's malicious intent}: \textbf{intentionally} written to cause
+adverse effects. Many kinds, one common point: it performs some \textbf{unwanted activity}. \\
+\textbf{Malware $\neq$ virus}: a virus is only \textbf{one kind} of malware.
+\end{defnbox}
+
+\begin{defnbox}[title={What changes compared with the previous lectures}]
+The attacks of Lectures 9 to 11 exploit errors in the model, the design or the implementation. They need an adversary who is:
+\begin{itemize}
+  \item an \textbf{expert}: understands deeply the systems and the networks;
+  \item \textbf{``manual''}: codes and tests by hand to find the vulnerability and exploit it.
+\end{itemize}
+This is slow, and few people can do it. In reality, the most frequent attacks are \textbf{malware} and
+\textbf{social engineering} (obtaining information from the users, to bypass the security mechanisms).
+\end{defnbox}
+
+\begin{center}
+\includegraphics[width=0.62\linewidth]{images/lecture14/attacks-share.png}\\[2pt]
+{\small Attack methods, first quarter of 2019 (Positive Technologies). An attack can use several
+methods: the total exceeds 100\%.}
+\end{center}
+
+\begin{propbox}[title={Why the rise?}]
+\begin{itemize}
+  \item \textbf{Homogeneous computing base}: Windows and Android have a huge number of users. One attack,
+        millions of victims.
+  \item \textbf{Clueless user base}: computers are no longer reserved to experts; many easy targets.
+  \item \textbf{Unprecedented connectivity}: remote and distributed attacks are easier and easier.
+  \item \textbf{Malicious code is profitable}: a compromised computer can be sold, held for ransom, or used to
+        attack others and mine Bitcoins.
+\end{itemize}
+The second and third points are the \textbf{attacker's engineering process} of Lecture 8: exploit new
+capabilities, and new entities that are less prepared than the designers expected.
+\end{propbox}
+
+\begin{center}
+\includegraphics[width=0.72\linewidth]{images/lecture14/malware-distribution.png}\\[2pt]
+{\small Left: malware for Windows in 2018, by type. Viruses are only 21\%, Trojans 62.5\%. Right:
+Windows is the most common target, before browsers and Android (AV-TEST report 2018--2019).}
+\end{center}
+
+\begin{goatbox}
+Before, to rob a barn you needed a clever fox who studied the lock for weeks. Now the clever fox writes
+the recipe once, and puts it in a machine that walks from barn to barn alone. Any lazy fox can press the
+button. And since all barns use the same lock, one recipe opens them all.
+\end{goatbox}
+
+\section{Taxonomy: two questions}
+
+\begin{defnbox}[title={How malware is sorted}]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X}
+ & \textbf{Needs a host program} & \textbf{Self-contained program} \\ \hline
+\textbf{Self-spreading} & \textbf{virus} & \textbf{worm} \\
+\textbf{Non-spreading} & \textbf{Trojan horse}, \textbf{rootkit} & \textbf{keylogger}, \textbf{spyware}
+\end{tabularx}
+\end{center}
+\begin{itemize}
+  \item \textbf{Self-spreading}: it copies itself to other programs or machines. A virus usually needs a
+        \textbf{human action} to trigger the spread; a worm does it \textbf{on its own}. Trojans and spyware only
+        move when somebody downloads the compromised software.
+  \item \textbf{Host program}: its code sits \textbf{inside another program} and runs with it.
+\end{itemize}
+\end{defnbox}
+
+\begin{warnbox}[title=The borders are blurry]
+Modern malware \textbf{combines ``the best'' of the categories}: ILoveYou is a worm + a virus + a Trojan,
+Stuxnet a worm + a rootkit. In an exercise, justify with the two questions, not with the name.
+\end{warnbox}
+
+\begin{exbox}[title={One example per box}]
+\begin{itemize}
+  \item \textbf{Virus} (file infector): you download a ``cracked'' game. When you run \texttt{game.exe}, the
+        virus copies its code into every other \texttt{.exe} of the disk it has the right to write.
+  \item \textbf{Trojan}: \texttt{game.exe} really starts the game, but also reads all your files, looking for a
+        password. It does not copy itself.
+  \item \textbf{Keylogger}: a program whose only role is to record the keys; you were tricked into clicking on it.
+  \item \textbf{Worm}: exploits a software vulnerability to infect the other machines of the network, again and
+        again, without any click.
+\end{itemize}
+\end{exbox}
+
+\begin{goatbox}
+Two questions for the bad thing in the barn. Does it \textbf{jump from goat to goat} by itself? Does it have to
+\textbf{ride inside a goat} to live? A flea that rides and jumps is a virus. A rat that runs alone from barn to
+barn is a worm. A gift that is nice outside and nasty inside is a Trojan: the goat carries it in herself.
+\end{goatbox}
+
+\section{Virus}
+
+\begin{defnbox}[title=Virus]
+A piece of software that \textbf{infects programs} to monitor, steal or destroy. It modifies a program to
+include a (possibly modified) \textbf{copy of itself}.
+\begin{itemize}
+  \item It \textbf{cannot survive without its host}: delete the host and the virus is gone (unless it has already infected other programs).
+  \item It is \textbf{specific} to an operating system and hardware, whose details and weaknesses it uses.
+  \item It spreads \textbf{with the host}, typically after a human action: an e-mail attachment, a web download, an infected
+        USB stick.
+\end{itemize}
+\end{defnbox}
+
+\begin{keybox}[title={What are the permissions of a virus?}]
+\textbf{The same as the host's}: the virus can do everything the host program is permitted to do, and runs secretly
+when the host runs. The host is a \textbf{confused deputy} (Lecture 3). \\
+\textbf{Mitigation: least privilege}. A program with few rights does little damage, even infected.
+\end{keybox}
+
+\begin{defnbox}[title={Where can a virus act?}]
+\begin{itemize}
+  \item \textbf{File infection}: \emph{overwrite} (replaces the original program) or \emph{parasitic} (appends
+        itself to the program and modifies it).
+  \item \textbf{Macro infection}: overwrites a macro executed when a program (Word, Excel) loads. Needs an exploit to insert
+        the macro.
+  \item \textbf{Boot infection}: infects the booting partition. \textbf{The most difficult and the most
+        dangerous}: it runs before the system has started, hence \textbf{before the TCB is in place}.
+\end{itemize}
+\end{defnbox}
+
+\begin{exbox}[title={Melissa (1999): self-spreading, needs a host}]
+\begin{enumerate}
+  \item \textbf{Host}: a Word document. The victim receives ``Important Message from [Name]'' and opens the
+        attachment \texttt{list.doc}, which contains a malicious \textbf{macro} (a small script that automates tasks).
+  \item \textbf{First payload}: the macro changes Word's global settings, to attach itself to every Word document
+        opened later, and secretly uses the \textbf{Outlook address book} to send the infected document.
+  \item \textbf{Second payload}: when the current minute equals the day of the month, it inserts a quote of Bart Simpson in the document.
+\end{enumerate}
+\end{exbox}
+
+\begin{defnbox}[title={Ransomware}]
+Malware that threatens to \textbf{destroy a system unless the owner pays} to receive the ``antidote''. It says what the
+malware \emph{does}, not how it spreads: WannaCry (below) is a ransomware \textbf{and} a worm.
+\end{defnbox}
+
+\begin{propbox}[title={Defenses against viruses}]
+\textbf{Antivirus}, with two ways of recognizing a virus:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X}
+ & \textbf{Signature-based} & \textbf{Heuristics} \\ \hline
+Looks for & a sequence of bytes or instructions \textbf{known} to be part of the virus (wildcards, regular
+expressions), or the hash of a known malicious program & \textbf{signs of infection}: incorrect header sizes, suspicious
+code section names, behavioral signatures (a series of changes typical of a virus) \\
+$+$ & very few false positives & also finds \textbf{mutations} of a virus \\
+$-$ & only finds \textbf{known} versions & more false positives
+\end{tabularx}
+\end{center}
+\textbf{Sandboxing}: run untrusted applications in a \textbf{restricted environment} (e.g.\ a virtual machine). It does not
+detect anything, it limits the damage (least privilege).
+\end{propbox}
+
+\begin{exbox}[title={Exercise ``Vaccine designer'' (live session; the answer is ours)}]
+\textbf{Alice's antivirus hashes each program and compares with the hashes of known viruses. How to bypass it?} \\
+Change \textbf{one byte} of the virus (an unused instruction, a different text): the hash is completely
+different (Lecture 6), the behavior is the same. A virus can even do it at each copy: this is the ``possibly
+modified copy of itself''. \\
+\textbf{Countermeasure}: signatures of \textbf{parts} of the virus with wildcards, and \textbf{heuristics} on the behavior;
+sandboxing for what is still missed.
+\end{exbox}
+
+\begin{goatbox}
+The virus is a flea on the goat: where the goat may go, the flea goes. If the goat has the keys of the
+whole farm, so does the flea; so give the goat only the key of her own stable. The guard with a photo of
+the flea (signature) never accuses an innocent, but a flea with a hat walks past. The guard who watches
+for scratching (heuristics) catches it, and sometimes also stops a goat who was just itchy.
+\end{goatbox}
+
+\section{Worm}
+
+\begin{defnbox}[title=Worm]
+A \textbf{self-replicating} program that uses a \textbf{network} to send copies of itself to other nodes. It
+\textbf{does not need a host} program, and spreads \textbf{autonomously}. How it finds its next victims:
+\begin{itemize}
+  \item \textbf{E-mail harvesting}: address book, inbox, browser cache. A human must still open the message (fake
+        \texttt{From}, hidden attachment).
+  \item \textbf{Network enumeration} and \textbf{scanning} (random or targeted): fully \textbf{automated}.
+\end{itemize}
+\end{defnbox}
+
+\begin{exbox}[title={WannaCry (2017): a worm that is also a ransomware}]
+\begin{itemize}
+  \item \textbf{Entry}: a vulnerability revealed by the \textbf{leak of an NSA hacking toolkit}. Mishandled packets in
+        Microsoft's Server Message Block (the protocol for shared access) allow \textbf{arbitrary code execution}.
+  \item \textbf{Payload}: encrypts the data and asks for Bitcoins: \$300 within 3 days, \$600 within 7 days, or
+        everything is deleted.
+  \item \textbf{Result}: more than 200\,000 victims, UK hospitals among them; billions of dollars of damage, for only \$130\,634 of
+        ransom.
+  \item \textbf{The end, a kill switch}: at installation, the worm looked for a \textbf{website whose name was in its code}, and stopped if it
+        existed. A researcher saw the name and \textbf{registered the domain}: the worm stopped.
+\end{itemize}
+\textbf{Why have a kill switch?} To stop the worm once it has paid off or if it is hijacked, and to avoid being
+\textbf{studied in a sandbox}.
+\end{exbox}
+
+\begin{propbox}[title={Defenses against worms}]
+\textbf{On the host}:
+\begin{itemize}
+  \item protect software from remote exploitation, stack protections (Lectures 9 and 10);
+  \item \textbf{antivirus} (for worms sent by e-mail);
+  \item \textbf{diversity}: different OS, programs, interfaces. The worm needs a vulnerability in \textbf{each} of them, as in
+        \textbf{separation of privilege}. But it may clash with \textbf{economy of mechanism}, and with functionality.
+\end{itemize}
+\textbf{On the network}:
+\begin{itemize}
+  \item \textbf{limit the number of outgoing connections}: the worm spreads less;
+  \item \textbf{personal firewall}: e.g.\ block outgoing SMTP from an application that is not a mail client;
+  \item \textbf{intrusion detection systems}.
+\end{itemize}
+\end{propbox}
+
+\begin{defnbox}[title={Intrusion Detection System (IDS), in detail}]
+\textbf{Where?} \textbf{Host-based}: a process on the machine, detects local malware. \textbf{Network-based}: an appliance that
+monitors all the traffic. \textbf{How?}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|X|X}
+ & \textbf{Signature-based} & \textbf{Anomaly-based} \\ \hline
+Idea & identifies \textbf{known patterns} & identifies behavior \textbf{different from the legitimate} one \\
+$+$ & few false alarms & adapts to \textbf{new attacks}: the legitimate behavior does not change \\
+$-$ & expensive (signatures to keep up to date), \textbf{blind to new attacks} & \textbf{many false alarms}
+\end{tabularx}
+\end{center}
+\end{defnbox}
+
+\begin{goatbox}
+The worm needs no goat to carry it: it runs through the tunnels between the barns and tries every door. If
+all doors have the same broken lock, every barn falls in one night. So: repair the lock, use different locks,
+and put a guard in the tunnel who asks ``why does this bucket send a thousand letters?''.
+\end{goatbox}
+
+\section{Trojan horse}
+
+\begin{defnbox}[title=Trojan horse]
+Malware that \textbf{appears to perform a desirable function} (clean the disk, a game), but \textbf{also} performs
+\textbf{undisclosed malicious activities}. The user must \textbf{explicitly run} it. It \textbf{cannot replicate}, but can do
+\textbf{any} malicious activity:
+\begin{itemize}
+  \item spy on sensitive data (\textbf{spyware});
+  \item allow remote access (\textbf{backdoor});
+  \item serve as a base for other attacks, e.g.\ relay the mail of spammers;
+  \item damage: corrupt files.
+\end{itemize}
+\textbf{Defenses}: sign programs, train users not to run what comes from untrusted sources, and \textbf{least privilege}.
+\end{defnbox}
+
+\begin{exbox}[title={Banking Trojans: Zeus (2007), Tiny Banker (2012)}]
+\textbf{Goal}: steal logins and banking codes. In both modes, the Trojan first \textbf{sniffs packets} to know when the
+user visits a banking website.
+\begin{itemize}
+  \item \textbf{Mode 1}: it \textbf{reads the keystrokes} and sends the credentials to its server.
+        \textbf{TLS does not help}: the keys are read \emph{before} the encryption.
+  \item \textbf{Mode 2}: it copies the \textbf{appearance} of the website, asks the questions in a \textbf{pop-up}, and sends the
+        answers to its server.
+\end{itemize}
+\end{exbox}
+
+\begin{exbox}[title={ILoveYou (2000): worm + virus + Trojan}]
+\begin{itemize}
+  \item An e-mail attachment, \texttt{LOVE-LETTER-FOR-YOU.txt.vbs}. Windows \textbf{hides the known extension}
+        \texttt{.vbs}: the victim believes it is a text file, and runs a script.
+  \item \textbf{Virus}: replaces the files \texttt{.jpg}, \texttt{.js}, \texttt{.doc}\ldots{} by copies of itself, and
+        adds itself to the Windows registry to start at every boot.
+  \item \textbf{Worm}: sends itself to every entry of the Outlook address book.
+  \item \textbf{Trojan}: downloads \texttt{WIN-BUGSFIX.EXE} (``Barok''), which steals passwords.
+\end{itemize}
+Damage: \$10 billion.
+\end{exbox}
+
+\begin{goatbox}
+Somebody leaves a beautiful cake at the door of the barn. Nobody forces the door: the goats carry the
+cake in themselves, and the fox was inside. No lock helps. What helps: ask who baked it (signature), learn
+not to take cakes from strangers (training), and eat it in a closed room (least privilege).
+\end{goatbox}
+
+\section{Rootkit and backdoor: malware inside the TCB}
+
+\begin{defnbox}[title=Rootkit]
+Adversary-controlled code that settles \textbf{deep within the TCB}, and hides by \textbf{modifying the OS}.
+Installed \textbf{after} the system has been compromised.
+\begin{itemize}
+  \item \textbf{Replaces system programs} with versions containing a Trojan.
+  \item \textbf{Modifies kernel data structures} to hide processes, files and network activity.
+  \item Lets the adversary \textbf{come back later} (usually opens a backdoor).
+\end{itemize}
+\textbf{Defense (difficult)}: \textbf{integrity checkers} at user or kernel level.
+\end{defnbox}
+
+\begin{keybox}[title={Why is a rootkit so dangerous?}]
+What is in the TCB is \textbf{trusted by definition}: nothing checks it (Lecture 2). And the tools that could
+show the malware ask the OS\ldots{} which lies. One can only look for \textbf{anomalies}.
+\end{keybox}
+
+\begin{exbox}[title={Stuxnet (2010): worm + rootkit}]
+\textbf{Goal}: attack the SCADA (industrial control) systems of Iran's nuclear plants. Three modules:
+\begin{itemize}
+  \item a \textbf{worm} spreads the payload. The target network is \textbf{closed and disconnected}: it entered with an
+        \textbf{infected USB stick};
+  \item a \textbf{link file} executes the malicious code;
+  \item a \textbf{rootkit} hides the malicious files.
+\end{itemize}
+\textbf{Very targeted}: on a machine that is not a target, it \textbf{stays dormant}. Allegedly a cyberweapon of Israel and the US.
+\begin{center}
+\includegraphics[width=0.66\linewidth]{images/lecture14/stuxnet.png}\\[2pt]
+{\small The six steps (IEEE Spectrum). In step 6 it shows \textbf{false measurements} to the operators
+while the centrifuges destroy themselves.}
+\end{center}
+\end{exbox}
+
+\begin{defnbox}[title={Backdoor, and ``Reflections on trusting trust'' (Thompson, 1984)}]
+A \textbf{hidden functionality} that lets the adversary \textbf{bypass a security mechanism} (open a port outside the
+policy, connect without authentication). \\
+\textbf{Why not audit the program?}
+\begin{enumerate}
+  \item We read the source code: it is clean.
+  \item But the \textbf{compiler} may be malicious and \textbf{add the backdoor} in the binary.
+  \item We audit the compiler? It was itself compiled by a compiler\ldots
+\end{enumerate}
+We end up suspecting every program \textbf{down to the very first compiler}. At some point, we have to
+\textbf{trust}: the people who wrote the software matter more than the source code.
+\end{defnbox}
+
+\begin{goatbox}
+The rootkit is a fox who became the shepherd. You ask the shepherd ``any fox tonight?'', and he says no. \\
+The backdoor: you check the plan of the barn, no secret door. But the carpenter adds one while building. You
+check the carpenter's tools: they were made by another carpenter\ldots{} At the end, you trust somebody.
+\end{goatbox}
+
+\section{Botnets: attacks at scale}
+
+\begin{defnbox}[title=Botnet]
+Many (up to \textbf{millions}) compromised hosts, the \textbf{bots} or \textbf{zombies}, under the control of a \textbf{single
+entity}. It uses a \textbf{command \& control} system (\textbf{C\&C}) to keep track of the bots and send them commands.
+\end{defnbox}
+
+\begin{center}
+\begin{minipage}[b]{0.27\linewidth}\centering
+\includegraphics[width=\linewidth]{images/lecture14/botnet-star.png}\\ {\small Star}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.27\linewidth}\centering
+\includegraphics[width=\linewidth]{images/lecture14/botnet-p2p.png}\\ {\small Peer-to-peer (P2P)}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.41\linewidth}\centering
+\includegraphics[width=\linewidth]{images/lecture14/botnet-hybrid.png}\\ {\small Hybrid}
+\end{minipage}
+\end{center}
+
+\begin{defnbox}[title={Three topologies}]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{X|X|X}
+ & \textbf{Advantages} & \textbf{Problems} \\ \hline
+\textbf{Star}: one C\&C & simple to manage & \textbf{single point of failure} (violates \textbf{least common mechanism}); one machine
+does not scale to millions of bots \\
+\textbf{P2P}: no C\&C, bots pass on the commands & resilient: survives the loss of bots & hard to manage (who joins, who
+leaves, who talks to whom?); \textbf{Sybil attacks} \\
+\textbf{Hybrid}: a few C\&C nodes in P2P, each commands a part of the bots & easy to manage \emph{and} resilient, above all if
+a bot knows several C\&C nodes & the C\&C nodes remain the target
+\end{tabularx}
+\end{center}
+\textbf{Sybil attack}: one entity controls \textbf{many nodes} of a P2P network, enough to influence it. Here the
+\emph{defenders} do it, to counter the commands.
+\end{defnbox}
+
+\begin{defnbox}[title={How a botnet makes money}]
+Rental (``pay, and use my botnet''), \textbf{DDoS extortion} (``pay, or I take down your business''), selling
+traffic (more visits on a website), \textbf{click fraud} (fake clicks on ads), distributing \textbf{ransomware},
+advertising in comments, Bitcoin mining.
+\end{defnbox}
+
+\begin{exbox}[title={Mirai (2016): a botnet of connected objects}]
+Targets \textbf{IoT devices}: scans the \textbf{Telnet} ports and tries \textbf{61 username/password pairs}
+(default passwords nobody changed). Its code is open source, so \textbf{variants} keep appearing: Wicked (2018) scans ports 8080, 8443, 80
+and 81 for unpatched devices.
+\end{exbox}
+
+\begin{propbox}[title={Defenses against botnets}]
+\begin{itemize}
+  \item \textbf{Attack the C\&C}: take its communication channel offline, or \textbf{hijack/poison the DNS} so that the traffic of the bots goes to
+        a \textbf{black hole}. (The attack of Lecture 11, used by the defenders.)
+  \item \textbf{Honeypot}: a \textbf{vulnerable computer with no other purpose than to attract attackers} and study their
+        behavior in a controlled environment. Useful to \textbf{find} the C\&C.
+\end{itemize}
+\end{propbox}
+
+\begin{goatbox}
+A thousand sleepy goats obey one whistle. One fox with one whistle (star): take the whistle, it is over. No
+whistle, goats repeat to each other (P2P): nothing to take, but disguise yourself as many goats and you can spread
+false orders (Sybil). A few foxes with whistles (hybrid): what real foxes do. To find the foxes, leave a fake
+weak goat in the field and watch who comes to give her orders: the honeypot.
+\end{goatbox}
+
+\begin{exbox}[title={Exercises of the live session (the slides give no solution: the answers are ours)}]
+\textbf{1. Winnie the Defender.} Laptops of a company are attacked, no pattern has been found yet. Add a bastion
+host, a honeypot or an IDS? \\
+A \textbf{honeypot}: it attracts the attack and lets us \textbf{learn the pattern}. A signature-based IDS needs that
+pattern first. An anomaly-based IDS could also raise alarms, but many false ones. A bastion host filters the
+entry, it does not explain the attack. \\[3pt]
+\textbf{2. The bots are coming.} ``A signature-based antivirus on all internal machines protects against a botnet that attacks from
+the \emph{outside}.'' \textbf{Disagree}: the malware runs on the bots, not on our machines, so there is nothing to find.
+Defend \textbf{at the network}: firewall, network IDS, protections against DoS (Lecture 11), or
+take down the C\&C. \\[3pt]
+\textbf{3. True or false?}
+\begin{itemize}
+  \item[a)] ``A star gives perfect control, so it is a robust choice.'' \textbf{False}: control yes, robustness no
+        (single point of failure).
+  \item[b)] ``Ransomware threatens to destroy the content unless the owner pays.'' \textbf{True}, the definition.
+  \item[c)] ``Eliminating buffer overflows would eradicate worms.'' \textbf{False}: a worm can use any other vulnerability,
+        default passwords (Mirai) or a human who opens an e-mail (ILoveYou).
+  \item[d)] ``Once a Trojan is installed, it will automatically steal your data.'' \textbf{False}: the user must run it, and
+        stealing is only one of the possible activities.
+\end{itemize}
+\end{exbox}
+
+\begin{recapbox}[title={Exam-ready recap --- Lecture 14: Malware}]
+\textbf{Malware}: software \textbf{intentionally} malicious, usable by \textbf{non-experts}. On the rise because of homogeneous systems,
+naive users, connectivity and profit.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l|c|c|X|X}
+\textbf{Type} & \textbf{Spreads?} & \textbf{Host?} & \textbf{Example} & \textbf{Defense} \\ \hline
+Virus & yes & yes & Melissa & antivirus, sandbox, least privilege \\
+Worm & yes, alone & no & WannaCry & patch, diversity, limit connections, IDS \\
+Trojan & no & yes & Zeus & signed programs, training, least privilege \\
+Rootkit & no & yes & Stuxnet (+ worm) & integrity checkers (difficult) \\
+Spyware, keylogger & no & no & & as for a Trojan
+\end{tabularx}
+\end{center}
+\begin{itemize}
+  \item A \textbf{virus} has the \textbf{permissions of its host}. File (overwrite, parasitic), macro, boot (before the TCB: worst).
+  \item \textbf{Signatures}: few false alarms, only known attacks. \textbf{Heuristics / anomalies}: new attacks, many
+        false alarms. True for the antivirus \textbf{and} the IDS.
+  \item \textbf{Ransomware} = what it does; virus or worm = how it spreads. \textbf{Kill switch}: WannaCry stopped when a
+        domain was registered.
+  \item \textbf{Rootkit}: in the TCB, installed \textbf{after} the compromise, hides itself. \textbf{Backdoor}: hidden
+        bypass; auditing the source is not enough, the \textbf{compiler} can add it (Thompson).
+  \item \textbf{Botnet}: star (single point of failure), P2P (resilient, hard to manage, Sybil), hybrid (used in
+        practice). Defense: cut the C\&C (channel, DNS), honeypots.
+\end{itemize}
+\textbf{How it builds on what came before}: an infected program is a \textbf{confused deputy} (Lecture 3), hence
+\textbf{least privilege}; the rootkit is the nightmare of the \textbf{TCB}, diversity is \textbf{separation of privilege}, and the star
+violates \textbf{least common mechanism} (all Lecture 2). Worms enter through the bugs of \textbf{Lectures 9 and 10} and
+cross the networks of \textbf{Lecture 11}, whose IDS, firewalls and DNS poisoning return here as defenses. The Trojan is the
+one that \textbf{BLP}'s $*$-property wanted to stop (Lecture 4).
+\end{recapbox}
