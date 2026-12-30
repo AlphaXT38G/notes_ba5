@@ -87,6 +87,42 @@
     },
     {
       "type": "scq",
+      "question": "\"The adversary controls a bank employee.\" This describes...",
+      "options": [
+        "a threat model",
+        "a vulnerability",
+        "a threat",
+        "a harm"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: look at who the sentence describes. Here it is what the **adversary can do**, so it belongs to the **threat model**. The classic trap is **vulnerability**, because a corrupt employee feels like a weak point; but a vulnerability is a flaw of the *system*, e.g. \"one employee can transfer any amount alone, with no second approval\". A **threat** would be the goal (\"wants to steal money\"), a **harm** the result (\"the money is stolen\")."
+    },
+    {
+      "type": "scq",
+      "question": "\"The adversary can connect to the bank's Wi-Fi.\" This describes...",
+      "options": [
+        "a threat model",
+        "a vulnerability",
+        "a threat",
+        "a harm"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: it is a **capability of the adversary**, so it is part of the **threat model**. It is not a **vulnerability**, which would describe the system (\"the Wi-Fi has no password\"), nor a **threat** (what the adversary wants), nor a **harm** (what happens once the threat materializes)."
+    },
+    {
+      "type": "scq",
+      "question": "\"The bank's Wi-Fi has no password.\" This describes...",
+      "options": [
+        "a vulnerability",
+        "a threat model",
+        "a threat",
+        "a harm"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: it is a **weakness of the system** that an adversary can exploit to get into the network, so a **vulnerability**. The **threat model** would describe the adversary (\"can connect to the Wi-Fi\"), the **threat** their goal and the **harm** the result. Nothing has been attacked yet: a vulnerability exists even if nobody uses it."
+    },
+    {
+      "type": "scq",
       "question": "What is a **security argument**?",
       "options": [
         "A rigorous argument (verbal or mathematical) that the mechanisms maintain the policy, subject to the assumptions of the threat model",
@@ -149,6 +185,21 @@
       "explanation": "Lecture 1: the sentence is void of content. Only \"secure **under this threat model**\" means something: a system is secure if an adversary constrained by a specific threat model cannot violate the policy."
     },
     {
+      "type": "mcq",
+      "question": "A company says: \"Our system is secure, we use encryption.\" What is missing to judge this claim?",
+      "options": [
+        "The security policy: which properties must hold",
+        "The threat model: what the adversary can do",
+        "The list of past attacks on the company",
+        "The source code of the encryption algorithm"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 1: a system is secure if an adversary **constrained by a threat model** cannot violate the **security policy**. Encryption is only a **mechanism**: without the other two, nobody can say what it should protect, or against whom. The list of past attacks proves nothing about other attacks of a strategic adversary, and reading the source code still does not say which property must hold against whom."
+    },
+    {
       "type": "tf",
       "question": "Since the adversary rarely finds them, very low-probability failures can be ignored when designing a secure system.",
       "answer": false,
@@ -197,6 +248,18 @@
       ],
       "answer": 0,
       "explanation": "Password recovery with a security question is the course's **weakest link** example (OR): either secret opens the account, so adding the question made it *weaker*. Here the pet's name is probably on social networks."
+    },
+    {
+      "type": "scq",
+      "question": "You can log in **either** with your password **or** with a code sent to your email. Your password is very strong, but your email account is easy to hack. How strong is the login?",
+      "options": [
+        "As weak as the email account: breaking one of the two is enough",
+        "As strong as the password: the strongest mechanism sets the strength",
+        "Stronger than the password alone: there are two mechanisms",
+        "In between: the two strengths average out"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 1: with an **or**, the adversary needs only **one** way in, so this is a **weakest link**: the weakest mechanism sets the strength. \"The strongest sets the strength\" is **defence in depth**, where the adversary must break **both** (password **and** code, as in 2FA). A second mechanism does not automatically add security, and strengths do not average: here the second one makes the login *weaker* than the password alone."
     },
     {
       "type": "mcq",
