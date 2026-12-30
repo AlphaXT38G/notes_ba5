@@ -164,6 +164,30 @@
       "img": "img/w04-lattice.svg"
     },
     {
+      "type": "scq",
+      "question": "Under BLP, Alice works at level (S, {Nu}) and is reading a file at (C, {Nu}). The matrix gives her every right on a report at (TS, {Nu}). What can she do with this report?",
+      "options": [
+        "**Append** to it, but not **write** it",
+        "Both append to it and write it",
+        "Neither: it is above her level",
+        "**Write** it, but not append to it"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: *append* only alters, so just the ∗-property applies: the report (TS) dominates the file she reads (C), the information flows up, allowed. *Write* means observe **and** alter: she would also read a Top Secret object, a read up refused by the ss-property. \"Neither\" confuses BLP with BIBA: no write up is an integrity rule."
+    },
+    {
+      "type": "scq",
+      "question": "Under BLP, Bob's level dominates the level of a file, but his cell for this file in the access control matrix is **empty**. Can he read it?",
+      "options": [
+        "No: the access is not in the matrix, so the ds-property refuses it",
+        "No: an empty cell is a negative permission",
+        "Yes: his level dominates the file's, which is enough",
+        "No: the ss-property refuses it"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: a sufficient level is not enough, the access must also be in the matrix (ds-property, need-to-know). An empty cell is not a negative permission: nobody gave the right, so it is refused by default, whereas a negative permission is an explicit denial that removes a right obtained elsewhere, e.g. through a group (Lecture 3). The ss-property is satisfied here, since his level dominates the file's."
+    },
+    {
       "type": "mcq",
       "question": "In the army example of BLP, which actions are **allowed**?",
       "options": [
@@ -189,6 +213,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: the information flowed **down** without any read up. The ∗-property (no write down) closes that path."
+    },
+    {
+      "type": "scq",
+      "question": "A Trojan run by a Secret subject reads a Secret file and tries to copy it into an Unclassified file. Which BLP property blocks it, and at which step?",
+      "options": [
+        "The ∗-property, at the write: Unclassified does not dominate Secret",
+        "The ss-property, at the read: a Trojan may not read Secret data",
+        "The ss-property, at the write: Unclassified is below Secret",
+        "The ∗-property, at the read: the subject observes a Secret object"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the read is allowed, a Secret subject may read Secret data (the ss-property compares levels, it does not know that the program is a Trojan). The copy is blocked by the ∗-property (no write down): the same subject would observe a Secret object while altering an Unclassified one, whose level does not dominate Secret. The ss-property is only about reads, and the ∗-property only refuses once there is something to alter."
     },
     {
       "type": "tf",
@@ -229,6 +265,18 @@
     },
     {
       "type": "scq",
+      "question": "A Secret process fills the disk to send a 1 and frees it to send a 0; an Unclassified process watches the free space. What is it, and what can be done?",
+      "options": [
+        "A **storage** covert channel: isolate the processes or add noise",
+        "A **timing** covert channel: encrypt the disk",
+        "A write down: the ∗-property already blocks it",
+        "A **storage** covert channel: remove the Unclassified process's right to read Secret files"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: the bit is carried by the state of a shared resource (the disk space), so it is a storage channel; a timing channel would use durations (CPU load, cache). Isolation removes the shared resource, noise makes the signal unreliable. BLP does not see it: no object is read or written across levels, so neither the ∗-property nor removing read rights helps, and encrypting the disk does not hide how full it is."
+    },
+    {
+      "type": "scq",
       "question": "BIBA's two strict rules are...",
       "options": [
         "No read down (simple integrity) and no write up (∗-integrity)",
@@ -262,6 +310,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 4: the subject's current level becomes min(current-level, level(object)). It mitigates a network Trojan, but causes **label creep**: subjects keep dropping until nobody can write high."
+    },
+    {
+      "type": "scq",
+      "question": "A high-integrity installer reads a file downloaded from the Internet (low), then tries to modify an OS file (high). Where is it stopped under BIBA's **strict** rules, and under the **low-water-mark policy for subjects**?",
+      "options": [
+        "Strict: at the read. Low-water-mark: at the write",
+        "Strict: at the write. Low-water-mark: at the read",
+        "At the write in both cases",
+        "At the read in both cases"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 4: start from the subject's level: the installer is **high**. Strict rules: reading a low file is a read down, refused at once (writing the OS file would be high to high, allowed). Low-water-mark: the read is allowed but lowers the installer to low, so modifying the OS file has become a write up, refused. Answering \"at the write\" for the strict rules gives the installer the level of the file it reads."
     },
     {
       "type": "scq",
