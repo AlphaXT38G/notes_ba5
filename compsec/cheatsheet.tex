@@ -3,7 +3,7 @@
 \usepackage{graphicx}
 
 \begin{document}
-\begin{multicols*}{4}
+\begin{cheatcols}{4}
 
 \cheattitle{Computer Security and privacy}{}{BA5}
 
@@ -138,15 +138,14 @@
         \item \textbf{AC List}: Associate permissions per \textbf{object}.
         \item \textbf{Capability}: per \textbf{subject}, its row.
     \end{itemize}
-    \begin{center}
+    \par{\centering\renewcommand{\arraystretch}{0.9}
     \begin{tabular}{l|c|c}
                              & ACL  & Capability \\ \hline
         Who accesses $o$?    & easy & hard       \\
         What can $s$ access? & hard & easy       \\
         Revoke on $o$        & easy & hard       \\
         Delegate             & hard & simple     \\
-    \end{tabular}
-    \end{center}
+    \end{tabular}\par}
 \end{defn}
 
 \begin{prop}[title=Roles and groups]
@@ -159,7 +158,7 @@
 \begin{thm}[title={Ambient authority, confused deputy}]
     \textbf{Ambient authority:} an action names only the operation and the object, the subject is implicit (\texttt{open("f")}: the process owner).\\
     \textbf{Confused deputy:} a privileged program is tricked into misusing its authority.\\
-    \textbf{Example}: \textit{Alice cannot write the file \texttt{bill}, but asks the compiler to write its errors into \texttt{bill}: it can, with its own rights.}\\
+    \textbf{Example}: \textit{Alice cannot write \texttt{bill}, but asks the compiler to write its errors there: it is allowed to.}\\
     \textbf{Fix}: capabilities. Alice must hand over a capability for the output file, and she has none for \texttt{bill}.
 \end{thm}
 
@@ -282,7 +281,7 @@
 \centering\includegraphics[width=\linewidth,keepaspectratio]{images/lecture05/encryption-flow.png}
 
 \begin{thm}[title=Core requirement: Invertibility]
-    \[ \forall K, M,\ D_K(E_K(M)) = M \]
+    \par{\centering $\forall K, M,\ D_K(E_K(M)) = M$ \par}
     If not, Bob cannot recover the original message $M$.\\
     \textbf{Security requirement:} these functions must also be \textbf{hard to invert} \textit{without} knowing the key $K$.
 \end{thm}
@@ -326,7 +325,7 @@
 
 \begin{defn}[title=One-time pad (OTP)]
     $K$: \textbf{random} bits, \textbf{as long as} $m$, pre-shared.
-    \[ \mathrm{Enc}(k, m) = m \oplus k \qquad \mathrm{Dec}(k, c) = c \oplus k \]
+    \par{\centering $\mathrm{Enc}(k, m) = m \oplus k \qquad \mathrm{Dec}(k, c) = c \oplus k$ \par}
     \textbf{Perfectly secret}: $K$ and $m$ are independant.
 \end{defn}
 
@@ -359,7 +358,7 @@
         \item \textbf{Alice:} secret $a$, sends $A = g^a \bmod p$.
         \item \textbf{Bob:} secret $b$, sends $B = g^b \bmod p$.
     \end{itemize}
-    \[ K = B^a = A^b = g^{ab} \pmod p \]
+    \par{\centering $K = B^a = A^b = g^{ab} \pmod p$ \par}
 \end{thm}
 
 \begin{atk}[title=DH: man-in-the-middle (MITM)]
@@ -390,7 +389,7 @@
     $\checkmark$ $\Rightarrow$ authenticity, integrity, non-repudiation.
 \end{defn}
 
-{\centering\includegraphics[width=\linewidth,keepaspectratio]{images/lecture06/all-together.png}\par}
+{\centering\includegraphics[width=.9\linewidth,keepaspectratio]{images/lecture06/all-together.png}\par}
 
 \begin{defn}[title=Symmetric (confidentiality): block cipher modes]
     Block of 128/256 bits, longer message: iterate.
@@ -412,7 +411,7 @@
 
 \begin{defn}[title=Symmetric (integrity): Message Auth. Code (MAC)]
     Encryption alone gives no integrity: Eve changes $C$ and Bob decrypts a different $M$. Symmetric fix:
-    \par{\centering\includegraphics[width=\linewidth,keepaspectratio]{images/lecture06/mac.png}\par}
+    \par{\centering\includegraphics[width=.9\linewidth,keepaspectratio]{images/lecture06/mac.png}\par}
     \textbf{CBC-MAC:} $C_0 = 0$, $C_i = E_K(M_i \oplus C_{i-1})$, MAC $= $ last block. Deterministic, secure only if the length of $M$ is known.
 \end{defn}
 
@@ -423,6 +422,7 @@
         \item \textbf{Encrypt-then-MAC (use this one):} integrity on $C$, integrity on $M$, no leaks.
     \end{itemize}
 \end{defn}
+
 
 \par\vspace{4pt}
 % Legend of the box colours.
@@ -435,5 +435,5 @@
 \vspace{2pt}
 {\centering\footnotesize\itshape Bon courage ! \par}
 
-\end{multicols*}
+\end{cheatcols}
 \end{document}
