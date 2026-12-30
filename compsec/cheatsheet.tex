@@ -135,8 +135,8 @@
 \begin{defn}[title=Access control matrix]
     Abstract table of the permitted \textbf{(subject, object, right)}. Too big and mostly empty, so we store only its non-empty entries, either by column or by row:
     \begin{itemize}
-        \item \textbf{AC List}: Associate permissions per \textbf{object}.
-        \item \textbf{Capability}: per \textbf{subject}, its row.
+        \item \textbf{AC List}: per \textbf{object}, who has which rights.
+        \item \textbf{Capability}: per \textbf{subject}, its rights.
     \end{itemize}
     \par{\centering\renewcommand{\arraystretch}{0.9}
     \begin{tabular}{l|c|c}
