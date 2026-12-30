@@ -196,7 +196,7 @@
 \section{Lecture 4 - Mandatory Access Control}
 
 \begin{thm}[title=Mandatory Access Control (MAC)]
-    A \textbf{central policy} sets the permissions, and not even the owner can change them (military, hospital, bank).
+    A \textbf{central policy} sets the permissions, and not even the owner can change them (military, bank).
 \end{thm}
 
 \begin{defn}[title=Security model]
@@ -232,7 +232,8 @@
             \par{\centering $\text{read} \Rightarrow \text{level}(subject) \succeq \text{level}(object)$ \par}
         \item \textbf{*-property (no write down):}
             \par{\centering $\text{observe}(O_1) \wedge \text{alter}(O_2)$ $\Rightarrow \text{level}(O_2) \succeq \text{level}(O_1)$ \par}
-        \item \textbf{ds-property (need-to-know):} a level is coarse (all Secret staff would read all Secret files), so the matrix must also list the access.
+            Same subject, same time. Stops Trojan leaks.
+        \item \textbf{ds-property (need-to-know):} the access must \textbf{also} be in the matrix, so that Secret staff cannot read \textbf{all} Secret files.
     \end{itemize}
 \end{thm}
 
