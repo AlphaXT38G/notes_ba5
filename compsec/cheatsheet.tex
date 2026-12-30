@@ -139,13 +139,13 @@
         \item \textbf{Capability}: per \textbf{subject}, its rights.
     \end{itemize}
     \par{\centering\renewcommand{\arraystretch}{0.9}
-    \begin{tabular}{l|c|c}
-                             & ACL  & Capability \\ \hline
-        Who accesses $o$?    & easy & hard       \\
-        What can $s$ access? & hard & easy       \\
-        Revoke on $o$        & easy & hard       \\
-        Delegate             & hard & simple     \\
-    \end{tabular}\par}
+    \begin{tabularx}{\linewidth}{l|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}
+        \textit{ACL vs.\ capability} & \textbf{ACL} & \textbf{Capability} \\ \hline
+        Who accesses $o$?    & easy & hard \\
+        What can $s$ access? & hard & easy \\
+        Revoke on $o$        & easy & hard \\
+        Delegate             & hard & easy \\
+    \end{tabularx}\par}
 \end{defn}
 
 \begin{prop}[title=Roles and groups]
