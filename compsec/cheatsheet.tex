@@ -86,7 +86,7 @@
 \begin{defn}[title={3 - Complete mediation}]
     \textbf{Every} access to \textbf{every} object is checked against the policy, every time, not only the first.\\
     \textbf{Reference monitor:} sees all accesses, takes the request and the policy, decides, writes an audit log.\\
-    \textbf{Hard:} \$ performance, permission changing between check and use, distributed systems (a server can only check the requests that pass through it).
+    \textbf{Hard:} \$ performance, permission changing between check and use, distributed systems (a request can reach the data without passing by the monitor).
 \end{defn}
 
 \begin{defn}[title={4 - Open design}]
