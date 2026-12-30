@@ -244,7 +244,7 @@
 \begin{atk}[title=Covert channel]
     A signal that slips past the policy because it uses a \textbf{side effect}, not a read or a write.\\
     \textbf{Example}: \textit{the officer may not write down to the soldier, but he lights a lamp: lit = attack, dark = wait. The soldier learns 1 bit.}\\
-    \textbf{Kinds:} storage (shared counter, file metadata) or timing (CPU load, cache).\\
+    \textbf{Kinds:} \textbf{storage} = the spy observes a \textbf{state} (disk full, file metadata), \textbf{timing} = the spy observes a \textbf{duration} (CPU load, cache).\\
     \textbf{Mitigation ($\approx$ fix):} isolate, or add noise. Slow leak: acceptable for documents, never for keys.
 \end{atk}
 
