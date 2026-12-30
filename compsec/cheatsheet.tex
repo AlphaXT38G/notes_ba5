@@ -150,7 +150,7 @@
 
 \begin{prop}[title=Roles and groups]
     \begin{itemize}
-        \item \textbf{RBAC} (Role Based AC): permissions go to \textbf{roles}, roles to subjects, one \textbf{active role} at a time.\\Problems: \textit{role explosion}, and separation of duty (two \textit{distinct} doctors) is hard.
+        \item \textbf{RBAC} (Role Based AC): permissions go to \textbf{roles}, roles to subjects, one \textbf{active role} at a time.\\Problems: \textit{role explosion} (one role per patient), no \textbf{separation of duty} (the same doctor can approve twice).
         \item \textbf{Groups:} a subject gets the \textbf{union} of all its groups. \textbf{Negative permissions} (explicit denials) are checked \textbf{first}: deny overrides allow.
     \end{itemize}
 \end{prop}
