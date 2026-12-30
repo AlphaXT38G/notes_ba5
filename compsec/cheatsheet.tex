@@ -275,7 +275,7 @@
 
 \begin{defn}[title=Sanitization]
     \textbf{Check} low-integrity data (user input), then raise it to high. Without it: SQL injection, buffer overflow.\\
-    \textbf{Rule} (fail-safe): accept only a \textbf{whitelist}, never just block known bad input.
+    \textbf{Rule} (fail-safe): use a \textbf{whitelist} (accept only known good input), not a \textbf{blacklist} (block known bad input: attackers find others).
 \end{defn}
 
 \begin{defn}[title=Integrity principles]
