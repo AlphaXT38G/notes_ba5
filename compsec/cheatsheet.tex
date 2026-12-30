@@ -151,7 +151,11 @@
 \begin{prop}[title=Roles and groups]
     Give rights to \textbf{many subjects at once} (stored as ACL \textbf{or} capabilities).
     \begin{itemize}
-        \item \textbf{RBAC} (Role Based AC): permissions go to \textbf{roles}, roles to subjects, one \textbf{active role} at a time.\\Problems: \textit{role explosion} (one role per patient), no \textbf{separation of duty} (the same doctor can approve twice).
+        \item \textbf{RBAC} (Role Based AC): permissions go to \textbf{roles}, roles to subjects, one \textbf{active role} at a time.
+        \begin{itemize}
+            \item[$-$] \textbf{Role explosion:} one role per patient.
+            \item[$-$] \textbf{No separation of duty:} the same doctor can approve twice.
+        \end{itemize}
         \item \textbf{Groups:} a subject gets the \textbf{union} of all its groups. \textbf{Negative permissions} (explicit denials) are checked \textbf{first}: deny overrides allow.
     \end{itemize}
 \end{prop}
