@@ -275,8 +275,8 @@
 \end{prop}
 
 \begin{defn}[title=Sanitization]
-    Lifting low-integrity data to high integrity, e.g.\ checking user input. Skipping this check causes many bugs (SQL injection).\\
-    \textbf{Rule} (fail-safe): refuse by default, check whitelist.
+    \textbf{Check} low-integrity data (user input), then raise it to high. Without it: SQL injection, buffer overflow.\\
+    \textbf{Rule} (fail-safe): accept only a \textbf{whitelist}, never just block known bad input.
 \end{defn}
 
 \begin{prop}[title=Model 3 - Chinese Wall: conflicts of interest]
