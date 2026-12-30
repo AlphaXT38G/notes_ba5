@@ -208,6 +208,73 @@
     },
     {
       "type": "scq",
+      "question": "When the badge reader of a lab breaks down, the door unlocks so that people can keep working. Which principle is violated, and why?",
+      "options": [
+        "Fail-safe defaults: a failure should leave the lab as protected as before, so the door should stay locked by default",
+        "Complete mediation: the reader should have checked every badge twice",
+        "Least privilege: the people inside have more rights than they need",
+        "Economy of mechanism: a badge reader is too complex, a key would never fail"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2, **fail-safe defaults**: base decisions on permission, and when the mechanism fails, stay as secure as if it had not failed. Here the default after a failure is \"everyone is allowed\". **Complete mediation** is tempting, since nobody is checked any more, but that is the consequence: the flaw is what the system does *when it fails*. Nothing is said about rights that are too broad (**least privilege**), and a simpler mechanism can fail too (**economy of mechanism**)."
+    },
+    {
+      "type": "scq",
+      "question": "A company says: \"Our encryption algorithm is very secure, because nobody outside knows how it works.\" What is wrong?",
+      "options": [
+        "It violates open design: security should rely only on the secrecy of the key, not of the algorithm",
+        "It violates open design: nothing should be secret, not even the key",
+        "It violates least common mechanism: the algorithm is shared by all the customers",
+        "Nothing: a secret algorithm adds a protection that the attacker must break first"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2, **open design**: \"the enemy knows the system\". A design ends up known (leaks, reverse engineering), while a key is easy to change. So the algorithm can be public and only the **key** is secret; publishing the key too would let anyone decrypt. A secret algorithm is not a protection to count on: it also means that nobody outside has checked it for flaws."
+    },
+    {
+      "type": "scq",
+      "question": "A student assistant gets full administrator rights on the grading server, just to upload one file of grades. What should be done instead?",
+      "options": [
+        "Give only the right to upload this file, and remove it once it is done",
+        "Give the administrator rights, but only after a second factor at login",
+        "Give the administrator rights, and record every action in a log",
+        "Give the right to upload any file, permanently, in case it is needed again"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2, **least privilege**: only the rights needed for the job, added when needed and **discarded after use**. If the assistant's account is stolen, the damage is limited to one file. A second factor (**separation of privilege**) or a log (**compromise recording**) are useful, but the rights are still far too broad. Permanent rights \"in case\" are what the principle forbids."
+    },
+    {
+      "type": "scq",
+      "question": "An app checks that you are an administrator when you log in, then never again. You lose the role at 10:00 but can still delete accounts at 11:00. What fixes it?",
+      "options": [
+        "Check the role again at every deletion",
+        "Ask for a longer password at login",
+        "Require two administrators to log in together",
+        "Record the deletions in a log"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 2, **complete mediation**: *every* access must be checked, not only the first one. The answer obtained at login is out of date at 11:00. A stronger login, or two people at login, still checks only **once**; a log shows the deletion afterwards but does not prevent it (**compromise recording**)."
+    },
+    {
+      "type": "mcq",
+      "question": "To send a payment above 10,000 CHF, two different employees must approve it. Which statements are true?",
+      "options": [
+        "It is separation of privilege",
+        "It is a defence in depth: corrupting one employee is not enough",
+        "If one of the two is on holiday, the payment can be blocked",
+        "Each employee may count on the other to check properly",
+        "It is a weakest link: corrupting one employee is enough",
+        "It has no cost, since it only adds security"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lecture 2, **separation of privilege**: several conditions, so no single breach is enough. The attacker must corrupt **both** employees, which is **defence in depth**, not a weakest link (Lecture 1). It does have costs: **availability** (one is missing, the payment is blocked), **responsibility** (nobody in particular is accountable) and **complexity**."
+    },
+    {
+      "type": "scq",
       "question": "Here is the gist of Heartbleed's server code. Which line is missing?",
       "options": [
         "`if (claimed_length > actual_length) { error; }` before copying",
