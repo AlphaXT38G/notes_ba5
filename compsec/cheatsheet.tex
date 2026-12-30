@@ -271,12 +271,19 @@
         \item \textbf{Low-water-mark, objects:} a write by a low subject lowers the object (detection only).
         \item \textbf{Simple / Controlled invocation:} only invoke what you dominate / what dominates you, so low cannot misuse / corrupt high.
     \end{itemize}
-    \textbf{Rotation of duties:} limited time in a role, so an insider can tamper less.
 \end{prop}
 
 \begin{defn}[title=Sanitization]
     \textbf{Check} low-integrity data (user input), then raise it to high. Without it: SQL injection, buffer overflow.\\
     \textbf{Rule} (fail-safe): accept only a \textbf{whitelist}, never just block known bad input.
+\end{defn}
+
+\begin{defn}[title=Integrity principles]
+    \begin{itemize}
+        \item \textbf{Separation of duties:} several people needed.
+        \item \textbf{Rotation of duties:} limited time in a role.
+        \item \textbf{Secure logging:} tamper-evident, to recover.
+    \end{itemize}
 \end{defn}
 
 \begin{prop}[title=Model 3 - Chinese Wall: conflicts of interest]
