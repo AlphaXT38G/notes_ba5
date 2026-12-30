@@ -164,7 +164,7 @@
     \textbf{Ambient authority:} an action names only the operation and the object, the subject is implicit (\texttt{open("f")}: the process owner).\\
     \textbf{Confused deputy:} a privileged program is tricked into misusing its authority.\\
     \textbf{Example}: \textit{Alice cannot write \texttt{bill}, but asks the compiler to write its errors there: it is allowed to.}\\
-    \textbf{Fix}: capabilities. Alice must hand over a capability for the output file, and she has none for \texttt{bill}.
+    \textbf{Fix}: The compiler writes with Alice's capability, not its own, and she has none to write to \texttt{bill}.
 \end{thm}
 
 \begin{defn}[title=UNIX permissions]
