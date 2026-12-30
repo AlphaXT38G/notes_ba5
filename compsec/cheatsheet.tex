@@ -149,7 +149,7 @@
 \end{defn}
 
 \begin{prop}[title=Roles and groups]
-    Give rights to \textbf{many subjects at once} (stored as ACL \textbf{or} capabilities).
+    For \textbf{many subjects at once} (ACL \textbf{or} capabilities).
     \begin{itemize}
         \item \textbf{RBAC} (Role Based AC): permissions go to \textbf{roles}, roles to subjects, one \textbf{active role} at a time.
         \begin{itemize}
@@ -168,11 +168,24 @@
 \end{thm}
 
 \begin{defn}[title=UNIX permissions]
-    \begin{itemize}
-        \item \textbf{suid/sgid:} runs with its \textbf{owner/group} rights. Danger: (confused deputy), keep them few/small.
-        \item \textbf{Sticky} (dir.): only owners delete/rename files.
-    \end{itemize}
-    \textbf{Directory}: \texttt{r} = ls, \texttt{x} = cd. \quad \texttt{root} is never denied.
+    \par{\centering
+    \begin{tikzpicture}[x=6.4mm,y=3.1mm,font=\scriptsize,line width=0.4pt]
+        \draw[greenColor,fill=greenColor!25] (-1.2,1) rectangle (0,2) node[midway,black] {\textbf{type}};
+        \draw[greenColor,fill=white] (-1.2,0) rectangle (0,1) node[midway,black] {\texttt{d}\,/\,\texttt{-}};
+        \node[below,align=center,inner sep=1pt] at (-.6,0) {dir. /\\file};
+        \foreach \who/\bit/\what [count=\k from 0] in {%
+            owner/s/{\textcolor{orangeColor}{\textbf{suid}}: runs\\as the owner}, group/s/{\textcolor{orangeColor}{\textbf{sgid}}: runs\\as the group}, other/t/{\textcolor{orangeColor}{\textbf{sticky}} (dir.): only\\owners delete}} {
+            \begin{scope}[shift={(3*\k,0)}]
+                \draw[greenColor,fill=greenColor!25] (0,1) rectangle (3,2) node[midway,black] {\textbf{\who}};
+                \draw[greenColor,fill=white] (0,0) rectangle (3,1) (1,0) -- (1,1) (2,0) -- (2,1);
+                \node at (.5,.5) {\texttt{r}}; \node at (1.5,.5) {\texttt{w}};
+                \node at (2.5,.5) {\texttt{x}\,/\,\textcolor{orangeColor}{\textbf{\texttt{\bit}}}};
+                \node[below,align=center,inner sep=1pt] at (1.5,0) {\what};
+            \end{scope}}
+    \end{tikzpicture}\par}
+    \textbf{First match only:} owner, else group, else other.\\
+    \textbf{suid:} confused deputy risk, keep them few/small.\\
+    \textbf{Dir.}: \texttt{r} ls, \texttt{w} add/delete, \texttt{x} cd. \texttt{root}: never denied.
 \end{defn}
 
 \begin{defn}[title=Windows]
