@@ -411,7 +411,7 @@
 
 \begin{defn}[title=Symmetric (integrity): Message Auth. Code (MAC)]
     Encryption alone gives no integrity: Eve changes $C$ and Bob decrypts a different $M$. Symmetric fix:
-    \par{\centering\includegraphics[width=.9\linewidth,keepaspectratio]{images/lecture06/mac.png}\par}
+    \par{\centering\includegraphics[width=\linewidth,keepaspectratio]{images/lecture06/mac.png}\par}
     \textbf{CBC-MAC:} $C_0 = 0$, $C_i = E_K(M_i \oplus C_{i-1})$, MAC $= $ last block. Deterministic, secure only if the length of $M$ is known.
 \end{defn}
 
