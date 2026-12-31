@@ -128,9 +128,9 @@
     Checks call one central \textbf{reference monitor}, never in-line (\textit{checks soup}).
 \end{defn}
 
-\begin{thm}[title=Discretionary AC (DAC)]
+\begin{defn}[title=Discretionary AC (DAC)]
     \textbf{Owner} sets permissions (Linux, Windows).
-\end{thm}
+\end{defn}
 
 \begin{defn}[title=Access control matrix]
     Abstract table of the permitted \textbf{(subject, object, right)}. Too big and mostly empty, so we store only its non-empty entries, either by column or by row:
@@ -195,9 +195,9 @@
 
 \section{Lecture 4 - Mandatory Access Control}
 
-\begin{thm}[title=Mandatory Access Control (MAC)]
+\begin{defn}[title=Mandatory Access Control (MAC)]
     A \textbf{central policy} sets the permissions, and not even the owner can change them (military, bank).
-\end{thm}
+\end{defn}
 
 \begin{defn}[title=Security model]
     A design pattern for a security property. It leaves open who the subjects and objects are, and which mechanisms to use.
