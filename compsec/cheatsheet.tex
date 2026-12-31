@@ -457,6 +457,18 @@
     $\neq$ \textbf{Message authentication:} verifies a message's sender and integrity.
 \end{defn}
 
+\begin{atk}[title=Passwords: secure transfer]
+    \textbf{Eavesdropping:} encrypt the channel (TLS).\\
+    \textbf{Replay attack:} Eve cannot read $\mathrm{Enc}(pw)$, but copies it and sends it again to log in.\\
+    \textbf{Fix: challenge-response}
+    \begin{enumerate}
+        \item User: ``I want to log in''.
+        \item Server: sends a challenge $R$, \textbf{new}, random, from a \textbf{large} space (no repeats, unpredictable).
+        \item User: sends $\mathrm{Enc}(pw, R)$. Server checks, then \textbf{deletes} $R$: a replay fails.
+    \end{enumerate}
+    Never design your own protocol.
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
