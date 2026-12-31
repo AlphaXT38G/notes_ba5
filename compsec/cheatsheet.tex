@@ -495,6 +495,12 @@
     $-$ Not secret, cannot be revoked, not universal.
 \end{defn}
 
+\begin{defn}[title=Tokens (what you have)]
+    Token and server share a seed and a clock: both compute $v = f^n(seed)$ and compare.\\
+    \textbf{$f$ must be keyed:} a hash has no key, so Eve could compute the next value $H(v)$ from $v$.\\
+    \textbf{2FA:} two \textbf{different} factors (card + PIN).
+\end{defn}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
