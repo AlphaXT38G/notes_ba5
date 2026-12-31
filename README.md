@@ -25,7 +25,9 @@ screen to it and the code conventions are in the engine's `AGENTS.md`.
 
 ## Adding / editing a subject
 
-Subjects, their display names and exam rules live in [`subjects.json`](subjects.json).
+Subjects, their display names and exams live in [`subjects.json`](subjects.json). Start `"exam"` with the
+date, in English (`"18 January 2027, 15:15 (2 hours)"`): the page puts the next exam first, and moves a course
+down once its exam has passed.
 Put `course.tex` / `cheatsheet.tex` in `<id>/` and rebuild; the page updates itself.
 
 Every standalone `.tex` in `<id>/` and its subfolders (those with a `\documentclass`) is

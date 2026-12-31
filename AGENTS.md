@@ -26,7 +26,7 @@ replace `main` by that tag in `requirements.txt` and in both places of `pages.ym
 
 ```
 requirements.txt      the engine's version (follows its main; a tag once frozen)
-subjects.json         subjects: id, display name, exam rules, optional "weeks", "week_pdfs" and "color"
+subjects.json         subjects: id, display name, exam (its date sorts the cards), optional "weeks", "week_pdfs" and "color"
 site.json             the site's settings: title, subtitle, short name, GitHub repo, kinds of documents
 <subject>/            course.tex, cheatsheet.tex, week/NN.tex (chapters), extra PDFs...
 <subject>/quiz/       optional: the course's quiz, one JSON file per chapter (see "Quizzes")
