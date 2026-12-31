@@ -73,41 +73,41 @@
 
 \section{Lecture 2 - Principles of computer security}
 
-\begin{defn}[title={1 - Economy of mechanism (KISS)}]
+\begin{thm}[title={1 - Economy of mechanism (KISS)}]
     Keep the implementation \textbf{simple and small}, so it is easy to audit.\\
     \textbf{TCB} (Trusted Computing Base): every component the policy relies on (\textit{OS, login program; not the calculator}): if one is broken, the policy can be too. Keep it \textbf{small}: less code, fewer bugs.
-\end{defn}
+\end{thm}
 
-\begin{defn}[title={2 - Fail-safe defaults}]
+\begin{thm}[title={2 - Fail-safe defaults}]
     Base decisions on \textbf{permission} (whitelist).\\
     On failure, stay as secure as if nothing failed.
-\end{defn}
+\end{thm}
 
-\begin{defn}[title={3 - Complete mediation}]
+\begin{thm}[title={3 - Complete mediation}]
     \textbf{Every} access to \textbf{every} object is checked against the policy, every time, not only the first.\\
     \textbf{Reference monitor:} sees all accesses, takes the request and the policy, decides, writes an audit log.\\
     \textbf{Hard:} \$ performance, permission changing between check and use, distributed systems (a request can reach the data without passing by the monitor).
-\end{defn}
+\end{thm}
 
-\begin{defn}[title={4 - Open design}]
+\begin{thm}[title={4 - Open design}]
     The design is \textbf{public}, only the key (password, noise) is secret. Secrecy of the design is unrealistic.
-\end{defn}
+\end{thm}
 
-\begin{defn}[title={5 - Separation of privilege}]
+\begin{thm}[title={5 - Separation of privilege}]
     Require \textbf{several conditions}: no single breach is enough (two keys, 2FA).\\
     Costs: availability, responsibility, complexity.
-\end{defn}
+\end{thm}
 
-\begin{defn}[title={6 - Least privilege}]
+\begin{thm}[title={6 - Least privilege}]
     Only the \textbf{least set of privileges} needed, added when needed and discarded after use (need-to-know, data minimization).
-\end{defn}
+\end{thm}
 
-\begin{defn}[title={7 - Least common mechanism}]
-    Don't \textbf{share resources between users} (e.g.\ one \texttt{/tmp}): every shared resource can leak data between them.\end{defn}
+\begin{thm}[title={7 - Least common mechanism}]
+    Don't \textbf{share resources between users} (e.g.\ one \texttt{/tmp}): every shared resource can leak data between them.\end{thm}
 
-\begin{defn}[title={8 - Psychological acceptability}]
+\begin{thm}[title={8 - Psychological acceptability}]
     \textbf{Easy to use correctly}: hide the complexity, and it must do what users \textbf{think} it does.
-\end{defn}
+\end{thm}
 
 \begin{warn}[title={9 - Work factor}]
     Compare the effort an attacker needs to get around the protection with what the attacker can afford (time, money). Hard to put a number on.
