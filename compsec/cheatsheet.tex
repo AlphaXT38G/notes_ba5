@@ -278,13 +278,13 @@
     \textbf{Rule} (fail-safe): use a \textbf{whitelist} (accept only known good input), not a \textbf{blacklist} (block known bad input: attackers find others).
 \end{defn}
 
-\begin{defn}[title=Integrity principles]
+\begin{thm}[title=Integrity principles]
     \begin{itemize}
         \item \textbf{Separation of duties:} several people needed.
         \item \textbf{Rotation of duties:} limited time in a role.
         \item \textbf{Secure logging:} tamper-evident, to recover.
     \end{itemize}
-\end{defn}
+\end{thm}
 
 \begin{prop}[title=Model 3 - Chinese Wall: conflicts of interest]
     Each object is labelled with its \textbf{origin} (Pepsi, Coca-Cola). \textbf{Conflict sets} group rivals. Each subject keeps a \textbf{history} of the labels it accessed.\\
