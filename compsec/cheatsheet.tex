@@ -512,6 +512,22 @@
     \end{enumerate}
 \end{atk}
 
+\begin{prop}[title={Threat modelling: what can go wrong?}]
+    \begin{itemize}
+        \item \textbf{Attack tree:} root = goal, branches = ways to reach it.
+        \item \textbf{P.A.S.T.A.:} start from the business, rank threats by risk.
+        \item \textbf{STRIDE} (threat $\to$ property broken):
+        \begin{itemize}
+            \item[] \textbf{S}poofing $\to$ authenticity
+            \item[] \textbf{T}ampering $\to$ integrity
+            \item[] \textbf{R}epudiation $\to$ non-repudiation
+            \item[] \textbf{I}nfo disclosure $\to$ confidentiality
+            \item[] \textbf{D}enial of service $\to$ availability
+            \item[] \textbf{E}levation of privilege $\to$ authorization
+        \end{itemize}
+    \end{itemize}
+\end{prop}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
