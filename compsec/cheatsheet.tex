@@ -469,6 +469,16 @@
     Never design your own protocol.
 \end{atk}
 
+\begin{thm}[title=Passwords: secure storage]
+    \textbf{Never in the clear:} the file can be stolen.
+    \begin{enumerate}
+        \item \textbf{Encrypted}, $\mathrm{Enc}(k, pw)$: bad, $k$ is on the same machine and gets stolen too.
+        \item \textbf{Hash}, $H(pw)$: no key, pre-image resistant. But \textbf{dictionary attack} (offline): hash likely passwords once, compare with the whole file.
+        \item \textbf{Hash + salt (use this one)}, $H(pw \,\|\, salt)$ and $salt$ in the clear, one per password. Same password, different hash: the dictionary must be redone \textbf{for every salt}. Attacking a single user stays as cheap.
+    \end{enumerate}
+    \textbf{Also:} slow hash (bcrypt, scrypt, argon2), password rules (entropy), second server in the check (no offline attack), access control (\texttt{/etc/shadow}: root only).
+\end{thm}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
