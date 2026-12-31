@@ -479,6 +479,11 @@
     \textbf{Also:} slow hash (bcrypt, scrypt, argon2), password rules (entropy), second server in the check (no offline attack), access control (\texttt{/etc/shadow}: root only).
 \end{atk}
 
+\begin{atk}[title=Passwords: secure check]
+    \textbf{Timing attack:} checking letter by letter and stopping at the first wrong one: a longer check means more correct letters, so Eve finds them one by one.\\
+    \textbf{Fix:} same operations for accept and reject (always check everything). Comparing hashes does this.
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
