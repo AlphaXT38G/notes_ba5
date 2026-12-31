@@ -80,6 +80,18 @@
       "explanation": "Lecture 7: a **replay attack**: Morty decrypts a valid password and accepts. Eve never learnt the password. Fix: a standard channel (TLS) and challenge-response."
     },
     {
+      "type": "scq",
+      "question": "A phone opens a door by sending `(Alice, Enc(K, password))`, the same message every time; K is known only to the phone and the door. Eve records it once. What does she need to **learn the password**, and what does she need to **get in**?",
+      "options": [
+        "Learn the password: K. Get in: nothing more than the recording",
+        "Learn the password: nothing more, the message was sent over the air. Get in: the password",
+        "Learn the password: K. Get in: K as well",
+        "Learn the password: the public key of the door. Get in: the password"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: encryption hides the content, so without the secret key K the password stays unknown. But the door accepts any valid message, so sending the copy again is enough: a **replay attack**. Answering \"K as well\" is the classic mistake: Eve does not need to understand or build a message to reuse one. There is no public key here: K is a symmetric key, and a public key would not decrypt anyway. Fix: challenge-response, with a new R each time, deleted after use."
+    },
+    {
       "type": "order",
       "question": "Put the steps of a **challenge-response** login in order.",
       "items": [
@@ -185,6 +197,14 @@
       ],
       "answer": 0,
       "explanation": "Unsalted: hash each word once, then look up all users. Salted: redo the dictionary per salt: 10⁶ × 10³ = 10⁹. The course: a **targeted** attack on one password costs the same; recovering them all becomes very expensive."
+    },
+    {
+      "type": "num",
+      "question": "A stolen file has **500** users, but the site used only **20 different salts**, each shared by 25 users. The attacker's dictionary has **200 000** words. How many hashes to test the whole dictionary against **all** the users?",
+      "answer": 4000000,
+      "tolerance": 0,
+      "unit": "hashes",
+      "explanation": "Lecture 7: the dictionary must be hashed again **for every salt**, not for every user: 200 000 × 20 = **4 000 000**. Each hash is then compared with the 25 users who share that salt. 200 000 is the cost with no salt at all; 100 000 000 (200 000 × 500) is the cost with one salt per user, which is what the site should have done: here the attack is 25 times cheaper."
     },
     {
       "type": "tf",
@@ -317,6 +337,14 @@
       "code": "def check(guess, real):\n    for i in range(len(real)):\n        if guess[i] != real[i]:\n            return False   # rejects early\n    return True"
     },
     {
+      "type": "num",
+      "question": "A safe has a **6-digit** code (digits 0 to 9). It compares the digits one by one and stops at the first wrong one, and Eve can measure the time precisely. At most how many tries does she need?",
+      "answer": 60,
+      "tolerance": 0,
+      "unit": "tries",
+      "explanation": "Lecture 7: a longer check means more correct digits at the start, so Eve finds the digits one at a time: at most 10 tries for each of the 6 digits, 10 + 10 + ... = 6 × 10 = **60**. Without the leak she would have to guess the whole code at once: 10⁶ = 1 000 000 tries. Multiplying instead of adding (10⁶) forgets that each digit is confirmed before the next one."
+    },
+    {
       "type": "scq",
       "question": "How is the letter-by-letter timing leak fixed?",
       "options": [
@@ -327,6 +355,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: always check everything. Comparing H(guess) to H(password) removes the link between correct letters and time. (Random delays average out; reversing the order still leaks.)"
+    },
+    {
+      "type": "scq",
+      "question": "A safe stops at the first wrong digit, and its timing leaks the code. The maker makes each digit comparison **1 000 times slower**, and still stops at the first wrong digit. Is the leak fixed?",
+      "options": [
+        "No: the time still depends on how many digits are right, and the difference is even easier to measure",
+        "Yes: slowing down the check is the standard defence, as with bcrypt",
+        "Yes: Eve now needs 1 000 times more tries",
+        "No: a slow check only works if the code is also salted"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: what leaks is the **difference** between an early and a late reject, so the fix is to do the same operations for accept and reject: always compare every digit. Slow hash functions (bcrypt, scrypt, argon2) answer another problem: an **offline** dictionary attack on a stolen file, where each guess must cost more. The number of tries does not change (10 per digit), only their duration. A salt also protects a stolen file, not the timing."
     },
     {
       "type": "scq",
@@ -381,6 +421,18 @@
       ],
       "answer": 0,
       "explanation": "Lecture 7: h^(n+1)(seed) = h(h^n(seed)) = h(v_n), and **anyone can compute a hash**. A keyed function f, keyed with the secret shared with the server, stops this (the same reason MACs need a key)."
+    },
+    {
+      "type": "scq",
+      "question": "A token shows v₁ = h(seed), then v₂ = h(v₁), v₃ = h(v₂)... with an ordinary hash h; the seed is random and known only to the token and the server. Which change stops Eve, who has seen **one** value, from computing the next ones?",
+      "options": [
+        "Replace h by a function that needs a secret key, shared by the token and the server",
+        "Start from a secret seed shared by the token and the server",
+        "Use a much longer seed",
+        "Choose a hash with stronger pre-image resistance"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 7: Eve does not need the seed: from vₙ she computes h(vₙ) = vₙ₊₁, because a hash has no key and anyone can compute it. With a **keyed** function, vₙ is useless without the key. The seed is already secret and shared, and making it longer changes nothing since she never looks for it. Pre-image resistance stops her from going **back** to earlier values or to the seed, not from going forward."
     },
     {
       "type": "tf",
