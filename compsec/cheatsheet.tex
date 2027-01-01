@@ -551,8 +551,8 @@
 \end{defn}
 
 \begin{defn}[title=Cookie (in the browser)]
-    Small data a site stores in your browser, to remember you (adds \textbf{state} to HTTP). Each site has \textbf{its own}: sent automatically with every request \textbf{to that site}, never to another.\\
-    \textbf{Contains:} session ID, settings (\textit{lang = fr}). The user \textbf{can change it}, so never write \textit{user = 7} or \textit{admin = no} in it.
+    Small data a site stores in your browser, to remember you (adds \textbf{state} to HTTP). Sent automatically with every request \textbf{to that site}, even from another page (\textit{Eve's form}).\\
+    \textbf{Contains:} session ID, settings (\textit{lang = fr}). The user \textbf{can change it}: never \textit{admin = no}.
 \end{defn}
 
 \begin{defn}[title=Same Origin Policy (SOP)]
