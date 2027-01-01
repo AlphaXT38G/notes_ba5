@@ -703,6 +703,19 @@ strcpy(dst, src);  // bad: no size check
 
 Testing basics cut for space, sorry non-SwEnt! (temp)
 
+\begin{prop}[title=Fuzzing]
+    Try many inputs until the program fails.\\
+    An input that runs new code (coverage) is kept.
+    \par\vspace{2pt}{\setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\linewidth}{@{}l|X@{}}
+        \textit{How are inputs made?} & \textit{What does it see?} \\ \hline
+        \rule{0pt}{2.1ex}\textbf{Dumb:} at random & \textbf{Black-box:} crashes \\
+        \textbf{Generation:} from a rule & \textbf{Grey-box:} + lines run \\
+        \textbf{Mutation:} edit old ones & \textbf{White-box:} + code \\
+    \end{tabularx}\par}
+    \vspace{2pt}
+\end{prop}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
