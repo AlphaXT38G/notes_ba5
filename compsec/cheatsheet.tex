@@ -537,12 +537,27 @@
     \textbf{Cookie:} stored by the browser, sent with \textbf{every} request to its site (ambient authority).
 \end{defn}
 
-\begin{atk}[title=Injection: unchecked input becomes code]
-    \textbf{Command injection} (runs on the server):\\
-    name = \texttt{; rm -rf}\\
-    \textbf{XSS} (runs in the victim's browser):\\
-    name = \texttt{<script>...</script>}, steals the cookie.\\
-    \textbf{Fix:} sanitize every input (BIBA: no low $\to$ high). Hard: A must know what is valid for B.
+\begin{defn}[title=Same Origin Policy (SOP)]
+    Browser rule: a page cannot \textbf{read} another origin's data, but can \textbf{send} it requests.\\
+    \textbf{Origin:} protocol + host + port.
+\end{defn}
+
+\begin{atk}[title=Command injection]
+    \textbf{Attack:} input run as a command on the \textbf{server}.\\
+    \textbf{Example:} name = \texttt{; rm -rf}\\
+    \textbf{Fix:} sanitize the input (check its format).
+\end{atk}
+
+\begin{atk}[title=XSS (Cross-Site Scripting)]
+    \textbf{Attack:} input run as a script in the \textbf{victim's browser}, steals the site's cookie.\\
+    \textbf{Example:} name = \texttt{<script>...</script>}\\
+    \textbf{Fix:} sanitize the input.
+\end{atk}
+
+\begin{atk}[title=CSRF (Cross-Site Request Forgery)]
+    \textbf{Attack:} Eve's page makes the victim's browser send a request, \textbf{with the victim's cookie}.\\
+    \textbf{Example:} hidden form ``pay Eve'' sent to Bob's bank.\\
+    \textbf{Fix:} refuse requests from other origins, or put a secret random token in the real form.
 \end{atk}
 
 \par\vspace{4pt}
