@@ -692,6 +692,12 @@ strcpy(dst, src);  // bad: no size check
     \textbf{Limits:} guess, leak (\texttt{\%d}), some fixed regions.
 \end{dfs}
 
+\begin{dfs}[title=Stack canary]
+    \textbf{Rule:} secret value before \texttt{ra}. If changed, stop.\\
+    \textbf{Blocks:} code injection and code reuse.\\
+    \textbf{Limits:} guess, leak (\texttt{\%d}), direct write (\texttt{\%n}).
+\end{dfs}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
