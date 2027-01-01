@@ -595,6 +595,12 @@ if ($_POST['token'] != $_SESSION['token'])
 
 \section{Lecture 10 - Software security}
 
+\begin{defn}[title=Memory of a C program]
+    \textbf{Text:} the code. \quad \textbf{Data:} global and \texttt{static} vars.\\
+    \textbf{Stack:} local variables, until the function ends, and the saved \texttt{ra} (return address).\\
+    \textbf{Heap:} \texttt{malloc}, lives longer than the function that created it, until \texttt{free} or the end of \texttt{main}.
+\end{defn}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
