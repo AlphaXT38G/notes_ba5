@@ -716,6 +716,14 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
     \vspace{2pt}
 \end{prop}
 
+\begin{prop}[title=Sanitizers ($\neq$ sanitizing the input)]
+    Checks added to detect bugs earlier in tests.
+    \begin{itemize}
+        \item \textbf{ASan:} memory errors (red zones), 2x slower.
+        \item \textbf{UBSan:} operations with no defined result in C (\texttt{INT\_MAX + 1}). Can stay on for real users.
+    \end{itemize}
+\end{prop}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
