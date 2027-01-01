@@ -696,6 +696,12 @@ strcpy(dst, src);  // bad: no size check
     \textbf{Fix:} copy only if \texttt{strlen(src) < MAX}.
 \end{atk}
 
+\begin{dfs}[title=ASLR (Address Space Layout Randomization)]
+    \textbf{Rule:} code and data are at random addresses.\\
+    \textbf{Blocks:} code reuse (\texttt{\&system} is unknown).\\
+    \textbf{Limits:} guess, leak (\texttt{\%d}), some fixed regions.
+\end{dfs}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
