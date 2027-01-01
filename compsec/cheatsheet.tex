@@ -91,47 +91,45 @@
     Every component the policy relies on (\textit{OS, login program; not the calculator}).
 \end{defn}
 
-\begin{thm}[title={1 - Economy of mechanism (KISS)}]
-    Keep the TCB \textbf{simple and small}: easy to audit, fewer bugs. If one component is broken, the policy can be too.
+\begin{thm}[title=The 8 principles]
+    \begin{enumerate}\setlength{\itemsep}{2pt}
+        \item \textbf{Economy of mechanism (KISS)}\\
+        Keep the TCB simple and small: easy to audit, fewer bugs. If one component is broken, the policy can be too.
+        \item \textbf{Fail-safe defaults}\\
+        Base decisions on permission (whitelist). On failure, stay as secure as if nothing failed.
+        \item \textbf{Complete mediation}\\
+        Every access to every object is checked, every time, not only the first.
+        \begin{itemize}
+            \item \textbf{Reference monitor:} sees all accesses, applies the policy, writes an audit log.
+            \item \textbf{Hard because of:}
+            \begin{itemize}
+                \item the cost in performance;
+                \item permissions changing after the check;
+                \item distributed systems: a request can reach the data without passing by the monitor.
+            \end{itemize}
+        \end{itemize}
+        \item \textbf{Open design}\\
+        The design is public, only the key (password, noise) is secret. Secrecy of the design is unrealistic.
+        \item \textbf{Separation of privilege}\\
+        Require several conditions: no single breach is enough (two keys, 2FA).\\
+        Costs: availability, responsibility, complexity.
+        \item \textbf{Least privilege}\\
+        Only the least set of privileges needed, added when needed and discarded after use (need-to-know, data minimization).
+        \item \textbf{Least common mechanism}\\
+        Don't share resources between users (e.g.\ one \texttt{/tmp}): every shared resource can leak data between them.
+        \item \textbf{Psychological acceptability}\\
+        Easy to use correctly: hide the complexity, and it must do what users think it does.
+    \end{enumerate}
 \end{thm}
 
-\begin{thm}[title={2 - Fail-safe defaults}]
-    Base decisions on \textbf{permission} (whitelist).\\
-    On failure, stay as secure as if nothing failed.
-\end{thm}
-
-\begin{thm}[title={3 - Complete mediation}]
-    \textbf{Every} access to \textbf{every} object is checked against the policy, every time, not only the first.\\
-    \textbf{Reference monitor:} sees all accesses, takes the request and the policy, decides, writes an audit log.\\
-    \textbf{Hard:} \$ performance, permission changing between check and use, distributed systems (a request can reach the data without passing by the monitor).
-\end{thm}
-
-\begin{thm}[title={4 - Open design}]
-    The design is \textbf{public}, only the key (password, noise) is secret. Secrecy of the design is unrealistic.
-\end{thm}
-
-\begin{thm}[title={5 - Separation of privilege}]
-    Require \textbf{several conditions}: no single breach is enough (two keys, 2FA).\\
-    Costs: availability, responsibility, complexity.
-\end{thm}
-
-\begin{thm}[title={6 - Least privilege}]
-    Only the \textbf{least set of privileges} needed, added when needed and discarded after use (need-to-know, data minimization).
-\end{thm}
-
-\begin{thm}[title={7 - Least common mechanism}]
-    Don't \textbf{share resources between users} (e.g.\ one \texttt{/tmp}): every shared resource can leak data between them.\end{thm}
-
-\begin{thm}[title={8 - Psychological acceptability}]
-    \textbf{Easy to use correctly}: hide the complexity, and it must do what users \textbf{think} it does.
-\end{thm}
-
-\begin{warn}[title={9 - Work factor}]
-    Compare the effort an attacker needs to get around the protection with what the attacker can afford (time, money). Hard to put a number on.
-\end{warn}
-
-\begin{warn}[title={10 - Compromise recording}]
-    Don't only try to block every attack: keep a trustworthy record that a break-in happened (logs that show if someone changed them).
+\begin{warn}[title=Extra principles (from physical security)]
+    \begin{enumerate}\setlength{\itemsep}{2pt}
+        \setcounter{enumi}{8}
+        \item \textbf{Work factor}\\
+        Compare the effort an attacker needs to get around the protection with what the attacker can afford (time, money). Hard to estimate.
+        \item \textbf{Compromise recording}\\
+        Don't only try to block every attack: keep a trustworthy record that a break-in happened (logs that show if someone changed them).
+    \end{enumerate}
 \end{warn}
 
 \section{Lecture 3 - Access Control}
