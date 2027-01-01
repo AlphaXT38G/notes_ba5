@@ -655,7 +655,7 @@ strcpy(dst, src);  // bad: no size check
         \node at (52,-4) {\textbf{Eve's input} (\texttt{src})};
     }
     The function ends: the shellcode runs. (\texttt{ra} changed)\\
-    \textbf{Fix:} copy only if \texttt{strlen(src) < MAX}.
+    \textbf{Fix:} copy only if \texttt{strlen(src) < MAX} and DEP.
 \end{atk}
 
 \begin{thm}[title=DEP (Data Execution Prevention): not enough]
