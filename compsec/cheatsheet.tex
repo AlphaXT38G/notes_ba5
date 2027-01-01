@@ -7,8 +7,8 @@
 \newcommand{\stkpic}[1]{\par\vspace{2pt}{\centering\begin{tikzpicture}[x=.0098\linewidth, y=1mm, line width=.4pt, font=\scriptsize, inner sep=0pt]#1\end{tikzpicture}\par}\vspace{1pt}}
 
 % Box colours of this sheet, by meaning (they replace those of cheatsheet.sty):
-% defn, prop = definition, model (green); thm = must hold (red); atk = attack (orange);
-% dfs = defense (blue); warn = limit (light grey, not the blue grey of the sections).
+% first yes wins: atk = about Eve: threat, attack (orange); dfs = defense (blue);
+% thm = must hold (red); warn = limit (light grey); defn, prop = the rest: definition, model (green).
 \definecolor{limitColor}{HTML}{808080}
 \tcbset{meaning/.style={enhanced jigsaw,colback=#1!8,colframe=#1,
   boxrule=0.4pt,arc=1pt,left=2pt,right=2pt,top=1pt,bottom=1pt,
@@ -37,24 +37,24 @@
     Beyond CIA: authenticity, anonymity, isolation\ldots
 \end{thm}
 
-\begin{defn}[title=Security policy]
+\begin{thm}[title=Security policy]
     The properties that must hold for \textbf{assets} (objects) and \textbf{principals} (subjects, never the adversary).\\
     \textbf{Example}: \textit{ensure messages cannot be read by anyone but the sender and the receiver}
-\end{defn}
+\end{thm}
 
-\begin{defn}[title=Threat model]
+\begin{atk}[title=Threat model]
     What the adversary \textbf{has} and \textbf{can do}.\\
     It is \textbf{strategic}: always picks its best attack.\\
     \textbf{Example}: \textit{reads traffic, corrupts one employee}
-\end{defn}
+\end{atk}
 
-\begin{defn}[title={Vulnerability, threat, harm}]
+\begin{atk}[title={Vulnerability, threat, harm}]
     \begin{itemize}
         \item \textbf{Vulnerability:} a weakness that can be exploited.
         \item \textbf{Threat:} the adversary's goal.
         \item \textbf{Harm:} what happens if the threat materializes.
     \end{itemize}
-\end{defn}
+\end{atk}
 
 \begin{dfs}[title=Composing mechanisms]
     \begin{itemize}
@@ -68,10 +68,10 @@
     The proof that the system is \textbf{secure}: why the mechanisms keep the policy, \textit{assuming the threat model holds}.
 \end{thm}
 
-\begin{defn}[title=Security mechanism]
+\begin{dfs}[title=Security mechanism]
     Technical means (software, crypto) keeping the policy from being violated \textbf{within the threat model}.\\
     \textbf{Example}: \textit{encrypt the message before sending}
-\end{defn}
+\end{dfs}
 
 \begin{warn}[title=Attacker vs.\ defender]
     The attacker needs one way in, the defender must cover all. Composing mechanisms is hard to argue.
@@ -323,13 +323,13 @@
     \textbf{Security requirement:} these functions must also be \textbf{hard to invert} \textit{without} knowing the key $K$.
 \end{thm}
 
-\begin{defn}[title=Types of adversaries]
+\begin{atk}[title=Types of adversaries]
     Security is always measured relative to the power of the \textbf{adversary (Eve)}.
     \begin{itemize}
         \item \textbf{Passive eavesdropper:} Eve can only \textit{read} the ciphertext.
         \item \textbf{More active attacker:} Eve can influence the system, e.g. convince Alice to send Bob specific messages, observe the precise time Bob takes to run his algorithm\ldots{} anything beyond just observing communication.
     \end{itemize}
-\end{defn}
+\end{atk}
 
 \begin{atk}[title=Active model 1: Known Plaintext Attack (KPA)]
     \begin{itemize}
@@ -526,11 +526,11 @@
     \end{enumerate}
 \end{atk}
 
-\begin{prop}[title={Threat modelling: what can go wrong?}]
+\begin{atk}[title={Threat modelling: what can go wrong?}]
     \textbf{Attack tree:} root = goal, branches = ways.\\
     \textbf{P.A.S.T.A.:} business first, threats by risk.\\
     \textbf{STRIDE}, threat (property broken): \textbf{S}poofing (authenticity), \textbf{T}ampering (integrity), \textbf{R}epudiation (non-repudiation), \textbf{I}nfo disclosure (confidentiality), \textbf{D}enial of service (availability), \textbf{E}levation of privilege (authorization).
-\end{prop}
+\end{atk}
 
 \section{Lecture 9 - Adversarial II - Web Security}
 
@@ -701,7 +701,7 @@ strcpy(dst, src);  // bad: no size check
 
 Testing basics cut for space, sorry non-SwEnt! (temp)
 
-\begin{prop}[title=Fuzzing]
+\begin{dfs}[title=Fuzzing]
     Try many inputs until the program fails.\\
     Inputs that run new lines are edited again.
     \par\vspace{2pt}{\setlength{\tabcolsep}{3pt}
@@ -712,24 +712,24 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
         \textbf{Mutation:} edit old ones & \textbf{White-box:} + code \\
     \end{tabularx}\par}
     \vspace{2pt}
-\end{prop}
+\end{dfs}
 
-\begin{prop}[title=Sanitizers ($\neq$ sanitizing the input)]
+\begin{dfs}[title=Sanitizers ($\neq$ sanitizing the input)]
     Checks added to detect bugs earlier in tests.
     \begin{itemize}
         \item \textbf{ASan:} memory errors (red zones), 2x slower.
         \item \textbf{UBSan:} operations with no defined result in C (\texttt{INT\_MAX + 1}). Can stay on for real users.
     \end{itemize}
-\end{prop}
+\end{dfs}
 
 \section{Lecture 11 - Network security}
 
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
-\textcolor{greenColor}{$\blacksquare$}\,definition, model\hspace{3pt}
+\textcolor{greenColor}{$\blacksquare$}\,definition\hspace{3pt}
 \textcolor{redColor}{$\blacksquare$}\,must hold\hspace{3pt}
-\textcolor{orangeColor}{$\blacksquare$}\,attack\hspace{3pt}
+\textcolor{orangeColor}{$\blacksquare$}\,threat, attack\hspace{3pt}
 \textcolor{blueColor}{$\blacksquare$}\,defense\hspace{3pt}
 \textcolor{limitColor}{$\blacksquare$}\,limit \par}
 \vspace{2pt}
