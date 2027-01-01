@@ -35,10 +35,10 @@
     Beyond CIA: authenticity, anonymity, isolation\ldots
 \end{defn}
 
-\begin{thm}[title=Security policy]
+\begin{defn}[title=Security policy]
     The properties that must hold for \textbf{assets} (objects) and \textbf{principals} (subjects, never the adversary).\\
     \textbf{Example}: \textit{ensure messages cannot be read by anyone but the sender and the receiver}
-\end{thm}
+\end{defn}
 
 \begin{defn}[title=Threat model]
     What the adversary \textbf{has} and \textbf{can do}.\\
@@ -46,34 +46,34 @@
     \textbf{Example}: \textit{reads traffic, corrupts one employee}
 \end{defn}
 
-\begin{prop}[title={Vulnerability, threat, harm}]
+\begin{defn}[title={Vulnerability, threat, harm}]
     \begin{itemize}
         \item \textbf{Vulnerability:} a weakness that can be exploited.
         \item \textbf{Threat:} the adversary's goal.
         \item \textbf{Harm:} what happens if the threat materializes.
     \end{itemize}
-\end{prop}
+\end{defn}
 
-\begin{thm}[title=Security mechanism]
+\begin{defn}[title=Security mechanism]
     Technical means (software, crypto) keeping the policy from being violated \textbf{within the threat model}.\\
     \textbf{Example}: \textit{encrypt the message before sending}
-\end{thm}
+\end{defn}
 
-\begin{prop}[title=Composing mechanisms]
+\begin{dfs}[title=Composing mechanisms]
     \begin{itemize}
         \item \textbf{Defence in depth (AND)}
         \item \textbf{Weakest link (OR)}
     \end{itemize}
     \textbf{Humans} (phishing, weak passwords): weakest link.
-\end{prop}
+\end{dfs}
 
 \begin{defn}[title=Secure]
     A system \textbf{keeps the policy} against every adversary \textbf{within the threat model}.
 \end{defn}
 
-\begin{thm}[title=Security argument]
+\begin{defn}[title=Security argument]
     \textbf{The proof} that the system is secure: why the mechanisms keep the policy, \textit{assuming the threat model holds}.
-\end{thm}
+\end{defn}
 
 \begin{warn}[title=Attacker vs.\ defender]
     The attacker needs one way in, the defender must cover all. Composing mechanisms is hard to argue.
@@ -227,10 +227,10 @@
     \end{itemize}
 \end{defn}
 
-\begin{thm}[title=Dominance]
+\begin{defn}[title=Dominance]
     $(l_1, c_1)$ \textbf{dominates} $(l_2, c_2)$ iff $l_1 \geq l_2$ and $c_2 \subseteq c_1$.\\
     \textbf{Incomparable:} $(S, \{\text{Crypto}\})$ and $(S, \{\text{Nuclear}\})$.
-\end{thm}
+\end{defn}
 
 \begin{defn}[title=Clearance (subjects)]
     \textbf{Clearance:} maximum level of a subject: $\text{level}(S_i)$.\\
@@ -289,10 +289,10 @@
     \end{itemize}
 \end{prop}
 
-\begin{defn}[title=Sanitization]
+\begin{dfs}[title=Sanitization]
     \textbf{Check} low-integrity data (user input), then raise it to high. Without it: SQL injection, buffer overflow.\\
     \textbf{Rule} (fail-safe): use a \textbf{whitelist} (accept only known good input), not a \textbf{blacklist} (block known bad input: attackers find others).
-\end{defn}
+\end{dfs}
 
 \begin{thm}[title=Integrity principles]
     \begin{itemize}
@@ -310,12 +310,12 @@
 
 \section{Lecture 5 - Applied Cryptography I}
 
-\begin{warn}[title=Why cryptography matters]
+\begin{defn}[title=Why cryptography matters]
     \begin{itemize}
         \item \textbf{Data in transit:} securing communication
         \item \textbf{Data at rest:} securing stored information
     \end{itemize}
-\end{warn}
+\end{defn}
 
 \centering\includegraphics[width=\linewidth,keepaspectratio]{images/lecture05/encryption-flow.png}
 
@@ -362,15 +362,15 @@
     $\forall m, c,\ \PR(M = m \mid E_K(M) = c) = \PR(M = m)$
 \end{thm}
 
-\begin{defn}[title=One-time pad (OTP)]
+\begin{dfs}[title=One-time pad (OTP)]
     $K$: \textbf{random} bits, \textbf{as long as} $m$, pre-shared.
     \par{\centering $\mathrm{Enc}(k, m) = m \oplus k \qquad \mathrm{Dec}(k, c) = c \oplus k$ \par}
     \textbf{Perfectly secret}: $c$ and $m$ are independent.
-\end{defn}
+\end{dfs}
 
-\begin{warn}[title=The key problem of OTP]
+\begin{thm}[title=The key problem of OTP]
     The key must be \textbf{truly random}, \textbf{message-length} and \textbf{used only once}.
-\end{warn}
+\end{thm}
 
 \begin{defn}[title=Two main types of symmetric schemes]
     Encryption and decryption use \textbf{the same key}.
@@ -380,60 +380,60 @@
     \end{itemize}
 \end{defn}
 
-\begin{defn}[title=Stream ciphers: the pseudo-OTP]
+\begin{dfs}[title=Stream ciphers: the pseudo-OTP]
     Like the OTP, but the random pad is replaced by a \textbf{pseudo-random} stream generated from a short key.
     \par\vspace{1pt}{\centering\includegraphics[width=\linewidth,keepaspectratio]{images/lecture05/stream-cipher.png}\par}\vspace{1pt}
     Initialization vector \textit{IV:} \textbf{public}, fresh per message, so the same $K$ never repeats $S$.
-\end{defn}
+\end{dfs}
 
 \begin{atk}[title=Cryptanalysis: the problem with periodicity]
     \textbf{Finite state} $\Rightarrow$ eventually \textbf{periodic}: if the message is longer than the period, the stream \textit{repeats}.\\
     \textbf{Attack:} period found and too small $\Rightarrow$ whole key stream known.
 \end{atk}
 
-\begin{thm}[title=Diffie-Hellman key exchange]
+\begin{dfs}[title=Diffie-Hellman key exchange]
     Public: prime $p$ and generator $g$.
     \begin{itemize}
         \item \textbf{Alice:} secret $a$, sends $A = g^a \bmod p$.
         \item \textbf{Bob:} secret $b$, sends $B = g^b \bmod p$.
     \end{itemize}
     \par{\centering $K = B^a = A^b = g^{ab} \pmod p$ \par}
-\end{thm}
+\end{dfs}
 
 \begin{atk}[title=DH: man-in-the-middle (MITM)]
     Eve intercepts $A$ and $B$ and sends her own value to each side: Alice gets the key $K_{AE}$ with Eve, Bob gets $K_{BE}$ with Eve.\\
     Eve can \textbf{read, modify and relay} everything. DH gives key \textbf{agreement}, not \textbf{authentication}: secure against a \textit{passive} Eve only.
 \end{atk}
 
-\begin{defn}[title=The need for trust (authentication)]
+\begin{warn}[title=The need for trust (authentication)]
     DH solves \textbf{key distribution}, but creates the \textbf{identity verification problem}.
     \begin{itemize}
         \item \textbf{Solution:} pair DH with a mechanism like \textbf{digital signatures} to verify identity (next week).
         \item \textbf{Setup:} parties still need to trust a third party (a \textbf{Certificate Authority}) for public key ownership.
     \end{itemize}
-\end{defn}
+\end{warn}
 
 \section{Lecture 6 - Applied Cryptography II}
 
-\begin{defn}[title={Asymmetric: digital signature (authentication)}]
+\begin{dfs}[title={Asymmetric: digital signature (authentication)}]
     \begin{itemize}
         \item Bob signs with his \textbf{Secret Signing Key}.
         \item Alice decrypts with her \textbf{Secret Encryption Key}, then verifies the signature with Bob's \textbf{\mbox{Verification} Public Key}.
         \item \textit{Asymmetric:} different keys sign and verify.
     \end{itemize}
     $\checkmark$ $\Rightarrow$ authenticity, integrity, non-repudiation.
-\end{defn}
+\end{dfs}
 
 {\centering\includegraphics[width=.9\linewidth,keepaspectratio]{images/lecture06/all-together.png}\par}
 
-\begin{defn}[title=Symmetric (confidentiality): block cipher modes]
+\begin{dfs}[title=Symmetric (confidentiality): block cipher modes]
     Block of 128/256 bits, longer message: iterate.
     \begin{itemize}
         \item \textbf{ECB (Electronic Code Book):} $C_i = E_K(M_i)$. $M_i = M_j \Rightarrow C_i = C_j$: leaks information.
         \item \textbf{CBC (Cipher Block Chaining):} $C_0 = IV$, $C_i = E_K(M_i \oplus C_{i-1})$. Random-looking, but errors propagate and no single-block decryption.
         \item \textbf{CTR (Counter):} $C_i = M_i \oplus E_K(\mathrm{Nonce} + i)$. Blocks independent: parallel, no $D_K$. Nonce (= IV): new per message.
     \end{itemize}
-\end{defn}
+\end{dfs}
 
 \begin{warn}[title=Block ciphers: strengths and weaknesses]
     \begin{itemize}
@@ -444,19 +444,19 @@
     \end{itemize}
 \end{warn}
 
-\begin{defn}[title=Symmetric (integrity): Message Auth. Code (MAC)]
+\begin{dfs}[title=Symmetric (integrity): Message Auth. Code (MAC)]
     Encryption alone gives no integrity: Eve changes $C$ and Bob decrypts a different $M$. Symmetric fix:
     \par{\centering\includegraphics[width=\linewidth,keepaspectratio]{images/lecture06/mac.png}\par}
     \textbf{CBC-MAC:} $C_0 = 0$, $C_i = E_K(M_i \oplus C_{i-1})$, MAC $= $ last block. Deterministic, secure only if the length of $M$ is known.
-\end{defn}
+\end{dfs}
 
-\begin{defn}[title=Confidentiality + integrity (symmetric)]
+\begin{dfs}[title=Confidentiality + integrity (symmetric)]
     \begin{itemize}
         \item \textbf{Encrypt-and-MAC:} no integrity on $C$, integrity on $M$, leaks.
         \item \textbf{MAC-then-encrypt:} no integrity on $C$, integrity on $M$, no leaks.
         \item \textbf{Encrypt-then-MAC (use this one):} integrity on $C$, integrity on $M$, no leaks.
     \end{itemize}
-\end{defn}
+\end{dfs}
 
 \begin{thm}[title=Hash function]
     \begin{itemize}
@@ -474,7 +474,7 @@
     $\neq$ \textbf{Message authentication:} verifies a message's sender and integrity.
 \end{defn}
 
-\begin{atk}[title=Passwords: secure transfer]
+\begin{dfs}[title=Passwords: secure transfer]
     \textbf{Eavesdropping:} encrypt the channel (TLS).\\
     \textbf{Replay attack:} Eve cannot read $\mathrm{Enc}(pw)$, but copies it and sends it again to log in.\\
     \textbf{Fix: challenge-response}
@@ -484,9 +484,9 @@
         \item User: sends $\mathrm{Enc}(pw, R)$. Server checks, then \textbf{deletes} $R$: a replay fails.
     \end{enumerate}
     Never design your own protocol.
-\end{atk}
+\end{dfs}
 
-\begin{atk}[title=Passwords: secure storage]
+\begin{dfs}[title=Passwords: secure storage]
     \textbf{Never in the clear:} the file can be stolen.
     \begin{enumerate}
         \item \textbf{Encrypted}, $\mathrm{Enc}(k, pw)$: bad, $k$ is on the same machine and gets stolen too.
@@ -494,28 +494,28 @@
         \item \textbf{Hash + salt (use this one)}, $H(pw \,\|\, salt)$ and $salt$ in the clear, one per password. Same password, different hash: the dictionary must be redone \textbf{for every salt}. Attacking a single user stays as cheap.
     \end{enumerate}
     \textbf{Also:} slow hash (bcrypt, scrypt, argon2), password rules (entropy), second server in the check (no offline attack), access control (\texttt{/etc/shadow}: root only).
-\end{atk}
+\end{dfs}
 
-\begin{atk}[title=Passwords: secure check]
+\begin{dfs}[title=Passwords: secure check]
     \textbf{Timing attack:} checking letter by letter and stopping at the first wrong one: a longer check means more correct letters, so Eve finds them one by one.\\
     \textbf{Fix:} same operations for accept and reject (always check everything). Comparing hashes does this.
-\end{atk}
+\end{dfs}
 
 \begin{warn}[title=Problems with passwords]
     Hard to remember (so written down, reused), easy to steal (keylogger, shoulder surfing, phishing).
 \end{warn}
 
-\begin{defn}[title=Biometrics (what you are)]
+\begin{dfs}[title=Biometrics (what you are)]
     Compared with a stored template, never an exact match. \textbf{Trade-off:} few \textbf{FN} (gym) or few \textbf{FP} (bank).\\
     $+$ Nothing to remember, hard to delegate.\\
     $-$ Not secret, cannot be revoked, not universal.
-\end{defn}
+\end{dfs}
 
-\begin{defn}[title=Tokens (what you have)]
+\begin{dfs}[title=Tokens (what you have)]
     Token and server share a seed and a clock: both compute $v = f^n(seed)$ and compare.\\
     \textbf{$f$ must be keyed:} a hash has no key, so Eve could compute the next value $H(v)$ from $v$.\\
     \textbf{2FA:} two \textbf{different} factors (card + PIN).
-\end{defn}
+\end{dfs}
 
 \section{Lecture 8 - Adversarial attacks and defenses}
 
@@ -546,14 +546,14 @@
 
 \section{Lecture 9 - Adversarial II - Web Security}
 
-\begin{prop}[title=CWE (Common Weakness Enumeration)]
+\begin{defn}[title=CWE (Common Weakness Enumeration)]
     List of common software errors, in 3 families:
     \begin{enumerate}
         \item \textbf{Insecure interaction:} the 3 attacks below.
         \item \textbf{Risky resources:} \textit{overflow, unsigned code}.
         \item \textbf{Porous defenses:} missing check (\textit{no salt}).
     \end{enumerate}
-\end{prop}
+\end{defn}
 
 \begin{defn}[title=Web basics]
     \textbf{HTTP} is \textbf{stateless}: each request is independent.\\
@@ -602,12 +602,12 @@ if ($_POST['token'] != $_SESSION['token'])
     Bob's browser adds \textbf{his bank cookie} to Eve's form, but Eve \textbf{does not know the token}: refused.
 \end{atk}
 
-\begin{thm}[title={Same Origin Policy, SOP (by the browser)}]
+\begin{dfs}[title={Same Origin Policy, SOP (by the browser)}]
     \textbf{Blocked:} a script \textbf{reading} another origin's pages or cookies (\textit{Eve's page reads Bob's bank page}).\\
     \textbf{Allowed:} sending it a request (so CSRF works).\\
     \textbf{Origin:} protocol + host + port (path not relevant).\\
     \textbf{Useful:} Eve cannot read Bob's session ID, nor the secret token of the real form.
-\end{thm}
+\end{dfs}
 
 \section{Lecture 10 - Software security}
 
@@ -670,10 +670,10 @@ strcpy(dst, src);  // bad: no size check
     \textbf{Fix:} copy only if \texttt{strlen(src) < MAX} and DEP.
 \end{atk}
 
-\begin{thm}[title=DEP (Data Execution Prevention): not enough]
+\begin{dfs}[title=DEP (Data Execution Prevention): not enough]
     \textbf{Rule (W\textasciicircum X):} memory is writable xor executable.\\
     \textbf{Drawback:} blocks honest programs that write code then run it (\textit{browser}).
-\end{thm}
+\end{dfs}
 
 \begin{atk}[title=Code reuse / control-flow hijack (bypasses DEP)]
     \textbf{Hijack:} Eve chooses where the program goes.\\
