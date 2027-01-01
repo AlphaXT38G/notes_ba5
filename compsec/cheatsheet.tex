@@ -555,13 +555,12 @@
     \textbf{Contains:} session ID, settings (\textit{lang = fr}). The user \textbf{can change it}: never \textit{admin = no}.
 \end{defn}
 
-\begin{defn}[title=Same Origin Policy (SOP)]
-    Browser rule: a script from one origin cannot \textbf{read} another origin's \textbf{pages or cookies} (\textit{Eve's page cannot read Bob's bank page}).\\
-    \textbf{$\neq$ iframe:} \textbf{displaying} another site in a page is allowed, reading it is not.\\
-    \textbf{Origin:} protocol + host + port.\par
-    {\centering Same: \texttt{/a}, \texttt{/b} \quad Different: \texttt{http} / \texttt{https}.\par}
-    \textbf{Does not stop:} \textbf{sending} a request (CSRF), a script inside the site's own page (XSS).
-\end{defn}
+\begin{thm}[title={Same Origin Policy, SOP (by the browser)}]
+    \textbf{Blocked:} a script \textbf{reading} another origin's pages or cookies (\textit{Eve's page reads Bob's bank page}).\\
+    \textbf{Allowed:} sending it a request (so CSRF works).\\
+    \textbf{Origin:} protocol + host + port (path not relevant).\\
+    \textbf{Useful:} Eve cannot read Bob's session ID, nor the secret token of the real form.
+\end{thm}
 
 \begin{atk}[title={Command injection, CWE-78}]
     \textbf{Attack:} input run as a command on the \textbf{server}.\\
