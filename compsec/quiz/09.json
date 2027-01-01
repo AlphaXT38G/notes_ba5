@@ -317,6 +317,75 @@
       "explanation": "Lecture 9 links it to Lecture 7's challenge-response: freshness the attacker cannot predict. It is also a capability: proof of authority handed over explicitly, not ambient."
     },
     {
+      "type": "mcq",
+      "question": "In which of these attacks does the **victim's browser** run the malicious script or send the forged request?",
+      "options": [
+        "A forum post contains `<script>…</script>`, and every reader loses their session",
+        "A page of funny videos makes your mailbox send an email you never wrote",
+        "A file name field receives `photo.jpg; cat /etc/passwd`",
+        "A folder name field receives `; rm -rf`"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 9: XSS (the forum) runs in the victim's browser, and CSRF (the mailbox) makes the victim's browser send a request. The two inputs with `;` are command injections: the extra command runs on the **server**, with the server's rights."
+    },
+    {
+      "type": "mcq",
+      "question": "A shop keeps `user_id = 7; price = 50` in a cookie and trusts it. What can a dishonest customer do?",
+      "options": [
+        "Pay 0 by changing `price`",
+        "Act as another customer by changing `user_id` to 8",
+        "Read the other customers' cookies",
+        "Change the values of `$_SESSION` on the server"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 9: a cookie is stored in the user's browser, so they can change it: both the price and the identity (CWE-807, untrusted input in a security decision). They still cannot read cookies stored in other people's browsers, nor edit `$_SESSION`, which stays on the server. Fix: only a random session ID in the cookie; the identity in the session, the price in the database."
+    },
+    {
+      "type": "mcq",
+      "question": "Bob is logged in to `https://bank.com` and opens `https://eve.com`. Which of these does the Same Origin Policy **block**?",
+      "options": [
+        "A script on `https://eve.com` reads Bob's balance on `https://bank.com/account`",
+        "A script on `https://eve.com` reads the secret token in the form of `https://bank.com/pay`",
+        "A script on `https://eve.com` submits a payment form to `https://bank.com/pay`",
+        "A script on `https://bank.com/help` reads `https://bank.com/account`"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Lecture 9: SOP blocks **reading** another origin, so the balance and the token are safe. It does not block **sending** a form to another origin: that is why CSRF exists. `/help` and `/account` have the same protocol, host and port: same origin, so reading is allowed."
+    },
+    {
+      "type": "scq",
+      "question": "During a **CSRF** attack on Bob's bank account, how does the attacker Eve use Bob's session ID?",
+      "options": [
+        "She never learns it: Bob's browser attaches the bank's cookie to the request her page sends",
+        "She reads it in Bob's cookie with a script on her page, then sends it herself",
+        "She guesses it, because session IDs are user numbers",
+        "She receives it from the bank in the answer to her form"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: the browser adds the bank's cookie to every request going to the bank, whichever page caused it (ambient authority, confused deputy). Reading the cookie from her own page is blocked by SOP; stealing it needs XSS. Session IDs are long and random, and she cannot read the bank's answer either."
+    },
+    {
+      "type": "scq",
+      "question": "A bank puts an anti-CSRF token in its payment form, but it is **the same for all customers**. Eve also has an account there. Can she forge a payment from Bob's account?",
+      "options": [
+        "Yes: she reads the token in her own form and puts it in the forged form, which Bob's browser sends with his cookie",
+        "No: the token is secret, so only Bob's page contains it",
+        "No: the Same Origin Policy stops her form from reaching the bank",
+        "Yes, but only if she first steals Bob's session ID"
+      ],
+      "answer": 0,
+      "explanation": "Lecture 9: the token must be something the adversary cannot guess. Here she simply reads it in her own account, so the forged form passes the check. SOP blocks reading, not sending, and she does not need Bob's session ID because his browser attaches the cookie. Fix: a random token per user, kept in the session."
+    },
+    {
       "type": "num",
       "question": "For the Same Origin Policy, how many of these URLs have the **same origin** as `https://example.com/a`?\n`https://example.com/b` · `http://example.com/a` · `https://www.example.com/a` · `https://example.com:5000/a` · `https://example.com/a/b?x=1`",
       "answer": 2,
@@ -404,6 +473,18 @@
         2
       ],
       "explanation": "Lecture 9: SameSite solves many cases but not a state-changing GET. Make transfers POST with a token (a fresh secret the attacker cannot guess)."
+    },
+    {
+      "type": "order",
+      "question": "A bank uses a correct anti-CSRF token (random, one per user), but its help page has an **XSS** flaw. Put the steps Eve follows to make Bob pay her in order.",
+      "items": [
+        "Eve injects her script into the bank's help page",
+        "Bob, logged in, opens the help page and his browser runs the script",
+        "The script reads the token in the bank's payment form: same origin, so SOP allows it",
+        "The script sends the payment with the token, and the browser adds Bob's cookie",
+        "The bank finds a valid session and a valid token, and pays"
+      ],
+      "explanation": "Lecture 9: an XSS flaw defeats the CSRF token. The script runs with the bank's own origin, so SOP no longer protects the token, and even an origin check passes. Fixes: sanitize the input of the help page; asking for the password again before paying also stops it, since the script does not know it."
     }
   ]
 }
