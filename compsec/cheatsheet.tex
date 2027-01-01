@@ -8,7 +8,8 @@
 
 % Box colours of this sheet, by meaning (they replace those of cheatsheet.sty):
 % defn, prop = definition, model (green); thm = must hold (red); atk = attack (orange);
-% dfs = defense (blue); warn = limit (grey, unchanged).
+% dfs = defense (blue); warn = limit (light grey, not the blue grey of the sections).
+\definecolor{limitColor}{HTML}{808080}
 \tcbset{meaning/.style={enhanced jigsaw,colback=#1!8,colframe=#1,
   boxrule=0.4pt,arc=1pt,left=2pt,right=2pt,top=1pt,bottom=1pt,
   fonttitle=\bfseries\footnotesize,coltitle=white,colbacktitle=#1,titlerule=0pt}}
@@ -17,6 +18,7 @@
 \renewtcolorbox{thm}[1][]{meaning=redColor,#1}
 \renewtcolorbox{atk}[1][]{meaning=orangeColor,#1}
 \newtcolorbox{dfs}[1][]{meaning=blueColor,#1}
+\renewtcolorbox{warn}[1][]{meaning=limitColor,#1}
 
 \begin{document}
 \begin{cheatcols}{4}
@@ -733,7 +735,7 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
 \textcolor{redColor}{$\blacksquare$}\,must hold\hspace{3pt}
 \textcolor{orangeColor}{$\blacksquare$}\,attack\hspace{3pt}
 \textcolor{blueColor}{$\blacksquare$}\,defense\hspace{3pt}
-\textcolor{darkgray}{$\blacksquare$}\,limit \par}
+\textcolor{limitColor}{$\blacksquare$}\,limit \par}
 \vspace{2pt}
 {\centering\footnotesize\itshape Bon courage ! \par}
 
