@@ -579,7 +579,7 @@
 \begin{atk}[title={CSRF (Cross-Site Request Forgery), CWE-352}]
     \textbf{Attack:} Eve's page makes the victim's browser send a request, \textbf{with the victim's cookie}.\\
     \textbf{Example:} hidden form ``pay Eve'' sent to Bob's bank.\\
-    \textbf{Fix:} refuse requests from other origins, or put a secret random token in the real form.
+    \textbf{Fix (by the site, not SOP):} check the request's origin, or put a secret random token in the real form.
 \end{atk}
 
 \par\vspace{4pt}
