@@ -236,11 +236,8 @@
     \par{\centering $\text{level}(S_i)$ \textbf{must} $\succeq$ $\text{current-level}(S_i)$. \par}
 \end{defn}
 
-\begin{prop}[title=Model 1 - Bell-La Padula (BLP): confidentiality]
+\begin{thm}[title=Model 1 - Bell-La Padula (BLP): confidentiality]
     Rights: \textbf{execute}, \textbf{read}, \textbf{append} (alter only), \textbf{write} (observe and alter).
-\end{prop}
-
-\begin{thm}[title=BLP properties]
     \begin{itemize}
         \item \textbf{ss-property (no read up):}
             \par{\centering $\text{read} \Rightarrow \text{level}(subject) \succeq \text{level}(object)$ \par}
