@@ -659,7 +659,7 @@ strcpy(dst, src);  // bad: no size check
 \end{atk}
 
 \begin{thm}[title=DEP (Data Execution Prevention): not enough]
-    \textbf{Rule:} memory is writable or executable, never both (W\textasciicircum X): the shellcode on the stack cannot run.\\
+    \textbf{Rule (W\textasciicircum X):} memory is writable xor executable.\\
     \textbf{Drawback:} blocks honest programs that write code then run it (\textit{browser}).
 \end{thm}
 
