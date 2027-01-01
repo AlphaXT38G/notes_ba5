@@ -87,9 +87,12 @@
 
 \section{Lecture 2 - Principles of computer security}
 
+\begin{defn}[title=TCB (Trusted Computing Base)]
+    Every component the policy relies on (\textit{OS, login program; not the calculator}).
+\end{defn}
+
 \begin{thm}[title={1 - Economy of mechanism (KISS)}]
-    Keep the implementation \textbf{simple and small}, so it is easy to audit.\\
-    \textbf{TCB} (Trusted Computing Base): every component the policy relies on (\textit{OS, login program; not the calculator}): if one is broken, the policy can be too. Keep it \textbf{small}: less code, fewer bugs.
+    Keep the TCB \textbf{simple and small}: easy to audit, fewer bugs. If one component is broken, the policy can be too.
 \end{thm}
 
 \begin{thm}[title={2 - Fail-safe defaults}]
