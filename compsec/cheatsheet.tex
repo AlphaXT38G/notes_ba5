@@ -555,13 +555,6 @@
     \textbf{Contains:} session ID, settings (\textit{lang = fr}). The user \textbf{can change it}: never \textit{admin = no}.
 \end{defn}
 
-\begin{thm}[title={Same Origin Policy, SOP (by the browser)}]
-    \textbf{Blocked:} a script \textbf{reading} another origin's pages or cookies (\textit{Eve's page reads Bob's bank page}).\\
-    \textbf{Allowed:} sending it a request (so CSRF works).\\
-    \textbf{Origin:} protocol + host + port (path not relevant).\\
-    \textbf{Useful:} Eve cannot read Bob's session ID, nor the secret token of the real form.
-\end{thm}
-
 \begin{atk}[title={Command injection, CWE-78}]
     \textbf{Attack:} input run as a command on the \textbf{server}.\\
     \textbf{Example:} "name = \texttt{; rm -rf}"\\
@@ -578,7 +571,7 @@
 \begin{atk}[title={CSRF (Cross-Site Request Forgery), CWE-352}]
     \textbf{Attack:} Eve's page makes the victim's browser send a request, \textbf{with the victim's cookie}.\\
     \textbf{Example:} hidden form ``pay Eve'' sent to Bob's bank.\\
-    \textbf{Fix (by the site, not SOP):} check the request's origin, or put a secret random token in the real form:
+    \textbf{Fix (by the site):} check the request's origin, or put a secret random token in the real form:
 \begin{lstlisting}[upquote=true, backgroundcolor=\color{white}, morecomment={[l]{//}}, commentstyle=\color{black!55}]
 // bank's form: token from the session (private)
 <input type="hidden" name="token"
@@ -591,6 +584,13 @@ if ($_POST['token'] != $_SESSION['token'])
 \end{lstlisting}
     Bob's browser adds \textbf{his bank cookie} to Eve's form, but Eve \textbf{does not know the token}: refused.
 \end{atk}
+
+\begin{thm}[title={Same Origin Policy, SOP (by the browser)}]
+    \textbf{Blocked:} a script \textbf{reading} another origin's pages or cookies (\textit{Eve's page reads Bob's bank page}).\\
+    \textbf{Allowed:} sending it a request (so CSRF works).\\
+    \textbf{Origin:} protocol + host + port (path not relevant).\\
+    \textbf{Useful:} Eve cannot read Bob's session ID, nor the secret token of the real form.
+\end{thm}
 
 \par\vspace{4pt}
 % Legend of the box colours.
