@@ -542,8 +542,17 @@
 \begin{defn}[title=Web basics]
     \textbf{HTTP} is \textbf{stateless}: each request is independent.\\
     \textbf{GET:} reads, parameters in the URL.\\
-    \textbf{POST:} modifies, data in the body.\\
-    \textbf{Cookie:} stored by the browser, sent with \textbf{every} request to its site (ambient authority).
+    \textbf{POST:} modifies, data in the body.
+\end{defn}
+
+\begin{defn}[title=Session (on the server)]
+    Data the server keeps on the logged-in user (\textit{id, name}), in PHP \texttt{\$\_SESSION}. Random \textbf{session ID}.\\
+    No rights: re-check each time (complete mediation).
+\end{defn}
+
+\begin{defn}[title=Cookie (in the browser)]
+    Small data a site stores in your browser, to remember you (adds \textbf{state} to HTTP). Each site has \textbf{its own}: sent automatically with every request \textbf{to that site}, never to another.\\
+    \textbf{Contains:} session ID, settings (\textit{lang = fr}). The user \textbf{can change it}, so never write \textit{user = 7} or \textit{admin = no} in it.
 \end{defn}
 
 \begin{defn}[title=Same Origin Policy (SOP)]
