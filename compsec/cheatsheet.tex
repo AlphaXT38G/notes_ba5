@@ -664,7 +664,7 @@ strcpy(dst, src);  // bad: no size check
 \end{thm}
 
 \begin{atk}[title=Code reuse / control-flow hijack (bypasses DEP)]
-    Same attack and fix as code injection, but \texttt{ra} = address of code already in memory (\textit{gadget}). No shellcode needed.\\
+    Same as code injection, but \texttt{ra} = address of code already in memory (\textit{gadget}). No shellcode needed.\\
     \textbf{Example:} \texttt{system}, a C library function.
     \stkpic{
         \node[redColor, anchor=east] at (42,6) {\textbf{end of \texttt{dst}}};
@@ -679,7 +679,8 @@ strcpy(dst, src);  // bad: no size check
         \node at (55.5,-4) {\textbf{Eve's input} (\texttt{src})};
     }
     The function ends: \texttt{system("rm -rf")} runs.\\
-    Eve knows the address: it is the same on her PC.
+    Eve knows the address: it is the same on her PC.\\
+    \textbf{Fix:} copy only if \texttt{strlen(src) < MAX}.
 \end{atk}
 
 \par\vspace{4pt}
