@@ -629,19 +629,19 @@ printf("%s", buffer);  // fix: prints "%d"
 \end{atk}
 
 \begin{atk}[title=Code injection (on the stack)]
-    \textbf{Shellcode:} the code Eve wants to run.\\
-    \textbf{\texttt{ra}} on the stack just after \texttt{dst}.
+    \textbf{Shellcode:} Eve's code. \textbf{\texttt{ra}:} after \texttt{dst} on the stack.
 \begin{lstlisting}[upquote=true, backgroundcolor=\color{white}, morecomment={[l]{//}}, commentstyle=\color{black!55}]
 // src (Eve's text) = shellcode + dst's address
 char dst[MAX];
 strcpy(dst, src);  // bad: no size check
 \end{lstlisting}
     \begin{enumerate}
-        \item The shellcode goes into \texttt{dst}.
-        \item \texttt{src} is too long: its end overwrites \texttt{ra} with the address of \texttt{dst}.
-        \item The function ends, jumps to \texttt{dst}: the shellcode runs.
+        \item \textbf{Memory safety:} \texttt{src} overflows \texttt{dst}.
+        \item \textbf{Integrity:} \texttt{ra} is overwritten.
+        \item \textbf{Location:} \texttt{ra} = address of \texttt{dst}.
+        \item \textbf{Usage:} the function ends, the shellcode runs.
     \end{enumerate}
-    \textbf{Fix:} copy only if \texttt{strlen(src) < MAX}; DEP.
+    \textbf{Fix:} copy only if \texttt{strlen(src) < MAX}.
 \end{atk}
 
 \begin{thm}[title=DEP (Data Execution Prevention)]
