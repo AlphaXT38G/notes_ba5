@@ -566,13 +566,14 @@
 \begin{atk}[title={Command injection, CWE-78}]
     \textbf{Attack:} input run as a command on the \textbf{server}.\\
     \textbf{Example:} "name = \texttt{; rm -rf}"\\
-    \textbf{Fix:} sanitize the input (check its format).
+    \textbf{Fix:} sanitize the input (check its format).\\
+    \textbf{BIBA:} never bring information from low (unknown) into high (OS, server).
 \end{atk}
 
 \begin{atk}[title={XSS (Cross-Site Scripting), CWE-79}]
     \textbf{Attack:} input run as a script in the victim's browser, steals the site's cookie.\\
     \textbf{Example:} "name = \texttt{<script>...</script>}"\\
-    \textbf{Fix:} sanitize the input.
+    \textbf{Fix:} same, sanitize the input (BIBA).
 \end{atk}
 
 \begin{atk}[title={CSRF (Cross-Site Request Forgery), CWE-352}]
