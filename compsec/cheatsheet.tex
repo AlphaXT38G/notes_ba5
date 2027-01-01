@@ -663,14 +663,23 @@ strcpy(dst, src);  // bad: no size check
     \textbf{Drawback:} blocks honest programs that write code then run it (\textit{browser}).
 \end{thm}
 
-\begin{atk}[title=Code reuse (bypasses DEP)]
-    Eve runs code already in memory: \texttt{system} (C lib).
-    \begin{enumerate}
-        \item She finds its address (same on her computer).
-        \item Overflow: \texttt{ra} = this address, then \texttt{"rm -rf"}.
-        \item The function ends: \texttt{system("rm -rf")} runs.
-    \end{enumerate}
-    \textbf{Fix:} copy only if \texttt{strlen(src) < MAX} again.
+\begin{atk}[title=Code reuse / control-flow hijack (bypasses DEP)]
+    Same attack and fix as code injection, but \texttt{ra} = address of code already in memory (\textit{gadget}). No shellcode needed.\\
+    \textbf{Example:} \texttt{system}, a C library function.
+    \stkpic{
+        \node[redColor, anchor=east] at (42,6) {\textbf{end of \texttt{dst}}};
+        \node[redColor, anchor=west] at (44,6) {\textbf{overflow} $\to$};
+        \node[anchor=west] at (0,2) {After \texttt{strcpy}};
+        \stk{0}{25}{43}{white}{\texttt{AAAA}}
+        \stk{0}{43}{64}{redColor!35}{\texttt{\&system}}
+        \stk{0}{64}{86}{redColor!35}{\texttt{"rm -rf"}}
+        \stk{0}{86}{100}{black!10}{\texttt{main}}
+        \draw[redColor, line width=1.2pt] (43,-.6) -- (43,7.4);
+        \draw[line width=.8pt] (25,-1) -- (25,-2) -- (86,-2) -- (86,-1);
+        \node at (55.5,-4) {\textbf{Eve's input} (\texttt{src})};
+    }
+    The function ends: \texttt{system("rm -rf")} runs.\\
+    Eve knows the address: it is the same on her PC.
 \end{atk}
 
 \par\vspace{4pt}
