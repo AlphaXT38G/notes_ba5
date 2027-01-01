@@ -547,7 +547,8 @@
 
 \begin{defn}[title=Session (on the server)]
     Data the server keeps on the logged-in user (\textit{id, name}), in PHP \texttt{\$\_SESSION}. Random \textbf{session ID}.\\
-    No rights: re-check each time (complete mediation).
+    No rights: re-check each time (complete mediation).\\
+    \textbf{Stolen session ID:} Eve is logged in as Bob, without his password. Limit it: log out, expiry, etc...
 \end{defn}
 
 \begin{defn}[title=Cookie (in the browser)]
