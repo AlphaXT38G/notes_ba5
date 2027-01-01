@@ -664,6 +664,7 @@ strcpy(dst, src);  // bad: no size check
 \end{thm}
 
 \begin{atk}[title=Code reuse / control-flow hijack (bypasses DEP)]
+    \textbf{Hijack:} Eve chooses where the program goes.\\
     Same as code injection, but \texttt{ra} = address of code already in memory (\textit{gadget}). No shellcode needed.\\
     \textbf{Example:} \texttt{system}, a C library function.
     \stkpic{
