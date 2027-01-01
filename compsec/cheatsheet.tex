@@ -2,6 +2,10 @@
 \usepackage{cheatsheet}
 \usepackage{graphicx}
 
+% Stack cells: \stk{y}{x from}{x to}{fill}{text} (x in % of the line width).
+\newcommand{\stk}[5]{\draw[fill=#4] (#2,#1) rectangle (#3,#1+4) node[midway] {\strut#5};}
+\newcommand{\stkpic}[1]{\par\vspace{2pt}{\centering\begin{tikzpicture}[x=.0098\linewidth, y=1mm, line width=.4pt, font=\scriptsize, inner sep=0pt]#1\end{tikzpicture}\par}\vspace{1pt}}
+
 \begin{document}
 \begin{cheatcols}{4}
 
@@ -629,18 +633,28 @@ printf("%s", buffer);  // fix: prints "%d"
 \end{atk}
 
 \begin{atk}[title=Code injection (on the stack)]
-    \textbf{Shellcode:} Eve's code. \textbf{\texttt{ra}:} after \texttt{dst} on the stack.
 \begin{lstlisting}[upquote=true, backgroundcolor=\color{white}, morecomment={[l]{//}}, commentstyle=\color{black!55}]
-// src (Eve's text) = shellcode + dst's address
+// src = Eve's text, with her code (shellcode)
 char dst[MAX];
 strcpy(dst, src);  // bad: no size check
 \end{lstlisting}
-    \begin{enumerate}
-        \item \textbf{Memory safety:} \texttt{src} overflows \texttt{dst}.
-        \item \textbf{Integrity:} \texttt{ra} is overwritten.
-        \item \textbf{Location:} \texttt{ra} = address of \texttt{dst}.
-        \item \textbf{Usage:} the function ends, the shellcode runs.
-    \end{enumerate}
+    \stkpic{
+        \node[anchor=west] at (25,11) {top}; \node[anchor=east] at (100,11) {tail};
+        \node[redColor, anchor=east] at (61,11) {\textbf{end of \texttt{dst}}};
+        \node[redColor, anchor=west] at (63,11) {\textbf{overflow} $\to$};
+        \node[anchor=west] at (0,7) {Before \texttt{strcpy}}; \node[anchor=west] at (0,2) {After \texttt{strcpy}};
+        \stk{5}{25}{62}{white}{\texttt{dst}}
+        \stk{5}{62}{79}{white}{\texttt{ra}}
+        \stk{5}{79}{100}{black!10}{\texttt{main}}
+        \stk{0}{25}{49}{white}{shellcode}
+        \stk{0}{49}{62}{white}{\texttt{AAAA}}
+        \stk{0}{62}{79}{redColor!35}{\texttt{\&dst}}
+        \stk{0}{79}{100}{black!10}{\texttt{main}}
+        \draw[redColor, line width=1.2pt] (62,-.6) -- (62,12.4);
+        \draw[line width=.8pt] (25,-1) -- (25,-2) -- (79,-2) -- (79,-1);
+        \node at (52,-4) {\textbf{Eve's input} (\texttt{src})};
+    }
+    The function ends: the shellcode runs. (\texttt{ra} changed)\\
     \textbf{Fix:} copy only if \texttt{strlen(src) < MAX}.
 \end{atk}
 
