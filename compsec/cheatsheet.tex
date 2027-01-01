@@ -56,11 +56,6 @@
     \end{itemize}
 \end{defn}
 
-\begin{defn}[title=Security mechanism]
-    Technical means (software, crypto) keeping the policy from being violated \textbf{within the threat model}.\\
-    \textbf{Example}: \textit{encrypt the message before sending}
-\end{defn}
-
 \begin{dfs}[title=Composing mechanisms]
     \begin{itemize}
         \item \textbf{Defence in depth (AND)}
@@ -72,6 +67,11 @@
 \begin{thm}[title=Security argument]
     The proof that the system is \textbf{secure}: why the mechanisms keep the policy, \textit{assuming the threat model holds}.
 \end{thm}
+
+\begin{defn}[title=Security mechanism]
+    Technical means (software, crypto) keeping the policy from being violated \textbf{within the threat model}.\\
+    \textbf{Example}: \textit{encrypt the message before sending}
+\end{defn}
 
 \begin{warn}[title=Attacker vs.\ defender]
     The attacker needs one way in, the defender must cover all. Composing mechanisms is hard to argue.
