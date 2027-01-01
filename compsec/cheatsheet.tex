@@ -651,6 +651,16 @@ strcpy(dst, src);  // bad: no size check
     \textbf{Drawback:} also blocks honest programs that write code then run it (\textit{browser with JavaScript}).
 \end{thm}
 
+\begin{atk}[title=Code reuse (bypasses DEP)]
+    Eve runs code already in memory: \texttt{system} (C lib).
+    \begin{enumerate}
+        \item She finds its address (same on her computer).
+        \item Overflow: \texttt{ra} = this address, then \texttt{"rm -rf"}.
+        \item The function ends: \texttt{system("rm -rf")} runs.
+    \end{enumerate}
+    \textbf{Fix:} copy only if \texttt{strlen(src) < MAX} again.
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
