@@ -698,6 +698,10 @@ strcpy(dst, src);  // bad: no size check
     \textbf{Limits:} guess, leak (\texttt{\%d}), direct write (\texttt{\%n}).
 \end{dfs}
 
+\begin{dfs}[title=Safe exception handlers]
+    After an error, only a trusted list of functions can run.
+\end{dfs}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
