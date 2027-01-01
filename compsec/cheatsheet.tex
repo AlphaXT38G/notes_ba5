@@ -628,6 +628,22 @@ printf("%s", buffer);  // fix: prints "%d"
     \textbf{Effect:} \texttt{\%d}, \texttt{\%s} leak memory, \texttt{\%n} writes to it.
 \end{atk}
 
+\begin{atk}[title=Code injection (on the stack)]
+    \textbf{Shellcode:} the code Eve wants to run.\\
+    \textbf{\texttt{ra}} on the stack just after \texttt{dst}.
+\begin{lstlisting}[upquote=true, backgroundcolor=\color{white}, morecomment={[l]{//}}, commentstyle=\color{black!55}]
+// src (Eve's text) = shellcode + dst's address
+char dst[MAX];
+strcpy(dst, src);  // bad: no size check
+\end{lstlisting}
+    \begin{enumerate}
+        \item The shellcode goes into \texttt{dst}.
+        \item \texttt{src} is too long: its end overwrites \texttt{ra} with the address of \texttt{dst}.
+        \item The function ends, jumps to \texttt{dst}: the shellcode runs.
+    \end{enumerate}
+    \textbf{Fix:} copy only if \texttt{strlen(src) < MAX}; DEP.
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
