@@ -618,7 +618,7 @@ strncpy(dst, src, 10);  // no \0 if 10+ letters
     \textbf{Fix:} \texttt{fgets(buf, sizeof(buf), stdin)}, \texttt{p = NULL}, \texttt{dst[9] = \textquotesingle\textbackslash 0\textquotesingle} after the copy.
 \end{atk}
 
-\begin{atk}[title={Uncontrolled format string, CWE-134}]
+\begin{atk}[breakable=false,title={Uncontrolled format string, CWE-134}]
     \textbf{Recall:} \texttt{printf("\%d", x)}
     \begin{enumerate}
         \item \texttt{x} is put on the stack.
