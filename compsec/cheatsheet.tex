@@ -264,11 +264,8 @@
     BLP covers only confidentiality, and its three properties do not stop covert channels when levels change.
 \end{warn}
 
-\begin{prop}[title=Model 2 - BIBA: integrity]
+\begin{thm}[title=Model 2 - BIBA: integrity]
     The dual of BLP, on integrity levels (same dominance): high = trusted, low = untrusted (OS data vs.\ network data). Rights: \textbf{read}, \textbf{write}.
-\end{prop}
-
-\begin{thm}[title=BIBA properties]
     \begin{itemize}
         \item \textbf{Simple integrity (no read down):} do not read less trusted data, it would corrupt you.
         \item \textbf{*-integrity (no write up):} do not write more trusted data, you would corrupt it.
