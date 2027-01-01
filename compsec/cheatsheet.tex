@@ -225,10 +225,10 @@
     \end{itemize}
 \end{defn}
 
-\begin{thm}[title=Dominance]
+\begin{defn}[title=Dominance]
     $(l_1, c_1)$ \textbf{dominates} $(l_2, c_2)$ iff $l_1 \geq l_2$ and $c_2 \subseteq c_1$.\\
     \textbf{Incomparable:} $(S, \{\text{Crypto}\})$ and $(S, \{\text{Nuclear}\})$.
-\end{thm}
+\end{defn}
 
 \begin{defn}[title=Clearance (subjects)]
     \textbf{Clearance:} maximum level of a subject: $\text{level}(S_i)$.\\
@@ -273,13 +273,13 @@
     \textbf{Example}: \textit{employees read the director's rules but cannot rewrite them.}
 \end{thm}
 
-\begin{prop}[title=BIBA variants]
+\begin{thm}[title=BIBA variants]
     \begin{itemize}
         \item \textbf{Low-water-mark, subjects:} reading low data lowers the subject for the session (label creep).
         \item \textbf{Low-water-mark, objects:} a write by a low subject lowers the object (detection only).
         \item \textbf{Simple / Controlled invocation:} only invoke what you dominate / what dominates you, so low cannot misuse / corrupt high.
     \end{itemize}
-\end{prop}
+\end{thm}
 
 \begin{dfs}[title=Sanitization]
     \textbf{Check} low-integrity data (user input), then raise it to high. Without it: SQL injection, buffer overflow.\\
@@ -294,11 +294,11 @@
     \end{itemize}
 \end{thm}
 
-\begin{prop}[title=Model 3 - Chinese Wall: conflicts of interest]
+\begin{thm}[title=Model 3 - Chinese Wall: conflicts of interest]
     Each object is labelled with its \textbf{origin} (Pepsi, Coca-Cola). \textbf{Conflict sets} group rivals. Each subject keeps a \textbf{history} of the labels it accessed.\\
     \textbf{Rule:} deny an access that could let information flow between two labels of the same conflict set.\\
     \textbf{Example}: \textit{Alice reads Pepsi, then Microsoft: allowed. Then Coca-Cola: denied. Alice (Pepsi) writing to IBM, which Bob (Coca-Cola) reads: denied.}
-\end{prop}
+\end{thm}
 
 \section{Lecture 5 - Applied Cryptography I}
 
@@ -528,13 +528,13 @@
 
 \section{Lecture 9 - Adversarial II - Web Security}
 
-\begin{defn}[title=CWE (Common Weakness Enumeration)]
+\begin{atk}[title=CWE (Common Weakness Enumeration)]
     \begin{enumerate}
         \item \textbf{Insecure interaction:} the 3 attacks below.
         \item \textbf{Risky resources:} \textit{overflow, unsigned code}.
         \item \textbf{Porous defenses:} missing check (\textit{no salt}).
     \end{enumerate}
-\end{defn}
+\end{atk}
 
 \begin{defn}[title=Web basics]
     \textbf{HTTP} is \textbf{stateless}: each request is independent.\\
