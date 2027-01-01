@@ -6,6 +6,18 @@
 \newcommand{\stk}[5]{\draw[fill=#4] (#2,#1) rectangle (#3,#1+4) node[midway] {\strut#5};}
 \newcommand{\stkpic}[1]{\par\vspace{2pt}{\centering\begin{tikzpicture}[x=.0098\linewidth, y=1mm, line width=.4pt, font=\scriptsize, inner sep=0pt]#1\end{tikzpicture}\par}\vspace{1pt}}
 
+% Box colours of this sheet, by meaning (they replace those of cheatsheet.sty):
+% defn, prop = definition, model (blue); thm = must hold (orange); atk = attack (red);
+% dfs = defense (green); warn = limit (grey, unchanged).
+\tcbset{meaning/.style={enhanced jigsaw,colback=#1!8,colframe=#1,
+  boxrule=0.4pt,arc=1pt,left=2pt,right=2pt,top=1pt,bottom=1pt,
+  fonttitle=\bfseries\footnotesize,coltitle=white,colbacktitle=#1,titlerule=0pt}}
+\renewtcolorbox{defn}[1][]{meaning=blueColor,#1}
+\renewtcolorbox{prop}[1][]{meaning=blueColor,#1}
+\renewtcolorbox{thm}[1][]{meaning=orangeColor,#1}
+\renewtcolorbox{atk}[1][]{meaning=redColor,#1}
+\newtcolorbox{dfs}[1][]{meaning=greenColor,#1}
+
 \begin{document}
 \begin{cheatcols}{4}
 
@@ -174,14 +186,14 @@
 \begin{defn}[title=UNIX permissions]
     \par{\centering
     \begin{tikzpicture}[x=6.4mm,y=3.1mm,font=\scriptsize,line width=0.4pt]
-        \draw[greenColor,fill=greenColor!25] (-1.2,1) rectangle (0,2) node[midway,black] {\textbf{type}};
-        \draw[greenColor,fill=white] (-1.2,0) rectangle (0,1) node[midway,black] {\texttt{d}\,/\,\texttt{-}};
+        \draw[blueColor,fill=blueColor!25] (-1.2,1) rectangle (0,2) node[midway,black] {\textbf{type}};
+        \draw[blueColor,fill=white] (-1.2,0) rectangle (0,1) node[midway,black] {\texttt{d}\,/\,\texttt{-}};
         \node[below,align=center,inner sep=1pt] at (-.6,0) {dir. /\\file};
         \foreach \who/\bit/\what [count=\k from 0] in {%
             owner/s/{\textcolor{orangeColor}{\textbf{suid}}: runs\\as the owner}, group/s/{\textcolor{orangeColor}{\textbf{sgid}}: runs\\as the group}, other/t/{\textcolor{orangeColor}{\textbf{sticky}} (dir.): only\\owners delete}} {
             \begin{scope}[shift={(3*\k,0)}]
-                \draw[greenColor,fill=greenColor!25] (0,1) rectangle (3,2) node[midway,black] {\textbf{\who}};
-                \draw[greenColor,fill=white] (0,0) rectangle (3,1) (1,0) -- (1,1) (2,0) -- (2,1);
+                \draw[blueColor,fill=blueColor!25] (0,1) rectangle (3,2) node[midway,black] {\textbf{\who}};
+                \draw[blueColor,fill=white] (0,0) rectangle (3,1) (1,0) -- (1,1) (2,0) -- (2,1);
                 \node at (.5,.5) {\texttt{r}}; \node at (1.5,.5) {\texttt{w}};
                 \node at (2.5,.5) {\texttt{x}\,/\,\textcolor{orangeColor}{\textbf{\texttt{\bit}}}};
                 \node[below,align=center,inner sep=1pt] at (1.5,0) {\what};
@@ -687,11 +699,11 @@ strcpy(dst, src);  // bad: no size check
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
-\textcolor{greenColor}{$\blacksquare$}\,definition\hspace{3pt}
-\textcolor{redColor}{$\blacksquare$}\,key rule\hspace{3pt}
-\textcolor{blueColor}{$\blacksquare$}\,model\hspace{3pt}
-\textcolor{orangeColor}{$\blacksquare$}\,attack\hspace{3pt}
-\textcolor{darkgray}{$\blacksquare$}\,caveat \par}
+\textcolor{blueColor}{$\blacksquare$}\,definition, model\hspace{3pt}
+\textcolor{orangeColor}{$\blacksquare$}\,must hold\hspace{3pt}
+\textcolor{redColor}{$\blacksquare$}\,attack\hspace{3pt}
+\textcolor{greenColor}{$\blacksquare$}\,defense\hspace{3pt}
+\textcolor{darkgray}{$\blacksquare$}\,limit \par}
 \vspace{2pt}
 {\centering\footnotesize\itshape Bon courage ! \par}
 
