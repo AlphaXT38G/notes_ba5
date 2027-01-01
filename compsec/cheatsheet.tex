@@ -644,11 +644,9 @@ strcpy(dst, src);  // bad: no size check
     \textbf{Fix:} copy only if \texttt{strlen(src) < MAX}.
 \end{atk}
 
-\begin{thm}[title=DEP (Data Execution Prevention)]
-    \textbf{Rule:} memory is writable or executable, never both (W\textasciicircum X, xor). The stack is writable, so the shellcode cannot run.\\
-    \textbf{Bypass (code reuse):} Eve puts in \texttt{ra} the address of \texttt{system}, a C library function already in memory, and, after it on the stack, its parameter \texttt{"rm -rf"}. When the function with \texttt{strcpy} ends, the program goes to \texttt{system("rm -rf")}, not back to \texttt{main}.\\
-    $\Rightarrow$ \textbf{She knows the address:} it is the same on her own computer.\\
-    \textbf{Drawback:} also blocks honest programs that write code then run it (\textit{browser with JavaScript}).
+\begin{thm}[title=DEP (Data Execution Prevention): not enough]
+    \textbf{Rule:} memory is writable or executable, never both (W\textasciicircum X): the shellcode on the stack cannot run.\\
+    \textbf{Drawback:} blocks honest programs that write code then run it (\textit{browser}).
 \end{thm}
 
 \begin{atk}[title=Code reuse (bypasses DEP)]
