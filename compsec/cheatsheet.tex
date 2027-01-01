@@ -613,6 +613,21 @@ strncpy(name, in, 10);   // 10 letters: no \0
     \textbf{Fix:} \texttt{fgets(buf, sizeof(buf), stdin)}, \texttt{p = NULL}, \texttt{name[9] = \textquotesingle\textbackslash 0\textquotesingle} (last place).
 \end{atk}
 
+\begin{atk}[title={Uncontrolled format string, CWE-134}]
+    \textbf{Recall:} \texttt{printf("\%d", x)}
+    \begin{enumerate}
+        \item \texttt{x} is put on the stack.
+        \item \texttt{\%d} takes it from that place on the stack.
+    \end{enumerate}
+    \textbf{Attack:} \texttt{printf("\%d")}, no \texttt{x} was put: \texttt{\%d} takes whatever is at that place on the stack (4 bytes).
+\begin{lstlisting}[upquote=true, backgroundcolor=\color{white}, morecomment={[l]{//}}, commentstyle=\color{black!55}]
+// buffer contains "%d" (typed by Eve)
+printf(buffer);        // bad: reads the stack
+printf("%s", buffer);  // fix: prints "%d"
+\end{lstlisting}
+    \textbf{Effect:} \texttt{\%d}, \texttt{\%s} leak memory, \texttt{\%n} writes to it.
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
