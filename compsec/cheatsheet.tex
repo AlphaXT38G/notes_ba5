@@ -579,7 +579,18 @@
 \begin{atk}[title={CSRF (Cross-Site Request Forgery), CWE-352}]
     \textbf{Attack:} Eve's page makes the victim's browser send a request, \textbf{with the victim's cookie}.\\
     \textbf{Example:} hidden form ``pay Eve'' sent to Bob's bank.\\
-    \textbf{Fix (by the site, not SOP):} check the request's origin, or put a secret random token in the real form.
+    \textbf{Fix (by the site, not SOP):} check the request's origin, or put a secret random token in the real form:
+\begin{lstlisting}[upquote=true, backgroundcolor=\color{white}, morecomment={[l]{//}}, commentstyle=\color{black!55}]
+// bank's form: token from the session (private)
+<input type="hidden" name="token"
+       value="<?= $_SESSION['token'] ?>">
+\end{lstlisting}
+\begin{lstlisting}[upquote=true, backgroundcolor=\color{white}, morecomment={[l]{//}}, commentstyle=\color{black!55}]
+// when the bank receives a form
+if ($_POST['token'] != $_SESSION['token'])
+    exit;  // refused
+\end{lstlisting}
+    Bob's browser adds \textbf{his bank cookie} to Eve's form, but Eve \textbf{does not know the token}: refused.
 \end{atk}
 
 \par\vspace{4pt}
