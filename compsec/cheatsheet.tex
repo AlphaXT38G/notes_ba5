@@ -551,19 +551,19 @@
     \textbf{Origin:} protocol + host + port.
 \end{defn}
 
-\begin{atk}[title=Command injection]
+\begin{atk}[title={Command injection, CWE-78}]
     \textbf{Attack:} input run as a command on the \textbf{server}.\\
     \textbf{Example:} name = \texttt{; rm -rf}\\
     \textbf{Fix:} sanitize the input (check its format).
 \end{atk}
 
-\begin{atk}[title=XSS (Cross-Site Scripting)]
+\begin{atk}[title={XSS (Cross-Site Scripting), CWE-79}]
     \textbf{Attack:} input run as a script in the \textbf{victim's browser}, steals the site's cookie.\\
     \textbf{Example:} name = \texttt{<script>...</script>}\\
     \textbf{Fix:} sanitize the input.
 \end{atk}
 
-\begin{atk}[title=CSRF (Cross-Site Request Forgery)]
+\begin{atk}[title={CSRF (Cross-Site Request Forgery), CWE-352}]
     \textbf{Attack:} Eve's page makes the victim's browser send a request, \textbf{with the victim's cookie}.\\
     \textbf{Example:} hidden form ``pay Eve'' sent to Bob's bank.\\
     \textbf{Fix:} refuse requests from other origins, or put a secret random token in the real form.
