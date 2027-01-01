@@ -601,6 +601,18 @@ if ($_POST['token'] != $_SESSION['token'])
     \textbf{Heap:} \texttt{malloc}, lives longer than the function that created it, until \texttt{free} or the end of \texttt{main}.
 \end{defn}
 
+\begin{atk}[title=Memory errors (C checks nothing)]
+    \textbf{Spatial:} long input overwrites the next variable.\\
+    \textbf{Temporal} (\textit{use-after-free}): the memory may now belong to another object, Eve reads or changes it.\\
+    \textbf{Missing \texttt{\textbackslash 0}:} \texttt{printf} leaks the next variable.
+\begin{lstlisting}[upquote=true, backgroundcolor=\color{white}, morecomment={[l]{//}}, commentstyle=\color{black!55}]
+gets(buf);  // stdin -> buf, ignores buf's size
+free(p);  p[0] = 1;      // temporal
+strncpy(name, in, 10);   // 10 letters: no \0
+\end{lstlisting}
+    \textbf{Fix:} \texttt{fgets(buf, sizeof(buf), stdin)}, \texttt{p = NULL}, \texttt{name[9] = \textquotesingle\textbackslash 0\textquotesingle} (last place).
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
