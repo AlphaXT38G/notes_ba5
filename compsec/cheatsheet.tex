@@ -537,6 +537,14 @@
     \textbf{Cookie:} stored by the browser, sent with \textbf{every} request to its site (ambient authority).
 \end{defn}
 
+\begin{atk}[title=Injection: unchecked input becomes code]
+    \textbf{Command injection} (runs on the server):\\
+    name = \texttt{; rm -rf}\\
+    \textbf{XSS} (runs in the victim's browser):\\
+    name = \texttt{<script>...</script>}, steals the cookie.\\
+    \textbf{Fix:} sanitize every input (BIBA: no low $\to$ high). Hard: A must know what is valid for B.
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
