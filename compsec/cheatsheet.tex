@@ -100,7 +100,7 @@
         \item \textbf{Complete mediation}\\
         Every access to every object is checked, every time, not only the first.
         \begin{itemize}
-            \item \textbf{Reference monitor:} sees all accesses, applies the policy, writes an audit log.
+            \item \textbf{Reference monitor:} one central check (no \textit{checks soup}) that sees all accesses, applies the policy, writes an audit log.
             \item \textbf{Hard because of:}
             \begin{itemize}
                 \item the cost in performance;
@@ -140,7 +140,6 @@
         \item \textbf{Authentication:} binds the actor to a principal.
         \item \textbf{Authorization:} decides if it is allowed (AC).
     \end{itemize}
-    Checks call one central \textbf{reference monitor}, never in-line (\textit{checks soup}).
 \end{defn}
 
 \begin{defn}[title=Discretionary AC (DAC)]
