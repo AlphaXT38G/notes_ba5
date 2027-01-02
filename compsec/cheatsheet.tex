@@ -786,6 +786,10 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
     }
 \end{defn}
 
+\begin{atk}[title=BGP hijacking (in the WAN)]
+    \textbf{Effect:} the traffic passes through Eve, then reaches the bank. She can read, change or drop it.\\
+    \textbf{Fix:} BGPsec: the AS that owns the IP addresses signs the route (rarely used). Or filter odd routes.
+\end{atk}
 \subsection{Session: \normalfont no message added, removed, reordered}
 \subsection{Content: \normalfont Eve cannot read or change it}
 
