@@ -766,6 +766,11 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
     }
 \end{defn}
 
+\begin{atk}[title=DNS spoofing: cache poisoning]
+    \textbf{Effect:} all users of this server go to Eve, or to a dead IP: the site is blocked (\textit{censorship}).\\
+    \textbf{Fix:} DNS Security Extensions: the authoritative server signs its reply, so a fake one is rejected. Eve can still read it (not encrypted).
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
