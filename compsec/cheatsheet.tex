@@ -771,6 +771,11 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
     \textbf{Fix:} DNS Security Extensions: the authoritative server signs its reply, so a fake one is rejected. Eve can still read it (not encrypted).
 \end{atk}
 
+\begin{atk}[title=DNS spoofing: hijacking]
+    \textbf{Effect:} the same, but only for Alice.\\
+    \textbf{Fix:} DoH (DNS over HTTPS): Alice and the local DNS server talk over HTTPS, so Eve cannot read or change the reply.
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
