@@ -772,6 +772,20 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
 \end{atk}
 
 \subsection{Routing: \normalfont Eve does not choose the path}
+
+\begin{defn}[title=BGP (Border Gateway Protocol)]
+    \textbf{Recall:} finds the cheapest path between ASes.
+    \stkpic{
+        \begin{scope}[every node/.style={draw, fill=white, inner xsep=1.5pt, inner ysep=2pt, text height=1ex, text depth=.3ex}]
+            \node (a) at (9,7) {Alice's AS}; \node (o) at (50,7) {other AS}; \node (b) at (90,7) {bank's AS};
+            \node[draw=orangeColor, text=orangeColor] (e) at (50,0) {Eve's AS};
+        \end{scope}
+        \draw[->] (a) -- (o); \draw[->] (o) -- (b); \node at (29,8.8) {cost 5}; \node at (50,3.5) {AS: Autonomous System};
+        \draw[->, orangeColor, thick] (a) -- (e.west); \draw[->, orangeColor, thick] (e.east) -- (b);
+        \node[orangeColor] at (15,0) {\textbf{false} cost 1}; \node[orangeColor] at (86,0) {\textbf{Hijacking}};
+    }
+\end{defn}
+
 \subsection{Session: \normalfont no message added, removed, reordered}
 \subsection{Content: \normalfont Eve cannot read or change it}
 
