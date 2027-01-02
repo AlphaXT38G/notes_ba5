@@ -745,6 +745,12 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
     \textbf{Recall:} Finds the MAC address of an IP address in the LAN: ask everyone, store the reply.
 \end{defn}
 
+\begin{atk}[title=ARP spoofing (in the LAN)]
+    \textbf{Attack:} Eve forges an ARP reply: Bob's IP, her MAC. Nobody checks it.\\
+    \textbf{Effect:} Eve reads, changes (\textit{man in the middle}) or drops the messages (\textit{denial of service}).\\
+    \textbf{Fix:} fixed entries (gateway), alert if a MAC changes.
+\end{atk}
+
 \par\vspace{4pt}
 % Legend of the box colours.
 {\centering\scriptsize
