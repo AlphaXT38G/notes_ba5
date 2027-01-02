@@ -24,6 +24,7 @@
 \begin{cheatcols}{4}
 
 \cheattitle{Computer Security and privacy}{}{BA5}
+\cheatcode{COM-301}
 
 \section{Lecture 1 - Basics}
 
@@ -40,7 +41,7 @@
     \begin{itemize}
         \item \textbf{Confident.:} no unauthorized \textit{disclosure} (leak).
         \item \textbf{Integrity:} no unauthorized \textit{modification}.
-        \item \textbf{Availability:} no unauthorized \textit{denial of service}.
+        \item \textbf{Availability:} no unauthorized \textit{DoS\vocab{\textbf{DoS}: Denial of Service. \textbf{DDoS} (Distributed): from many machines at once}}.
     \end{itemize}
     Beyond CIA: authenticity, anonymity, isolation\ldots
 \end{thm}
@@ -742,7 +743,7 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
 
 \begin{atk}[title=ARP spoofing (in the LAN)]
     \textbf{Attack:} Eve forges an ARP reply: Bob's IP, her MAC. Nobody checks it.\\
-    \textbf{Effect:} Eve reads, changes (\textit{man in the middle}) or drops the messages (\textit{denial of service}).\\
+    \textbf{Effect:} Eve reads, changes (\textit{man in the middle}) or drops the messages (\textit{DoS}).\\
     \textbf{Fix:} fixed entries (gateway), alert if a MAC changes.
 \end{atk}
 
@@ -771,7 +772,7 @@ Testing basics cut for space, sorry non-SwEnt! (temp)
 \subsection{Routing: \normalfont Eve does not choose the path}
 
 \begin{defn}[title=BGP (Border Gateway Protocol)]
-    \textbf{Recall:} finds the cheapest path between ASes.
+    \textbf{Recall:} finds the cheapest path between ASes\vocab{\textbf{AS}: Autonomous System, the network of one operator}.
 \end{defn}
 
 \begin{atk}[title=BGP hijacking (in the WAN)]
